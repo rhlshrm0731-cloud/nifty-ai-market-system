@@ -500,3 +500,88 @@ try:
 
 except Exception as e:
     st.warning(f"News डेटा अभी उपलब्ध नहीं है: {e}")
+# AI NEWS IMPACT ANALYSIS - GEMINI FREE API
+import json
+import urllib.request
+import urllib.error
+
+st.divider()
+st.header("🤖 AI News Impact Analysis")
+
+if "news" in locals() and news:
+
+    selected_news = st.selectbox(
+        "जिस खबर का विश्लेषण करना है, चुनें:",
+        news[:50],
+        format_func=lambda x: x.get("Company", "News")[:100]
+    )
+
+    if st.button("🔍 AI से खबर का विश्लेषण करें"):
+
+        try:
+            api_key = st.secrets["GEMINI_API_KEY"]
+
+            prompt = f"""
+            आप भारतीय शेयर बाजार के न्यूज़ विश्लेषक हैं।
+            इस NSE घोषणा का विश्लेषण हिंदी में करें।
+
+            कंपनी: {selected_news.get('Company', '')}
+            तारीख: {selected_news.get('Date & Time', '')}
+            खबर: {selected_news.get('News', '')}
+
+            इन बिंदुओं पर जवाब दें:
+            1. खबर का सरल हिंदी में सारांश।
+            2. असर: Positive, Negative या Neutral।
+            3. किस कंपनी पर असर हो सकता है और क्यों?
+            4. Nifty 50 पर संभावित असर और उसका कारण।
+            5. असर अल्पकालिक है या दीर्घकालिक?
+            6. इस विश्लेषण में अनिश्चितता क्या है?
+
+            केवल उपलब्ध जानकारी के आधार पर जवाब दें।
+            अनुमान को तथ्य की तरह प्रस्तुत न करें।
+            """
+
+            url = (
+                "https://generativelanguage.googleapis.com/"
+                "v1beta/models/gemini-3.8-flash:generateContent"
+            )
+
+            payload = {
+                "contents": [{
+                    "parts": [{"text": prompt}]
+                }],
+                "generationConfig": {
+                    "temperature": 0.2,
+                    "maxOutputTokens": 700
+                }
+            }
+
+            req = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key
+                },
+                method="POST"
+            )
+
+            with st.spinner("AI खबर का विश्लेषण कर रहा है..."):
+                with urllib.request.urlopen(req, timeout=45) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+
+            answer = result["candidates"][0]["content"]["parts"][0]["text"]
+
+            st.subheader("📊 AI Analysis")
+            st.markdown(answer)
+
+            st.caption(
+                "यह AI आधारित संभावित विश्लेषण है, "
+                "निवेश या ट्रेड की गारंटी नहीं।"
+            )
+
+        except Exception as e:
+            st.error(f"AI Analysis नहीं हो पाया: {e}")
+
+else:
+    st.info("पहले NSE News डेटा उपलब्ध होना जरूरी है।")
