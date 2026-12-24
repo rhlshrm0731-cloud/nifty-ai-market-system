@@ -296,3 +296,59 @@ with t4:
 
 st.divider()
 st.caption("Yahoo Finance डेटा informational है; यह official real-time exchange feed नहीं है. " + datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
+# Nifty 50 companies: daily gainers and losers
+st.divider()
+st.header("📊 Nifty 50 कंपनियों का दैनिक प्रदर्शन")
+
+try:
+    symbols = list(stocks.values())
+
+    prices = yf.download(
+        symbols,
+        period="5d",
+        interval="1d",
+        group_by="ticker",
+        auto_adjust=True,
+        progress=False,
+        threads=True
+    )
+
+    results = []
+
+    for company, symbol in stocks.items():
+        try:
+            close = prices[(symbol, "Close")].dropna()
+            if len(close) >= 2:
+                previous = float(close.iloc[-2])
+                latest = float(close.iloc[-1])
+                change = (latest - previous) / previous * 100
+
+                results.append({
+                    "कंपनी": company,
+                    "Symbol": symbol,
+                    "Latest Close": round(latest, 2),
+                    "बदलाव %": round(change, 2)
+                })
+        except Exception:
+            continue
+
+    if results:
+        performance = pd.DataFrame(results)
+        st.subheader("आज के Top Gainers")
+        st.dataframe(
+            performance.sort_values("बदलाव %", ascending=False).head(10),
+            use_container_width=True
+        )
+
+        st.subheader("आज के Top Losers")
+        st.dataframe(
+            performance.sort_values("बदलाव %").head(10),
+            use_container_width=True
+        )
+
+        st.caption("डेटा Yahoo Finance से है; देरी या अनुपलब्धता संभव है।")
+    else:
+        st.warning("कंपनियों का पर्याप्त डेटा उपलब्ध नहीं है।")
+
+except Exception as e:
+    st.warning(f"डेटा प्राप्त नहीं हुआ: {e}")
