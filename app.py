@@ -350,7 +350,7 @@ try:
     else:
         st.warning("कंपनियों का पर्याप्त डेटा उपलब्ध नहीं है।")
 
- except Exception as e:
+except Exception as e:
     st.warning(f"डेटा प्राप्त नहीं हुआ: {e}")
 # NIFTY 50 WEIGHTAGE AND CONTRIBUTION
 st.divider()
