@@ -306,7 +306,7 @@ try:
     prices = yf.download(
         symbols,
         period="5d",
-        interval="1d",
+        interval="5m",
         group_by="ticker",
         auto_adjust=True,
         progress=False,
