@@ -98,7 +98,7 @@ tab1, tab2, tab3, tab4 = st.tabs(
 
 with tab1:
     st.subheader("आज का Nifty Overview")
-    nifty = get_history("^NSEI", "5d", "1d")
+    nifty = get_history("^NSEI", "5m", "1d")
     current, previous = last_two_values(nifty)
     if current is not None:
         change = current - previous
@@ -118,7 +118,7 @@ with tab2:
     status = st.empty()
     for i, (name, symbol) in enumerate(stocks.items()):
         try:
-            data = get_history(symbol, "5d", "1d")
+            data = get_history(symbol, "5m", "1d")
             current, previous = last_two_values(data)
             if current is not None:
                 rows.append({
@@ -422,7 +422,10 @@ try:
         "^NSEI", period="1d", interval="5m",
         progress=False, auto_adjust=True
     )
-    nifty_level = float(nifty_now["Close"].dropna().iloc[-1])
+    nifty_close = nifty_now["Close"]
+if isinstance(nifty_close, pd.DataFrame):
+    nifty_close = nifty_close.iloc[:, 0]
+nifty_level = float(nifty_close.dropna().iloc[-1].iloc[0] if isinstance(nifty_close.dropna().iloc[-1], pd.Series) else nifty_close.dropna().iloc[-1]))
 
     impact["Approx Points"] = (
         impact["Nifty Contribution %"] * nifty_level / 100
