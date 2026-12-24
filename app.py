@@ -453,3 +453,50 @@ try:
 
 except Exception as e :
     st.warning(f"Nifty Contribution डेटा उपलब्ध नहीं: {e}")
+# NSE CORPORATE NEWS
+import urllib.request
+import xml.etree.ElementTree as ET
+
+@st.cache_data(ttl=300)
+def get_nse_news():
+    url = "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"
+    req = urllib.request.Request(
+        url,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+    with urllib.request.urlopen(req, timeout=20) as response:
+        root = ET.fromstring(response.read())
+
+    news = []
+    for item in root.findall(".//item"):
+        news.append({
+            "Company": item.findtext("title", ""),
+            "Date & Time": item.findtext("pubDate", ""),
+            "News": item.findtext("description", ""),
+            "Link": item.findtext("link", "")
+        })
+    return news
+
+st.divider()
+st.header("📰 NSE Corporate News & Announcements")
+
+if st.button("🔄 News Refresh"):
+    get_nse_news.clear()
+
+try:
+    news = get_nse_news()
+
+    if news:
+        st.success(f"कुल {len(news)} घोषणाएँ मिलीं")
+        for item in news[:50]:
+            st.markdown(f"**{item['Company']}**")
+            st.caption(item["Date & Time"])
+            st.write(item["News"])
+            if item["Link"]:
+                st.markdown(f"[पूरी घोषणा / PDF देखें]({item['Link']})")
+            st.divider()
+    else:
+        st.info("अभी कोई घोषणा उपलब्ध नहीं है।")
+
+except Exception as e:
+    st.warning(f"News डेटा अभी उपलब्ध नहीं है: {e}")
