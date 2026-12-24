@@ -354,99 +354,99 @@ except Exception as e:
     st.warning(f"डेटा प्राप्त नहीं हुआ: {e}")
 # NIFTY 50 WEIGHTAGE AND CONTRIBUTION
 st.divider()
- st.header("📊 Nifty 50 Weightage और Contribution")
+st.header("📊 Nifty 50 Weightage और Contribution")
 
-    weights = {
-        "HDFCBANK.NS": 11.20,
-        "ICICIBANK.NS": 9.99,
-        "RELIANCE.NS": 7.65,
-        "BHARTIARTL.NS": 5.14,
-        "LT.NS": 4.06,
-        "SBIN.NS": 3.98,
-        "INFY.NS": 3.46,
-        "AXISBANK.NS": 3.51,
-        "KOTAKBANK.NS": 3.11,
-        "M&M.NS": 2.59,
-        "BAJFINANCE.NS": 2.50,
-        "ITC.NS": 2.48,
-        "ETERNAL.NS": 2.47,
-        "TCS.NS": 2.19,
-        "SUNPHARMA.NS": 1.72,
-        "TITAN.NS": 1.61,
-        "HINDUNILVR.NS": 1.62,
-        "MARUTI.NS": 1.49,
-        "BSE.NS": 1.39,
-        "NTPC.NS": 1.32,
-        "ULTRACEMCO.NS": 1.25,
-        "HCLTECH.NS": 1.35,
-        "BEL.NS": 1.28,
-        "ADANIPORTS.NS": 1.20,
-        "TATASTEEL.NS": 1.14,
-        "HINDALCO.NS": 1.12,
-        "SHRIRAMFIN.NS": 1.09,
-        "JSWSTEEL.NS": 1.06,
-        "INDIGO.NS": 1.06,
-        "POWERGRID.NS": 1.05,
-        "GRASIM.NS": 0.99,
-        "TECHM.NS": 1.00,
-        "BAJAJ-AUTO.NS": 0.98,
-        "ASIANPAINT.NS": 0.99,
-        "EICHERMOT.NS": 0.98,
-        "TRENT.NS": 0.91,
-        "BAJAJFINSV.NS": 0.92,
-        "NESTLEIND.NS": 0.78,
-        "COALINDIA.NS": 0.77,
-        "APOLLOHOSP.NS": 0.82,
-        "ADANIENT.NS": 0.69,
-        "ONGC.NS": 0.72,
-        "SBILIFE.NS": 0.70,
-        "DRREDDY.NS": 0.70,
-        "CIPLA.NS": 0.72,
-        "MAXHEALTH.NS": 0.65,
-        "JIOFIN.NS": 0.63,
-        "TATACONSUM.NS": 0.60,
-        "HDFCLIFE.NS": 0.55,
-        "TMPV.NS": 0.45
-    }
+weights = {
+    "HDFCBANK.NS": 11.20,
+    "ICICIBANK.NS": 9.99,
+    "RELIANCE.NS": 7.65,
+    "BHARTIARTL.NS": 5.14,
+    "LT.NS": 4.06,
+    "SBIN.NS": 3.98,
+    "INFY.NS": 3.46,
+    "AXISBANK.NS": 3.51,
+    "KOTAKBANK.NS": 3.11,
+    "M&M.NS": 2.59,
+    "BAJFINANCE.NS": 2.50,
+    "ITC.NS": 2.48,
+    "ETERNAL.NS": 2.47,
+    "TCS.NS": 2.19,
+    "SUNPHARMA.NS": 1.72,
+    "TITAN.NS": 1.61,
+    "HINDUNILVR.NS": 1.62,
+    "MARUTI.NS": 1.49,
+    "BSE.NS": 1.39,
+    "NTPC.NS": 1.32,
+    "ULTRACEMCO.NS": 1.25,
+    "HCLTECH.NS": 1.35,
+    "BEL.NS": 1.28,
+    "ADANIPORTS.NS": 1.20,
+    "TATASTEEL.NS": 1.14,
+    "HINDALCO.NS": 1.12,
+    "SHRIRAMFIN.NS": 1.09,
+    "JSWSTEEL.NS": 1.06,
+    "INDIGO.NS": 1.06,
+    "POWERGRID.NS": 1.05,
+    "GRASIM.NS": 0.99,
+    "TECHM.NS": 1.00,
+    "BAJAJ-AUTO.NS": 0.98,
+    "ASIANPAINT.NS": 0.99,
+    "EICHERMOT.NS": 0.98,
+    "TRENT.NS": 0.91,
+    "BAJAJFINSV.NS": 0.92,
+    "NESTLEIND.NS": 0.78,
+    "COALINDIA.NS": 0.77,
+    "APOLLOHOSP.NS": 0.82,
+    "ADANIENT.NS": 0.69,
+    "ONGC.NS": 0.72,
+    "SBILIFE.NS": 0.70,
+    "DRREDDY.NS": 0.70,
+    "CIPLA.NS": 0.72,
+    "MAXHEALTH.NS": 0.65,
+    "JIOFIN.NS": 0.63,
+    "TATACONSUM.NS": 0.60,
+    "HDFCLIFE.NS": 0.55,
+    "TMPV.NS": 0.45
+}
 
-    impact = performance.copy()
-    impact["Weightage %"] = impact["Symbol"].map(weights)
-    impact = impact.dropna(subset=["Weightage %"])
+impact = performance.copy()
+impact["Weightage %"] = impact["Symbol"].map(weights)
+impact = impact.dropna(subset=["Weightage %"])
 
-    impact["Nifty Contribution %"] = (
-        impact["Weightage %"] * impact["बदलाव %"] / 100
+impact["Nifty Contribution %"] = (
+    impact["Weightage %"] * impact["बदलाव %"] / 100
+)
+
+try:
+    nifty_now = yf.download(
+        "^NSEI", period="1d", interval="5m",
+        progress=False, auto_adjust=True
+    )
+    nifty_level = float(nifty_now["Close"].dropna().iloc[-1])
+
+    impact["Approx Points"] = (
+        impact["Nifty Contribution %"] * nifty_level / 100
     )
 
-    try:
-        nifty_now = yf.download(
-            "^NSEI", period="1d", interval="5m",
-            progress=False, auto_adjust=True
-        )
-        nifty_level = float(nifty_now["Close"].dropna().iloc[-1])
+    st.caption("Weightage snapshot: 15 December 2026. अनुमानित योगदान, आधिकारिक लाइव डेटा नहीं।")
 
-        impact["Approx Points"] = (
-            impact["Nifty Contribution %"] * nifty_level / 100
-        )
+    st.subheader("सभी कंपनियों का Weightage और Contribution")
+    st.dataframe(
+        impact.sort_values("Weightage %", ascending=False).round(3),
+        use_container_width=True
+    )
 
-        st.caption("Weightage snapshot: 15 December 2026. अनुमानित योगदान, आधिकारिक लाइव डेटा नहीं।")
+    st.subheader("Nifty को ऊपर ले जाने वाली Top 5 कंपनियाँ")
+    st.dataframe(
+        impact.sort_values("Approx Points", ascending=False).head(5),
+        use_container_width=True
+    )
 
-        st.subheader("सभी कंपनियों का Weightage और Contribution")
-        st.dataframe(
-            impact.sort_values("Weightage %", ascending=False).round(3),
-            use_container_width=True
-        )
+    st.subheader("Nifty को नीचे खींचने वाली Top 5 कंपनियाँ")
+    st.dataframe(
+        impact.sort_values("Approx Points").head(5),
+        use_container_width=True
+    )
 
-        st.subheader("Nifty को ऊपर ले जाने वाली Top 5 कंपनियाँ")
-        st.dataframe(
-            impact.sort_values("Approx Points", ascending=False).head(5),
-            use_container_width=True
-        )
-
-        st.subheader("Nifty को नीचे खींचने वाली Top 5 कंपनियाँ")
-        st.dataframe(
-            impact.sort_values("Approx Points").head(5),
-            use_container_width=True
-        )
-
-  except Exception e :
-        st.warning(f"Nifty Contribution डेटा उपलब्ध नहीं: {e}")
+except Exception e :
+    st.warning(f"Nifty Contribution डेटा उपलब्ध नहीं: {e}")
