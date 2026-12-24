@@ -424,7 +424,7 @@ try:
     )
     nifty_close = nifty_now["Close"]
     if isinstance(nifty_close, pd.DataFrame):    
-    nifty_close = nifty_close.iloc[:, 0]
+        nifty_close = nifty_close.iloc[:, 0]
     nifty_level = float(nifty_close.dropna().iloc[-1].iloc[0] if isinstance(nifty_close.dropna().iloc[-1], pd.Series) else nifty_close.dropna().iloc[-1])
 
     impact["Approx Points"] = (
