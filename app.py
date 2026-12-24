@@ -173,3 +173,126 @@ with tab4:
     st.write("• कंपनी वेटेज और Nifty contribution अभी शामिल नहीं हैं; इन्हें सत्यापित स्रोत से जोड़ेंगे।")
     st.write("• यह ऐप ट्रेडिंग सिग्नल या निश्चित भविष्यवाणी नहीं देती।")
     st.write("• अंतिम अपडेट:", datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
+import streamlit as st
+import pandas as pd
+import yfinance as yf
+from datetime import datetime
+
+st.set_page_config(page_title="Nifty AI Market System", page_icon="📈", layout="wide")
+
+STOCKS = {
+"Adani Enterprises":"ADANIENT.NS","Adani Ports":"ADANIPORTS.NS","Apollo Hospitals":"APOLLOHOSP.NS",
+"Asian Paints":"ASIANPAINT.NS","Axis Bank":"AXISBANK.NS","Bajaj Auto":"BAJAJ-AUTO.NS",
+"Bajaj Finance":"BAJFINANCE.NS","Bajaj Finserv":"BAJAJFINSV.NS","Bharti Airtel":"BHARTIARTL.NS",
+"Bharat Electronics":"BEL.NS","Cipla":"CIPLA.NS","Coal India":"COALINDIA.NS","Dr Reddy's":"DRREDDY.NS",
+"Eicher Motors":"EICHERMOT.NS","Eternal":"ETERNAL.NS","Grasim":"GRASIM.NS","HCL Technologies":"HCLTECH.NS",
+"HDFC Bank":"HDFCBANK.NS","HDFC Life":"HDFCLIFE.NS","Hero MotoCorp":"HEROMOTOCO.NS",
+"Hindalco":"HINDALCO.NS","Hindustan Unilever":"HINDUNILVR.NS","ICICI Bank":"ICICIBANK.NS",
+"Infosys":"INFY.NS","ITC":"ITC.NS","Jio Financial":"JIOFIN.NS","JSW Steel":"JSWSTEEL.NS",
+"Kotak Mahindra Bank":"KOTAKBANK.NS","Larsen & Toubro":"LT.NS","Mahindra & Mahindra":"M&M.NS",
+"Maruti Suzuki":"MARUTI.NS","Nestle India":"NESTLEIND.NS","NTPC":"NTPC.NS","ONGC":"ONGC.NS",
+"Power Grid":"POWERGRID.NS","Reliance Industries":"RELIANCE.NS","SBI":"SBIN.NS",
+"Shriram Finance":"SHRIRAMFIN.NS","Sun Pharma":"SUNPHARMA.NS","Tata Consumer":"TATACONSUM.NS",
+"Tata Motors":"TMPV.NS","Tata Steel":"TATASTEEL.NS","TCS":"TCS.NS","Tech Mahindra":"TECHM.NS",
+"Trent":"TRENT.NS","Titan":"TITAN.NS","UltraTech Cement":"ULTRACEMCO.NS","Wipro":"WIPRO.NS",
+"Max Healthcare":"MAXHEALTH.NS","IndiGo":"INDIGO.NS"
+}
+GLOBAL = {"Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSPC","Nikkei 225":"^N225",
+"Hang Seng":"^HSI","FTSE 100":"^FTSE","DAX":"^GDAXI","KOSPI":"^KS11"}
+
+@st.cache_data(ttl=300, show_spinner=False)
+def hist(symbol, period="5d", interval="1d"):
+    try:
+        d = yf.Ticker(symbol).history(period=period, interval=interval)
+        return d.dropna(subset=["Close"]) if d is not None and not d.empty else pd.DataFrame()
+    except Exception:
+        return pd.DataFrame()
+
+def quote(name, symbol):
+    d = hist(symbol)
+    if d.empty:
+        return {"Company":name,"Symbol":symbol,"Latest Close":None,"Previous Close":None,"Change %":None,"Status":"Unavailable"}
+    last=d.iloc[-1]; prev=d.iloc[-2] if len(d)>1 else None
+    pc=float(prev.Close) if prev is not None else None
+    close=float(last.Close)
+    return {"Company":name,"Symbol":symbol,"Latest Close":round(close,2),
+            "Previous Close":round(pc,2) if pc else None,
+            "Change %":round((close/pc-1)*100,2) if pc else None,
+            "Status":"Yahoo Finance daily data"}
+
+st.title("📈 NIFTY AI MARKET SYSTEM")
+st.caption("आपका Nifty Market Intelligence Dashboard")
+st.info("डेटा स्रोत: Yahoo Finance. डेटा delayed या unavailable हो सकता है। 5 मिनट cache refresh है, guaranteed live exchange feed नहीं।")
+
+t1,t2,t3,t4=st.tabs(["Market Overview","Nifty 50 Companies","Global Markets","AI सवाल / Daily Report"])
+
+nifty=hist("^NSEI")
+with t1:
+    st.subheader("Nifty 50")
+    if not nifty.empty:
+        x=nifty.iloc[-1]; p=nifty.iloc[-2] if len(nifty)>1 else None
+        change=(float(x.Close)/float(p.Close)-1)*100 if p is not None else None
+        a,b,c=st.columns(3)
+        a.metric("Latest Close",f"{float(x.Close):,.2f}",f"{change:+.2f}%" if change is not None else None)
+        b.metric("Day High",f"{float(x.High):,.2f}")
+        c.metric("Day Low",f"{float(x.Low):,.2f}")
+        st.caption(f"डेटा तारीख: {nifty.index[-1]}")
+        st.line_chart(nifty["Close"])
+    else: st.warning("Nifty data अभी उपलब्ध नहीं है।")
+    if st.button("Refresh data"):
+        st.cache_data.clear(); st.rerun()
+
+with t2:
+    st.subheader("Nifty 50 कंपनियाँ — दैनिक बदलाव")
+    df=pd.DataFrame([quote(n,s) for n,s in STOCKS.items()])
+    st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
+    good=df.dropna(subset=["Change %"])
+    if not good.empty:
+        a,b=st.columns(2)
+        a.metric("सबसे बड़ा Gainer",good.iloc[0]["Company"],f'{good.iloc[0]["Change %"]:+.2f}%')
+        b.metric("सबसे बड़ा Loser",good.iloc[-1]["Company"],f'{good.iloc[-1]["Change %"]:+.2f}%')
+    st.warning("आधिकारिक Nifty weightage अभी नहीं जोड़ा गया है। बिना सत्यापित weight के contribution नहीं दिखाया जाएगा।")
+
+with t3:
+    st.subheader("Global Markets")
+    out=[]
+    for name,symbol in GLOBAL.items():
+        d=hist(symbol)
+        if d.empty:
+            out.append({"Index":name,"Latest Close":None,"Change %":None,"Status":"Unavailable"}); continue
+        x=d.iloc[-1]; p=d.iloc[-2] if len(d)>1 else None
+        pc=float(p.Close) if p is not None else None
+        out.append({"Index":name,"Latest Close":round(float(x.Close),2),
+                    "Change %":round((float(x.Close)/pc-1)*100,2) if pc else None,
+                    "Status":"Yahoo Finance daily data"})
+    st.dataframe(pd.DataFrame(out),use_container_width=True,hide_index=True)
+    st.caption("अलग-अलग देशों के market hours के कारण latest available dates अलग हो सकती हैं।")
+
+with t4:
+    st.subheader("Daily Market Report")
+    if not nifty.empty and len(nifty)>1:
+        x=nifty.iloc[-1]; p=nifty.iloc[-2]
+        diff=float(x.Close)-float(p.Close); pct=diff/float(p.Close)*100
+        trend="ऊपर" if diff>0 else "नीचे" if diff<0 else "लगभग सपाट"
+        st.write(f"Nifty पिछली उपलब्ध closing से **{trend}** रहा: {diff:+.2f} अंक ({pct:+.2f}%).")
+        st.write(f"Close: {float(x.Close):,.2f} | High: {float(x.High):,.2f} | Low: {float(x.Low):,.2f}")
+    st.divider()
+    st.subheader("डेटा से सवाल पूछें")
+    q=st.text_input("उदाहरण: सबसे बड़ा gainer कौन है? / कितनी कंपनियों का डेटा मिला?")
+    if st.button("जवाब देखें"):
+        low=q.lower()
+        if "gainer" in low or "बढ़" in q or "ऊपर" in q:
+            try:
+                best=good.iloc[0]; st.success(f'{best["Company"]}: {best["Change %"]:+.2f}% (daily data)')
+            except Exception: st.warning("कंपनी डेटा उपलब्ध नहीं है।")
+        elif "loser" in low or "गिर" in q or "नीचे" in q:
+            try:
+                worst=good.iloc[-1]; st.success(f'{worst["Company"]}: {worst["Change %"]:+.2f}% (daily data)')
+            except Exception: st.warning("कंपनी डेटा उपलब्ध नहीं है।")
+        elif "कंपनी" in q or "company" in low or "डेटा" in q:
+            st.write(f'{len(STOCKS)} कंपनियों में से {df["Latest Close"].notna().sum()} का डेटा मिला।')
+        else:
+            st.info("इस version में सीमित data-based जवाब हैं। Full AI chat और news-based कारण विश्लेषण अगले चरण में जोड़ेंगे।")
+
+st.divider()
+st.caption("Yahoo Finance डेटा informational है; यह official real-time exchange feed नहीं है. " + datetime.now().strftime("%d-%m-%Y %H:%M:%S"))
