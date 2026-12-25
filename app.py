@@ -15,6 +15,17 @@ st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout
 IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime.now(IST)
 
+def market_session_label():
+    # Schedule-only estimate; exchange holidays are not checked here.
+    if NOW.weekday() >= 5:
+        return "Weekend — NSE सामान्यतः बंद"
+    t = NOW.time()
+    if t < datetime.strptime("09:15", "%H:%M").time():
+        return "Pre-open / Market बंद"
+    if t <= datetime.strptime("15:30", "%H:%M").time():
+        return "Trading hours के भीतर (holiday calendar verify नहीं)"
+    return "Market hours के बाद"
+
 STOCKS = {
 "Adani Enterprises":"ADANIENT.NS","Adani Ports":"ADANIPORTS.NS","Apollo Hospitals":"APOLLOHOSP.NS",
 "Asian Paints":"ASIANPAINT.NS","Axis Bank":"AXISBANK.NS","Bajaj Auto":"BAJAJ-AUTO.NS",
@@ -39,6 +50,7 @@ GLOBAL = {"Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSPC","Nikkei 225":"^N
 st.title("📈 NIFTY AI MARKET SYSTEM")
 st.caption("Nifty 50 Market Intelligence • हिंदी में")
 st.warning("Yahoo Finance डेटा delayed या unavailable हो सकता है। यह official live exchange feed या trading signal नहीं है।")
+st.caption(f"Dashboard refresh time: {NOW:%d-%m-%Y %H:%M:%S} IST • Schedule: {market_session_label()}")
 
 with st.sidebar:
     st.header("Dashboard Settings")
