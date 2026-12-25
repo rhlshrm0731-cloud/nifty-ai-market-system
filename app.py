@@ -235,8 +235,7 @@ with tabs[1]:
     else:
         st.info("अभी पर्याप्त 30-minute candles उपलब्ध नहीं हैं। Market खुलने पर दोबारा कोशिश करें।")
 
-with tabs[1]:
-    st.subheader("कंपनियों का Open / High / Low / Latest / Change")with tabs[1]:
+with tabs[2]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
     valid=df.dropna(subset=["Change %"])
@@ -247,12 +246,12 @@ with tabs[1]:
     st.download_button("CSV डाउनलोड करें",df.to_csv(index=False).encode("utf-8-sig"),"nifty50.csv","text/csv")
     st.caption("Nifty constituents/ symbols समय के साथ बदल सकते हैं; official NSE list से समय-समय पर मिलान जरूरी है।")
 
-with tabs[2]:
+with tabs[3]:
     st.subheader("Global Indices")
     st.dataframe(global_data(),use_container_width=True,hide_index=True)
     st.caption("अलग-अलग market hours के कारण dates अलग हो सकती हैं। Gift Nifty शामिल नहीं है क्योंकि Yahoo Finance पर भरोसेमंद ticker सत्यापित नहीं है।")
 
-with tabs[3]:
+with tabs[4]:
     st.subheader("NSE Corporate Announcements")
     if st.button("News Refresh"): nse_news.clear()
     try:
@@ -265,7 +264,7 @@ with tabs[3]:
     except Exception as e:
         items=[]; st.warning(f"NSE news अभी उपलब्ध नहीं: {e}")
 
-with tabs[4]:
+with tabs[5]:
     st.subheader("AI News Analysis — हिंदी")
     try: items=nse_news()
     except Exception: items=[]
