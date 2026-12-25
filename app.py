@@ -6,6 +6,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 import pandas as pd
+import altair as alt
 import streamlit as st
 import yfinance as yf
 from streamlit_autorefresh import st_autorefresh
@@ -119,7 +120,31 @@ with tabs[0]:
         c.metric("Day Low",f"{float(day['Low']):,.2f}")
         d.metric("Previous Close",f"{pc:,.2f}" if pc else "—")
         st.caption(f"Daily candle: {nd.index[-1]} • Intraday candles: {len(ni)}")
-        if not ni.empty: st.line_chart(ni["Close"])
+        if not ni.empty:
+            chart_df = ni[["Close"]].reset_index()
+            chart_df.columns = ["Time", "Nifty"]
+            low = float(chart_df["Nifty"].min())
+            high = float(chart_df["Nifty"].max())
+            pad = max((high - low) * 0.15, 10)
+            chart = alt.Chart(chart_df).mark_line().encode(
+                x=alt.X("Time:T", title="समय"),
+                y=alt.Y("Nifty:Q", title="Nifty स्तर",
+                        scale=alt.Scale(domain=[low - pad, high + pad], zero=False)),
+                tooltip=["Time:T", alt.Tooltip("Nifty:Q", format=",.2f")]
+            ).properties(height=360)
+            st.altair_chart(chart, use_container_width=True)
+            last_time = pd.Timestamp(ni.index[-1])
+            if last_time.tzinfo is None:
+                last_time = last_time.tz_localize(IST)
+            age_minutes = max(0, int((NOW - last_time.tz_convert(IST)).total_seconds() / 60))
+            if age_minutes <= 10:
+                st.success(f"Intraday data ताज़ा दिख रहा है • आखिरी candle लगभग {age_minutes} मिनट पुरानी")
+            elif age_minutes <= 90:
+                st.warning(f"Intraday data लगभग {age_minutes} मिनट पुराना है")
+            else:
+                st.info(f"आखिरी उपलब्ध intraday candle लगभग {age_minutes} मिनट पुरानी है; market बंद/holiday या source delay संभव है")
+        else:
+            st.info("आज का intraday data उपलब्ध नहीं; नीचे daily history दिखाई गई है।")
         st.dataframe(nd.tail(10)[["Open","High","Low","Close","Volume"]],use_container_width=True)
     else: st.warning("Nifty data उपलब्ध नहीं है।")
     valid=df.dropna(subset=["Change %"])
