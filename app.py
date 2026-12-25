@@ -1,4 +1,5 @@
 import json
+import hmac
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
@@ -14,6 +15,29 @@ from streamlit_autorefresh import st_autorefresh
 st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout="wide")
 IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime.now(IST)
+
+# Private access gate: set APP_PASSWORD in Streamlit Cloud > App settings > Secrets.
+app_password = st.secrets.get("APP_PASSWORD", "")
+if not app_password:
+    st.error("🔒 App अभी private mode में locked है। Owner को Streamlit Cloud Secrets में APP_PASSWORD सेट करना होगा।")
+    st.code('APP_PASSWORD = "अपना-मजबूत-पासवर्ड-यहाँ"')
+    st.stop()
+
+if "app_authenticated" not in st.session_state:
+    st.session_state.app_authenticated = False
+
+if not st.session_state.app_authenticated:
+    st.title("🔐 Private NIFTY Market Dashboard")
+    entered = st.text_input("Access Password", type="password")
+    if st.button("Unlock Dashboard", type="primary"):
+        if hmac.compare_digest(entered, str(app_password)):
+            st.session_state.app_authenticated = True
+            st.rerun()
+        else:
+            st.error("Password गलत है।")
+    st.caption("यह dashboard केवल password जानने वाले users के लिए है। Password किसी के साथ साझा न करें।")
+    st.stop()
+
 
 def market_session_label():
     # Schedule-only estimate; exchange holidays are not checked here.
@@ -54,6 +78,9 @@ st.caption(f"Dashboard refresh time: {NOW:%d-%m-%Y %H:%M:%S} IST • Schedule: {
 
 with st.sidebar:
     st.header("Dashboard Settings")
+    if st.button("🔒 Logout"):
+        st.session_state.app_authenticated = False
+        st.rerun()
     auto = st.toggle("Auto refresh", False)
     seconds = st.selectbox("Refresh interval", [60,120,300], index=0)
     if st.button("अभी Refresh करें"):
@@ -121,6 +148,33 @@ df=constituent_data()
 
 with tabs[0]:
     st.subheader("Nifty 50 Overview")
+    st.markdown("**Access:** Private password-protected dashboard")
+    angel = st.secrets.get("ANGEL_API_KEY", "")
+    angel_client = st.secrets.get("ANGEL_CLIENT_CODE", "")
+    angel_pin = st.secrets.get("ANGEL_PIN", "")
+    angel_totp = st.secrets.get("ANGEL_TOTP_SECRET", "")
+    if all([angel, angel_client, angel_pin, angel_totp]):
+        try:
+            import pyotp
+            from SmartApi import SmartConnect
+            @st.cache_data(ttl=15, show_spinner=False)
+            def angel_index_ltp(api_key, client_code, pin, totp_secret):
+                api = SmartConnect(api_key)
+                session = api.generateSession(client_code, pin, pyotp.TOTP(totp_secret).now())
+                if not session or not session.get("status"):
+                    raise RuntimeError((session or {}).get("message", "Angel One login failed"))
+                quote = api.ltpData("NSE", "Nifty 50", "99926000")
+                api.terminateSession(client_code)
+                if not quote or not quote.get("status"):
+                    raise RuntimeError((quote or {}).get("message", "Angel One quote unavailable"))
+                return quote["data"]
+            angel_quote = angel_index_ltp(angel, angel_client, angel_pin, angel_totp)
+            st.success("Angel One SmartAPI connected • LTP: ₹{:,.2f}".format(float(angel_quote["ltp"])))
+            st.caption("Angel One index quote is shown separately from Yahoo Finance history. If the index token or API response is rejected, check the current Angel One instrument master.")
+        except Exception as e:
+            st.warning(f"Angel One SmartAPI अभी connect नहीं हुआ: {e}")
+    else:
+        st.info("Angel One live quote जोड़ने के लिए Streamlit Cloud Secrets में ANGEL_API_KEY, ANGEL_CLIENT_CODE, ANGEL_PIN और ANGEL_TOTP_SECRET सेट करें। Credentials केवल Secrets में रखें, chat में नहीं।")
     if not nd.empty:
         day=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
         latest=float(ni.iloc[-1]["Close"]) if not ni.empty else float(day["Close"])
