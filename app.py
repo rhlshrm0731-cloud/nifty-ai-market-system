@@ -141,7 +141,7 @@ def nse_news():
     return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
     "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
 
-tabs=st.tabs(["Market Overview","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -195,6 +195,48 @@ with tabs[0]:
     z.metric("Unchanged",int((valid["Change %"]==0).sum()))
 
 with tabs[1]:
+    st.subheader("Nifty 30-Minute Trend Analysis")
+    st.warning("यह technical bias है, guaranteed trading signal नहीं। Yahoo Finance data delayed/अधूरा हो सकता है।")
+    m30 = hist("^NSEI", "60d", "30m")
+    if len(m30) >= 25:
+        m30 = m30.copy()
+        m30["EMA 9"] = m30["Close"].ewm(span=9, adjust=False).mean()
+        m30["EMA 21"] = m30["Close"].ewm(span=21, adjust=False).mean()
+        change = m30["Close"].diff()
+        gain = change.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
+        loss = (-change.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
+        rs = gain / loss.replace(0, pd.NA)
+        m30["RSI 14"] = 100 - (100 / (1 + rs))
+        last = m30.iloc[-1]
+        prev = m30.iloc[-2]
+        price = float(last["Close"])
+        e9, e21, rsi = float(last["EMA 9"]), float(last["EMA 21"]), float(last["RSI 14"])
+        if price > e9 > e21 and 50 <= rsi <= 70:
+            bias, detail = "Bullish bias", "भाव EMA 9 और EMA 21 के ऊपर है तथा RSI momentum सकारात्मक है।"
+        elif price < e9 < e21 and 30 <= rsi <= 50:
+            bias, detail = "Bearish bias", "भाव EMA 9 और EMA 21 के नीचे है तथा RSI momentum कमजोर है।"
+        else:
+            bias, detail = "Wait / No clear setup", "EMA और RSI में स्पष्ट सहमति नहीं है; जल्दबाजी में दिशा तय न करें।"
+        a,b,c,d = st.columns(4)
+        a.metric("30m Bias", bias)
+        b.metric("Latest close", f"{price:,.2f}", f"{price-float(prev['Close']):+.2f}")
+        c.metric("EMA 9 / EMA 21", f"{e9:,.1f} / {e21:,.1f}")
+        d.metric("RSI 14", f"{rsi:.1f}")
+        stamp = pd.Timestamp(m30.index[-1])
+        if stamp.tzinfo is None: stamp = stamp.tz_localize(IST)
+        age = max(0, int((NOW-stamp.tz_convert(IST)).total_seconds()/60))
+        st.caption(f"Last 30-minute candle: {stamp.tz_convert(IST):%d-%m-%Y %H:%M IST} • लगभग {age} मिनट पुरानी")
+        if age > 90: st.warning("डेटा पुराना है; यह bias वर्तमान बाजार को represent नहीं कर सकता।")
+        elif age > 40: st.info("अगली 30-minute candle आने तक bias बदल सकता है।")
+        chart = m30[["Close","EMA 9","EMA 21"]].tail(80)
+        st.line_chart(chart, use_container_width=True)
+        st.write(detail)
+        st.caption("नियम: EMA 9/21 trend + RSI 14 momentum. कोई entry price, target या stop-loss नहीं दिया जा रहा; पहले data freshness और risk खुद जाँचें।")
+    else:
+        st.info("अभी पर्याप्त 30-minute candles उपलब्ध नहीं हैं। Market खुलने पर दोबारा कोशिश करें।")
+
+with tabs[1]:
+    st.subheader("कंपनियों का Open / High / Low / Latest / Change")with tabs[1]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
     valid=df.dropna(subset=["Change %"])
