@@ -16,27 +16,80 @@ st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout
 IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime.now(IST)
 
-# Private access gate: set APP_PASSWORD in Streamlit Cloud > App settings > Secrets.
-app_password = st.secrets.get("APP_PASSWORD", "")
-if not app_password:
-    st.error("🔒 App अभी private mode में locked है। Owner को Streamlit Cloud Secrets में APP_PASSWORD सेट करना होगा।")
-    st.code('APP_PASSWORD = "अपना-मजबूत-पासवर्ड-यहाँ"')
+# Supabase email/password authentication.
+# Configure these in Streamlit Cloud > App settings > Secrets.
+SUPABASE_URL = str(st.secrets.get("SUPABASE_URL", "")).rstrip("/")
+SUPABASE_ANON_KEY = str(st.secrets.get("SUPABASE_ANON_KEY", ""))
+ADMIN_EMAIL = str(st.secrets.get("ADMIN_EMAIL", "")).strip().lower()
+APPROVED_EMAILS = [
+    str(x).strip().lower()
+    for x in st.secrets.get("APPROVED_EMAILS", [])
+    if str(x).strip()
+]
+
+def supabase_login(email, password):
+    """Authenticate against Supabase Auth; never store the password in session state."""
+    url = SUPABASE_URL + "/auth/v1/token?grant_type=password"
+    payload = json.dumps({"email": email, "password": password}).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=payload,
+        headers={"Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+if not SUPABASE_URL or not SUPABASE_ANON_KEY or not ADMIN_EMAIL:
+    st.error("🔐 Login चालू करने के लिए Streamlit Cloud Secrets में SUPABASE_URL, SUPABASE_ANON_KEY और ADMIN_EMAIL सेट करें।")
+    st.code('SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"\nSUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY"\nADMIN_EMAIL = "your-admin-email@example.com"\nAPPROVED_EMAILS = ["approved-person@example.com"]')
     st.stop()
 
-if "app_authenticated" not in st.session_state:
-    st.session_state.app_authenticated = False
+if "auth_email" not in st.session_state:
+    st.session_state.auth_email = ""
+if "auth_role" not in st.session_state:
+    st.session_state.auth_role = ""
+if "auth_access_token" not in st.session_state:
+    st.session_state.auth_access_token = ""
 
-if not st.session_state.app_authenticated:
-    st.title("🔐 Private NIFTY Market Dashboard")
-    entered = st.text_input("Access Password", type="password")
-    if st.button("Unlock Dashboard", type="primary"):
-        if hmac.compare_digest(entered, str(app_password)):
-            st.session_state.app_authenticated = True
+if not st.session_state.auth_access_token:
+    st.title("🔐 NIFTY AI Market System Login")
+    with st.form("supabase_login_form"):
+        login_email = st.text_input("Email", autocomplete="email")
+        login_password = st.text_input("Password", type="password", autocomplete="current-password")
+        submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+    if submitted:
+        try:
+            auth = supabase_login(login_email.strip(), login_password)
+            verified_email = str(auth.get("user", {}).get("email", "")).strip().lower()
+            if not verified_email:
+                st.error("Supabase ने verified email नहीं लौटाया।")
+                st.stop()
+            if verified_email != ADMIN_EMAIL and verified_email not in APPROVED_EMAILS:
+                st.error("इस ईमेल को Admin ने अभी access मंजूर नहीं किया है।")
+                st.stop()
+            st.session_state.auth_email = verified_email
+            st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
+            st.session_state.auth_access_token = auth.get("access_token", "")
             st.rerun()
-        else:
-            st.error("Password गलत है।")
-    st.caption("यह dashboard केवल password जानने वाले users के लिए है। Password किसी के साथ साझा न करें।")
+        except urllib.error.HTTPError as exc:
+            try:
+                detail = json.loads(exc.read().decode("utf-8")).get("msg", "Email या password गलत है।")
+            except Exception:
+                detail = "Email या password गलत है।"
+            st.error(f"Login नहीं हुआ: {detail}")
+        except Exception as exc:
+            st.error(f"Supabase से संपर्क नहीं हो पाया: {exc}")
+    st.caption("केवल Admin द्वारा मंजूर किए गए ईमेल ही प्रवेश कर सकते हैं।")
     st.stop()
+
+with st.sidebar:
+    st.caption(f"Logged in: {st.session_state.auth_email}")
+    st.caption("Role: Admin" if st.session_state.auth_role == "admin" else "Role: Approved user")
+    if st.button("🔒 Logout"):
+        for key in ("auth_email", "auth_role", "auth_access_token"):
+            st.session_state.pop(key, None)
+        st.rerun()
+
 
 
 def market_session_label():
@@ -78,9 +131,6 @@ st.caption(f"Dashboard refresh time: {NOW:%d-%m-%Y %H:%M:%S} IST • Schedule: {
 
 with st.sidebar:
     st.header("Dashboard Settings")
-    if st.button("🔒 Logout"):
-        st.session_state.app_authenticated = False
-        st.rerun()
     auto = st.toggle("Auto refresh", True)
     seconds = st.selectbox("Refresh interval", [60,120,300], index=0)
     if st.button("अभी Refresh करें"):
