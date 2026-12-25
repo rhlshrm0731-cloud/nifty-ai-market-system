@@ -35,7 +35,7 @@ def admin_rest(method, path, payload=None):
         raise RuntimeError("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY सेट नहीं है।")
     url = SUPABASE_URL + "/rest/v1/" + path
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    headers = {"apikey": SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+    headers = {"apikey": SUPABASE_SERVICE_ROLE_KEY,
                "Content-Type": "application/json", "Prefer": "return=representation"}
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
     with urllib.request.urlopen(req, timeout=20) as response:
