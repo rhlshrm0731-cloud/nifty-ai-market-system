@@ -81,7 +81,7 @@ with st.sidebar:
     if st.button("🔒 Logout"):
         st.session_state.app_authenticated = False
         st.rerun()
-    auto = st.toggle("Auto refresh", False)
+    auto = st.toggle("Auto refresh", True)
     seconds = st.selectbox("Refresh interval", [60,120,300], index=0)
     if st.button("अभी Refresh करें"):
         st.cache_data.clear()
@@ -89,7 +89,7 @@ with st.sidebar:
 if auto:
     st_autorefresh(interval=seconds*1000, key="refresh")
 
-@st.cache_data(ttl=120, show_spinner=False)
+@st.cache_data(ttl=60, show_spinner=False)
 def hist(symbol, period="5d", interval="1d"):
     try:
         d = yf.Ticker(symbol).history(period=period, interval=interval, auto_adjust=False)
