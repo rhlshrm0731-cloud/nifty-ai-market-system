@@ -195,8 +195,9 @@ with tabs[0]:
     z.metric("Unchanged",int((valid["Change %"]==0).sum()))
 
 with tabs[1]:
-    st.subheader("Nifty 30-Minute Trend Analysis")
-    st.warning("यह technical bias है, guaranteed trading signal नहीं। Yahoo Finance data delayed/अधूरा हो सकता है।")
+    st.subheader("अगले 30 मिनट का Nifty संकेत")
+    st.caption("सिर्फ आसान संकेत: UP = ऊपर का रुझान, DOWN = नीचे का रुझान, NO TRADE = अभी साफ दिशा नहीं।")
+    st.warning("यह अनुमान है, पक्का signal नहीं। Yahoo Finance का डेटा delayed या अधूरा हो सकता है।")
     m30 = hist("^NSEI", "60d", "30m")
     if len(m30) >= 25:
         m30 = m30.copy()
@@ -211,30 +212,40 @@ with tabs[1]:
         prev = m30.iloc[-2]
         price = float(last["Close"])
         e9, e21, rsi = float(last["EMA 9"]), float(last["EMA 21"]), float(last["RSI 14"])
-        if price > e9 > e21 and 50 <= rsi <= 70:
-            bias, detail = "Bullish bias", "भाव EMA 9 और EMA 21 के ऊपर है तथा RSI momentum सकारात्मक है।"
-        elif price < e9 < e21 and 30 <= rsi <= 50:
-            bias, detail = "Bearish bias", "भाव EMA 9 और EMA 21 के नीचे है तथा RSI momentum कमजोर है।"
+        up_checks = int(price > e9) + int(e9 > e21) + int(rsi >= 50)
+        down_checks = int(price < e9) + int(e9 < e21) + int(rsi < 50)
+        if up_checks == 3:
+            signal, strength, detail = "UP ↑", "मजबूत सहमति", "भाव और दोनों औसत रेखाएँ ऊपर हैं तथा RSI 50 से ऊपर है।"
+        elif down_checks == 3:
+            signal, strength, detail = "DOWN ↓", "मजबूत सहमति", "भाव और दोनों औसत रेखाएँ नीचे हैं तथा RSI 50 से नीचे है।"
+        elif up_checks == 2:
+            signal, strength, detail = "UP ↑", "कम / मध्यम सहमति", "तीन में से दो संकेत ऊपर की दिशा दिखा रहे हैं।"
+        elif down_checks == 2:
+            signal, strength, detail = "DOWN ↓", "कम / मध्यम सहमति", "तीन में से दो संकेत नीचे की दिशा दिखा रहे हैं।"
         else:
-            bias, detail = "Wait / No clear setup", "EMA और RSI में स्पष्ट सहमति नहीं है; जल्दबाजी में दिशा तय न करें।"
-        a,b,c,d = st.columns(4)
-        a.metric("30m Bias", bias)
-        b.metric("Latest close", f"{price:,.2f}", f"{price-float(prev['Close']):+.2f}")
-        c.metric("EMA 9 / EMA 21", f"{e9:,.1f} / {e21:,.1f}")
-        d.metric("RSI 14", f"{rsi:.1f}")
+            signal, strength, detail = "NO TRADE", "स्पष्ट दिशा नहीं", "संकेत आपस में सहमत नहीं हैं।"
         stamp = pd.Timestamp(m30.index[-1])
-        if stamp.tzinfo is None: stamp = stamp.tz_localize(IST)
+        if stamp.tzinfo is None:
+            stamp = stamp.tz_localize(IST)
         age = max(0, int((NOW-stamp.tz_convert(IST)).total_seconds()/60))
-        st.caption(f"Last 30-minute candle: {stamp.tz_convert(IST):%d-%m-%Y %H:%M IST} • लगभग {age} मिनट पुरानी")
-        if age > 90: st.warning("डेटा पुराना है; यह bias वर्तमान बाजार को represent नहीं कर सकता।")
-        elif age > 40: st.info("अगली 30-minute candle आने तक bias बदल सकता है।")
-        chart = m30[["Close","EMA 9","EMA 21"]].tail(80)
-        st.line_chart(chart, use_container_width=True)
+        if age > 90:
+            signal, strength, detail = "NO TRADE", "डेटा पुराना है", "नया और ताज़ा डेटा मिलने तक संकेत इस्तेमाल न करें।"
+        st.markdown("### अभी का संकेत")
+        st.title(signal)
+        st.subheader("ताकत: " + strength)
         st.write(detail)
-        st.caption("नियम: EMA 9/21 trend + RSI 14 momentum. कोई entry price, target या stop-loss नहीं दिया जा रहा; पहले data freshness और risk खुद जाँचें।")
+        p,q = st.columns(2)
+        p.metric("Nifty का आखिरी उपलब्ध भाव", f"{price:,.2f}", f"{price-float(prev['Close']):+.2f}")
+        q.metric("RSI स्तर", f"{rsi:.1f}")
+        st.caption(f"आखिरी 30-मिनट candle: {stamp.tz_convert(IST):%d-%m-%Y %H:%M IST} • लगभग {age} मिनट पुरानी")
+        if age > 40:
+            st.warning("यह candle पुरानी हो सकती है। अगली 30-मिनट candle पर संकेत बदल सकता है।")
+        with st.expander("यह संकेत कैसे बनता है? (वैकल्पिक)"):
+            st.write("सिस्टम भाव, EMA 9, EMA 21 और RSI 14 के तीन trend checks देखता है। ये तकनीकी संकेतक हैं; इनसे भविष्य की दिशा निश्चित नहीं होती।")
+            st.line_chart(m30[["Close","EMA 9","EMA 21"]].tail(80), use_container_width=True)
     else:
-        st.info("अभी पर्याप्त 30-minute candles उपलब्ध नहीं हैं। Market खुलने पर दोबारा कोशिश करें।")
-
+        st.info("अभी पर्याप्त 30-मिनट candles उपलब्ध नहीं हैं।")
+        
 with tabs[2]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
