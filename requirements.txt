@@ -2,3 +2,5 @@ streamlit
 pandas
 yfinance
 streamlit-autorefresh
+smartapi-python
+pyotp
