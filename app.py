@@ -292,7 +292,7 @@ Nifty पर संभावित असर, short/long term और अनि�
                 except Exception as e: st.error(f"AI analysis नहीं हो पाया: {e}")
     else: st.info("NSE news उपलब्ध होने पर AI analysis कर सकेंगे।")
 
-with tabs[5]:
+with tabs[6]:
     st.subheader("Daily Market Report")
     if not nd.empty:
         last=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
