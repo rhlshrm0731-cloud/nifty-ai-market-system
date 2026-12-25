@@ -149,32 +149,7 @@ df=constituent_data()
 with tabs[0]:
     st.subheader("Nifty 50 Overview")
     st.markdown("**Access:** Private password-protected dashboard")
-    angel = st.secrets.get("ANGEL_API_KEY", "")
-    angel_client = st.secrets.get("ANGEL_CLIENT_CODE", "")
-    angel_pin = st.secrets.get("ANGEL_PIN", "")
-    angel_totp = st.secrets.get("ANGEL_TOTP_SECRET", "")
-    if all([angel, angel_client, angel_pin, angel_totp]):
-        try:
-            import pyotp
-            from SmartApi import SmartConnect
-            @st.cache_data(ttl=15, show_spinner=False)
-            def angel_index_ltp(api_key, client_code, pin, totp_secret):
-                api = SmartConnect(api_key)
-                session = api.generateSession(client_code, pin, pyotp.TOTP(totp_secret).now())
-                if not session or not session.get("status"):
-                    raise RuntimeError((session or {}).get("message", "Angel One login failed"))
-                quote = api.ltpData("NSE", "Nifty 50", "99926000")
-                api.terminateSession(client_code)
-                if not quote or not quote.get("status"):
-                    raise RuntimeError((quote or {}).get("message", "Angel One quote unavailable"))
-                return quote["data"]
-            angel_quote = angel_index_ltp(angel, angel_client, angel_pin, angel_totp)
-            st.success("Angel One SmartAPI connected • LTP: ₹{:,.2f}".format(float(angel_quote["ltp"])))
-            st.caption("Angel One index quote is shown separately from Yahoo Finance history. If the index token or API response is rejected, check the current Angel One instrument master.")
-        except Exception as e:
-            st.warning(f"Angel One SmartAPI अभी connect नहीं हुआ: {e}")
-    else:
-        st.info("Angel One live quote जोड़ने के लिए Streamlit Cloud Secrets में ANGEL_API_KEY, ANGEL_CLIENT_CODE, ANGEL_PIN और ANGEL_TOTP_SECRET सेट करें। Credentials केवल Secrets में रखें, chat में नहीं।")
+    st.info("Angel One SmartAPI अभी connect नहीं किया गया है: Angel One के वर्तमान SmartAPI नियमों/पोर्टल के अनुसार App creation में Static IP मांगा जा रहा है। बिना registered Static IP के इसे force या bypass नहीं करेंगे। फिलहाल Yahoo Finance data उपलब्ध है; यह delayed हो सकता है।")
     if not nd.empty:
         day=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
         latest=float(ni.iloc[-1]["Close"]) if not ni.empty else float(day["Close"])
