@@ -2,6 +2,7 @@ import json
 import hmac
 import urllib.request
 import urllib.error
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -26,6 +27,27 @@ APPROVED_EMAILS = [
     for x in st.secrets.get("APPROVED_EMAILS", [])
     if str(x).strip()
 ]
+
+SUPABASE_SERVICE_ROLE_KEY = str(st.secrets.get("SUPABASE_SERVICE_ROLE_KEY", ""))
+
+def admin_rest(method, path, payload=None):
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        raise RuntimeError("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY सेट नहीं है।")
+    url = SUPABASE_URL + "/rest/v1/" + path
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"apikey": SUPABASE_SERVICE_ROLE_KEY, "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+               "Content-Type": "application/json", "Prefer": "return=representation"}
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=20) as response:
+        raw = response.read().decode("utf-8")
+        return json.loads(raw) if raw else []
+
+def approved_by_admin(email):
+    try:
+        rows = admin_rest("GET", "approved_users?select=email&email=eq." + urllib.parse.quote(email, safe="@._+-") + "&approved=eq.true")
+        return bool(rows) or email in APPROVED_EMAILS
+    except Exception:
+        return email in APPROVED_EMAILS
 
 def supabase_login(email, password):
     """Authenticate against Supabase Auth; never store the password in session state."""
@@ -64,7 +86,7 @@ if not st.session_state.auth_access_token:
             if not verified_email:
                 st.error("Supabase ने verified email नहीं लौटाया।")
                 st.stop()
-            if verified_email != ADMIN_EMAIL and verified_email not in APPROVED_EMAILS:
+            if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
                 st.error("इस ईमेल को Admin ने अभी access मंजूर नहीं किया है।")
                 st.stop()
             st.session_state.auth_email = verified_email
@@ -90,6 +112,43 @@ with st.sidebar:
             st.session_state.pop(key, None)
         st.rerun()
 
+
+
+
+if st.session_state.auth_role == "admin":
+    with st.expander("👑 Admin Panel — Users को मंजूरी दें / हटाएँ", expanded=True):
+        st.write("नया व्यक्ति पहले Supabase Authentication → Users में बनाया होना चाहिए। यहाँ उसका वही ईमेल मंजूर करें।")
+        if not SUPABASE_SERVICE_ROLE_KEY:
+            st.warning("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना बाकी है। इसे कभी सार्वजनिक न करें।")
+        else:
+            with st.form("approve_user_form"):
+                new_email = st.text_input("जिस ईमेल को access देना है").strip().lower()
+                approve = st.form_submit_button("इस ईमेल को मंजूरी दें")
+            if approve:
+                if not new_email or "@" not in new_email:
+                    st.error("सही ईमेल लिखें।")
+                elif new_email == ADMIN_EMAIL:
+                    st.info("यह पहले से Admin है।")
+                else:
+                    try:
+                        admin_rest("POST", "approved_users", {"email": new_email, "approved": True})
+                        st.success(new_email + " को access मिल गया।")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error("मंजूरी सेव नहीं हुई: " + str(exc))
+            try:
+                people = admin_rest("GET", "approved_users?select=email,approved&order=email.asc")
+                if people:
+                    st.dataframe(pd.DataFrame(people), use_container_width=True, hide_index=True)
+                    revoke_email = st.selectbox("जिसका access हटाना है", [p["email"] for p in people])
+                    if st.button("चुने हुए User का access हटाएँ"):
+                        admin_rest("DELETE", "approved_users?email=eq." + urllib.parse.quote(revoke_email, safe="@._+-"))
+                        st.success("Access हटा दिया गया।")
+                        st.rerun()
+                else:
+                    st.caption("अभी कोई approved user नहीं है।")
+            except Exception as exc:
+                st.info("पहले Supabase SQL Editor में users table बनाएँ। " + str(exc)[:180])
 
 
 def market_session_label():
