@@ -120,6 +120,23 @@ div[data-testid="stExpander"] { border: 1px solid rgba(91,151,190,.2); border-ra
 @keyframes nmgBars{from{opacity:.35;transform:scaleY(.72)}to{opacity:1;transform:scaleY(1)}}
 @keyframes nmgPulse{50%{opacity:.35;box-shadow:0 0 3px #52e5b5}}
 
+/* Final mobile contrast palette: crisp white values, bright labels, readable tabs */
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] *,
+.stMarkdown, [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+div[data-testid="stTabs"] button, [data-testid="stMetricLabel"] *,
+[data-testid="stDataFrame"] *, [data-testid="stTable"] * {
+  color:#eaf3ff !important;
+}
+[data-testid="stMetricLabel"] p { color:#dcecff !important; font-weight:750 !important; }
+[data-testid="stMetricValue"] div { color:#ffffff !important; font-weight:850 !important; }
+[data-testid="stMetricDelta"] { background:rgba(255,255,255,.10) !important; border-radius:9px; padding:2px 7px; }
+[data-testid="stMetricDelta"] * { color:#ffffff !important; }
+[data-testid="stDataFrame"] [role="columnheader"] * { color:#ffffff !important; font-weight:800 !important; }
+[data-testid="stDataFrame"] [role="gridcell"] * { color:#edf5ff !important; }
+.nmg-signal-card { background:linear-gradient(135deg,#123b50,#172c4c) !important; border:1px solid #5b91b4 !important; border-radius:16px; padding:16px 18px; }
+.nmg-signal-title { color:#ffffff !important; font-size:clamp(26px,4vw,36px); font-weight:950; }
+.nmg-signal-note { color:#e5f1ff !important; font-size:15px; font-weight:650; }
 @media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
 </style>
 
@@ -763,8 +780,6 @@ with tabs[1]:
         
 with tabs[2]:
     st.subheader("🤖 AI Options Direction — Paper Signal")
-    st.caption("Paper research only • यह live option-chain, strike, premium या OI/PCR नहीं देखता और कोई order place नहीं करता।")
-    st.caption("डेटा स्रोत: Yahoo Finance • 5-minute candles • देरी/अपूर्ण डेटा संभव • पहले paper trade में जाँचें।")
     if len(ni) >= 30:
         sig = ni.copy().dropna(subset=["Close"])
         sig["EMA 9"] = sig["Close"].ewm(span=9, adjust=False).mean()
@@ -844,7 +859,6 @@ with tabs[2]:
                 stop_sig = entry_sig + atr_sig
                 target_sig = entry_sig - 1.5 * atr_sig
             st.write(f"**Underlying reference levels (Nifty points):** Entry reference {entry_sig:,.2f} • Stop reference {stop_sig:,.2f} • Target reference {target_sig:,.2f}")
-            st.caption("ये Nifty index के reference levels हैं, option premium के Entry/SL/Target नहीं। Slippage और gap risk संभव हैं।")
         chart_sig = sig[["Close", "EMA 9", "EMA 21", "VWAP"]].tail(80)
         st.line_chart(chart_sig, use_container_width=True)
         st.write("**Setup ranking:**")
@@ -852,9 +866,9 @@ with tabs[2]:
             {"Setup":"CALL","Checks":f"{call_score}/5","Status":"पहली पसंद" if direction_sig=="CALL BIAS" else "कमज़ोर/अभी नहीं"},
             {"Setup":"PUT","Checks":f"{put_score}/5","Status":"पहली पसंद" if direction_sig=="PUT BIAS" else "कमज़ोर/अभी नहीं"}
         ]), use_container_width=True, hide_index=True)
-        st.caption("सिग्नल केवल तकनीकी नियमों का output है, AI की भविष्यवाणी या जीत की संभावना नहीं। इसे कम-से-कम कुछ sessions paper trade करके जाँचें।")
     else:
         st.info("Signal बनाने के लिए कम-से-कम 30 intraday candles चाहिए।")
+    st.warning("चेतावनी: मैं AI सहायक हूँ, आपका financial advisor नहीं। कोई भी trading decision लेने से पहले स्वयं जाँच करें।")
 
 with tabs[3]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
