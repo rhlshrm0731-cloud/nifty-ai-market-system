@@ -14,11 +14,24 @@ This document describes the current implementation and the checks required befor
 
 ### Streamlit Cloud → App → Settings → Secrets
 
+Required by the current app authentication/session code:
+
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY` (Supabase publishable/anon key; used for login, signup, refresh and logout)
+- `SUPABASE_SERVICE_ROLE_KEY` (server-side admin operations and shared FYERS token storage; never expose it)
+- `NMG_COOKIE_PASSWORD` (at least 32 random characters; encrypts the persistent browser refresh-token cookie)
+
+Required for FYERS connection:
+
 - `FYERS_APP_ID`
 - `FYERS_SECRET_ID`
 - `FYERS_REDIRECT_URI` — must exactly match the redirect URI registered in the FYERS developer app.
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
+
+Optional app features:
+
+- `GEMINI_API_KEY` (AI Chat; without it the dashboard and option-chain features can still run)
 
 ### GitHub repository → Settings → Secrets and variables → Actions
 
