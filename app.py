@@ -44,6 +44,8 @@ NOW = datetime.now(IST)
 st.markdown("""
 <style>
 :root { color-scheme: dark; }
+html, body, [class*="css"] { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
+p, label, li, .stMarkdown { line-height: 1.55; }
 [data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 12% 0%, rgba(20,95,115,.22), transparent 34%), radial-gradient(ellipse at 90% 18%, rgba(37,75,145,.20), transparent 32%), #07111f; }
 [data-testid="stHeader"] { background: rgba(7,17,31,.78); }
 [data-testid="stToolbar"], [data-testid="stStatusWidget"], .stAppDeployButton, #MainMenu, footer { visibility: hidden; }
@@ -589,14 +591,37 @@ def load_cloud_monitor():
 
 @st.cache_data(ttl=300, show_spinner=False)
 def nse_news():
-    url="https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"
-    req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
-    with urllib.request.urlopen(req,timeout=20) as response:
-        root=ET.fromstring(response.read())
-    return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
-    "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
+    """Prefer the official NSE RSS feed; fall back to Google News RSS and label the source."""
+    feeds = [
+        ("NSE official announcements", "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"),
+        ("Google News fallback (NSE announcements)", "https://news.google.com/rss/search?q=site%3Anseindia.com+NSE+corporate+announcements&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+    ]
+    errors = []
+    for source, url in feeds:
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; NMGMarketResearch/1.0)",
+                "Accept": "application/rss+xml, application/xml, text/xml, */*"
+            })
+            with urllib.request.urlopen(req, timeout=15) as response:
+                root = ET.fromstring(response.read())
+            rows = []
+            for item in root.findall(".//item"):
+                title = item.findtext("title", "") or ""
+                description = item.findtext("description", "") or ""
+                link = item.findtext("link", "") or ""
+                date = item.findtext("pubDate", "") or ""
+                if title or description:
+                    rows.append({"Company": title, "Date": date, "News": description,
+                                 "Link": link, "Source": source})
+            if rows:
+                return rows
+            errors.append(source + ": feed empty")
+        except Exception as exc:
+            errors.append(source + ": " + str(exc)[:160])
+    raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📊 NIFTY Option Chain","📘 User Guide"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -828,13 +853,16 @@ with tabs[4]:
 
 with tabs[5]:
     st.subheader("NSE Corporate Announcements")
-    if st.button("News Refresh"): nse_news.clear()
+    st.caption("पहले official NSE announcements feed; वह उपलब्ध न हो तो स्पष्ट label के साथ Google News fallback.")
+    if st.button("↻ News Refresh"): nse_news.clear()
     try:
         items=nse_news()
-        st.success(f"{len(items)} announcements")
+        source_label = items[0].get("Source", "News feed") if items else "No source"
+        st.success(f"{len(items)} news items • {source_label}")
         for item in items[:40]:
             with st.expander(item["Company"][:120] or "NSE Announcement"):
-                st.caption(item["Date"]); st.write(item["News"])
+                st.caption(item["Date"] + " • Source: " + item.get("Source", "NSE"))
+                st.write(item["News"])
                 if item["Link"]: st.markdown(f"[पूरी घोषणा देखें]({item['Link']})")
     except Exception as e:
         items=[]; st.warning(f"NSE news अभी उपलब्ध नहीं: {e}")
@@ -987,7 +1015,42 @@ with tabs[8]:
             if st.button("Chat साफ करें", key="clear_nmg_chat"):
                 st.session_state.nmg_chat_history = []
                 st.rerun()
-            
 
 
+with tabs[9]:
+    st.subheader("📊 NIFTY Option Chain Intelligence")
+    shared_fyers_token, shared_fyers_saved_at = load_shared_fyers_token()
+    render_option_chain(
+        is_admin=(st.session_state.auth_role == "admin"),
+        shared_token=shared_fyers_token,
+        shared_token_saved_at=shared_fyers_saved_at,
+        save_shared_token=save_shared_fyers_token if st.session_state.auth_role == "admin" else None
+    )
 
+with tabs[10]:
+    st.subheader("📘 NMG User Guide")
+    st.markdown("""
+### ऐप का लिंक शेयर करें
+नीचे वाला लिंक WhatsApp पर भेजें। User अपने Email से account बनाएगा:
+""")
+    st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
+    st.markdown("""
+### नए User के लिए
+1. App link खोलें और **Sign Up** चुनें।
+2. अपना Email डालें और कम-से-कम 8 अक्षर का password बनाएँ।
+3. Email verification माँगे तो inbox/spam में link खोलें।
+4. Admin approval के बाद उसी Email और password से Login करें।
+5. मोबाइल में Chrome के ⋮ menu से **Add to Home screen** चुन सकते हैं।
+
+### Admin के लिए
+1. Admin अपने अलग account से Login करे।
+2. **Admin Panel — Signup Approval** में pending Email जाँचें।
+3. सही व्यक्ति को **Allow** करें; गलत/अनजान signup को approve न करें।
+4. FYERS feed Admin एक बार connect करेगा; token expiry पर दोबारा connect करना पड़ सकता है।
+
+### डेटा और सुरक्षा
+- Admin password, FYERS token, Gemini key या Supabase secrets किसी User को न दें।
+- Yahoo Finance data delayed/unavailable हो सकता है; हर जगह source/time label देखें।
+- Option Chain में FYERS data तभी दिखेगा जब Admin का shared connection सक्रिय हो।
+- यह research/education dashboard है; कोई order place नहीं करता और profit की guarantee नहीं देता।
+""")
