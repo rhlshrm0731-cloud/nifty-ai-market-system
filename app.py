@@ -45,7 +45,7 @@ st.markdown("""
 :root { color-scheme: dark; }
 [data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 12% 0%, rgba(20,95,115,.22), transparent 34%), radial-gradient(ellipse at 90% 18%, rgba(37,75,145,.20), transparent 32%), #07111f; }
 [data-testid="stHeader"] { background: rgba(7,17,31,.78); }
-[data-testid="stToolbar"], #MainMenu, footer { visibility: hidden; }
+[data-testid="stToolbar"], [data-testid="stStatusWidget"], .stAppDeployButton, #MainMenu, footer { visibility: hidden; }
 .block-container { max-width: 1440px; padding-top: 1.35rem; padding-bottom: 4rem; }
 h1,h2,h3 { letter-spacing: -.035em; color: #f2f7ff; }
 h1 { font-weight: 850 !important; }
@@ -250,7 +250,7 @@ with st.sidebar:
 
 
 if st.session_state.auth_role == "admin":
-    with st.expander("👑 Admin Panel — Users को मंजूरी दें / हटाएँ", expanded=True):
+    with st.expander("👑 Admin Panel — Users को मंजूरी दें / हटाएँ", expanded=False):
         st.write("नया व्यक्ति पहले Supabase Authentication → Users में बनाया होना चाहिए। यहाँ उसका वही ईमेल मंजूर करें।")
         if not SUPABASE_SERVICE_ROLE_KEY:
             st.warning("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना बाकी है। इसे कभी सार्वजनिक न करें।")
@@ -391,8 +391,8 @@ df=constituent_data()
 
 with tabs[0]:
     st.subheader("Nifty 50 Overview")
-    st.markdown("**Access:** Private password-protected dashboard")
-    st.info("Angel One SmartAPI अभी connect नहीं किया गया है: Angel One के वर्तमान SmartAPI नियमों/पोर्टल के अनुसार App creation में Static IP मांगा जा रहा है। बिना registered Static IP के इसे force या bypass नहीं करेंगे। फिलहाल Yahoo Finance data उपलब्ध है; यह delayed हो सकता है।")
+    with st.expander("डेटा स्रोत और कनेक्टिविटी की जानकारी"):
+        st.info("Angel One SmartAPI अभी connect नहीं है। फिलहाल Yahoo Finance data उपलब्ध है; यह delayed या unavailable हो सकता है। बिना registered Static IP के SmartAPI restriction को bypass नहीं किया जाएगा।")
     if not nd.empty:
         day=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
         latest=float(ni.iloc[-1]["Close"]) if not ni.empty else float(day["Close"])
