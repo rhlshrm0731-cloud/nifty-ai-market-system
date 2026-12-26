@@ -3,6 +3,7 @@ import hmac
 import urllib.request
 import urllib.error
 import urllib.parse
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -12,6 +13,26 @@ import altair as alt
 import streamlit as st
 import yfinance as yf
 from streamlit_autorefresh import st_autorefresh
+
+def gemini_generate(payload, api_key, retries=3):
+    """Retry transient Gemini capacity/server errors with exponential backoff."""
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    body = json.dumps(payload).encode("utf-8")
+    for attempt in range(retries + 1):
+        req = urllib.request.Request(
+            url, data=body,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST"
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")
+            if exc.code not in (429, 500, 502, 503, 504) or attempt >= retries:
+                raise RuntimeError(f"Gemini API error {exc.code}: {detail[:700]}") from exc
+            time.sleep(2 ** (attempt + 1))
+    raise RuntimeError("Gemini API retry limit समाप्त हो गई।")
 
 st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout="wide")
 IST = ZoneInfo("Asia/Kolkata")
@@ -402,13 +423,10 @@ with tabs[5]:
 Nifty पर संभावित असर, short/long term और अनिश्चितताएँ बताएं।
 तथ्य और अनुमान अलग रखें। यह trading signal नहीं है।"""
                 payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":800}}
-                req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-                data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
                 try:
-                    with st.spinner("AI विश्लेषण कर रहा है..."):
-                        with urllib.request.urlopen(req,timeout=45) as res: result=json.loads(res.read().decode())
+                    with st.spinner("AI विश्लेषण कर रहा है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
+                        result = gemini_generate(payload, key)
                     st.markdown(result["candidates"][0]["content"]["parts"][0]["text"])
-                except urllib.error.HTTPError as e: st.error(f"Gemini API error {e.code}: {e.read().decode(errors='replace')[:500]}")
                 except Exception as e: st.error(f"AI analysis नहीं हो पाया: {e}")
     else: st.info("NSE news उपलब्ध होने पर AI analysis कर सकेंगे।")
 
@@ -449,21 +467,12 @@ with tabs[6]:
             )
             payload = {"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1000}}
-            req = urllib.request.Request(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type": "application/json", "x-goog-api-key": key},
-                method="POST"
-            )
             try:
-                with st.spinner("AI Market Report तैयार हो रही है..."):
-                    with urllib.request.urlopen(req, timeout=45) as res:
-                        ai_result = json.loads(res.read().decode("utf-8"))
+                with st.spinner("AI Market Report तैयार हो रही है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
+                    ai_result = gemini_generate(payload, key)
                 ai_text = ai_result["candidates"][0]["content"]["parts"][0]["text"]
                 st.markdown(ai_text)
                 st.download_button("AI Report डाउनलोड करें", ai_text, "nifty_ai_daily_report.txt", "text/plain")
-            except urllib.error.HTTPError as e:
-                st.error(f"Gemini API error {e.code}: {e.read().decode(errors='replace')[:500]}")
             except Exception as e:
                 st.error(f"AI report नहीं बन पाई: {e}")
     if not nd.empty:
