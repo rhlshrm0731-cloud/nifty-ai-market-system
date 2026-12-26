@@ -239,7 +239,7 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
                 spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
                 chain = raw[opt_types.isin(["CE","PE"])].copy()
                 from nmg_premium_predictor import render_premium_predictor
-                render_premium_predictor(chain, spot)
+                render_premium_predictor(chain, spot, is_admin=is_admin)
             except Exception:
                 if is_admin:
                     st.error("Predictor के लिए live data उपलब्ध नहीं।")
