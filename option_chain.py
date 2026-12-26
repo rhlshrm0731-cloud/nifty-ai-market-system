@@ -126,10 +126,76 @@ def fyers_connection_panel():
             except Exception as exc:
                 st.error("FYERS login link नहीं बन पाया: " + str(exc)[:300])
 
+def fetch_live_fyers_chain(access_token, app_id, strike_count=20):
+    """Fetch official FYERS option-chain data; never synthesize market values."""
+    from fyers_apiv3 import fyersModel
+    client = fyersModel.FyersModel(client_id=app_id, token=access_token, is_async=False, log_path="")
+    response = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":int(strike_count),"timestamp":""})
+    if not isinstance(response,dict) or response.get("s") != "ok":
+        raise RuntimeError(str(response.get("message",response) if isinstance(response,dict) else response))
+    data=response.get("data") or {}
+    rows=data.get("optionsChain") or []
+    if not rows: raise RuntimeError("FYERS ने option-chain rows नहीं लौटाईं।")
+    frame=pd.DataFrame(rows)
+    frame=frame.rename(columns={"strike_price":"strike","prev_oi":"previous_oi","bid":"bid_price","ask":"ask_price"})
+    if "option_type" not in frame: frame["option_type"]=""
+    for col in ["strike","ltp","oi","volume","bid_price","ask_price","previous_oi"]:
+        if col in frame: frame[col]=pd.to_numeric(frame[col],errors="coerce")
+    return data,frame
+
+def render_live_chain(access_token,app_id):
+    st.subheader("📡 Live NIFTY Option Chain • FYERS")
+    try:
+        from streamlit_autorefresh import st_autorefresh
+        st_autorefresh(interval=60_000,key="nmg_fyers_refresh")
+    except Exception: pass
+    strike_count=st.slider("ATM के आसपास strikes (हर तरफ)",5,50,20,5,key="nmg_live_strikes")
+    try: data,raw=fetch_live_fyers_chain(access_token,app_id,strike_count)
+    except Exception as exc:
+        st.error("FYERS live option-chain data उपलब्ध नहीं: "+str(exc)[:350])
+        st.caption("API response उपलब्ध न होने पर कोई live value नहीं दिखाई जाएगी।")
+        return
+    opt_type=raw["option_type"].astype(str).str.upper()
+    spot_rows=raw[opt_type.eq("")]
+    spot=float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+    chain=raw[opt_type.isin(["CE","PE"])].copy()
+    ce=float(data.get("callOi",chain.loc[chain.option_type.astype(str).str.upper().eq("CE"),"oi"].fillna(0).sum()) or 0)
+    pe=float(data.get("putOi",chain.loc[chain.option_type.astype(str).str.upper().eq("PE"),"oi"].fillna(0).sum()) or 0)
+    pcr=pe/ce if ce else None
+    a,b,d,e=st.columns(4)
+    a.metric("NIFTY Spot",f"{spot:,.2f}" if spot is not None else "N/A")
+    b.metric("Call OI",f"{ce:,.0f}"); d.metric("Put OI",f"{pe:,.0f}"); e.metric("PCR",f"{pcr:.3f}" if pcr is not None else "N/A")
+    st.caption("Source: FYERS Option Chain API • Auto-refresh ~60 sec • "+datetime.now(IST).strftime("%H:%M:%S IST"))
+    cols=[x for x in ["strike","option_type","symbol","ltp","oi","volume","bid_price","ask_price","previous_oi"] if x in chain.columns]
+    st.dataframe(chain[cols].sort_values(["strike","option_type"]),use_container_width=True,hide_index=True)
+    if not chain.empty and "symbol" in chain:
+        contracts=chain["symbol"].dropna().astype(str).unique().tolist()
+        if contracts:
+            chosen=st.selectbox("Market depth contract (one at a time)",contracts,key="nmg_depth_symbol")
+            if st.button("Selected contract का market depth लाओ",key="nmg_depth_fetch"):
+                try:
+                    client=__import__("fyers_apiv3").fyersModel.FyersModel(client_id=app_id,token=access_token,is_async=False,log_path="")
+                    depth=client.depth(data={"symbol":chosen,"ohlcv_flag":"1"})
+                    if isinstance(depth,dict) and depth.get("s")=="ok":
+                        st.json(depth.get("d",depth))
+                        st.caption("यह REST market-depth response है; 50-level TBT stream नहीं।")
+                    else: st.error("Depth API response: "+str(depth)[:450])
+                except Exception as exc: st.error("Depth fetch failed: "+str(exc)[:300])
+    if "nmg_live_history" not in st.session_state: st.session_state.nmg_live_history=[]
+    st.session_state.nmg_live_history.append({"time":datetime.now(IST),"spot":spot,"PCR":pcr,"CE OI":ce,"PE OI":pe})
+    st.session_state.nmg_live_history=st.session_state.nmg_live_history[-60:]
+    if len(st.session_state.nmg_live_history)>1:
+        st.subheader("Live session trend")
+        st.line_chart(pd.DataFrame(st.session_state.nmg_live_history).set_index("time"))
+
 def render():
     st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
     fyers_connection_panel()
-    st.warning("FYERS authentication panel तैयार है। Live option-chain feed अभी अलग से जोड़ना बाकी है; कोई live price/OI/depth गढ़कर नहीं दिखेगा। फिलहाल CSV upload से analysis उपलब्ध है।")
+    if st.session_state.get("fyers_access_token"):
+        app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
+        render_live_chain(st.session_state.fyers_access_token, app_id)
+    else:
+        st.info("पहले Connect FYERS करके login करें; फिर live NIFTY option chain यहाँ दिखेगी।")
     template=pd.DataFrame(columns=["expiry","strike","option_type","ltp","bid_price","bid_qty","ask_price","ask_qty","volume","oi","change_oi","iv"])
     st.download_button("CSV template डाउनलोड करें",template.to_csv(index=False).encode("utf-8-sig"),"nmg_option_chain_template.csv","text/csv")
     up=st.file_uploader("Option-chain CSV upload करें",type=["csv"])
