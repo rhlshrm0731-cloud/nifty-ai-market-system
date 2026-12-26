@@ -34,9 +34,90 @@ def ai(prompt,key):
     body=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":1300}}).encode()
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
     with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
+def fyers_connection_panel():
+    """Daily one-click FYERS OAuth login. Tokens stay in this Streamlit session only."""
+    import secrets
+    import urllib.parse
+    from fyers_apiv3 import fyersModel
+
+    app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
+    secret_key = str(st.secrets.get("FYERS_SECRET_ID", "")).strip()
+    redirect_uri = str(st.secrets.get(
+        "FYERS_REDIRECT_URI",
+        "https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/"
+    )).strip()
+
+    st.subheader("🔌 FYERS Live Connection")
+    if not app_id or not secret_key:
+        st.warning("FYERS credentials अभी सेट नहीं हैं। Streamlit Cloud → Settings → Secrets में FYERS_APP_ID, FYERS_SECRET_ID और FYERS_REDIRECT_URI जोड़ें।")
+        st.code('FYERS_APP_ID = "YOUR_APP_ID"\\nFYERS_SECRET_ID = "YOUR_SECRET_ID"\\nFYERS_REDIRECT_URI = "https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/"')
+        return
+
+    if "fyers_access_token" not in st.session_state:
+        st.session_state.fyers_access_token = ""
+    if "fyers_login_state" not in st.session_state:
+        st.session_state.fyers_login_state = ""
+
+    params = st.query_params
+    auth_code = params.get("auth_code", "")
+    returned_state = params.get("state", "")
+
+    if auth_code:
+        expected_state = st.session_state.get("fyers_login_state", "")
+        if not expected_state or not returned_state or not secrets.compare_digest(expected_state, returned_state):
+            st.error("FYERS login state match नहीं हुआ। सुरक्षा के लिए token नहीं बनाया गया। Connect FYERS फिर से दबाएँ।")
+        else:
+            try:
+                session = fyersModel.SessionModel(
+                    client_id=app_id,
+                    secret_key=secret_key,
+                    redirect_uri=redirect_uri,
+                    response_type="code",
+                    grant_type="authorization_code"
+                )
+                session.set_token(auth_code)
+                result = session.generate_token()
+                token = result.get("access_token", "") if isinstance(result, dict) else ""
+                if result.get("s") == "ok" and token:
+                    st.session_state.fyers_access_token = token
+                    st.session_state.fyers_connected_at = datetime.now(IST).isoformat()
+                    st.success("FYERS authentication सफल! इस browser session में connection उपलब्ध है।")
+                else:
+                    st.error("FYERS token नहीं मिला: " + str(result.get("message", "Unknown response")))
+            except Exception as exc:
+                st.error("FYERS authentication पूरा नहीं हुआ: " + str(exc)[:300])
+        st.query_params.clear()
+        st.session_state.fyers_login_state = ""
+
+    if st.session_state.fyers_access_token:
+        st.success("FYERS authenticated • इस session में token उपलब्ध")
+        st.caption("FYERS token रोज़ 6:30 AM पर expire होता है। Browser/session reset होने पर दोबारा connect करना पड़ सकता है।")
+        if st.button("Disconnect FYERS", key="fyers_disconnect"):
+            st.session_state.fyers_access_token = ""
+            st.session_state.pop("fyers_connected_at", None)
+            st.rerun()
+    else:
+        if st.button("🔐 Connect FYERS", type="primary", key="fyers_connect"):
+            state = secrets.token_urlsafe(24)
+            st.session_state.fyers_login_state = state
+            try:
+                login_session = fyersModel.SessionModel(
+                    client_id=app_id,
+                    secret_key=secret_key,
+                    redirect_uri=redirect_uri,
+                    response_type="code",
+                    grant_type="authorization_code",
+                    state=state
+                )
+                login_url = login_session.generate_authcode()
+                st.link_button("FYERS Login खोलें", login_url, use_container_width=True)
+                st.info("FYERS Login पर जाकर PIN/2FA पूरा करें। सफल login के बाद इसी NMG पेज पर वापस आएँगे।")
+            except Exception as exc:
+                st.error("FYERS login link नहीं बन पाया: " + str(exc)[:300])
+
 def render():
     st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
-    st.warning("Verified live option-chain feed अभी connected नहीं है। कोई live price/OI/depth गढ़कर नहीं दिखेगा। Angel One/NSE से export की गई CSV upload करें; analysis उसी data पर होगा।")
+    fyers_connection_panel()\n    st.warning("FYERS authentication panel तैयार है। Live option-chain feed अभी अलग से जोड़ना बाकी है; कोई live price/OI/depth गढ़कर नहीं दिखेगा। फिलहाल CSV upload से analysis उपलब्ध है।")
     template=pd.DataFrame(columns=["expiry","strike","option_type","ltp","bid_price","bid_qty","ask_price","ask_qty","volume","oi","change_oi","iv"])
     st.download_button("CSV template डाउनलोड करें",template.to_csv(index=False).encode("utf-8-sig"),"nmg_option_chain_template.csv","text/csv")
     up=st.file_uploader("Option-chain CSV upload करें",type=["csv"])
