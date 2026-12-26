@@ -107,6 +107,23 @@ def admin_rest(method, path, payload=None):
         raw = response.read().decode("utf-8")
         return json.loads(raw) if raw else []
 
+def supabase_admin_users():
+    """List registered accounts using the server-only Supabase service key."""
+    url = SUPABASE_URL + "/auth/v1/admin/users?page=1&per_page=100"
+    req = urllib.request.Request(url, headers={"apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY}, method="GET")
+    with urllib.request.urlopen(req, timeout=20) as response:
+        data = json.loads(response.read().decode("utf-8"))
+        return data.get("users", []) if isinstance(data, dict) else []
+
+def supabase_delete_user(user_id):
+    """Reject a signup by deleting its unapproved Auth account."""
+    url = SUPABASE_URL + "/auth/v1/admin/users/" + urllib.parse.quote(str(user_id), safe="")
+    req = urllib.request.Request(url, headers={"apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY}, method="DELETE")
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return response.status
+
 def approved_by_admin(email):
     try:
         rows = admin_rest("GET", "approved_users?select=email&email=eq." + urllib.parse.quote(email, safe="@._+-") + "&approved=eq.true")
@@ -260,7 +277,38 @@ if st.session_state.auth_role == "admin":
         if not SUPABASE_SERVICE_ROLE_KEY:
             st.warning("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना बाकी है। इसे कभी सार्वजनिक न करें।")
         else:
-            with st.form("approve_user_form"):
+            st.subheader("🆕 नए Sign Up — Pending Approval")
+            st.caption("यहाँ नए registered accounts आएँगे। Allow करने पर ही वे NMG खोल पाएँगे।")
+            try:
+                auth_users = supabase_admin_users()
+                approved_rows = admin_rest("GET", "approved_users?select=email,approved")
+                approved_set = {str(p.get("email", "")).lower() for p in approved_rows if p.get("approved")}
+                pending = [u for u in auth_users if str(u.get("email", "")).lower() != ADMIN_EMAIL
+                           and str(u.get("email", "")).lower() not in approved_set]
+                if not pending:
+                    st.success("अभी कोई pending signup नहीं है।")
+                for person in pending:
+                    email = str(person.get("email", "")).lower()
+                    created = str(person.get("created_at", ""))[:10]
+                    with st.container(border=True):
+                        st.write("**" + email + "**")
+                        st.caption("Signup: " + (created or "तारीख उपलब्ध नहीं"))
+                        left, right = st.columns(2)
+                        with left:
+                            if st.button("✅ Allow", key="allow_" + str(person.get("id")), use_container_width=True):
+                                admin_rest("POST", "approved_users", {"email": email, "approved": True})
+                                st.success(email + " को मंजूरी मिल गई।")
+                                st.rerun()
+                        with right:
+                            if st.button("❌ Disallow & delete", key="deny_" + str(person.get("id")), use_container_width=True):
+                                supabase_delete_user(person.get("id"))
+                                st.warning(email + " का unapproved account हटा दिया।")
+                                st.rerun()
+            except Exception as exc:
+                st.error("Pending signups नहीं पढ़ पाए: " + str(exc)[:220])
+            st.divider()
+            with st.expander("✉️ Email से manually मंजूरी दें"):
+                with st.form("approve_user_form"):
                 new_email = st.text_input("जिस ईमेल को access देना है").strip().lower()
                 approve = st.form_submit_button("इस ईमेल को मंजूरी दें")
             if approve:
