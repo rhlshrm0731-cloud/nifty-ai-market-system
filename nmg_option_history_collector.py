@@ -1,0 +1,94 @@
+import os, json, urllib.request, urllib.parse
+from datetime import datetime, timedelta, time, timezone
+from zoneinfo import ZoneInfo
+from fyers_apiv3 import fyersModel
+
+IST = ZoneInfo("Asia/Kolkata")
+BASE = os.environ["SUPABASE_URL"].rstrip("/")
+KEY = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+APP_ID = os.environ["FYERS_APP_ID"]
+ADMIN = os.environ.get("NMG_ADMIN_EMAIL", "rsgour2323@gmail.com").lower()
+KEEP_DAYS = 45  # calendar window covering roughly 30 NSE trading sessions
+STRIKE_BAND = 300
+MAX_CONTRACTS = 24
+
+def rest(path, method="GET", payload=None, prefer="return=representation"):
+    body = json.dumps(payload, default=str).encode() if payload is not None else None
+    req = urllib.request.Request(BASE + path, data=body, method=method, headers={
+        "apikey": KEY, "Authorization": "Bearer " + KEY,
+        "Content-Type": "application/json", "Prefer": prefer
+    })
+    with urllib.request.urlopen(req, timeout=30) as r:
+        raw = r.read().decode()
+        return json.loads(raw) if raw else []
+
+def token_from_admin():
+    users = rest("/auth/v1/admin/users?page=1&per_page=100")
+    user = next((u for u in users.get("users", []) if u.get("email", "").lower() == ADMIN), None)
+    token = ((user or {}).get("app_metadata") or {}).get("nmg_fyers_access_token")
+    if not token:
+        raise RuntimeError("FYERS token missing/expired; Admin must reconnect.")
+    return token
+
+def run():
+    now = datetime.now(IST)
+    if now.weekday() >= 5 or not (time(9, 15) <= now.time() <= time(15, 30)):
+        print("Outside NSE session; skip.")
+        return
+    client = fyersModel.FyersModel(client_id=APP_ID, token=token_from_admin(), is_async=False, log_path="")
+    chain_resp = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":20,"timestamp":"","greeks":"1"})
+    if not isinstance(chain_resp, dict) or chain_resp.get("s") != "ok":
+        raise RuntimeError("Option chain unavailable: " + str(chain_resp)[:300])
+    data = chain_resp.get("data") or {}
+    rows = data.get("optionsChain") or []
+    spot_row = next((x for x in rows if not x.get("option_type")), None)
+    spot = float((spot_row or {}).get("ltp") or 0)
+    if spot <= 0:
+        raise RuntimeError("NIFTY spot missing in option chain.")
+    contracts = []
+    for row in rows:
+        side = str(row.get("option_type") or "").upper()
+        symbol = str(row.get("symbol") or "")
+        strike = float(row.get("strike_price") or row.get("strike") or 0)
+        if side in ("CE","PE") and symbol and strike and abs(strike-spot) <= STRIKE_BAND:
+            contracts.append((abs(strike-spot), symbol, side, strike, str(row.get("expiry") or "")))
+    # Keep a balanced, liquid subset close to ATM to stay within Standard API limits.
+    contracts = sorted(contracts, key=lambda x: (x[0], x[1]))[:MAX_CONTRACTS]
+    if not contracts:
+        raise RuntimeError("No eligible NIFTY option symbols found.")
+    start = now.date().isoformat()
+    end = now.date().isoformat()
+    saved = 0
+    for _, symbol, side, strike, expiry in contracts:
+        response = client.history(data={
+            "symbol": symbol, "resolution": "1", "date_format": "1",
+            "range_from": start, "range_to": end, "cont_flag": "0", "oi_flag": "1"
+        })
+        if not isinstance(response, dict) or response.get("s") != "ok":
+            print("History skipped", symbol, str(response)[:160])
+            continue
+        candles = response.get("candles") or []
+        batch = []
+        for candle in candles:
+            if len(candle) < 6:
+                continue
+            stamp = datetime.fromtimestamp(int(candle[0]), timezone.utc).isoformat()
+            batch.append({
+                "symbol": symbol, "candle_at": stamp, "option_type": side,
+                "strike": strike, "expiry": expiry,
+                "open": candle[1], "high": candle[2], "low": candle[3],
+                "close": candle[4], "volume": candle[5],
+                "open_interest": candle[6] if len(candle) > 6 else None,
+                "source": "FYERS_HISTORY", "fetched_at": datetime.now(timezone.utc).isoformat()
+            })
+        for offset in range(0, len(batch), 500):
+            chunk = batch[offset:offset+500]
+            query = "/rest/v1/nmg_option_candles?on_conflict=symbol,candle_at"
+            rest(query, "POST", chunk, "resolution=merge-duplicates,return=minimal")
+            saved += len(chunk)
+    cutoff = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
+    rest("/rest/v1/nmg_option_candles?candle_at=lt." + urllib.parse.quote(cutoff + "T00:00:00+05:30", safe=""), "DELETE", None, "return=minimal")
+    print("NMG candle collector complete", now.isoformat(), "contracts", len(contracts), "rows_upserted", saved)
+
+if __name__ == "__main__":
+    run()
