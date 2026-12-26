@@ -292,7 +292,7 @@ if st.session_state.auth_role == "admin":
 
 # NMG is currently focused exclusively on NIFTY option-chain analytics.
 # Keep authentication/admin controls above; legacy market modules remain below but are not rendered.
-render_option_chain()
+render_option_chain(is_admin=(st.session_state.auth_role == "admin"))
 st.stop()
 
 def market_session_label():
