@@ -75,7 +75,18 @@ def evaluate():
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
                 continue
 
-            due_at = created.astimezone(IST).time()
+            # Five-minute cron is best-effort. If a horizon is over five minutes late,
+            # record it as missed rather than mislabel a later quote as the requested slab.
+            if age_minutes > horizon + 5:
+                evaluation = {
+                    "prediction_id": prediction["id"], "horizon_minutes": horizon,
+                    "evaluated_at": now_utc.isoformat(), "target_hit": False,
+                    "direction_correct": False, "data_status": "missed_checkpoint",
+                    "notes": "No quote was captured within the five-minute checkpoint tolerance; later prices are not substituted."
+                }
+                req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
+                continue
+
             # If the requested horizon would fall beyond market close, it is not a valid intraday target.
             from datetime import timedelta
             horizon_due = created.astimezone(IST) + timedelta(minutes=horizon)
