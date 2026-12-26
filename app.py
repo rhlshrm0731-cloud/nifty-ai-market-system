@@ -363,39 +363,7 @@ if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_st
     st.warning("आपका access Admin ने मंजूर नहीं किया है या वापस ले लिया है।")
     st.stop()
 
-with st.sidebar:
-    st.markdown("### 👤 My Account")
-    with st.expander("Account Details / मेरी जानकारी", expanded=True):
-        st.markdown("**Email**")
-        st.write(st.session_state.auth_email)
-        st.markdown("**Account Type**")
-        st.write("Administrator" if st.session_state.auth_role == "admin" else "Approved User")
-        st.markdown("**Access Status**")
-        st.success("Active • Access approved")
-        st.caption("आपका account सुरक्षित है। अपना password किसी के साथ साझा न करें।")
-    if st.button("🔒 Logout / लॉगआउट", type="primary", use_container_width=True):
-        access_token = str(st.session_state.get("auth_access_token", ""))
-        if access_token:
-            try:
-                logout_url = SUPABASE_URL + "/auth/v1/logout"
-                logout_req = urllib.request.Request(
-                    logout_url,
-                    data=b"",
-                    headers={"apikey": SUPABASE_ANON_KEY,
-                             "Authorization": "Bearer " + access_token},
-                    method="POST"
-                )
-                with urllib.request.urlopen(logout_req, timeout=10):
-                    pass
-            except Exception:
-                pass
-        for key in list(st.session_state.keys()):
-            if key.startswith("auth_"):
-                st.session_state.pop(key, None)
-        nmg_cookies["refresh_token"] = ""
-        nmg_cookies.save()
-        st.rerun()
-    st.divider()
+# My Account moved to the main page for mobile visibility.
     with st.expander("📲 मोबाइल में ऐप की तरह खोलें"):
         st.write("Android: Chrome में ऊपर ⋮ दबाएँ → Add to Home screen / Install app चुनें।")
         st.write("iPhone: Safari में Share दबाएँ → Add to Home Screen चुनें।")
@@ -483,6 +451,36 @@ STOCKS = {
 GLOBAL = {"Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSPC","Nikkei 225":"^N225",
 "Hang Seng":"^HSI","FTSE 100":"^FTSE","DAX":"^GDAXI","KOSPI":"^KS11"}
 
+with st.expander("👤 My Account / मेरा अकाउंट", expanded=False):
+    a_account, b_account = st.columns([3, 1])
+    with a_account:
+        st.caption("Registered Email")
+        st.write(st.session_state.auth_email)
+        st.caption("Account Type")
+        st.write("Administrator" if st.session_state.auth_role == "admin" else "Approved User")
+        st.caption("Access Status")
+        st.success("Active • Access approved")
+    with b_account:
+        if st.button("🔒 Logout", type="primary", use_container_width=True, key="nmg_main_logout"):
+            access_token = str(st.session_state.get("auth_access_token", ""))
+            if access_token:
+                try:
+                    logout_req = urllib.request.Request(
+                        SUPABASE_URL + "/auth/v1/logout", data=b"",
+                        headers={"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + access_token},
+                        method="POST")
+                    with urllib.request.urlopen(logout_req, timeout=10):
+                        pass
+                except Exception:
+                    pass
+            for key in list(st.session_state.keys()):
+                if key.startswith("auth_"):
+                    st.session_state.pop(key, None)
+            nmg_cookies["refresh_token"] = ""
+            nmg_cookies.save()
+            st.rerun()
+    st.caption("अपना password किसी के साथ साझा न करें।")
+
 st.markdown("""
 <div class="nmg-hero">
   <div class="nmg-kicker">NMG • SMART MARKET DESK</div>
@@ -502,53 +500,54 @@ else:
 
 with st.sidebar:
     st.markdown("### NMG MENU")
-    with st.expander("📘 ऐप कैसे चलाएँ? — पूरा गाइड", expanded=False):
-        st.markdown("""
-**1. Market Overview**
-- Nifty का मौजूदा उपलब्ध स्तर, आज का High/Low और पिछला बंद भाव देखें।
-- चार्ट से दिनभर की चाल समझें।
-- Advances/Declines से जानें कितनी कंपनियाँ ऊपर या नीचे हैं।
-
-**2. 30-Min Analysis**
-- अगले 30 मिनट के लिए तकनीकी रुझान देखें।
-- UP = ऊपर का झुकाव, DOWN = नीचे का झुकाव, WAIT = स्पष्ट दिशा नहीं।
-- इसे पक्का संकेत न मानें।
-
-**3. Options Signal**
-- CALL BIAS = तेजी की तरफ तकनीकी झुकाव।
-- PUT BIAS = गिरावट की तरफ तकनीकी झुकाव।
-- NO TRADE = अभी स्पष्ट सेटअप नहीं।
-- यह Paper Signal है, असली Option Chain या ऑर्डर नहीं।
-
-**4. Nifty 50 Companies**
-- कंपनी के नाम और बदलाव से बाजार को सहारा देने वाली/दबाव डालने वाली कंपनियाँ देखें।
-
-**5. Global Markets**
-- प्रमुख विदेशी बाजारों की पिछली उपलब्ध स्थिति देखें।
-
-**6. NSE News और AI News**
-- कंपनियों की घोषणाएँ पढ़ें और AI से उनका सरल सार समझें।
-
-**7. Daily Report**
-- उपलब्ध डेटा का दिन का सार देखें।
-
-**8. NMG AI Chat**
-- हिंदी में पूछें: “आज Nifty क्यों गिरा?”, “RSI क्या बताता है?” या “इस चार्ट को समझाओ।”
-
-**शब्दों का छोटा अर्थ**
-- High/Low = दिन का सबसे ऊँचा/नीचा स्तर।
-- Volume = कारोबार की मात्रा।
-- RSI = बाजार की चाल की गति का संकेतक।
-- EMA = कीमतों का औसत रुझान।
-- Support/Resistance = संभावित रुकावट के क्षेत्र।
-- OI = खुले Option/Futures contracts की संख्या।
-- PCR = Put और Call के OI/Volume का अनुपात।
-- Premium = Option खरीदने की कीमत।
-- Strike = Option का तय स्तर।
-- Expiry = Option की समाप्ति तारीख।
-
-*नोट: डेटा में देरी हो सकती है। यह सीखने और रिसर्च के लिए है, निश्चित ट्रेडिंग सलाह नहीं।*
-        """)
+    if st.session_state.auth_role != "admin":
+        with st.expander("📘 ऐप कैसे चलाएँ? — पूरा गाइड", expanded=False):
+            st.markdown("""
+    **1. Market Overview**
+    - Nifty का मौजूदा उपलब्ध स्तर, आज का High/Low और पिछला बंद भाव देखें।
+    - चार्ट से दिनभर की चाल समझें।
+    - Advances/Declines से जानें कितनी कंपनियाँ ऊपर या नीचे हैं।
+    
+    **2. 30-Min Analysis**
+    - अगले 30 मिनट के लिए तकनीकी रुझान देखें।
+    - UP = ऊपर का झुकाव, DOWN = नीचे का झुकाव, WAIT = स्पष्ट दिशा नहीं।
+    - इसे पक्का संकेत न मानें।
+    
+    **3. Options Signal**
+    - CALL BIAS = तेजी की तरफ तकनीकी झुकाव।
+    - PUT BIAS = गिरावट की तरफ तकनीकी झुकाव।
+    - NO TRADE = अभी स्पष्ट सेटअप नहीं।
+    - यह Paper Signal है, असली Option Chain या ऑर्डर नहीं।
+    
+    **4. Nifty 50 Companies**
+    - कंपनी के नाम और बदलाव से बाजार को सहारा देने वाली/दबाव डालने वाली कंपनियाँ देखें।
+    
+    **5. Global Markets**
+    - प्रमुख विदेशी बाजारों की पिछली उपलब्ध स्थिति देखें।
+    
+    **6. NSE News और AI News**
+    - कंपनियों की घोषणाएँ पढ़ें और AI से उनका सरल सार समझें।
+    
+    **7. Daily Report**
+    - उपलब्ध डेटा का दिन का सार देखें।
+    
+    **8. NMG AI Chat**
+    - हिंदी में पूछें: “आज Nifty क्यों गिरा?”, “RSI क्या बताता है?” या “इस चार्ट को समझाओ।”
+    
+    **शब्दों का छोटा अर्थ**
+    - High/Low = दिन का सबसे ऊँचा/नीचा स्तर।
+    - Volume = कारोबार की मात्रा।
+    - RSI = बाजार की चाल की गति का संकेतक।
+    - EMA = कीमतों का औसत रुझान।
+    - Support/Resistance = संभावित रुकावट के क्षेत्र।
+    - OI = खुले Option/Futures contracts की संख्या।
+    - PCR = Put और Call के OI/Volume का अनुपात।
+    - Premium = Option खरीदने की कीमत।
+    - Strike = Option का तय स्तर।
+    - Expiry = Option की समाप्ति तारीख।
+    
+    *नोट: डेटा में देरी हो सकती है। यह सीखने और रिसर्च के लिए है, निश्चित ट्रेडिंग सलाह नहीं।*
+            """)
     st.divider()
     st.caption("आपका NMG खाता")
     auto = st.toggle("Auto refresh", True)
@@ -645,7 +644,10 @@ def nse_news():
             errors.append(source + ": " + str(exc)[:160])
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📊 NIFTY Option Chain","📘 User Guide"])
+tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📊 NIFTY Option Chain"]
+if st.session_state.auth_role != "admin":
+    tab_names.append("📘 User Guide")
+tabs = st.tabs(tab_names)
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -1051,30 +1053,32 @@ with tabs[9]:
         save_shared_token=save_shared_fyers_token if st.session_state.auth_role == "admin" else None
     )
 
-with tabs[10]:
-    st.subheader("📘 NMG User Guide")
-    st.markdown("""
-### ऐप का लिंक शेयर करें
-नीचे वाला लिंक WhatsApp पर भेजें। User अपने Email से account बनाएगा:
-""")
-    st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
-    st.markdown("""
-### नए User के लिए
-1. App link खोलें और **Sign Up** चुनें।
-2. अपना Email डालें और कम-से-कम 8 अक्षर का password बनाएँ।
-3. Email verification माँगे तो inbox/spam में link खोलें।
-4. Admin approval के बाद उसी Email और password से Login करें।
-5. मोबाइल में Chrome के ⋮ menu से **Add to Home screen** चुन सकते हैं।
-
-### Admin के लिए
-1. Admin अपने अलग account से Login करे।
-2. **Admin Panel — Signup Approval** में pending Email जाँचें।
-3. सही व्यक्ति को **Allow** करें; गलत/अनजान signup को approve न करें।
-4. FYERS feed Admin एक बार connect करेगा; token expiry पर दोबारा connect करना पड़ सकता है।
-
-### डेटा और सुरक्षा
-- Admin password, FYERS token, Gemini key या Supabase secrets किसी User को न दें।
-- Yahoo Finance data delayed/unavailable हो सकता है; हर जगह source/time label देखें।
-- Option Chain में FYERS data तभी दिखेगा जब Admin का shared connection सक्रिय हो।
-- यह research/education dashboard है; कोई order place नहीं करता और profit की guarantee नहीं देता।
-""")
+if st.session_state.auth_role != "admin":
+    with tabs[10]:
+        st.subheader("📘 NMG User Guide")
+        st.markdown("""
+    ### ऐप का लिंक शेयर करें
+    नीचे वाला लिंक WhatsApp पर भेजें। User अपने Email से account बनाएगा:
+    """)
+        st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
+        st.markdown("""
+    ### नए User के लिए
+    1. App link खोलें और **Sign Up** चुनें।
+    2. अपना Email डालें और कम-से-कम 8 अक्षर का password बनाएँ।
+    3. Email verification माँगे तो inbox/spam में link खोलें।
+    4. Admin approval के बाद उसी Email और password से Login करें।
+    5. मोबाइल में Chrome के ⋮ menu से **Add to Home screen** चुन सकते हैं।
+    
+    ### Admin के लिए
+    1. Admin अपने अलग account से Login करे।
+    2. **Admin Panel — Signup Approval** में pending Email जाँचें।
+    3. सही व्यक्ति को **Allow** करें; गलत/अनजान signup को approve न करें।
+    4. FYERS feed Admin एक बार connect करेगा; token expiry पर दोबारा connect करना पड़ सकता है।
+    
+    ### डेटा और सुरक्षा
+    - Admin password, FYERS token, Gemini key या Supabase secrets किसी User को न दें।
+    - Yahoo Finance data delayed/unavailable हो सकता है; हर जगह source/time label देखें।
+    - Option Chain में FYERS data तभी दिखेगा जब Admin का shared connection सक्रिय हो।
+    - यह research/education dashboard है; कोई order place नहीं करता और profit की guarantee नहीं देता।
+    """)
+    
