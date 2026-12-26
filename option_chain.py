@@ -216,22 +216,14 @@ def render_live_chain(access_token,app_id):
                         st.caption("यह REST market-depth response है; 50-level TBT stream नहीं।")
                     else: st.error("Depth API response: "+str(depth)[:450])
                 except Exception as exc: st.error("Depth fetch failed: "+str(exc)[:300])
-    if "nmg_live_history" not in st.session_state: st.session_state.nmg_live_history=[]
-    st.session_state.nmg_live_history.append({"time":datetime.now(IST),"spot":spot,"PCR":pcr,"CE OI":ce,"PE OI":pe})
-    st.session_state.nmg_live_history=st.session_state.nmg_live_history[-60:]
-    if len(st.session_state.nmg_live_history)>1:
-        st.subheader("Live session trend")
-        st.line_chart(pd.DataFrame(st.session_state.nmg_live_history).set_index("time"))
 
 def render(is_admin=False, shared_token="", shared_token_saved_at="", save_shared_token=None):
+    st.markdown("""<style>[data-testid="stSidebar"],[data-testid="stSidebarCollapsedControl"]{display:none!important} [data-testid="stAppViewContainer"] section.main>div{padding-top:1rem}</style>""",unsafe_allow_html=True)
     st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
     if is_admin:
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
     if shared_token:
         app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
         render_live_chain(shared_token, app_id)
-        if shared_token_saved_at:
-            st.caption("Shared feed credential saved: " + shared_token_saved_at + " • Source: FYERS")
     else:
         st.warning("FYERS shared feed अभी connected नहीं है। Admin को एक बार Connect FYERS करना होगा।")
-    st.caption("Market data unavailable होने पर कोई काल्पनिक price या signal नहीं दिखाया जाएगा। Analytics only — कोई order execution नहीं।")
