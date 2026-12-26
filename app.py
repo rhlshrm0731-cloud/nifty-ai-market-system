@@ -82,6 +82,30 @@ def supabase_login(email, password):
     with urllib.request.urlopen(req, timeout=20) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def supabase_signup(email, password):
+    """Create a user account through Supabase Auth."""
+    url = SUPABASE_URL + "/auth/v1/signup"
+    payload = json.dumps({"email": email, "password": password}).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=payload,
+        headers={"Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def supabase_recover(email):
+    """Send Supabase password recovery email."""
+    url = SUPABASE_URL + "/auth/v1/recover"
+    payload = json.dumps({"email": email}).encode("utf-8")
+    req = urllib.request.Request(
+        url, data=payload,
+        headers={"Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return response.read().decode("utf-8")
+
 if not SUPABASE_URL or not SUPABASE_ANON_KEY or not ADMIN_EMAIL:
     st.error("🔐 Login चालू करने के लिए Streamlit Cloud Secrets में SUPABASE_URL, SUPABASE_ANON_KEY और ADMIN_EMAIL सेट करें।")
     st.code('SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"\nSUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY"\nADMIN_EMAIL = "your-admin-email@example.com"\nAPPROVED_EMAILS = ["approved-person@example.com"]')
@@ -95,38 +119,88 @@ if "auth_access_token" not in st.session_state:
     st.session_state.auth_access_token = ""
 
 if not st.session_state.auth_access_token:
-    st.title("🔐 NIFTY AI Market System Login")
-    with st.form("supabase_login_form"):
-        login_email = st.text_input("Email", autocomplete="email")
-        login_password = st.text_input("Password", type="password", autocomplete="current-password")
-        submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
-    if submitted:
-        try:
-            auth = supabase_login(login_email.strip(), login_password)
-            verified_email = str(auth.get("user", {}).get("email", "")).strip().lower()
-            if not verified_email:
-                st.error("Supabase ने verified email नहीं लौटाया।")
-                st.stop()
-            if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
-                st.error("इस ईमेल को Admin ने अभी access मंजूर नहीं किया है।")
-                st.stop()
-            st.session_state.auth_email = verified_email
-            st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
-            st.session_state.auth_access_token = auth.get("access_token", "")
-            st.rerun()
-        except urllib.error.HTTPError as exc:
+    st.title("🔐 NIFTY AI Market System")
+    st.caption("नया अकाउंट बनाएँ या अपने अकाउंट से Login करें।")
+    login_tab, signup_tab, forgot_tab = st.tabs(["Login", "Sign Up", "Password भूल गए?"])
+
+    with login_tab:
+        with st.form("supabase_login_form"):
+            login_email = st.text_input("Email", key="login_email", autocomplete="email")
+            login_password = st.text_input("Password", type="password", key="login_password", autocomplete="current-password")
+            submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+        if submitted:
             try:
-                detail = json.loads(exc.read().decode("utf-8")).get("msg", "Email या password गलत है।")
-            except Exception:
-                detail = "Email या password गलत है।"
-            st.error(f"Login नहीं हुआ: {detail}")
-        except Exception as exc:
-            st.error(f"Supabase से संपर्क नहीं हो पाया: {exc}")
-    st.caption("केवल Admin द्वारा मंजूर किए गए ईमेल ही प्रवेश कर सकते हैं।")
+                auth = supabase_login(login_email.strip(), login_password)
+                verified_email = str(auth.get("user", {}).get("email", "")).strip().lower()
+                if not verified_email:
+                    st.error("Supabase ने verified email नहीं लौटाया।")
+                    st.stop()
+                if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
+                    st.warning("आपका अकाउंट बन चुका है, लेकिन Admin की मंजूरी बाकी है। मंजूरी मिलने के बाद Login करें।")
+                    st.stop()
+                st.session_state.auth_email = verified_email
+                st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
+                st.session_state.auth_access_token = auth.get("access_token", "")
+                st.rerun()
+            except urllib.error.HTTPError as exc:
+                try:
+                    detail = json.loads(exc.read().decode("utf-8")).get("msg", "Email या password गलत है।")
+                except Exception:
+                    detail = "Email या password गलत है।"
+                st.error(f"Login नहीं हुआ: {detail}")
+            except Exception as exc:
+                st.error(f"Supabase से संपर्क नहीं हो पाया: {exc}")
+
+    with signup_tab:
+        st.write("नया अकाउंट बनाने के लिए अपना Email और कम से कम 8 अक्षर का Password डालें।")
+        with st.form("supabase_signup_form"):
+            signup_email = st.text_input("अपना Email", key="signup_email", autocomplete="email")
+            signup_password = st.text_input("Password बनाएँ", type="password", key="signup_password", autocomplete="new-password")
+            signup_confirm = st.text_input("Password दोबारा डालें", type="password", key="signup_confirm", autocomplete="new-password")
+            signup_submit = st.form_submit_button("Create Account", type="primary", use_container_width=True)
+        if signup_submit:
+            email_value = signup_email.strip().lower()
+            if not email_value or "@" not in email_value:
+                st.error("सही Email डालें।")
+            elif len(signup_password) < 8:
+                st.error("Password कम से कम 8 अक्षर का होना चाहिए।")
+            elif signup_password != signup_confirm:
+                st.error("दोनों Password एक जैसे नहीं हैं।")
+            else:
+                try:
+                    supabase_signup(email_value, signup_password)
+                    st.success("अकाउंट बन गया! अगर Email confirmation चालू है तो inbox में आए link से Email verify करें। इसके बाद Admin से access मंजूर करवाएँ; मंजूरी के बाद Login कर सकेंगे।")
+                except urllib.error.HTTPError as exc:
+                    try:
+                        detail = json.loads(exc.read().decode("utf-8")).get("msg") or json.loads(exc.read().decode("utf-8")).get("message")
+                    except Exception:
+                        detail = "यह Email पहले से registered हो सकता है या signup उपलब्ध नहीं है।"
+                    st.error(f"Sign Up नहीं हुआ: {detail}")
+
+    with forgot_tab:
+        with st.form("supabase_recover_form"):
+            recover_email = st.text_input("Registered Email", key="recover_email")
+            recover_submit = st.form_submit_button("Recovery Email भेजें", use_container_width=True)
+        if recover_submit:
+            if "@" not in recover_email:
+                st.error("सही Email डालें।")
+            else:
+                try:
+                    supabase_recover(recover_email.strip().lower())
+                    st.success("अगर यह Email registered है, तो password reset का link भेज दिया गया है। Inbox/Spam देखें।")
+                except Exception as exc:
+                    st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
+
+    st.caption("Sign Up के बाद Admin की मंजूरी जरूरी है। Password किसी के साथ साझा न करें।")
     st.stop()
 
 with st.sidebar:
     st.caption(f"Logged in: {st.session_state.auth_email}")
+    with st.expander("📲 मोबाइल में ऐप की तरह खोलें"):
+        st.write("Android: Chrome में ऊपर ⋮ दबाएँ → Add to Home screen / Install app चुनें।")
+        st.write("iPhone: Safari में Share दबाएँ → Add to Home Screen चुनें।")
+        st.write("यह वेब ऐप है; अलग APK download अभी उपलब्ध नहीं है।")
+        st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
     st.caption("Role: Admin" if st.session_state.auth_role == "admin" else "Role: Approved user")
     if st.button("🔒 Logout"):
         for key in ("auth_email", "auth_role", "auth_access_token"):
