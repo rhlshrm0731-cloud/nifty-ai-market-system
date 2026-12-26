@@ -344,10 +344,59 @@ else:
     st.caption("बाजार डेटा उपलब्धता के अनुसार अपडेट होता है।")
 
 with st.sidebar:
-    st.header("Dashboard Settings")
+    st.markdown("### NMG MENU")
+    with st.expander("📘 ऐप कैसे चलाएँ? — पूरा गाइड", expanded=False):
+        st.markdown("""
+**1. Market Overview**
+- Nifty का मौजूदा उपलब्ध स्तर, आज का High/Low और पिछला बंद भाव देखें।
+- चार्ट से दिनभर की चाल समझें।
+- Advances/Declines से जानें कितनी कंपनियाँ ऊपर या नीचे हैं।
+
+**2. 30-Min Analysis**
+- अगले 30 मिनट के लिए तकनीकी रुझान देखें।
+- UP = ऊपर का झुकाव, DOWN = नीचे का झुकाव, WAIT = स्पष्ट दिशा नहीं।
+- इसे पक्का संकेत न मानें।
+
+**3. Options Signal**
+- CALL BIAS = तेजी की तरफ तकनीकी झुकाव।
+- PUT BIAS = गिरावट की तरफ तकनीकी झुकाव।
+- NO TRADE = अभी स्पष्ट सेटअप नहीं।
+- यह Paper Signal है, असली Option Chain या ऑर्डर नहीं।
+
+**4. Nifty 50 Companies**
+- कंपनी के नाम और बदलाव से बाजार को सहारा देने वाली/दबाव डालने वाली कंपनियाँ देखें।
+
+**5. Global Markets**
+- प्रमुख विदेशी बाजारों की पिछली उपलब्ध स्थिति देखें।
+
+**6. NSE News और AI News**
+- कंपनियों की घोषणाएँ पढ़ें और AI से उनका सरल सार समझें।
+
+**7. Daily Report**
+- उपलब्ध डेटा का दिन का सार देखें।
+
+**8. NMG AI Chat**
+- हिंदी में पूछें: “आज Nifty क्यों गिरा?”, “RSI क्या बताता है?” या “इस चार्ट को समझाओ।”
+
+**शब्दों का छोटा अर्थ**
+- High/Low = दिन का सबसे ऊँचा/नीचा स्तर।
+- Volume = कारोबार की मात्रा।
+- RSI = बाजार की चाल की गति का संकेतक।
+- EMA = कीमतों का औसत रुझान।
+- Support/Resistance = संभावित रुकावट के क्षेत्र।
+- OI = खुले Option/Futures contracts की संख्या।
+- PCR = Put और Call के OI/Volume का अनुपात।
+- Premium = Option खरीदने की कीमत।
+- Strike = Option का तय स्तर।
+- Expiry = Option की समाप्ति तारीख।
+
+*नोट: डेटा में देरी हो सकती है। यह सीखने और रिसर्च के लिए है, निश्चित ट्रेडिंग सलाह नहीं।*
+        """)
+    st.divider()
+    st.caption("आपका NMG खाता")
     auto = st.toggle("Auto refresh", True)
-    seconds = st.selectbox("Refresh interval", [60,120,300], index=0)
-    if st.button("अभी Refresh करें"):
+    seconds = st.selectbox("Refresh interval", [60,120,300], index=0, format_func=lambda x: {60:"1 मिनट",120:"2 मिनट",300:"5 मिनट"}[x])
+    if st.button("↻ अभी अपडेट करें", use_container_width=True):
         st.cache_data.clear()
         st.rerun()
 if auto:
@@ -405,15 +454,16 @@ def nse_news():
     return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
     "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📘 शब्दों का मतलब"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
 
 with tabs[0]:
     st.subheader("Nifty 50 Overview")
-    with st.expander("डेटा स्रोत और कनेक्टिविटी की जानकारी"):
-        st.info("Angel One SmartAPI अभी connect नहीं है। फिलहाल Yahoo Finance data उपलब्ध है; यह delayed या unavailable हो सकता है। बिना registered Static IP के SmartAPI restriction को bypass नहीं किया जाएगा।")
+    if st.session_state.auth_role == "admin":
+        with st.expander("Admin: डेटा स्रोत और कनेक्टिविटी"):
+            st.caption("Angel One SmartAPI अभी connected नहीं है। फिलहाल Yahoo Finance डेटा इस्तेमाल हो रहा है; इसमें देरी या अनुपलब्धता हो सकती है।")
     if not nd.empty:
         day=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
         latest=float(ni.iloc[-1]["Close"]) if not ni.empty else float(day["Close"])
@@ -450,7 +500,9 @@ with tabs[0]:
                 st.caption(f"आखिरी उपलब्ध intraday candle लगभग {age_minutes} मिनट पुरानी है; market बंद या source delay संभव है।")
         else:
             st.info("आज का intraday data उपलब्ध नहीं; नीचे daily history दिखाई गई है।")
-        st.dataframe(nd.tail(10)[["Open","High","Low","Close","Volume"]],use_container_width=True)
+        if st.session_state.auth_role == "admin":
+            with st.expander("Admin: Daily candle raw data"):
+                st.dataframe(nd.tail(10)[["Open","High","Low","Close","Volume"]],use_container_width=True)
     else: st.warning("Nifty data उपलब्ध नहीं है।")
     valid=df.dropna(subset=["Change %"])
     x,y,z=st.columns(3)
@@ -774,33 +826,5 @@ with tabs[8]:
                 st.rerun()
             
 
-with tabs[9]:
-    st.subheader("📘 शेयर बाजार की भाषा — आसान हिंदी में")
-    st.write("Dashboard में इस्तेमाल होने वाले जरूरी शब्दों का सरल मतलब:")
-    glossary_rows = [
-        ("LTP","आखिरी कीमत जिस पर सौदा हुआ।"),
-        ("Open / High / Low / Close","शुरुआती कीमत / दिन का सबसे ऊँचा स्तर / सबसे निचला स्तर / बंद भाव।"),
-        ("Change %","पिछले बंद भाव के मुकाबले प्रतिशत बदलाव।"),
-        ("Volume","कितने शेयर या कॉन्ट्रैक्ट का कारोबार हुआ।"),
-        ("VWAP","कारोबार की मात्रा के हिसाब से औसत कीमत।"),
-        ("EMA 9 / EMA 21","हाल की कीमतों को ज्यादा महत्व देने वाला औसत; छोटे और थोड़े लंबे रुझान को समझने में मदद।"),
-        ("RSI","0–100 का गति संकेतक; अकेले इससे खरीद-बिक्री का फैसला नहीं करना चाहिए।"),
-        ("ATR","औसतन कीमत में कितना उतार-चढ़ाव है; दिशा नहीं बताता।"),
-        ("Support / Resistance","वे क्षेत्र जहाँ गिरावट रुकने या तेजी थमने की कोशिश कर सकती है। पक्के स्तर नहीं।"),
-        ("CALL / PUT","तेजी / गिरावट की उम्मीद से जुड़ा विकल्प कॉन्ट्रैक्ट; खरीदार पूरा प्रीमियम खो सकता है।"),
-        ("Option Premium","Option खरीदने के लिए चुकाई जाने वाली कीमत।"),
-        ("Strike Price","वह तय स्तर जिस पर Option contract आधारित होता है।"),
-        ("Expiry","Option contract की आखिरी वैधता तारीख।"),
-        ("Open Interest (OI)","अभी खुले हुए contracts की संख्या; Volume से अलग।"),
-        ("PCR","Put OI या Volume और Call OI या Volume का अनुपात।"),
-        ("Implied Volatility (IV)","Option कीमतों से निकली बाजार की उतार-चढ़ाव संबंधी अपेक्षा; दिशा नहीं बताती।"),
-        ("Bid / Ask Spread","खरीदार की बोली और विक्रेता की माँगी कीमत का अंतर।"),
-        ("CALL BIAS / PUT BIAS","Dashboard के technical rules का झुकाव; guaranteed signal या live option-chain सलाह नहीं।")
-    ]
-    for term, meaning in glossary_rows:
-        with st.expander(term):
-            st.write(meaning)
-    st.caption("नोट: अभी Dashboard live option-chain, वास्तविक Strike, Premium, OI या PCR feed नहीं दिखाता। ये शब्द शैक्षणिक जानकारी के लिए हैं।")
 
-st.divider()
-st.caption(f"Dashboard render: {NOW:%d-%m-%Y %H:%M:%S} IST | Yahoo Finance indicative data | Research only.")
+
