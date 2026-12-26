@@ -227,13 +227,16 @@ def render_live_chain(access_token,app_id):
         st.subheader("Live session trend")
         st.line_chart(pd.DataFrame(st.session_state.nmg_live_history).set_index("time"))
 
-def render():
+def render(is_admin=False):
     st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
-    fyers_connection_panel()
-    if st.session_state.get("fyers_access_token"):
+    if is_admin:
+        fyers_connection_panel()
+    else:
+        st.info("NMG का shared live feed Admin द्वारा connect होने के बाद यहाँ उपलब्ध होगा। आपको FYERS login करने की जरूरत नहीं है।")
+    if is_admin and st.session_state.get("fyers_access_token"):
         app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
         render_live_chain(st.session_state.fyers_access_token, app_id)
-    else:
+    elif is_admin:
         st.info("पहले Connect FYERS करके login करें; फिर live NIFTY option chain यहाँ दिखेगी।")
     template=pd.DataFrame(columns=["expiry","strike","option_type","ltp","bid_price","bid_qty","ask_price","ask_qty","volume","oi","change_oi","iv"])
     st.download_button("CSV template डाउनलोड करें",template.to_csv(index=False).encode("utf-8-sig"),"nmg_option_chain_template.csv","text/csv")
