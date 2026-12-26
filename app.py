@@ -440,6 +440,17 @@ def global_data():
             "Change %":round((float(last["Close"])/p-1)*100,2) if p else None,"Date":str(d.index[-1])})
     return pd.DataFrame(out)
 
+@st.cache_data(ttl=60, show_spinner=False)
+def load_cloud_monitor():
+    try:
+        with open("reports/latest.json", "r", encoding="utf-8") as handle:
+            snapshot = json.load(handle)
+        with open("reports/daily-report.md", "r", encoding="utf-8") as handle:
+            report = handle.read()
+        return snapshot, report
+    except (OSError, ValueError):
+        return None, ""
+
 @st.cache_data(ttl=300, show_spinner=False)
 def nse_news():
     url="https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"
@@ -665,8 +676,19 @@ with tabs[3]:
 
 with tabs[4]:
     st.subheader("Global Indices")
-    st.dataframe(global_data(),use_container_width=True,hide_index=True)
-    st.caption("अलग-अलग market hours के कारण dates अलग हो सकती हैं। Gift Nifty शामिल नहीं है क्योंकि Yahoo Finance पर भरोसेमंद ticker सत्यापित नहीं है।")
+    cloud_snapshot, _ = load_cloud_monitor()
+    if cloud_snapshot:
+        st.caption("Cloud पर चल रहे scheduled monitor का नवीनतम उपलब्ध snapshot")
+        st.caption("Last cloud update: " + str(cloud_snapshot.get("generated_at_ist", "समय उपलब्ध नहीं")))
+        index_rows = cloud_snapshot.get("indices", [])
+        if index_rows:
+            st.dataframe(pd.DataFrame(index_rows),use_container_width=True,hide_index=True)
+        else:
+            st.caption("अभी global index data उपलब्ध नहीं है।")
+    else:
+        st.caption("Cloud monitor की पहली सफल run के बाद 24x7 snapshot यहाँ दिखेगा। फिलहाल उपलब्ध data:")
+        st.dataframe(global_data(),use_container_width=True,hide_index=True)
+    st.caption("अलग-अलग देशों के market hours अलग हैं। बाजार बंद होने पर आखिरी उपलब्ध candle दिखाई जाएगी।")
 
 with tabs[5]:
     st.subheader("NSE Corporate Announcements")
@@ -708,7 +730,17 @@ Nifty पर संभावित असर, short/long term और अनि�
 
 with tabs[7]:
     st.subheader("Daily Market Report")
-    st.caption("AI रिपोर्ट उपलब्ध Nifty, breadth और Nifty 50 constituent data पर आधारित होगी।")
+    cloud_snapshot, cloud_report = load_cloud_monitor()
+    if cloud_report:
+        st.markdown("### ☁️ Automatic Cloud Report")
+        if cloud_snapshot:
+            st.caption("आखिरी cloud report: " + str(cloud_snapshot.get("generated_at_ist", "समय उपलब्ध नहीं")))
+        st.markdown(cloud_report)
+        st.download_button("Cloud Report डाउनलोड करें", cloud_report, "NMG-daily-market-report.md", "text/markdown")
+    else:
+        st.caption("पहली सफल Cloud Monitor run के बाद automatic report यहाँ दिखाई देगी।")
+    st.divider()
+    st.caption("नीचे बटन से Gemini उपलब्ध होने पर अतिरिक्त AI विश्लेषण भी बनाया जा सकता है।")
     if st.button("🤖 AI से आज की Market Report बनाओ"):
         key = st.secrets.get("GEMINI_API_KEY", "")
         if not key:
