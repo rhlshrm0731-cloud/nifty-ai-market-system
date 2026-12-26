@@ -2,4 +2,4 @@ streamlit
 pandas
 yfinance
 streamlit-autorefresh
-altair
+altair\nfyers-apiv3>=3.1.7\n
