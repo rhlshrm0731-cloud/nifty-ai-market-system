@@ -35,6 +35,7 @@ def gemini_generate(payload, api_key, retries=3):
     raise RuntimeError("Gemini API retry limit समाप्त हो गई।")
 
 st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout="wide")
+st.logo("assets/nifty_ai_logo.svg", size="large")
 IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime.now(IST)
 
