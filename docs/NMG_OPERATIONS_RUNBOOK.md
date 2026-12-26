@@ -56,7 +56,7 @@ Current collector settings in `nmg_option_history_collector.py`:
 - Selects up to 24 option contracts within approximately ±300 NIFTY points of spot from the returned chain.
 - Requests 1-minute historical candles and retains approximately 45 calendar days.
 - Uses upsert on `(symbol, candle_at)` to avoid duplicate candle rows.
-- The manual backfill input requests a 45-calendar-day range, but the current market-session guard runs first. Therefore, a manual backfill launched outside NSE hours will also exit without fetching. Run it during a live session if needed.
+- The manual backfill input requests a 45-calendar-day range and is now allowed to run outside NSE hours. It still needs the FYERS token and a successful option-chain response to discover the symbols to backfill; if FYERS does not return an option chain outside market hours, run the manual backfill during market hours. The normal scheduled incremental collector remains restricted to NSE hours.
 
 This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 15-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits.
 
@@ -92,7 +92,7 @@ Perform these checks during NSE market hours:
 
 ## 9. Troubleshooting
 
-- **No candle rows**: inspect the collector job log. `Outside NSE session; skip.` means no collection was attempted. Check GitHub secrets and whether the FYERS token is still valid.
+- **No candle rows**: inspect the collector job log. For scheduled runs, an outside-session skip is expected. For manual backfill, confirm the run was dispatched with `backfill=true`, then check whether FYERS returned option-chain symbols and historical candles. Check GitHub secrets and whether the FYERS token is still valid.
 - **FYERS auth error**: admin reconnects via the Streamlit app; verify App ID, Secret ID, and exact registered redirect URI.
 - **Supabase 401/403**: verify the GitHub Actions `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; do not expose the key.
 - **Schema/table error**: re-check the relevant SQL file was applied to the same Supabase project.
