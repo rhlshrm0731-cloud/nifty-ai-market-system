@@ -414,6 +414,58 @@ Nifty पर संभावित असर, short/long term और अनि�
 
 with tabs[6]:
     st.subheader("Daily Market Report")
+    st.caption("AI रिपोर्ट उपलब्ध Nifty, breadth और Nifty 50 constituent data पर आधारित होगी।")
+    if st.button("🤖 AI से आज की Market Report बनाओ"):
+        key = st.secrets.get("GEMINI_API_KEY", "")
+        if not key:
+            st.error("Streamlit Secrets में GEMINI_API_KEY नहीं मिली।")
+        elif nd.empty:
+            st.warning("पहले Nifty data उपलब्ध होना जरूरी है।")
+        else:
+            last_ai = nd.iloc[-1]
+            prev_ai = nd.iloc[-2] if len(nd) > 1 else None
+            valid_ai = df.dropna(subset=["Change %"])
+            gainers_ai = valid_ai.nlargest(5, "Change %")[["Company", "Change %"]].to_dict("records")
+            losers_ai = valid_ai.nsmallest(5, "Change %")[["Company", "Change %"]].to_dict("records")
+            snapshot = {
+                "date": str(nd.index[-1]),
+                "nifty_open": float(last_ai["Open"]),
+                "nifty_high": float(last_ai["High"]),
+                "nifty_low": float(last_ai["Low"]),
+                "nifty_close_latest": float(last_ai["Close"]),
+                "previous_close": float(prev_ai["Close"]) if prev_ai is not None else None,
+                "advances": int((valid_ai["Change %"] > 0).sum()),
+                "declines": int((valid_ai["Change %"] < 0).sum()),
+                "top_gainers": gainers_ai,
+                "top_losers": losers_ai
+            }
+            prompt = (
+                "आप भारतीय शेयर बाजार के शोध सहायक हैं। नीचे दिए गए उपलब्ध डेटा के आधार पर हिंदी में "
+                "संक्षिप्त दैनिक Nifty market report लिखें। क्रम: बाजार का सार, तेजी/मंदी के कारण केवल "
+                "डेटा से समर्थित हों तो, market breadth, top gainers/losers, अगले सत्र के लिए देखने योग्य "
+                "स्तर/जोखिम, और क्या डेटा missing है। कोई मनगढ़ंत खबर, support/resistance या निश्चित "
+                "भविष्यवाणी न करें। तथ्य और अनुमान अलग रखें। यह निवेश सलाह या trading signal नहीं है।\n\n"
+                + json.dumps(snapshot, ensure_ascii=False)
+            )
+            payload = {"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1000}}
+            req = urllib.request.Request(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "x-goog-api-key": key},
+                method="POST"
+            )
+            try:
+                with st.spinner("AI Market Report तैयार हो रही है..."):
+                    with urllib.request.urlopen(req, timeout=45) as res:
+                        ai_result = json.loads(res.read().decode("utf-8"))
+                ai_text = ai_result["candidates"][0]["content"]["parts"][0]["text"]
+                st.markdown(ai_text)
+                st.download_button("AI Report डाउनलोड करें", ai_text, "nifty_ai_daily_report.txt", "text/plain")
+            except urllib.error.HTTPError as e:
+                st.error(f"Gemini API error {e.code}: {e.read().decode(errors='replace')[:500]}")
+            except Exception as e:
+                st.error(f"AI report नहीं बन पाई: {e}")
     if not nd.empty:
         last=nd.iloc[-1]; prev=nd.iloc[-2] if len(nd)>1 else None
         st.write(f"Date: {nd.index[-1]}")
