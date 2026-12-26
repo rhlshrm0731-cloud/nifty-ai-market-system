@@ -418,16 +418,7 @@ if st.session_state.auth_role == "admin":
             except Exception as exc:
                 st.error("User approval panel error: " + str(exc)[:250])
 
-# NMG is currently focused exclusively on NIFTY option-chain analytics.
-# Keep authentication/admin controls above; legacy market modules remain below but are not rendered.
-shared_fyers_token, shared_fyers_saved_at = load_shared_fyers_token() if SUPABASE_SERVICE_ROLE_KEY else ("", "")
-render_option_chain(
-    is_admin=(st.session_state.auth_role == "admin"),
-    shared_token=shared_fyers_token,
-    shared_token_saved_at=shared_fyers_saved_at,
-    save_shared_token=save_shared_fyers_token if st.session_state.auth_role == "admin" else None
-)
-st.stop()
+# Full NMG dashboard restored: market overview, company analysis, global markets, news, reports and option-chain research.
 
 def market_session_label():
     # Schedule-only estimate; exchange holidays are not checked here.
