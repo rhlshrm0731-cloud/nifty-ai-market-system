@@ -345,7 +345,7 @@ def nse_news():
     return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
     "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -451,6 +451,101 @@ with tabs[1]:
         st.info("अभी पर्याप्त 30-मिनट candles उपलब्ध नहीं हैं।")
         
 with tabs[2]:
+    st.subheader("🤖 AI Options Direction — Paper Signal")
+    st.warning("यह Nifty index के technical indicators पर आधारित CALL/PUT दिशा का अभ्यास संकेत है। यह live option-chain, strike, premium या OI/PCR नहीं देखता। अभी कोई असली order नहीं लगाया जाता।")
+    st.caption("डेटा स्रोत: Yahoo Finance • 5-minute candles • देरी/अपूर्ण डेटा संभव • पहले paper trade में जाँचें।")
+    if len(ni) >= 30:
+        sig = ni.copy().dropna(subset=["Close"])
+        sig["EMA 9"] = sig["Close"].ewm(span=9, adjust=False).mean()
+        sig["EMA 21"] = sig["Close"].ewm(span=21, adjust=False).mean()
+        delta_sig = sig["Close"].diff()
+        gain_sig = delta_sig.clip(lower=0).ewm(alpha=1/14, adjust=False).mean()
+        loss_sig = (-delta_sig.clip(upper=0)).ewm(alpha=1/14, adjust=False).mean()
+        rs_sig = gain_sig / loss_sig.replace(0, pd.NA)
+        sig["RSI 14"] = 100 - (100 / (1 + rs_sig))
+        typical_sig = (sig["High"] + sig["Low"] + sig["Close"]) / 3
+        vol_sig = sig["Volume"].fillna(0)
+        cumulative_vol = vol_sig.cumsum().replace(0, pd.NA)
+        sig["VWAP"] = (typical_sig * vol_sig).cumsum() / cumulative_vol
+        prev_close_sig = sig["Close"].shift(1)
+        tr_sig = pd.concat([
+            sig["High"] - sig["Low"],
+            (sig["High"] - prev_close_sig).abs(),
+            (sig["Low"] - prev_close_sig).abs()
+        ], axis=1).max(axis=1)
+        sig["ATR 14"] = tr_sig.ewm(alpha=1/14, adjust=False).mean()
+        last_sig = sig.iloc[-1]
+        stamp_sig = pd.Timestamp(sig.index[-1])
+        if stamp_sig.tzinfo is None:
+            stamp_sig = stamp_sig.tz_localize(IST)
+        age_sig = max(0, int((NOW - stamp_sig.tz_convert(IST)).total_seconds() / 60))
+        price_sig = float(last_sig["Close"])
+        ema9_sig = float(last_sig["EMA 9"])
+        ema21_sig = float(last_sig["EMA 21"])
+        rsi_sig = float(last_sig["RSI 14"]) if pd.notna(last_sig["RSI 14"]) else 50.0
+        vwap_sig = float(last_sig["VWAP"]) if pd.notna(last_sig["VWAP"]) else price_sig
+        atr_sig = float(last_sig["ATR 14"]) if pd.notna(last_sig["ATR 14"]) else 0.0
+        call_checks = [
+            price_sig > ema9_sig,
+            ema9_sig > ema21_sig,
+            price_sig > vwap_sig,
+            rsi_sig >= 52,
+            float(last_sig["Close"]) > float(sig.iloc[-2]["Close"])
+        ]
+        put_checks = [
+            price_sig < ema9_sig,
+            ema9_sig < ema21_sig,
+            price_sig < vwap_sig,
+            rsi_sig <= 48,
+            float(last_sig["Close"]) < float(sig.iloc[-2]["Close"])
+        ]
+        call_score = sum(call_checks)
+        put_score = sum(put_checks)
+        market_open_sig = NOW.weekday() < 5 and datetime.strptime("09:15", "%H:%M").time() <= NOW.time() <= datetime.strptime("15:30", "%H:%M").time()
+        if age_sig > 15 or not market_open_sig or atr_sig <= 0:
+            direction_sig = "NO TRADE"
+            reason_sig = "Market बंद है, डेटा पुराना है या ATR उपलब्ध नहीं है। ताज़ा market candles के बिना नया signal नहीं देंगे।"
+        elif call_score >= 4 and call_score > put_score:
+            direction_sig = "CALL BIAS"
+            reason_sig = "5 में से " + str(call_score) + " bullish checks मिले। यह दिशा का संकेत है, option खरीदने की सलाह नहीं।"
+        elif put_score >= 4 and put_score > call_score:
+            direction_sig = "PUT BIAS"
+            reason_sig = "5 में से " + str(put_score) + " bearish checks मिले। यह दिशा का संकेत है, option खरीदने की सलाह नहीं।"
+        else:
+            direction_sig = "NO TRADE"
+            reason_sig = "Trend checks में पर्याप्त सहमति नहीं है। जबरदस्ती CALL/PUT नहीं चुनेंगे।"
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Nifty", f"{price_sig:,.2f}")
+        m2.metric("RSI 14", f"{rsi_sig:.1f}")
+        m3.metric("VWAP", f"{vwap_sig:,.2f}")
+        m4.metric("ATR 14", f"{atr_sig:.2f}")
+        st.markdown("### सुझाई गई दिशा")
+        st.title(direction_sig)
+        st.write(reason_sig)
+        st.write(f"CALL checks: {call_score}/5 • PUT checks: {put_score}/5 • आखिरी candle: {stamp_sig.tz_convert(IST):%d-%m-%Y %H:%M IST} ({age_sig} मिनट पुरानी)")
+        if direction_sig != "NO TRADE":
+            if direction_sig == "CALL BIAS":
+                entry_sig = price_sig
+                stop_sig = entry_sig - atr_sig
+                target_sig = entry_sig + 1.5 * atr_sig
+            else:
+                entry_sig = price_sig
+                stop_sig = entry_sig + atr_sig
+                target_sig = entry_sig - 1.5 * atr_sig
+            st.write(f"**Underlying reference levels (Nifty points):** Entry reference {entry_sig:,.2f} • Stop reference {stop_sig:,.2f} • Target reference {target_sig:,.2f}")
+            st.caption("ये Nifty index के reference levels हैं, option premium के Entry/SL/Target नहीं। Slippage और gap risk संभव हैं।")
+        chart_sig = sig[["Close", "EMA 9", "EMA 21", "VWAP"]].tail(80)
+        st.line_chart(chart_sig, use_container_width=True)
+        st.write("**Setup ranking:**")
+        st.dataframe(pd.DataFrame([
+            {"Setup":"CALL","Checks":f"{call_score}/5","Status":"पहली पसंद" if direction_sig=="CALL BIAS" else "कमज़ोर/अभी नहीं"},
+            {"Setup":"PUT","Checks":f"{put_score}/5","Status":"पहली पसंद" if direction_sig=="PUT BIAS" else "कमज़ोर/अभी नहीं"}
+        ]), use_container_width=True, hide_index=True)
+        st.caption("सिग्नल केवल तकनीकी नियमों का output है, AI की भविष्यवाणी या जीत की संभावना नहीं। इसे कम-से-कम कुछ sessions paper trade करके जाँचें।")
+    else:
+        st.info("Signal बनाने के लिए कम-से-कम 30 intraday candles चाहिए।")
+
+with tabs[3]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
     valid=df.dropna(subset=["Change %"])
@@ -461,12 +556,12 @@ with tabs[2]:
     st.download_button("CSV डाउनलोड करें",df.to_csv(index=False).encode("utf-8-sig"),"nifty50.csv","text/csv")
     st.caption("Nifty constituents/ symbols समय के साथ बदल सकते हैं; official NSE list से समय-समय पर मिलान जरूरी है।")
 
-with tabs[3]:
+with tabs[4]:
     st.subheader("Global Indices")
     st.dataframe(global_data(),use_container_width=True,hide_index=True)
     st.caption("अलग-अलग market hours के कारण dates अलग हो सकती हैं। Gift Nifty शामिल नहीं है क्योंकि Yahoo Finance पर भरोसेमंद ticker सत्यापित नहीं है।")
 
-with tabs[4]:
+with tabs[5]:
     st.subheader("NSE Corporate Announcements")
     if st.button("News Refresh"): nse_news.clear()
     try:
@@ -479,7 +574,7 @@ with tabs[4]:
     except Exception as e:
         items=[]; st.warning(f"NSE news अभी उपलब्ध नहीं: {e}")
 
-with tabs[5]:
+with tabs[6]:
     st.subheader("AI News Analysis — हिंदी")
     try: items=nse_news()
     except Exception: items=[]
@@ -504,7 +599,7 @@ Nifty पर संभावित असर, short/long term और अनि�
                 except Exception as e: st.error(f"AI analysis नहीं हो पाया: {e}")
     else: st.info("NSE news उपलब्ध होने पर AI analysis कर सकेंगे।")
 
-with tabs[6]:
+with tabs[7]:
     st.subheader("Daily Market Report")
     st.caption("AI रिपोर्ट उपलब्ध Nifty, breadth और Nifty 50 constituent data पर आधारित होगी।")
     if st.button("🤖 AI से आज की Market Report बनाओ"):
