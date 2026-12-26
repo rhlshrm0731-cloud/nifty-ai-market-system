@@ -46,6 +46,27 @@ st.markdown("""
 :root { color-scheme: dark; }
 html, body, [class*="css"] { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; }
 p, label, li, .stMarkdown { line-height: 1.55; }
+/* High-contrast, readable forms on desktop and mobile */
+[data-testid="stTextInput"] label, [data-testid="stTextInput"] label p,
+[data-testid="stCheckbox"] label, [data-testid="stSelectbox"] label,
+[data-testid="stForm"] label, [data-testid="stWidgetLabel"] { color:#e8f2ff !important; font-weight:650 !important; }
+[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+[data-testid="stTextArea"] textarea, [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+  color:#f7fbff !important; background:#10243a !important;
+  border:1px solid #52718e !important; border-radius:10px !important;
+  caret-color:#63e8c0 !important;
+}
+[data-testid="stTextInput"] input::placeholder, textarea::placeholder { color:#a9bfd3 !important; opacity:1 !important; }
+[data-testid="stTextInput"] input:focus, [data-testid="stTextArea"] textarea:focus {
+  border-color:#63e8c0 !important; box-shadow:0 0 0 2px rgba(99,232,192,.18) !important;
+}
+[data-testid="stForm"] { background:rgba(14,31,50,.72); border:1px solid #29465f; border-radius:16px; padding:18px; }
+.nmg-brand { display:flex; align-items:center; gap:16px; padding:18px 20px; margin:4px 0 18px; border:1px solid rgba(99,232,192,.28); border-radius:18px; background:linear-gradient(115deg,#102b40,#101d35); }
+.nmg-brand-mark { font-size:30px; font-weight:950; letter-spacing:-2px; color:#071b29; background:linear-gradient(135deg,#63e8c0,#75baff); border-radius:13px; padding:9px 13px; }
+.nmg-brand-name { font-size:clamp(22px,4vw,32px); font-weight:900; line-height:1.05; color:#f5f9ff; }
+.nmg-brand-name span { color:#63e8c0; }
+.nmg-brand-sub { color:#b2c7da; font-size:12px; margin-top:5px; letter-spacing:.4px; }
+
 [data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 12% 0%, rgba(20,95,115,.22), transparent 34%), radial-gradient(ellipse at 90% 18%, rgba(37,75,145,.20), transparent 32%), #07111f; }
 [data-testid="stHeader"] { background: rgba(7,17,31,.78); }
 [data-testid="stToolbar"], [data-testid="stStatusWidget"], .stAppDeployButton, #MainMenu, footer { visibility: hidden; }
@@ -278,15 +299,25 @@ if not st.session_state.auth_access_token:
             nmg_cookies.save()
 
 if not st.session_state.auth_access_token:
-    st.title("🔐 NIFTY AI Market System")
-    st.caption("नया अकाउंट बनाएँ या अपने अकाउंट से Login करें।")
-    login_tab, signup_tab, forgot_tab = st.tabs(["Login", "Sign Up", "Password भूल गए?"])
+    st.markdown("""
+    <div class="nmg-brand">
+      <div class="nmg-brand-mark">NMG</div>
+      <div><div class="nmg-brand-name">NIFTY <span>AI</span> MARKET SYSTEM</div>
+      <div class="nmg-brand-sub">SMART MARKET DESK • DATA • CHARTS • RESEARCH</div></div>
+    </div>
+    """, unsafe_allow_html=True)
+    lang_choice = st.selectbox("🌐 भाषा / Language", ["हिंदी", "English"], key="nmg_auth_language", label_visibility="visible")
+    is_en = lang_choice == "English"
+    st.markdown("### 🔐 " + ("Welcome back" if is_en else "आपका स्वागत है"))
+    st.caption("Sign in or create your secure account." if is_en else "नया अकाउंट बनाएँ या अपने अकाउंट से सुरक्षित Login करें।")
+    login_tab, signup_tab, forgot_tab = st.tabs(["Sign In" if is_en else "लॉगिन", "Create Account" if is_en else "नया अकाउंट", "Forgot Password?" if is_en else "पासवर्ड भूल गए?"])
 
     with login_tab:
+        show_login_password = st.checkbox("Show password" if is_en else "पासवर्ड दिखाएँ", key="nmg_show_login_password")
         with st.form("supabase_login_form"):
-            login_email = st.text_input("Email", key="login_email", autocomplete="email")
-            login_password = st.text_input("Password", type="password", key="login_password", autocomplete="current-password")
-            submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+            login_email = st.text_input("Email address" if is_en else "ईमेल", key="login_email", autocomplete="email")
+            login_password = st.text_input("Password" if is_en else "पासवर्ड", type="default" if show_login_password else "password", key="login_password", autocomplete="current-password")
+            submitted = st.form_submit_button("Sign In" if is_en else "लॉगिन करें", type="primary", use_container_width=True)
         if submitted:
             try:
                 auth = supabase_login(login_email.strip(), login_password)
@@ -313,12 +344,13 @@ if not st.session_state.auth_access_token:
                 st.error(f"Supabase से संपर्क नहीं हो पाया: {exc}")
 
     with signup_tab:
-        st.write("नया अकाउंट बनाने के लिए अपना Email और कम से कम 8 अक्षर का Password डालें।")
+        st.write(("Create an account with your email and a password of at least 8 characters." if is_en else "नया अकाउंट बनाने के लिए अपना Email और कम से कम 8 अक्षर का Password डालें।"))
+        show_signup_password = st.checkbox("Show password" if is_en else "पासवर्ड दिखाएँ", key="nmg_show_signup_password")
         with st.form("supabase_signup_form"):
-            signup_email = st.text_input("अपना Email", key="signup_email", autocomplete="email")
-            signup_password = st.text_input("Password बनाएँ", type="password", key="signup_password", autocomplete="new-password")
-            signup_confirm = st.text_input("Password दोबारा डालें", type="password", key="signup_confirm", autocomplete="new-password")
-            signup_submit = st.form_submit_button("Create Account", type="primary", use_container_width=True)
+            signup_email = st.text_input("Email address" if is_en else "अपना ईमेल", key="signup_email", autocomplete="email")
+            signup_password = st.text_input("Create password" if is_en else "पासवर्ड बनाएँ", type="default" if show_signup_password else "password", key="signup_password", autocomplete="new-password")
+            signup_confirm = st.text_input("Confirm password" if is_en else "पासवर्ड दोबारा डालें", type="default" if show_signup_password else "password", key="signup_confirm", autocomplete="new-password")
+            signup_submit = st.form_submit_button("Create Account" if is_en else "अकाउंट बनाएँ", type="primary", use_container_width=True)
         if signup_submit:
             email_value = signup_email.strip().lower()
             if not email_value or "@" not in email_value:
@@ -341,8 +373,8 @@ if not st.session_state.auth_access_token:
 
     with forgot_tab:
         with st.form("supabase_recover_form"):
-            recover_email = st.text_input("Registered Email", key="recover_email")
-            recover_submit = st.form_submit_button("Recovery Email भेजें", use_container_width=True)
+            recover_email = st.text_input("Registered email" if is_en else "रजिस्टर्ड ईमेल", key="recover_email")
+            recover_submit = st.form_submit_button("Send recovery email" if is_en else "रिकवरी ईमेल भेजें", use_container_width=True)
         if recover_submit:
             if "@" not in recover_email:
                 st.error("सही Email डालें।")
@@ -353,7 +385,7 @@ if not st.session_state.auth_access_token:
                 except Exception as exc:
                     st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
 
-    st.caption("Sign Up के बाद Admin की मंजूरी जरूरी है। Password किसी के साथ साझा न करें।")
+    st.caption("Admin approval is required after sign up. Never share your password." if is_en else "Sign Up के बाद Admin की मंजूरी जरूरी है। Password किसी के साथ साझा न करें।")
     st.stop()
 
 # Enforce the role from the canonical email on every rerun; never trust stale session role state.
@@ -478,6 +510,11 @@ with st.expander("👤 My Account / मेरा अकाउंट", expanded=F
     st.caption("अपना password किसी के साथ साझा न करें।")
 
 st.markdown("""
+<div class="nmg-brand">
+  <div class="nmg-brand-mark">NMG</div>
+  <div><div class="nmg-brand-name">NIFTY <span>AI</span> MARKET SYSTEM</div>
+  <div class="nmg-brand-sub">SMART MARKET DESK • DATA • CHARTS • RESEARCH</div></div>
+</div>
 <div class="nmg-hero">
   <div class="nmg-kicker">NMG • SMART MARKET DESK</div>
   <div class="nmg-hero-title">Nifty AI Market System</div>
