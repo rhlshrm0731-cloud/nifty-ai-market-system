@@ -1069,16 +1069,17 @@ if st.session_state.auth_role != "admin":
     4. Admin approval के बाद उसी Email और password से Login करें।
     5. मोबाइल में Chrome के ⋮ menu से **Add to Home screen** चुन सकते हैं।
     
-    ### Admin के लिए
-    1. Admin अपने अलग account से Login करे।
-    2. **Admin Panel — Signup Approval** में pending Email जाँचें।
-    3. सही व्यक्ति को **Allow** करें; गलत/अनजान signup को approve न करें।
-    4. FYERS feed Admin एक बार connect करेगा; token expiry पर दोबारा connect करना पड़ सकता है।
+    ### आम समस्याएँ और समाधान
+    - **Login नहीं हो रहा:** वही Email और password डालें जिससे signup किया था। Password भूल गए हों तो Login पेज पर Forgot Password से reset करें।
+    - **Email verify नहीं हुआ:** Inbox और Spam/Junk folder में verification link देखें।
+    - **Login के बाद access नहीं मिला:** Signup approval pending हो सकता है। App में दिख रहे संदेश के अनुसार सहायता लें।
+    - **Nifty का data नहीं दिख रहा:** कुछ देर बाद Refresh करें। Market बंद होने या data source में दिक्कत होने पर data unavailable हो सकता है।
+    - **Option Chain खाली है:** Admin का shared FYERS connection सक्रिय न हो या token expire हो गया हो। इस स्थिति में Admin को बताएं।
+    - **App मोबाइल पर सही नहीं दिख रहा:** Chrome में page refresh करें या ⋮ menu से Add to Home screen करें।
     
-    ### डेटा और सुरक्षा
-    - Admin password, FYERS token, Gemini key या Supabase secrets किसी User को न दें।
-    - Yahoo Finance data delayed/unavailable हो सकता है; हर जगह source/time label देखें।
-    - Option Chain में FYERS data तभी दिखेगा जब Admin का shared connection सक्रिय हो।
-    - यह research/education dashboard है; कोई order place नहीं करता और profit की guarantee नहीं देता।
+    ### जरूरी सावधानियाँ
+    - अपना password किसी के साथ साझा न करें।
+    - Market data delayed या unavailable हो सकता है; स्क्रीन पर source और time देखें।
+    - यह research/education dashboard है; यह कोई order place नहीं करता और profit की guarantee नहीं देता।
     """)
     
