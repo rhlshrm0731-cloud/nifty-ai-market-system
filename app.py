@@ -13,6 +13,7 @@ import altair as alt
 import streamlit as st
 import yfinance as yf
 from streamlit_autorefresh import st_autorefresh
+from option_chain import render as render_option_chain
 
 def gemini_generate(payload, api_key, retries=3):
     """Retry transient Gemini capacity/server errors with exponential backoff."""
@@ -288,6 +289,11 @@ if st.session_state.auth_role == "admin":
             except Exception as exc:
                 st.info("पहले Supabase SQL Editor में users table बनाएँ। " + str(exc)[:180])
 
+
+# NMG is currently focused exclusively on NIFTY option-chain analytics.
+# Keep authentication/admin controls above; legacy market modules remain below but are not rendered.
+render_option_chain()
+st.stop()
 
 def market_session_label():
     # Schedule-only estimate; exchange holidays are not checked here.
