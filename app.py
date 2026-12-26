@@ -472,7 +472,7 @@ if st.session_state.auth_role == "admin":
     with st.expander("🛠️ Admin diagnostics — डेटा स्रोत और सिस्टम जानकारी", expanded=False):
         st.caption("डेटा स्रोत: Yahoo Finance • डेटा delayed या unavailable हो सकता है; यह official live exchange feed नहीं है।")
         st.caption(f"Dashboard refresh: {NOW:%d-%m-%Y %H:%M:%S} IST • {market_session_label()}")
-        st.caption("Angel One SmartAPI अभी connected नहीं है। Options Signal तकनीकी अभ्यास संकेत है, live option-chain नहीं।")
+        st.caption("Nifty और company data: Yahoo Finance (delayed हो सकता है) • Option Chain: FYERS shared feed • Options Signal अलग technical paper signal है, live option-chain आधारित नहीं।")
 else:
     st.caption("बाजार डेटा उपलब्धता के अनुसार अपडेट होता है।")
 
