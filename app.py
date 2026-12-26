@@ -402,7 +402,7 @@ with tabs[5]:
 Nifty पर संभावित असर, short/long term और अनिश्चितताएँ बताएं।
 तथ्य और अनुमान अलग रखें। यह trading signal नहीं है।"""
                 payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":800}}
-                req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                req=urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
                 data=json.dumps(payload).encode(),headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
                 try:
                     with st.spinner("AI विश्लेषण कर रहा है..."):
@@ -450,7 +450,7 @@ with tabs[6]:
             payload = {"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1000}}
             req = urllib.request.Request(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
                 data=json.dumps(payload).encode("utf-8"),
                 headers={"Content-Type": "application/json", "x-goog-api-key": key},
                 method="POST"
