@@ -183,6 +183,16 @@ def load_shared_fyers_token():
     metadata = (person or {}).get("app_metadata") or {}
     return str(metadata.get("nmg_fyers_access_token", "")), str(metadata.get("nmg_fyers_saved_at", ""))
 
+def supabase_refresh(refresh_token):
+    """Restore a Supabase session using its rotating refresh token."""
+    url = SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token"
+    payload = json.dumps({"refresh_token": refresh_token}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload,
+        headers={"Content-Type": "application/json", "apikey": SUPABASE_ANON_KEY},
+        method="POST")
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
 def supabase_login(email, password):
     """Authenticate against Supabase Auth; never store the password in session state."""
     url = SUPABASE_URL + "/auth/v1/token?grant_type=password"
@@ -224,12 +234,41 @@ if not SUPABASE_URL or not SUPABASE_ANON_KEY or not ADMIN_EMAIL:
     st.code('SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"\nSUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY"\nADMIN_EMAIL = "your-admin-email@example.com"\nAPPROVED_EMAILS = ["approved-person@example.com"]')
     st.stop()
 
+# Encrypted browser cookie keeps the Supabase refresh session across refresh/back navigation.
+from streamlit_cookies_manager import EncryptedCookieManager
+_cookie_password = str(st.secrets.get("NMG_COOKIE_PASSWORD", ""))
+if not _cookie_password:
+    st.error("Persistent login चालू करने के लिए Streamlit Secrets में NMG_COOKIE_PASSWORD जोड़ें (कम-से-कम 32 random characters).")
+    st.stop()
+nmg_cookies = EncryptedCookieManager(prefix="nmg_auth/", password=_cookie_password)
+if not nmg_cookies.ready():
+    st.stop()
+
 if "auth_email" not in st.session_state:
     st.session_state.auth_email = ""
 if "auth_role" not in st.session_state:
     st.session_state.auth_role = ""
 if "auth_access_token" not in st.session_state:
     st.session_state.auth_access_token = ""
+
+if not st.session_state.auth_access_token:
+    saved_refresh = nmg_cookies.get("refresh_token", "")
+    if saved_refresh:
+        try:
+            restored = supabase_refresh(saved_refresh)
+            restored_email = str(restored.get("user", {}).get("email", "")).strip().lower()
+            if restored_email and (restored_email == ADMIN_EMAIL or approved_by_admin(restored_email)):
+                st.session_state.auth_email = restored_email
+                st.session_state.auth_role = "admin" if restored_email == ADMIN_EMAIL else "user"
+                st.session_state.auth_access_token = restored.get("access_token", "")
+                nmg_cookies["refresh_token"] = restored.get("refresh_token", saved_refresh)
+                nmg_cookies.save()
+            else:
+                nmg_cookies["refresh_token"] = ""
+                nmg_cookies.save()
+        except Exception:
+            nmg_cookies["refresh_token"] = ""
+            nmg_cookies.save()
 
 if not st.session_state.auth_access_token:
     st.title("🔐 NIFTY AI Market System")
@@ -254,6 +293,8 @@ if not st.session_state.auth_access_token:
                 st.session_state.auth_email = verified_email
                 st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
                 st.session_state.auth_access_token = auth.get("access_token", "")
+                nmg_cookies["refresh_token"] = auth.get("refresh_token", "")
+                nmg_cookies.save()
                 st.rerun()
             except urllib.error.HTTPError as exc:
                 try:
@@ -326,6 +367,8 @@ with st.sidebar:
     if st.button("🔒 Logout"):
         for key in ("auth_email", "auth_role", "auth_access_token"):
             st.session_state.pop(key, None)
+        nmg_cookies["refresh_token"] = ""
+        nmg_cookies.save()
         st.rerun()
 
 
