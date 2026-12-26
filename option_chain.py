@@ -218,7 +218,10 @@ def render_live_chain(access_token,app_id):
                 except Exception as exc: st.error("Depth fetch failed: "+str(exc)[:300])
 
 def render(is_admin=False, shared_token="", shared_token_saved_at="", save_shared_token=None):
-    st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
+    if is_admin:
+        st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • ADMIN RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • Research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
+    else:
+        st.subheader("NIFTY Market Analysis")
     if is_admin:
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
     if shared_token:
@@ -249,4 +252,4 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
         if is_admin:
             st.warning("Live data feed connected नहीं है। Admin को connection पूरा करना होगा।")
         else:
-            st.info("अभी डेटा उपलब्ध नहीं है।")
+            st.info("अभी विश्लेषण उपलब्ध नहीं है। कृपया बाद में कोशिश करें।")
