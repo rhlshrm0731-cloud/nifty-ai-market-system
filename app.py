@@ -667,7 +667,7 @@ def nse_news():
             errors.append(source + ": " + str(exc)[:160])
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
-tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📊 NIFTY Option Chain"]
+tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat", "📊 NIFTY Option Chain" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis"]
 if st.session_state.auth_role != "admin":
     tab_names.append("📘 User Guide")
 tabs = st.tabs(tab_names)
@@ -1064,7 +1064,7 @@ with tabs[8]:
 
 
 with tabs[9]:
-    st.subheader("📊 NIFTY Option Chain Intelligence")
+    st.subheader("📊 NIFTY Option Chain Intelligence" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis")
     shared_fyers_token, shared_fyers_saved_at = load_shared_fyers_token()
     render_option_chain(
         is_admin=(st.session_state.auth_role == "admin"),
