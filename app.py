@@ -67,6 +67,26 @@ p, label, li, .stMarkdown { line-height: 1.55; }
 .nmg-brand-name span { color:#63e8c0; }
 .nmg-brand-sub { color:#b2c7da; font-size:12px; margin-top:5px; letter-spacing:.4px; }
 
+/* NMG readability pass: brighten secondary text, signals and company OHLC labels */
+.stApp, [data-testid="stAppViewContainer"] { color:#edf4ff !important; }
+.stMarkdown, [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] p,
+.stMarkdown p, .stMarkdown li, .stText, [data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p, small, .st-emotion-cache-1jicfl2,
+[data-testid="stWidgetLabel"] p { color:#d4e2f0 !important; }
+[data-testid="stCaptionContainer"] p, .stCaption { color:#c5d6e7 !important; }
+[data-testid="stMetricLabel"] p { color:#d5e5f5 !important; font-weight:700 !important; }
+[data-testid="stMetricValue"] { color:#ffffff !important; }
+[data-testid="stDataFrame"] [role="grid"], [data-testid="stDataFrame"] [role="grid"] *,
+[data-testid="stTable"] table, [data-testid="stTable"] th, [data-testid="stTable"] td {
+  color:#edf4ff !important;
+}
+[data-testid="stDataFrame"] [role="columnheader"] { color:#ffffff !important; font-weight:800 !important; }
+[data-testid="stDataFrame"] [role="gridcell"] { color:#e4eef9 !important; }
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary p { color:#eaf3ff !important; }
+.nmg-signal-card { background:linear-gradient(135deg,#12334a,#172b48); border:1px solid #4b7898; border-radius:15px; padding:15px 18px; }
+.nmg-signal-title { color:#ffffff !important; font-size:clamp(24px,4vw,34px); font-weight:900; letter-spacing:.2px; }
+.nmg-signal-note { color:#d7e6f5 !important; font-size:14px; font-weight:600; }
+
 [data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 12% 0%, rgba(20,95,115,.22), transparent 34%), radial-gradient(ellipse at 90% 18%, rgba(37,75,145,.20), transparent 32%), #07111f; }
 [data-testid="stHeader"] { background: rgba(7,17,31,.78); }
 [data-testid="stToolbar"], [data-testid="stStatusWidget"], .stAppDeployButton, #MainMenu, footer { visibility: hidden; }
