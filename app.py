@@ -234,6 +234,11 @@ if not SUPABASE_URL or not SUPABASE_ANON_KEY or not ADMIN_EMAIL:
     st.code('SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"\nSUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_OR_ANON_KEY"\nADMIN_EMAIL = "your-admin-email@example.com"\nAPPROVED_EMAILS = ["approved-person@example.com"]')
     st.stop()
 
+# Compatibility shim: streamlit-cookies-manager still uses the removed st.cache API.
+# Use Streamlit's resource cache for its internal cached helper on newer releases.
+if not hasattr(st, "cache"):
+    st.cache = st.cache_resource
+
 # Encrypted browser cookie keeps the Supabase refresh session across refresh/back navigation.
 from streamlit_cookies_manager import EncryptedCookieManager
 _cookie_password = str(st.secrets.get("NMG_COOKIE_PASSWORD", ""))
