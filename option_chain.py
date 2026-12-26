@@ -223,6 +223,19 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
     if shared_token:
         app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-        render_live_chain(shared_token, app_id)
+        live_tab, predictor_tab = st.tabs(["📡 Live Option Chain", "🧠 AI Premium Move Predictor"])
+        with live_tab:
+            render_live_chain(shared_token, app_id)
+        with predictor_tab:
+            try:
+                _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
+                opt_types = raw["option_type"].astype(str).str.upper()
+                spot_rows = raw[opt_types.eq("")]
+                spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+                chain = raw[opt_types.isin(["CE","PE"])].copy()
+                from nmg_premium_predictor import render_premium_predictor
+                render_premium_predictor(chain, spot)
+            except Exception as exc:
+                st.error("Predictor के लिए live FYERS data उपलब्ध नहीं: " + str(exc)[:250])
     else:
         st.warning("FYERS shared feed अभी connected नहीं है। Admin को एक बार Connect FYERS करना होगा।")
