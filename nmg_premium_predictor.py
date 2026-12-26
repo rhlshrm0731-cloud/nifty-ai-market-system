@@ -16,13 +16,13 @@ def _db(method, table, payload=None, query=''):
     with urllib.request.urlopen(req,timeout=15) as r:
         raw=r.read().decode(); return json.loads(raw) if raw else []
 
-def render_premium_predictor(chain, spot):
+def render_premium_predictor(chain, spot, is_admin=False):
     now=datetime.now(IST)
-    st.subheader('AI Premium Move Predictor | 10 और 15 मिनट')
-    st.caption('Research mode • FYERS option-chain • हर prediction का अलग timestamp')
+    st.subheader('NIFTY Premium Predictor')
     if now.weekday()>=5 or not (time(9,15)<=now.time()<=time(15,30)):
-        st.info('NSE market hours के बाहर नया prediction नहीं बनेगा (सोमवार–शुक्रवार, 09:15–15:30 IST)।'); return
-    st.warning('30–40% premium move लक्ष्य है, गारंटी नहीं। यह शुरुआती rule-based research है; validated accuracy का दावा नहीं।')
+        st.info('Market बंद है। अगला analysis market खुलने पर उपलब्ध होगा।'); return
+    if is_admin:
+        st.caption('Admin research view • prediction records और evaluation details')
     if st.button('इस समय का नया analysis चलाएँ',type='primary',key='nmg_premium_run'):
         d=chain.copy(); d['option_type']=d['option_type'].astype(str).str.upper()
         d=d[d.option_type.isin(['CE','PE']) & pd.to_numeric(d['ltp'],errors='coerce').gt(0)].copy()
@@ -64,6 +64,9 @@ def render_premium_predictor(chain, spot):
         st.write('10 मिनट लक्ष्य: ₹%.2f–₹%.2f'%(pred['start_premium']*1.30,pred['start_premium']*1.40))
         st.write('15 मिनट लक्ष्य: ₹%.2f–₹%.2f'%(pred['start_premium']*1.30,pred['start_premium']*1.40))
         st.caption('PCR: %s | CE OI change: %s | PE OI change: %s'%(pred.get('pcr'),pred.get('ce_oi_change'),pred.get('pe_oi_change')))
+    if not is_admin:
+        st.caption('संकेत केवल संभावित दिशा है; ट्रेड से पहले अपना जोखिम जाँचें।')
+        return
     st.divider(); st.subheader('Saved Prediction History')
     try:
         rows=_db('GET','nmg_option_predictions',query='select=id,created_at,symbol,option_type,strike,start_premium,status&order=created_at.desc&limit=50')
