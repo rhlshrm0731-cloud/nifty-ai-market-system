@@ -130,16 +130,16 @@ def fetch_live_fyers_chain(access_token, app_id, strike_count=20):
     """Fetch official FYERS option-chain data; never synthesize market values."""
     from fyers_apiv3 import fyersModel
     client = fyersModel.FyersModel(client_id=app_id, token=access_token, is_async=False, log_path="")
-    response = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":int(strike_count),"timestamp":""})
+    response = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":int(strike_count),"timestamp":"","greeks":"1"})
     if not isinstance(response,dict) or response.get("s") != "ok":
         raise RuntimeError(str(response.get("message",response) if isinstance(response,dict) else response))
     data=response.get("data") or {}
     rows=data.get("optionsChain") or []
     if not rows: raise RuntimeError("FYERS ने option-chain rows नहीं लौटाईं।")
     frame=pd.DataFrame(rows)
-    frame=frame.rename(columns={"strike_price":"strike","prev_oi":"previous_oi","bid":"bid_price","ask":"ask_price"})
+    frame=frame.rename(columns={"strike_price":"strike","prev_oi":"previous_oi","oich":"change_oi","oichp":"change_oi_pct","ltpch":"ltp_change","ltpchp":"ltp_change_pct","bid":"bid_price","ask":"ask_price"})
     if "option_type" not in frame: frame["option_type"]=""
-    for col in ["strike","ltp","oi","volume","bid_price","ask_price","previous_oi"]:
+    for col in ["strike","ltp","oi","volume","bid_price","ask_price","previous_oi","change_oi","change_oi_pct","ltp_change","ltp_change_pct"]:
         if col in frame: frame[col]=pd.to_numeric(frame[col],errors="coerce")
     return data,frame
 
@@ -157,7 +157,7 @@ def render_live_chain(access_token,app_id):
         return
     opt_type=raw["option_type"].astype(str).str.upper()
     spot_rows=raw[opt_type.eq("")]
-    spot=float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+    spot=float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None\n    spot_change_pct=float(spot_rows.iloc[0].get("fpchp")) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("fpchp")) else (float(spot_rows.iloc[0].get("ltpchp")) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltpchp")) else None)
     chain=raw[opt_type.isin(["CE","PE"])].copy()
     ce=float(data.get("callOi",chain.loc[chain.option_type.astype(str).str.upper().eq("CE"),"oi"].fillna(0).sum()) or 0)
     pe=float(data.get("putOi",chain.loc[chain.option_type.astype(str).str.upper().eq("PE"),"oi"].fillna(0).sum()) or 0)
@@ -165,8 +165,46 @@ def render_live_chain(access_token,app_id):
     a,b,d,e=st.columns(4)
     a.metric("NIFTY Spot",f"{spot:,.2f}" if spot is not None else "N/A")
     b.metric("Call OI",f"{ce:,.0f}"); d.metric("Put OI",f"{pe:,.0f}"); e.metric("PCR",f"{pcr:.3f}" if pcr is not None else "N/A")
-    st.caption("Source: FYERS Option Chain API • Auto-refresh ~60 sec • "+datetime.now(IST).strftime("%H:%M:%S IST"))
-    cols=[x for x in ["strike","option_type","symbol","ltp","oi","volume","bid_price","ask_price","previous_oi"] if x in chain.columns]
+    # Keep a rolling 20-minute in-session snapshot history for measured changes.
+    now=datetime.now(IST)
+    snap={"time":now,"spot":spot,"spot_change_pct":spot_change_pct,
+          "call_oi":ce,"put_oi":pe,
+          "call_oich":float(chain.loc[chain.option_type.astype(str).str.upper().eq("CE"),"change_oi"].fillna(0).sum()) if "change_oi" in chain else None,
+          "put_oich":float(chain.loc[chain.option_type.astype(str).str.upper().eq("PE"),"change_oi"].fillna(0).sum()) if "change_oi" in chain else None}
+    if "nmg_signal_history" not in st.session_state: st.session_state.nmg_signal_history=[]
+    st.session_state.nmg_signal_history.append(snap)
+    st.session_state.nmg_signal_history=[x for x in st.session_state.nmg_signal_history if (now-x["time"]).total_seconds()<=1800][-40:]
+    history=st.session_state.nmg_signal_history
+    old=next((x for x in history if (now-x["time"]).total_seconds()>=840),None)
+    st.subheader("🚦 NMG Market Signal • 15-minute evidence")
+    st.caption("Source: FYERS Option Chain API • Auto-refresh ~60 sec • "+now.strftime("%H:%M:%S IST"))
+    if old is None:
+        st.warning("Signal तैयार हो रहा है: 15 मिनट का तुलनीय live history जमा होने दें। अभी BUY/SELL जैसा निष्कर्ष नहीं दिया जाएगा।")
+        st.info("FYERS option-chain से प्राप्त spot, OI, OI change और PCR दिख रहे हैं; 15-minute confirmation के लिए कम-से-कम 15 मिनट चाहिए।")
+    else:
+        spot_move=((spot-old["spot"])/old["spot"]*100) if spot is not None and old["spot"] else None
+        put_add=(snap["put_oi"]-old["put_oi"]) if old["put_oi"] is not None else None
+        call_add=(snap["call_oi"]-old["call_oi"]) if old["call_oi"] is not None else None
+        # Require price and OI confirmation; otherwise deliberately remain neutral.
+        bullish=(spot_move is not None and spot_move>0.08 and put_add is not None and call_add is not None and put_add>0 and call_add<=0)
+        bearish=(spot_move is not None and spot_move<-0.08 and call_add is not None and put_add is not None and call_add>0 and put_add<=0)
+        if bullish:
+            st.success("BULLISH BIAS • price up + Put OI build + Call OI not building")
+            signal="Bullish bias"
+        elif bearish:
+            st.error("BEARISH BIAS • price down + Call OI build + Put OI not building")
+            signal="Bearish bias"
+        else:
+            st.warning("SIDEWAYS / MIXED • price और OI में साफ़ confirmation नहीं")
+            signal="Sideways / Mixed"
+        x,y,z=st.columns(3)
+        x.metric("15-min spot move",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
+        y.metric("15-min Put OI change",f"{put_add:+,.0f}" if put_add is not None else "N/A")
+        z.metric("15-min Call OI change",f"{call_add:+,.0f}" if call_add is not None else "N/A")
+        st.caption(f"Window: {old['time']:%H:%M:%S}–{now:%H:%M:%S} IST • PCR now {pcr:.3f}" if pcr is not None else f"Window: {old['time']:%H:%M:%S}–{now:%H:%M:%S} IST")
+        st.info("यह केवल नियम-आधारित market bias है, trade entry/exit या guaranteed prediction नहीं। OI totals returned strikes तक सीमित हैं; signal तभी meaningful है जब API snapshots लगातार उपलब्ध हों।")
+
+    cols=[x for x in ["strike","option_type","symbol","ltp","ltp_change_pct","oi","change_oi","volume","bid_price","ask_price","previous_oi"] if x in chain.columns]
     st.dataframe(chain[cols].sort_values(["strike","option_type"]),use_container_width=True,hide_index=True)
     if not chain.empty and "symbol" in chain:
         contracts=chain["symbol"].dropna().astype(str).unique().tolist()
