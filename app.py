@@ -307,6 +307,14 @@ if not st.session_state.auth_access_token:
     st.caption("Sign Up के बाद Admin की मंजूरी जरूरी है। Password किसी के साथ साझा न करें।")
     st.stop()
 
+# Enforce the role from the canonical email on every rerun; never trust stale session role state.
+st.session_state.auth_role = "admin" if str(st.session_state.auth_email).strip().lower() == ADMIN_EMAIL else "user"
+if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_state.auth_email):
+    for key in ("auth_email", "auth_role", "auth_access_token"):
+        st.session_state.pop(key, None)
+    st.warning("आपका access Admin ने मंजूर नहीं किया है या वापस ले लिया है।")
+    st.stop()
+
 with st.sidebar:
     st.caption(f"Logged in: {st.session_state.auth_email}")
     with st.expander("📲 मोबाइल में ऐप की तरह खोलें"):
