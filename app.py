@@ -309,8 +309,8 @@ if st.session_state.auth_role == "admin":
             st.divider()
             with st.expander("✉️ Email से manually मंजूरी दें"):
                 with st.form("approve_user_form"):
-                new_email = st.text_input("जिस ईमेल को access देना है").strip().lower()
-                approve = st.form_submit_button("इस ईमेल को मंजूरी दें")
+                    new_email = st.text_input("जिस ईमेल को access देना है").strip().lower()
+                    approve = st.form_submit_button("इस ईमेल को मंजूरी दें")
             if approve:
                 if not new_email or "@" not in new_email:
                     st.error("सही ईमेल लिखें।")
