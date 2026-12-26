@@ -67,6 +67,30 @@ def render_premium_predictor(chain, spot):
     st.divider(); st.subheader('Saved Prediction History')
     try:
         rows=_db('GET','nmg_option_predictions',query='select=id,created_at,symbol,option_type,strike,start_premium,status&order=created_at.desc&limit=50')
-        if rows: st.dataframe(pd.DataFrame(rows),use_container_width=True,hide_index=True)
-        else: st.caption('अभी prediction history खाली है।')
-    except Exception as e: st.warning('History table तैयार नहीं है। Supabase SQL schema लागू करना बाकी है। '+str(e)[:180])
+        if rows:
+            st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+            eval_query = 'select=prediction_id,horizon_minutes,evaluated_at,actual_premium,actual_change_pct,target_hit,direction_correct,data_status,notes&order=evaluated_at.desc&limit=200'
+            evaluations = _db('GET', 'nmg_option_prediction_evaluations', query=eval_query)
+            if evaluations:
+                ids = {str(x.get('id')) for x in rows}
+                eval_df = pd.DataFrame(evaluations)
+                eval_df = eval_df[eval_df['prediction_id'].astype(str).isin(ids)]
+                st.divider()
+                st.subheader('Prediction Evaluation • 10m / 15m')
+                if not eval_df.empty:
+                    st.dataframe(eval_df.drop(columns=['prediction_id']), use_container_width=True, hide_index=True)
+                    valid = eval_df[eval_df['data_status'].astype(str).str.startswith('verified')]
+                    if not valid.empty:
+                        a, b, c = st.columns(3)
+                        a.metric('Verified checkpoints', str(len(valid)))
+                        b.metric('Positive premium moves', str(int((pd.to_numeric(valid['actual_change_pct'], errors='coerce') > 0).sum())))
+                        c.metric('30–40% checkpoint range', str(int(valid['target_hit'].fillna(False).astype(bool).sum())))
+                        st.caption('ये आँकड़े उपलब्ध checkpoint quotes पर आधारित हैं; पूरे 10/15 मिनट में target touch होने का दावा नहीं करते।')
+                else:
+                    st.caption('इन recent predictions के evaluation checkpoints अभी उपलब्ध नहीं हैं।')
+            else:
+                st.caption('Evaluation checkpoints अभी रिकॉर्ड नहीं हुए हैं।')
+        else:
+            st.caption('अभी prediction history खाली है।')
+    except Exception as e:
+        st.warning('History/evaluation tables उपलब्ध नहीं हैं। Supabase SQL schema लागू करें और secrets जाँचें। ' + str(e)[:180])
