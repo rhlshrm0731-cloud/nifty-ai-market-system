@@ -1,10 +1,10 @@
 {
-  "generated_at_ist": "2026-12-26T23:49:07.587495+05:30",
+  "generated_at_ist": "2026-12-27T03:52:57.088020+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "Every 30 minutes, 24x7; source publishes only when market data is available",
   "market_breadth": {
     "advances": 8,
-    "declines": 41,
+    "declines": 42,
     "unchanged": 0
   },
   "indices": [
@@ -229,7 +229,14 @@
     {
       "name": "Bharti Airtel",
       "symbol": "BHARTIARTL.NS",
-      "status": "unavailable"
+      "status": "ok",
+      "latest": 1940.0,
+      "change_pct": -2.51,
+      "open": 1983.0,
+      "high": 1985.0,
+      "low": 1930.6,
+      "volume": 6523761,
+      "candle_date": "2026-12-24 00:00:00"
     },
     {
       "name": "Cipla",
@@ -824,15 +831,15 @@
       "candle_date": "2026-12-24 00:00:00"
     },
     {
-      "name": "ITC",
-      "symbol": "ITC.NS",
+      "name": "Bharti Airtel",
+      "symbol": "BHARTIARTL.NS",
       "status": "ok",
-      "latest": 296.5,
-      "change_pct": -2.44,
-      "open": 304.0,
-      "high": 304.3,
-      "low": 295.45,
-      "volume": 13117553,
+      "latest": 1940.0,
+      "change_pct": -2.51,
+      "open": 1983.0,
+      "high": 1985.0,
+      "low": 1930.6,
+      "volume": 6523761,
       "candle_date": "2026-12-24 00:00:00"
     }
   ]

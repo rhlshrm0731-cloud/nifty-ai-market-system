@@ -1,11 +1,11 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 26-12-2026 11:49 PM IST
+- रिपोर्ट तैयार: 27-12-2026 03:52 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 8 | Declines: 41 | Unchanged: 0
+- Advances: 8 | Declines: 42 | Unchanged: 0
 
 ## प्रमुख इंडेक्स
 - Nifty 50: 25,280.40 (-0.96%)
@@ -30,9 +30,9 @@
 - Hindustan Unilever: -2.92%
 - Bharat Electronics: -2.72%
 - Wipro: -2.64%
-- ITC: -2.44%
+- Bharti Airtel: -2.51%
 
 ## Data Coverage
-- Nifty 50 कंपनियों में 49/50 के बदलाव उपलब्ध।
+- Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
 - Global indices की नवीनतम उपलब्ध candle अलग-अलग time zones/market sessions की हो सकती है.
 - बाजार बंद होने पर नया कारोबार डेटा नहीं बनता; अंतिम उपलब्ध candle दिखाई जाती है.
