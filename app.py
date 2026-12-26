@@ -333,7 +333,8 @@ if not st.session_state.auth_access_token:
                     st.success("अकाउंट बन गया! अगर Email confirmation चालू है तो inbox में आए link से Email verify करें। इसके बाद Admin से access मंजूर करवाएँ; मंजूरी के बाद Login कर सकेंगे।")
                 except urllib.error.HTTPError as exc:
                     try:
-                        detail = json.loads(exc.read().decode("utf-8")).get("msg") or json.loads(exc.read().decode("utf-8")).get("message")
+                        error_body = json.loads(exc.read().decode("utf-8"))
+                        detail = error_body.get("msg") or error_body.get("message") or "Signup उपलब्ध नहीं है।"
                     except Exception:
                         detail = "यह Email पहले से registered हो सकता है या signup उपलब्ध नहीं है।"
                     st.error(f"Sign Up नहीं हुआ: {detail}")
@@ -363,12 +364,7 @@ if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_st
     st.warning("आपका access Admin ने मंजूर नहीं किया है या वापस ले लिया है।")
     st.stop()
 
-# My Account moved to the main page for mobile visibility.
-    with st.expander("📲 मोबाइल में ऐप की तरह खोलें"):
-        st.write("Android: Chrome में ऊपर ⋮ दबाएँ → Add to Home screen / Install app चुनें।")
-        st.write("iPhone: Safari में Share दबाएँ → Add to Home Screen चुनें।")
-        st.write("यह वेब ऐप है; अलग APK download अभी उपलब्ध नहीं है।")
-        st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
+# My Account is displayed at the top of the main page.
 
 
 
@@ -500,54 +496,7 @@ else:
 
 with st.sidebar:
     st.markdown("### NMG MENU")
-    if st.session_state.auth_role != "admin":
-        with st.expander("📘 ऐप कैसे चलाएँ? — पूरा गाइड", expanded=False):
-            st.markdown("""
-    **1. Market Overview**
-    - Nifty का मौजूदा उपलब्ध स्तर, आज का High/Low और पिछला बंद भाव देखें।
-    - चार्ट से दिनभर की चाल समझें।
-    - Advances/Declines से जानें कितनी कंपनियाँ ऊपर या नीचे हैं।
-    
-    **2. 30-Min Analysis**
-    - अगले 30 मिनट के लिए तकनीकी रुझान देखें।
-    - UP = ऊपर का झुकाव, DOWN = नीचे का झुकाव, WAIT = स्पष्ट दिशा नहीं।
-    - इसे पक्का संकेत न मानें।
-    
-    **3. Options Signal**
-    - CALL BIAS = तेजी की तरफ तकनीकी झुकाव।
-    - PUT BIAS = गिरावट की तरफ तकनीकी झुकाव।
-    - NO TRADE = अभी स्पष्ट सेटअप नहीं।
-    - यह Paper Signal है, असली Option Chain या ऑर्डर नहीं।
-    
-    **4. Nifty 50 Companies**
-    - कंपनी के नाम और बदलाव से बाजार को सहारा देने वाली/दबाव डालने वाली कंपनियाँ देखें।
-    
-    **5. Global Markets**
-    - प्रमुख विदेशी बाजारों की पिछली उपलब्ध स्थिति देखें।
-    
-    **6. NSE News और AI News**
-    - कंपनियों की घोषणाएँ पढ़ें और AI से उनका सरल सार समझें।
-    
-    **7. Daily Report**
-    - उपलब्ध डेटा का दिन का सार देखें।
-    
-    **8. NMG AI Chat**
-    - हिंदी में पूछें: “आज Nifty क्यों गिरा?”, “RSI क्या बताता है?” या “इस चार्ट को समझाओ।”
-    
-    **शब्दों का छोटा अर्थ**
-    - High/Low = दिन का सबसे ऊँचा/नीचा स्तर।
-    - Volume = कारोबार की मात्रा।
-    - RSI = बाजार की चाल की गति का संकेतक।
-    - EMA = कीमतों का औसत रुझान।
-    - Support/Resistance = संभावित रुकावट के क्षेत्र।
-    - OI = खुले Option/Futures contracts की संख्या।
-    - PCR = Put और Call के OI/Volume का अनुपात।
-    - Premium = Option खरीदने की कीमत।
-    - Strike = Option का तय स्तर।
-    - Expiry = Option की समाप्ति तारीख।
-    
-    *नोट: डेटा में देरी हो सकती है। यह सीखने और रिसर्च के लिए है, निश्चित ट्रेडिंग सलाह नहीं।*
-            """)
+
     st.divider()
     st.caption("आपका NMG खाता")
     auto = st.toggle("Auto refresh", True)
@@ -1055,31 +1004,16 @@ with tabs[9]:
 
 if st.session_state.auth_role != "admin":
     with tabs[10]:
-        st.subheader("📘 NMG User Guide")
+        st.subheader("📘 User Help • समस्याएँ और समाधान")
         st.markdown("""
-    ### ऐप का लिंक शेयर करें
-    नीचे वाला लिंक WhatsApp पर भेजें। User अपने Email से account बनाएगा:
-    """)
-        st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
-        st.markdown("""
-    ### नए User के लिए
-    1. App link खोलें और **Sign Up** चुनें।
-    2. अपना Email डालें और कम-से-कम 8 अक्षर का password बनाएँ।
-    3. Email verification माँगे तो inbox/spam में link खोलें।
-    4. Admin approval के बाद उसी Email और password से Login करें।
-    5. मोबाइल में Chrome के ⋮ menu से **Add to Home screen** चुन सकते हैं।
-    
-    ### आम समस्याएँ और समाधान
-    - **Login नहीं हो रहा:** वही Email और password डालें जिससे signup किया था। Password भूल गए हों तो Login पेज पर Forgot Password से reset करें।
-    - **Email verify नहीं हुआ:** Inbox और Spam/Junk folder में verification link देखें।
-    - **Login के बाद access नहीं मिला:** Signup approval pending हो सकता है। App में दिख रहे संदेश के अनुसार सहायता लें।
-    - **Nifty का data नहीं दिख रहा:** कुछ देर बाद Refresh करें। Market बंद होने या data source में दिक्कत होने पर data unavailable हो सकता है।
-    - **Option Chain खाली है:** Admin का shared FYERS connection सक्रिय न हो या token expire हो गया हो। इस स्थिति में Admin को बताएं।
-    - **App मोबाइल पर सही नहीं दिख रहा:** Chrome में page refresh करें या ⋮ menu से Add to Home screen करें।
-    
-    ### जरूरी सावधानियाँ
-    - अपना password किसी के साथ साझा न करें।
-    - Market data delayed या unavailable हो सकता है; स्क्रीन पर source और time देखें।
-    - यह research/education dashboard है; यह कोई order place नहीं करता और profit की guarantee नहीं देता।
-    """)
-    
+        - **Login नहीं हो रहा:** Registered Email और सही password डालें। Password भूलने पर “Password भूल गए?” से reset करें।
+        - **Email verification नहीं मिला:** Inbox और Spam/Junk folder देखें। Link खोलकर फिर Login करें।
+        - **Access pending दिख रहा है:** Admin approval मिलने के बाद दोबारा Login करें।
+        - **NIFTY / कंपनी डेटा नहीं दिख रहा:** Market hours जाँचें और Refresh करें। Yahoo Finance data delayed या अस्थायी रूप से unavailable हो सकता है।
+        - **Advance / Decline समझ नहीं आ रहा:** Advance = ऊपर चलने वाले शेयर; Decline = नीचे चलने वाले शेयर; Unchanged = जिनमें बदलाव नहीं।
+        - **Option Chain खाली है:** FYERS shared connection या token expire हो सकता है। Admin को सूचित करें।
+        - **ऐप मोबाइल पर ठीक नहीं दिख रहा:** Chrome में Refresh करें। जरूरत हो तो ⋮ → Add to Home screen चुनें।
+        - **AI News / Chat जवाब नहीं दे रहा:** कुछ देर बाद फिर कोशिश करें; AI service की limit या outage हो सकती है।
+        
+        **सुरक्षा:** अपना password या OTP किसी के साथ साझा न करें। NMG research dashboard है; यह कोई order place नहीं करता और profit की guarantee नहीं देता।
+        """)
