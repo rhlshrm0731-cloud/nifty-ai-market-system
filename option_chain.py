@@ -223,9 +223,14 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
     if shared_token:
         app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-        live_tab, predictor_tab = st.tabs(["📡 Live Option Chain", "🧠 AI Premium Move Predictor"])
-        with live_tab:
-            render_live_chain(shared_token, app_id)
+        # Raw feed and provider diagnostics are Admin-only. Regular users see
+        # only the finished NMG predictor interface, never FYERS internals.
+        if is_admin:
+            live_tab, predictor_tab = st.tabs(["📡 Live Option Chain (Admin)", "🧠 AI Premium Move Predictor"])
+            with live_tab:
+                render_live_chain(shared_token, app_id)
+        else:
+            predictor_tab = st.container()
         with predictor_tab:
             try:
                 _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
@@ -235,7 +240,13 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
                 chain = raw[opt_types.isin(["CE","PE"])].copy()
                 from nmg_premium_predictor import render_premium_predictor
                 render_premium_predictor(chain, spot)
-            except Exception as exc:
-                st.error("Predictor के लिए live FYERS data उपलब्ध नहीं: " + str(exc)[:250])
+            except Exception:
+                if is_admin:
+                    st.error("Predictor के लिए live data उपलब्ध नहीं।")
+                else:
+                    st.warning("अभी डेटा उपलब्ध नहीं है। कृपया थोड़ी देर बाद Refresh करें।")
     else:
-        st.warning("FYERS shared feed अभी connected नहीं है। Admin को एक बार Connect FYERS करना होगा।")
+        if is_admin:
+            st.warning("Live data feed connected नहीं है। Admin को connection पूरा करना होगा।")
+        else:
+            st.info("अभी डेटा उपलब्ध नहीं है।")
