@@ -32,9 +32,18 @@ def token_from_admin():
 
 def run():
     now = datetime.now(IST)
-    if now.weekday() >= 5 or not (time(9, 15) <= now.time() <= time(15, 30)):
-        print("Outside NSE session; skip.")
+    backfill = os.environ.get("NMG_BACKFILL") == "1"
+
+    # Scheduled incremental collection remains restricted to live NSE hours.
+    # An explicitly requested manual backfill may run outside market hours:
+    # FYERS historical candles are fetched for the date range, while the
+    # option-chain response is used only to discover currently available symbols.
+    if not backfill and (now.weekday() >= 5 or not (time(9, 15) <= now.time() <= time(15, 30))):
+        print("Outside NSE session; scheduled collection skipped. Set NMG_BACKFILL=1 for a manual historical backfill.")
         return
+
+    mode = "MANUAL_BACKFILL" if backfill else "INTRADAY_INCREMENTAL"
+    print("Starting NMG candle collector", mode, now.isoformat())
     client = fyersModel.FyersModel(client_id=APP_ID, token=token_from_admin(), is_async=False, log_path="")
     chain_resp = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":20,"timestamp":"","greeks":"1"})
     if not isinstance(chain_resp, dict) or chain_resp.get("s") != "ok":
@@ -56,7 +65,7 @@ def run():
     contracts = sorted(contracts, key=lambda x: (x[0], x[1]))[:MAX_CONTRACTS]
     if not contracts:
         raise RuntimeError("No eligible NIFTY option symbols found.")
-    start = (now.date() - timedelta(days=45)).isoformat() if os.environ.get("NMG_BACKFILL") == "1" else now.date().isoformat()
+    start = (now.date() - timedelta(days=KEEP_DAYS)).isoformat() if backfill else now.date().isoformat()
     end = now.date().isoformat()
     saved = 0
     for _, symbol, side, strike, expiry in contracts:
