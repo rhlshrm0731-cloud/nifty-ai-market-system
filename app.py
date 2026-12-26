@@ -319,7 +319,7 @@ GLOBAL = {"Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSPC","Nikkei 225":"^N
 
 st.title("📈 NIFTY AI MARKET SYSTEM")
 st.caption("Nifty 50 Market Intelligence • हिंदी में")
-st.warning("Yahoo Finance डेटा delayed या unavailable हो सकता है। यह official live exchange feed या trading signal नहीं है।")
+st.caption("डेटा स्रोत: Yahoo Finance • डेटा में देरी संभव है • यह research dashboard है, live exchange feed नहीं।")
 st.caption(f"Dashboard refresh time: {NOW:%d-%m-%Y %H:%M:%S} IST • Schedule: {market_session_label()}")
 
 with st.sidebar:
@@ -422,11 +422,11 @@ with tabs[0]:
                 last_time = last_time.tz_localize(IST)
             age_minutes = max(0, int((NOW - last_time.tz_convert(IST)).total_seconds() / 60))
             if age_minutes <= 10:
-                st.success(f"Intraday data ताज़ा दिख रहा है • आखिरी candle लगभग {age_minutes} मिनट पुरानी")
+                st.caption(f"आखिरी intraday candle लगभग {age_minutes} मिनट पुरानी है।")
             elif age_minutes <= 90:
-                st.warning(f"Intraday data लगभग {age_minutes} मिनट पुराना है")
+                st.caption(f"आखिरी intraday candle लगभग {age_minutes} मिनट पुरानी है।")
             else:
-                st.info(f"आखिरी उपलब्ध intraday candle लगभग {age_minutes} मिनट पुरानी है; market बंद/holiday या source delay संभव है")
+                st.caption(f"आखिरी उपलब्ध intraday candle लगभग {age_minutes} मिनट पुरानी है; market बंद या source delay संभव है।")
         else:
             st.info("आज का intraday data उपलब्ध नहीं; नीचे daily history दिखाई गई है।")
         st.dataframe(nd.tail(10)[["Open","High","Low","Close","Volume"]],use_container_width=True)
@@ -440,7 +440,7 @@ with tabs[0]:
 with tabs[1]:
     st.subheader("अगले 30 मिनट का Nifty संकेत")
     st.caption("सिर्फ आसान संकेत: UP = ऊपर का रुझान, DOWN = नीचे का रुझान, NO TRADE = अभी साफ दिशा नहीं।")
-    st.warning("यह अनुमान है, पक्का signal नहीं। Yahoo Finance का डेटा delayed या अधूरा हो सकता है।")
+    st.caption("यह technical estimate है, guaranteed prediction नहीं। डेटा में देरी संभव है।")
     m30 = hist("^NSEI", "60d", "30m")
     if len(m30) >= 25:
         m30 = m30.copy()
@@ -482,7 +482,7 @@ with tabs[1]:
         q.metric("RSI स्तर", f"{rsi:.1f}")
         st.caption(f"आखिरी 30-मिनट candle: {stamp.tz_convert(IST):%d-%m-%Y %H:%M IST} • लगभग {age} मिनट पुरानी")
         if age > 40:
-            st.warning("यह candle पुरानी हो सकती है। अगली 30-मिनट candle पर संकेत बदल सकता है।")
+            st.caption("यह candle पुरानी हो सकती है; अगली 30-मिनट candle पर संकेत बदल सकता है।")
         with st.expander("यह संकेत कैसे बनता है? (वैकल्पिक)"):
             st.write("सिस्टम भाव, EMA 9, EMA 21 और RSI 14 के तीन trend checks देखता है। ये तकनीकी संकेतक हैं; इनसे भविष्य की दिशा निश्चित नहीं होती।")
             st.line_chart(m30[["Close","EMA 9","EMA 21"]].tail(80), use_container_width=True)
@@ -491,7 +491,7 @@ with tabs[1]:
         
 with tabs[2]:
     st.subheader("🤖 AI Options Direction — Paper Signal")
-    st.warning("यह Nifty index के technical indicators पर आधारित CALL/PUT दिशा का अभ्यास संकेत है। यह live option-chain, strike, premium या OI/PCR नहीं देखता। अभी कोई असली order नहीं लगाया जाता।")
+    st.caption("Paper research only • यह live option-chain, strike, premium या OI/PCR नहीं देखता और कोई order place नहीं करता।")
     st.caption("डेटा स्रोत: Yahoo Finance • 5-minute candles • देरी/अपूर्ण डेटा संभव • पहले paper trade में जाँचें।")
     if len(ni) >= 30:
         sig = ni.copy().dropna(subset=["Close"])
