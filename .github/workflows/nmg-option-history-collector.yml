@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '*/15 3-10 * * 1-5'
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: 'Fetch the recent 30-session history once'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -25,4 +31,5 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
           NMG_ADMIN_EMAIL: rsgour2323@gmail.com
+          NMG_BACKFILL: ${{ inputs.backfill && '1' || '0' }}
         run: python nmg_option_history_collector.py
