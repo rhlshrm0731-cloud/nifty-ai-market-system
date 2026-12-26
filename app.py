@@ -364,19 +364,43 @@ if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_st
     st.stop()
 
 with st.sidebar:
-    st.caption(f"Logged in: {st.session_state.auth_email}")
+    st.markdown("### 👤 My Account")
+    with st.expander("Account Details / मेरी जानकारी", expanded=True):
+        st.markdown("**Email**")
+        st.write(st.session_state.auth_email)
+        st.markdown("**Account Type**")
+        st.write("Administrator" if st.session_state.auth_role == "admin" else "Approved User")
+        st.markdown("**Access Status**")
+        st.success("Active • Access approved")
+        st.caption("आपका account सुरक्षित है। अपना password किसी के साथ साझा न करें।")
+    if st.button("🔒 Logout / लॉगआउट", type="primary", use_container_width=True):
+        access_token = str(st.session_state.get("auth_access_token", ""))
+        if access_token:
+            try:
+                logout_url = SUPABASE_URL + "/auth/v1/logout"
+                logout_req = urllib.request.Request(
+                    logout_url,
+                    data=b"",
+                    headers={"apikey": SUPABASE_ANON_KEY,
+                             "Authorization": "Bearer " + access_token},
+                    method="POST"
+                )
+                with urllib.request.urlopen(logout_req, timeout=10):
+                    pass
+            except Exception:
+                pass
+        for key in list(st.session_state.keys()):
+            if key.startswith("auth_"):
+                st.session_state.pop(key, None)
+        nmg_cookies["refresh_token"] = ""
+        nmg_cookies.save()
+        st.rerun()
+    st.divider()
     with st.expander("📲 मोबाइल में ऐप की तरह खोलें"):
         st.write("Android: Chrome में ऊपर ⋮ दबाएँ → Add to Home screen / Install app चुनें।")
         st.write("iPhone: Safari में Share दबाएँ → Add to Home Screen चुनें।")
         st.write("यह वेब ऐप है; अलग APK download अभी उपलब्ध नहीं है।")
         st.code("https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/")
-    st.caption("Role: Admin" if st.session_state.auth_role == "admin" else "Role: Approved user")
-    if st.button("🔒 Logout"):
-        for key in ("auth_email", "auth_role", "auth_access_token"):
-            st.session_state.pop(key, None)
-        nmg_cookies["refresh_token"] = ""
-        nmg_cookies.save()
-        st.rerun()
 
 
 
