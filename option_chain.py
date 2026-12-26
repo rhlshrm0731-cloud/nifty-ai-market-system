@@ -117,7 +117,8 @@ def fyers_connection_panel():
 
 def render():
     st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • DERIVATIVES RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • AI research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
-    fyers_connection_panel()\n    st.warning("FYERS authentication panel तैयार है। Live option-chain feed अभी अलग से जोड़ना बाकी है; कोई live price/OI/depth गढ़कर नहीं दिखेगा। फिलहाल CSV upload से analysis उपलब्ध है।")
+    fyers_connection_panel()
+    st.warning("FYERS authentication panel तैयार है। Live option-chain feed अभी अलग से जोड़ना बाकी है; कोई live price/OI/depth गढ़कर नहीं दिखेगा। फिलहाल CSV upload से analysis उपलब्ध है।")
     template=pd.DataFrame(columns=["expiry","strike","option_type","ltp","bid_price","bid_qty","ask_price","ask_qty","volume","oi","change_oi","iv"])
     st.download_button("CSV template डाउनलोड करें",template.to_csv(index=False).encode("utf-8-sig"),"nmg_option_chain_template.csv","text/csv")
     up=st.file_uploader("Option-chain CSV upload करें",type=["csv"])
