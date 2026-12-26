@@ -39,6 +39,44 @@ st.logo("assets/nifty_ai_logo.svg", size="large")
 IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime.now(IST)
 
+# NMG PREMIUM UI
+st.markdown("""
+<style>
+:root { color-scheme: dark; }
+[data-testid="stAppViewContainer"] { background: radial-gradient(ellipse at 12% 0%, rgba(20,95,115,.22), transparent 34%), radial-gradient(ellipse at 90% 18%, rgba(37,75,145,.20), transparent 32%), #07111f; }
+[data-testid="stHeader"] { background: rgba(7,17,31,.78); }
+[data-testid="stToolbar"], #MainMenu, footer { visibility: hidden; }
+.block-container { max-width: 1440px; padding-top: 1.35rem; padding-bottom: 4rem; }
+h1,h2,h3 { letter-spacing: -.035em; color: #f2f7ff; }
+h1 { font-weight: 850 !important; }
+[data-testid="stMetric"] { background: linear-gradient(145deg,rgba(18,39,61,.96),rgba(10,25,42,.96)); border: 1px solid rgba(91,151,190,.22); padding: 16px 18px; border-radius: 16px; box-shadow: 0 12px 35px rgba(0,0,0,.16); }
+[data-testid="stMetricLabel"] p { color: #9eb5cc !important; }
+[data-testid="stMetricValue"] { color: #f4f8ff !important; font-weight: 800; }
+div[data-testid="stTabs"] button { border-radius: 10px 10px 0 0; font-weight: 650; }
+div[data-testid="stTabs"] button[aria-selected="true"] { color: #63e8c0 !important; border-bottom-color: #63e8c0 !important; }
+div[data-testid="stAlert"] { border-radius: 14px; }
+div[data-testid="stExpander"] { border: 1px solid rgba(91,151,190,.2); border-radius: 14px; background: rgba(13,29,48,.55); }
+.stButton>button, .stDownloadButton>button, .stFormSubmitButton>button { border-radius: 11px; border: 1px solid #31516d; min-height: 42px; font-weight: 700; }
+.stButton>button[kind="primary"], .stFormSubmitButton>button[kind="primary"] { background: linear-gradient(100deg,#38cda2,#76e9c4); color: #05221d; border: 0; }
+[data-testid="stDataFrame"] { border: 1px solid rgba(91,151,190,.22); border-radius: 13px; overflow: hidden; }
+[data-testid="stSidebar"] { background: linear-gradient(180deg,#0c1c2e,#081321); border-right: 1px solid #203b55; }
+.nmg-hero { padding: 25px 28px; border: 1px solid rgba(90,170,190,.28); border-radius: 22px; background: linear-gradient(115deg,rgba(14,43,59,.96),rgba(14,27,49,.94)); box-shadow: 0 20px 55px rgba(0,0,0,.23); margin: 4px 0 18px; position: relative; overflow: hidden; }
+.nmg-hero:after { content:""; position:absolute; width:260px;height:260px;right:-65px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(67,232,187,.18),transparent 68%); animation:nmgGlow 5s ease-in-out infinite alternate; }
+.nmg-kicker { color:#68eac4; font-size:11px; letter-spacing:2.6px; font-weight:800; }
+.nmg-hero-title { font-size:clamp(25px,4vw,39px);font-weight:900;line-height:1.08;margin:9px 0 8px;color:#f5f9ff; }
+.nmg-hero-sub { color:#a9bfd3;font-size:14px; }
+.nmg-pill { display:inline-block;padding:6px 10px;border:1px solid #2e665f;border-radius:30px;color:#73eac5;background:#0c302d;font-size:11px;font-weight:700; }
+@keyframes nmgGlow { from{transform:translateY(0) scale(.9);opacity:.55}to{transform:translateY(35px) scale(1.15);opacity:1} }
+@media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
+</style>
+<div class="nmg-hero">
+  <div class="nmg-kicker">NMG • MARKET INTELLIGENCE</div>
+  <div class="nmg-hero-title">Nifty AI Market System</div>
+  <div class="nmg-hero-sub">Market data, technical research aur AI assistant — ek professional workspace mein.</div>
+  <div style="margin-top:14px"><span class="nmg-pill">● RESEARCH MODE</span></div>
+</div>
+""", unsafe_allow_html=True)
+
 # Supabase email/password authentication.
 # Configure these in Streamlit Cloud > App settings > Secrets.
 SUPABASE_URL = str(st.secrets.get("SUPABASE_URL", "")).rstrip("/")
@@ -346,7 +384,7 @@ def nse_news():
     return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
     "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -659,6 +697,61 @@ with tabs[7]:
             st.write("Top loser:",valid.nsmallest(1,"Change %").iloc[0]["Company"])
         st.caption("यह उपलब्ध Yahoo data पर आधारित report है; market close के बाद ही इसे closing report मानें।")
     else: st.warning("Daily report के लिए data उपलब्ध नहीं।")
+
+
+with tabs[8]:
+    st.subheader("💬 NMG AI Market Assistant")
+    st.caption("हिंदी या English में बाजार, Nifty, indicators और dashboard data के बारे में पूछें।")
+    chat_key = st.secrets.get("GEMINI_API_KEY", "")
+    if not chat_key:
+        st.warning("AI Chat चालू करने के लिए Streamlit Cloud → Settings → Secrets में GEMINI_API_KEY सेट होना जरूरी है। API key कभी chat में साझा न करें।")
+    else:
+        if "nmg_chat_history" not in st.session_state:
+            st.session_state.nmg_chat_history = []
+        for msg in st.session_state.nmg_chat_history:
+            with st.chat_message(msg["role"]):
+                st.markdown(msg["content"])
+        prompt_chat = st.chat_input("Nifty या market के बारे में अपना सवाल लिखें…")
+        if prompt_chat:
+            st.session_state.nmg_chat_history.append({"role":"user","content":prompt_chat})
+            with st.chat_message("user"):
+                st.markdown(prompt_chat)
+            market_context = {
+                "data_source":"Yahoo Finance; may be delayed or unavailable",
+                "latest_nifty_daily": float(nd.iloc[-1]["Close"]) if not nd.empty else None,
+                "latest_nifty_intraday": float(ni.iloc[-1]["Close"]) if not ni.empty else None,
+                "latest_available_time": str(ni.index[-1]) if not ni.empty else None,
+                "advances": int((df.dropna(subset=["Change %"])["Change %"] > 0).sum()) if not df.empty else None,
+                "declines": int((df.dropna(subset=["Change %"])["Change %"] < 0).sum()) if not df.empty else None,
+                "top_gainers": df.dropna(subset=["Change %"]).nlargest(5,"Change %")[["Company","Change %"]].to_dict("records") if not df.empty else [],
+                "top_losers": df.dropna(subset=["Change %"]).nsmallest(5,"Change %")[["Company","Change %"]].to_dict("records") if not df.empty else []
+            }
+            recent_chat = st.session_state.nmg_chat_history[-10:]
+            chat_prompt = (
+                "आप NMG के market research assistant हैं। उपयोगकर्ता को सरल हिंदी में उत्तर दें; "
+                "जरूरत पर English terms समझाएँ। उपलब्ध market context का उपयोग करें, data न हो तो साफ कहें। "
+                "कोई guaranteed prediction, fabricated live price या निश्चित profit claim न करें। "
+                "CALL/PUT या खरीद-बिक्री का आदेश न दें; risk और uncertainty स्पष्ट रखें। "
+                "यह educational research है, personalized financial advice नहीं।\n\n"
+                "MARKET CONTEXT:\n" + json.dumps(market_context,ensure_ascii=False) +
+                "\n\nCONVERSATION:\n" + json.dumps(recent_chat,ensure_ascii=False) +
+                "\n\nLATEST USER QUESTION:\n" + prompt_chat
+            )
+            chat_payload = {"contents":[{"parts":[{"text":chat_prompt}]}],
+                            "generationConfig":{"temperature":0.35,"maxOutputTokens":900}}
+            with st.chat_message("assistant"):
+                with st.spinner("NMG AI जवाब तैयार कर रहा है…"):
+                    try:
+                        chat_result = gemini_generate(chat_payload, chat_key)
+                        answer_chat = chat_result["candidates"][0]["content"]["parts"][0]["text"]
+                        st.markdown(answer_chat)
+                        st.session_state.nmg_chat_history.append({"role":"assistant","content":answer_chat})
+                    except Exception as exc:
+                        st.error(f"AI Chat अभी जवाब नहीं दे पाया: {exc}")
+            if st.button("Chat साफ करें", key="clear_nmg_chat"):
+                st.session_state.nmg_chat_history = []
+                st.rerun()
+            
 
 st.divider()
 st.caption(f"Dashboard render: {NOW:%d-%m-%Y %H:%M:%S} IST | Yahoo Finance indicative data | Research only.")
