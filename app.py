@@ -86,7 +86,7 @@ div[data-testid="stExpander"] { border: 1px solid rgba(91,151,190,.2); border-ra
 # Configure these in Streamlit Cloud > App settings > Secrets.
 SUPABASE_URL = str(st.secrets.get("SUPABASE_URL", "")).rstrip("/")
 SUPABASE_ANON_KEY = str(st.secrets.get("SUPABASE_ANON_KEY", ""))
-ADMIN_EMAIL = str(st.secrets.get("ADMIN_EMAIL", "")).strip().lower()
+ADMIN_EMAIL = "rsgour2323@gmail.com"
 APPROVED_EMAILS = [
     str(x).strip().lower()
     for x in st.secrets.get("APPROVED_EMAILS", [])
@@ -124,12 +124,64 @@ def supabase_delete_user(user_id):
     with urllib.request.urlopen(req, timeout=20) as response:
         return response.status
 
+def supabase_user_by_email(email):
+    email = str(email).strip().lower()
+    for user in supabase_admin_users():
+        if str(user.get("email", "")).strip().lower() == email:
+            return user
+    return None
+
 def approved_by_admin(email):
-    try:
-        rows = admin_rest("GET", "approved_users?select=email&email=eq." + urllib.parse.quote(email, safe="@._+-") + "&approved=eq.true")
-        return bool(rows) or email in APPROVED_EMAILS
-    except Exception:
-        return email in APPROVED_EMAILS
+    if email == ADMIN_EMAIL:
+        return True
+    if email in APPROVED_EMAILS:
+        return True
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        return False
+    person = supabase_user_by_email(email)
+    return bool(person and (person.get("app_metadata") or {}).get("nmg_approved") is True)
+
+def set_user_approval(email, approved):
+    person = supabase_user_by_email(email)
+    if not person:
+        raise RuntimeError("इस Email का Supabase account नहीं मिला। पहले User को Sign Up करना होगा।")
+    user_id = urllib.parse.quote(str(person.get("id")), safe="")
+    url = SUPABASE_URL + "/auth/v1/admin/users/" + user_id
+    metadata = dict(person.get("app_metadata") or {})
+    metadata["nmg_approved"] = bool(approved)
+    payload = json.dumps({"app_metadata": metadata}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={
+        "apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+        "Content-Type": "application/json"
+    }, method="PUT")
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def save_shared_fyers_token(token):
+    person = supabase_user_by_email(ADMIN_EMAIL)
+    if not person:
+        raise RuntimeError("Admin Supabase account नहीं मिला; shared feed save नहीं हुआ।")
+    user_id = urllib.parse.quote(str(person.get("id")), safe="")
+    url = SUPABASE_URL + "/auth/v1/admin/users/" + user_id
+    metadata = dict(person.get("app_metadata") or {})
+    metadata["nmg_fyers_access_token"] = str(token)
+    metadata["nmg_fyers_saved_at"] = datetime.now(IST).isoformat()
+    payload = json.dumps({"app_metadata": metadata}).encode("utf-8")
+    req = urllib.request.Request(url, data=payload, headers={
+        "apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": "Bearer " + SUPABASE_SERVICE_ROLE_KEY,
+        "Content-Type": "application/json"
+    }, method="PUT")
+    with urllib.request.urlopen(req, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def load_shared_fyers_token():
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        return "", ""
+    person = supabase_user_by_email(ADMIN_EMAIL)
+    metadata = (person or {}).get("app_metadata") or {}
+    return str(metadata.get("nmg_fyers_access_token", "")), str(metadata.get("nmg_fyers_saved_at", ""))
 
 def supabase_login(email, password):
     """Authenticate against Supabase Auth; never store the password in session state."""
@@ -272,75 +324,58 @@ with st.sidebar:
 
 
 if st.session_state.auth_role == "admin":
-    with st.expander("👑 Admin Panel — Users को मंजूरी दें / हटाएँ", expanded=False):
-        st.write("नया व्यक्ति पहले Supabase Authentication → Users में बनाया होना चाहिए। यहाँ उसका वही ईमेल मंजूर करें।")
+    with st.expander("👑 Admin Panel — Signup Approval", expanded=True):
+        st.caption("नए signup को Allow या Disallow करें। केवल Admin ही यह panel देख सकता है।")
         if not SUPABASE_SERVICE_ROLE_KEY:
-            st.warning("Streamlit Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना बाकी है। इसे कभी सार्वजनिक न करें।")
+            st.error("Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना जरूरी है।")
         else:
-            st.subheader("🆕 नए Sign Up — Pending Approval")
-            st.caption("यहाँ नए registered accounts आएँगे। Allow करने पर ही वे NMG खोल पाएँगे।")
             try:
                 auth_users = supabase_admin_users()
-                approved_rows = admin_rest("GET", "approved_users?select=email,approved")
-                approved_set = {str(p.get("email", "")).lower() for p in approved_rows if p.get("approved")}
-                pending = [u for u in auth_users if str(u.get("email", "")).lower() != ADMIN_EMAIL
-                           and str(u.get("email", "")).lower() not in approved_set]
+                pending = [u for u in auth_users
+                    if str(u.get("email", "")).strip().lower() != ADMIN_EMAIL
+                    and not (u.get("app_metadata") or {}).get("nmg_approved", False)]
+                approved = [u for u in auth_users
+                    if str(u.get("email", "")).strip().lower() != ADMIN_EMAIL
+                    and (u.get("app_metadata") or {}).get("nmg_approved", False)]
+                st.subheader("🆕 Pending signups")
                 if not pending:
-                    st.success("अभी कोई pending signup नहीं है।")
+                    st.success("कोई pending signup नहीं है।")
                 for person in pending:
-                    email = str(person.get("email", "")).lower()
-                    created = str(person.get("created_at", ""))[:10]
+                    email = str(person.get("email", "")).strip().lower()
                     with st.container(border=True):
-                        st.write("**" + email + "**")
-                        st.caption("Signup: " + (created or "तारीख उपलब्ध नहीं"))
-                        left, right = st.columns(2)
-                        with left:
-                            if st.button("✅ Allow", key="allow_" + str(person.get("id")), use_container_width=True):
-                                admin_rest("POST", "approved_users", {"email": email, "approved": True})
-                                st.success(email + " को मंजूरी मिल गई।")
+                        st.write(email)
+                        a, b = st.columns(2)
+                        with a:
+                            if st.button("✅ Allow", key="nmg_allow_" + str(person.get("id"))):
+                                set_user_approval(email, True)
+                                st.success(email + " approved")
                                 st.rerun()
-                        with right:
-                            if st.button("❌ Disallow & delete", key="deny_" + str(person.get("id")), use_container_width=True):
-                                supabase_delete_user(person.get("id"))
-                                st.warning(email + " का unapproved account हटा दिया।")
+                        with b:
+                            if st.button("❌ Disallow", key="nmg_deny_" + str(person.get("id"))):
+                                set_user_approval(email, False)
+                                st.warning(email + " को access नहीं मिलेगा।")
                                 st.rerun()
+                st.subheader("Approved users")
+                if approved:
+                    for person in approved:
+                        email = str(person.get("email", "")).strip().lower()
+                        a, b = st.columns([3, 1])
+                        a.write(email)
+                        if b.button("Revoke", key="nmg_revoke_" + str(person.get("id"))):
+                            set_user_approval(email, False)
+                            st.rerun()
             except Exception as exc:
-                st.error("Pending signups नहीं पढ़ पाए: " + str(exc)[:220])
-            st.divider()
-            with st.expander("✉️ Email से manually मंजूरी दें"):
-                with st.form("approve_user_form"):
-                    new_email = st.text_input("जिस ईमेल को access देना है").strip().lower()
-                    approve = st.form_submit_button("इस ईमेल को मंजूरी दें")
-            if approve:
-                if not new_email or "@" not in new_email:
-                    st.error("सही ईमेल लिखें।")
-                elif new_email == ADMIN_EMAIL:
-                    st.info("यह पहले से Admin है।")
-                else:
-                    try:
-                        admin_rest("POST", "approved_users", {"email": new_email, "approved": True})
-                        st.success(new_email + " को access मिल गया।")
-                        st.rerun()
-                    except Exception as exc:
-                        st.error("मंजूरी सेव नहीं हुई: " + str(exc))
-            try:
-                people = admin_rest("GET", "approved_users?select=email,approved&order=email.asc")
-                if people:
-                    st.dataframe(pd.DataFrame(people), use_container_width=True, hide_index=True)
-                    revoke_email = st.selectbox("जिसका access हटाना है", [p["email"] for p in people])
-                    if st.button("चुने हुए User का access हटाएँ"):
-                        admin_rest("DELETE", "approved_users?email=eq." + urllib.parse.quote(revoke_email, safe="@._+-"))
-                        st.success("Access हटा दिया गया।")
-                        st.rerun()
-                else:
-                    st.caption("अभी कोई approved user नहीं है।")
-            except Exception as exc:
-                st.info("पहले Supabase SQL Editor में users table बनाएँ। " + str(exc)[:180])
-
+                st.error("User approval panel error: " + str(exc)[:250])
 
 # NMG is currently focused exclusively on NIFTY option-chain analytics.
 # Keep authentication/admin controls above; legacy market modules remain below but are not rendered.
-render_option_chain(is_admin=(st.session_state.auth_role == "admin"))
+shared_fyers_token, shared_fyers_saved_at = load_shared_fyers_token() if SUPABASE_SERVICE_ROLE_KEY else ("", "")
+render_option_chain(
+    is_admin=(st.session_state.auth_role == "admin"),
+    shared_token=shared_fyers_token,
+    shared_token_saved_at=shared_fyers_saved_at,
+    save_shared_token=save_shared_fyers_token if st.session_state.auth_role == "admin" else None
+)
 st.stop()
 
 def market_session_label():
