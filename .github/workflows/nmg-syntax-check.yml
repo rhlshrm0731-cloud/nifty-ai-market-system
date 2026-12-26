@@ -12,4 +12,4 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile application modules
-        run: python -m py_compile app.py option_chain.py
+        run: python -m py_compile app.py option_chain.py nmg_premium_predictor.py evaluate_option_predictions.py
