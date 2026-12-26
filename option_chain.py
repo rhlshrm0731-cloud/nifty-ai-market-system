@@ -35,9 +35,11 @@ def ai(prompt,key):
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
     with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
 def fyers_connection_panel():
-    """Daily one-click FYERS OAuth login. Tokens stay in this Streamlit session only."""
+    """Daily FYERS OAuth login with a stateless, signed OAuth state."""
     import secrets
-    import urllib.parse
+    import hashlib
+    import hmac
+    import time
     from fyers_apiv3 import fyersModel
 
     app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
@@ -50,22 +52,33 @@ def fyers_connection_panel():
     st.subheader("🔌 FYERS Live Connection")
     if not app_id or not secret_key:
         st.warning("FYERS credentials अभी सेट नहीं हैं। Streamlit Cloud → Settings → Secrets में FYERS_APP_ID, FYERS_SECRET_ID और FYERS_REDIRECT_URI जोड़ें।")
-        st.code('FYERS_APP_ID = "YOUR_APP_ID"\\nFYERS_SECRET_ID = "YOUR_SECRET_ID"\\nFYERS_REDIRECT_URI = "https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/"')
         return
 
     if "fyers_access_token" not in st.session_state:
         st.session_state.fyers_access_token = ""
-    if "fyers_login_state" not in st.session_state:
-        st.session_state.fyers_login_state = ""
 
     params = st.query_params
     auth_code = params.get("auth_code", "")
     returned_state = params.get("state", "")
 
+    def make_signed_state():
+        payload = str(int(time.time())) + "." + secrets.token_urlsafe(18)
+        signature = hmac.new(secret_key.encode(), payload.encode(), hashlib.sha256).hexdigest()
+        return payload + "." + signature
+
+    def valid_signed_state(value):
+        try:
+            issued, nonce, signature = value.split(".", 2)
+            payload = issued + "." + nonce
+            expected = hmac.new(secret_key.encode(), payload.encode(), hashlib.sha256).hexdigest()
+            age = int(time.time()) - int(issued)
+            return 0 <= age <= 900 and hmac.compare_digest(expected, signature)
+        except Exception:
+            return False
+
     if auth_code:
-        expected_state = st.session_state.get("fyers_login_state", "")
-        if not expected_state or not returned_state or not secrets.compare_digest(expected_state, returned_state):
-            st.error("FYERS login state match नहीं हुआ। सुरक्षा के लिए token नहीं बनाया गया। Connect FYERS फिर से दबाएँ।")
+        if not returned_state or not valid_signed_state(returned_state):
+            st.error("FYERS login state verify नहीं हुआ। सुरक्षा के लिए token नहीं बनाया गया। Connect FYERS फिर से दबाएँ।")
         else:
             try:
                 session = fyersModel.SessionModel(
@@ -78,16 +91,15 @@ def fyers_connection_panel():
                 session.set_token(auth_code)
                 result = session.generate_token()
                 token = result.get("access_token", "") if isinstance(result, dict) else ""
-                if result.get("s") == "ok" and token:
+                if isinstance(result, dict) and result.get("s") == "ok" and token:
                     st.session_state.fyers_access_token = token
                     st.session_state.fyers_connected_at = datetime.now(IST).isoformat()
-                    st.success("FYERS authentication सफल! इस browser session में connection उपलब्ध है।")
+                    st.success("FYERS authentication सफल! इस browser session में token उपलब्ध है।")
                 else:
                     st.error("FYERS token नहीं मिला: " + str(result.get("message", "Unknown response")))
             except Exception as exc:
                 st.error("FYERS authentication पूरा नहीं हुआ: " + str(exc)[:300])
         st.query_params.clear()
-        st.session_state.fyers_login_state = ""
 
     if st.session_state.fyers_access_token:
         st.success("FYERS authenticated • इस session में token उपलब्ध")
@@ -98,9 +110,8 @@ def fyers_connection_panel():
             st.rerun()
     else:
         if st.button("🔐 Connect FYERS", type="primary", key="fyers_connect"):
-            state = secrets.token_urlsafe(24)
-            st.session_state.fyers_login_state = state
             try:
+                state = make_signed_state()
                 login_session = fyersModel.SessionModel(
                     client_id=app_id,
                     secret_key=secret_key,
@@ -111,7 +122,7 @@ def fyers_connection_panel():
                 )
                 login_url = login_session.generate_authcode()
                 st.link_button("FYERS Login खोलें", login_url, use_container_width=True)
-                st.info("FYERS Login पर जाकर PIN/2FA पूरा करें। सफल login के बाद इसी NMG पेज पर वापस आएँगे।")
+                st.info("FYERS Login पर PIN/2FA पूरा करें। वापस आने पर signed state अपने-आप verify होगी।")
             except Exception as exc:
                 st.error("FYERS login link नहीं बन पाया: " + str(exc)[:300])
 
