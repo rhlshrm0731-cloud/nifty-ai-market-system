@@ -57,13 +57,15 @@ def render_premium_predictor(chain, spot, is_admin=False):
                         saved=_db('POST','nmg_option_predictions',payload)
                         st.success('Prediction permanent history में save हो गया।')
                         if saved: st.session_state['nmg_last_pred_id']=saved[0].get('id')
-                    except Exception as e: st.error('Prediction निकला, पर permanent save नहीं हुआ। Supabase SQL schema लागू करें। '+str(e)[:180])
+                    except Exception as e:
+                        if is_admin: st.warning('Prediction save error: '+str(e)[:180])
+                        else: st.warning('अभी analysis save नहीं हो पाया।')
     pred=st.session_state.get('nmg_last_pred')
     if pred and pred.get('side') in ('CE','PE'):
         a,b,c=st.columns(3); a.metric('Side',pred['side']); b.metric('Strike',str(pred['strike'])); c.metric('Start Premium','₹%.2f'%pred['start_premium'])
         st.write('10 मिनट लक्ष्य: ₹%.2f–₹%.2f'%(pred['start_premium']*1.30,pred['start_premium']*1.40))
         st.write('15 मिनट लक्ष्य: ₹%.2f–₹%.2f'%(pred['start_premium']*1.30,pred['start_premium']*1.40))
-        st.caption('PCR: %s | CE OI change: %s | PE OI change: %s'%(pred.get('pcr'),pred.get('ce_oi_change'),pred.get('pe_oi_change')))
+        if is_admin: st.caption('PCR: %s | CE OI change: %s | PE OI change: %s'%(pred.get('pcr'),pred.get('ce_oi_change'),pred.get('pe_oi_change')))
     if not is_admin:
         st.caption('संकेत केवल संभावित दिशा है; ट्रेड से पहले अपना जोखिम जाँचें।')
         return
