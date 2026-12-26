@@ -56,7 +56,7 @@ def run():
     contracts = sorted(contracts, key=lambda x: (x[0], x[1]))[:MAX_CONTRACTS]
     if not contracts:
         raise RuntimeError("No eligible NIFTY option symbols found.")
-    start = now.date().isoformat()
+    start = (now.date() - timedelta(days=45)).isoformat() if os.environ.get("NMG_BACKFILL") == "1" else now.date().isoformat()
     end = now.date().isoformat()
     saved = 0
     for _, symbol, side, strike, expiry in contracts:
