@@ -78,12 +78,7 @@ div[data-testid="stExpander"] { border: 1px solid rgba(91,151,190,.2); border-ra
 
 @media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
 </style>
-<div class="nmg-hero">
-  <div class="nmg-kicker">NMG • MARKET INTELLIGENCE</div>
-  <div class="nmg-hero-title">Nifty AI Market System</div>
-  <div class="nmg-hero-sub">Market data, technical research aur AI assistant — ek professional workspace mein.</div>
-  <div style="margin-top:14px"><span class="nmg-pill">● RESEARCH MODE</span></div>
-</div>
+
 """, unsafe_allow_html=True)
 
 # Supabase email/password authentication.
