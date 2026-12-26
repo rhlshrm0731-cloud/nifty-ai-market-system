@@ -67,6 +67,15 @@ div[data-testid="stExpander"] { border: 1px solid rgba(91,151,190,.2); border-ra
 .nmg-hero-sub { color:#a9bfd3;font-size:14px; }
 .nmg-pill { display:inline-block;padding:6px 10px;border:1px solid #2e665f;border-radius:30px;color:#73eac5;background:#0c302d;font-size:11px;font-weight:700; }
 @keyframes nmgGlow { from{transform:translateY(0) scale(.9);opacity:.55}to{transform:translateY(35px) scale(1.15);opacity:1} }
+.nmg-live-line{display:flex;align-items:center;gap:8px;color:#79d9c2;font-size:10px;font-weight:800;letter-spacing:1.8px;margin-top:15px}
+.nmg-live-dot{width:7px;height:7px;border-radius:50%;background:#52e5b5;box-shadow:0 0 12px #52e5b5;animation:nmgPulse 1.8s infinite}
+.nmg-spark{position:absolute;right:5%;bottom:12px;height:75px;width:40%;display:flex;align-items:end;gap:7px;opacity:.65;transform:skewY(-13deg)}
+.nmg-spark i{display:block;flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#5de8bd,#1d6f7b);animation:nmgBars 1.7s ease-in-out infinite alternate}
+.nmg-spark i:nth-child(3n){animation-delay:.4s}.nmg-spark i:nth-child(2n){animation-delay:.8s}
+.nmg-spark i:nth-child(1){height:24%}.nmg-spark i:nth-child(2){height:42%}.nmg-spark i:nth-child(3){height:33%}.nmg-spark i:nth-child(4){height:57%}.nmg-spark i:nth-child(5){height:48%}.nmg-spark i:nth-child(6){height:70%}.nmg-spark i:nth-child(7){height:56%}.nmg-spark i:nth-child(8){height:83%}.nmg-spark i:nth-child(9){height:68%}.nmg-spark i:nth-child(10){height:91%}.nmg-spark i:nth-child(11){height:78%}.nmg-spark i:nth-child(12){height:100%}
+@keyframes nmgBars{from{opacity:.35;transform:scaleY(.72)}to{opacity:1;transform:scaleY(1)}}
+@keyframes nmgPulse{50%{opacity:.35;box-shadow:0 0 3px #52e5b5}}
+
 @media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
 </style>
 <div class="nmg-hero">
@@ -317,10 +326,22 @@ STOCKS = {
 GLOBAL = {"Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSPC","Nikkei 225":"^N225",
 "Hang Seng":"^HSI","FTSE 100":"^FTSE","DAX":"^GDAXI","KOSPI":"^KS11"}
 
-st.title("📈 NIFTY AI MARKET SYSTEM")
-st.caption("Nifty 50 Market Intelligence • हिंदी में")
-st.caption("डेटा स्रोत: Yahoo Finance • डेटा में देरी संभव है • यह research dashboard है, live exchange feed नहीं।")
-st.caption(f"Dashboard refresh time: {NOW:%d-%m-%Y %H:%M:%S} IST • Schedule: {market_session_label()}")
+st.markdown("""
+<div class="nmg-hero">
+  <div class="nmg-kicker">NMG • SMART MARKET DESK</div>
+  <div class="nmg-hero-title">Nifty AI Market System</div>
+  <div class="nmg-hero-sub">बाजार को आसान भाषा में समझें • डेटा, चार्ट और रिसर्च एक ही जगह</div>
+  <div class="nmg-live-line"><span class="nmg-live-dot"></span> MARKET RESEARCH WORKSPACE</div>
+  <div class="nmg-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+""", unsafe_allow_html=True)
+if st.session_state.auth_role == "admin":
+    with st.expander("🛠️ Admin diagnostics — डेटा स्रोत और सिस्टम जानकारी", expanded=False):
+        st.caption("डेटा स्रोत: Yahoo Finance • डेटा delayed या unavailable हो सकता है; यह official live exchange feed नहीं है।")
+        st.caption(f"Dashboard refresh: {NOW:%d-%m-%Y %H:%M:%S} IST • {market_session_label()}")
+        st.caption("Angel One SmartAPI अभी connected नहीं है। Options Signal तकनीकी अभ्यास संकेत है, live option-chain नहीं।")
+else:
+    st.caption("बाजार डेटा उपलब्धता के अनुसार अपडेट होता है।")
 
 with st.sidebar:
     st.header("Dashboard Settings")
@@ -384,7 +405,7 @@ def nse_news():
     return [{"Company":i.findtext("title",""),"Date":i.findtext("pubDate",""),
     "News":i.findtext("description",""),"Link":i.findtext("link","")} for i in root.findall(".//item")]
 
-tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat"])
+tabs=st.tabs(["Market Overview","30-Min Analysis","Options Signal (Paper)","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat","📘 शब्दों का मतलब"])
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
@@ -752,6 +773,34 @@ with tabs[8]:
                 st.session_state.nmg_chat_history = []
                 st.rerun()
             
+
+with tabs[9]:
+    st.subheader("📘 शेयर बाजार की भाषा — आसान हिंदी में")
+    st.write("Dashboard में इस्तेमाल होने वाले जरूरी शब्दों का सरल मतलब:")
+    glossary_rows = [
+        ("LTP","आखिरी कीमत जिस पर सौदा हुआ।"),
+        ("Open / High / Low / Close","शुरुआती कीमत / दिन का सबसे ऊँचा स्तर / सबसे निचला स्तर / बंद भाव।"),
+        ("Change %","पिछले बंद भाव के मुकाबले प्रतिशत बदलाव।"),
+        ("Volume","कितने शेयर या कॉन्ट्रैक्ट का कारोबार हुआ।"),
+        ("VWAP","कारोबार की मात्रा के हिसाब से औसत कीमत।"),
+        ("EMA 9 / EMA 21","हाल की कीमतों को ज्यादा महत्व देने वाला औसत; छोटे और थोड़े लंबे रुझान को समझने में मदद।"),
+        ("RSI","0–100 का गति संकेतक; अकेले इससे खरीद-बिक्री का फैसला नहीं करना चाहिए।"),
+        ("ATR","औसतन कीमत में कितना उतार-चढ़ाव है; दिशा नहीं बताता।"),
+        ("Support / Resistance","वे क्षेत्र जहाँ गिरावट रुकने या तेजी थमने की कोशिश कर सकती है। पक्के स्तर नहीं।"),
+        ("CALL / PUT","तेजी / गिरावट की उम्मीद से जुड़ा विकल्प कॉन्ट्रैक्ट; खरीदार पूरा प्रीमियम खो सकता है।"),
+        ("Option Premium","Option खरीदने के लिए चुकाई जाने वाली कीमत।"),
+        ("Strike Price","वह तय स्तर जिस पर Option contract आधारित होता है।"),
+        ("Expiry","Option contract की आखिरी वैधता तारीख।"),
+        ("Open Interest (OI)","अभी खुले हुए contracts की संख्या; Volume से अलग।"),
+        ("PCR","Put OI या Volume और Call OI या Volume का अनुपात।"),
+        ("Implied Volatility (IV)","Option कीमतों से निकली बाजार की उतार-चढ़ाव संबंधी अपेक्षा; दिशा नहीं बताती।"),
+        ("Bid / Ask Spread","खरीदार की बोली और विक्रेता की माँगी कीमत का अंतर।"),
+        ("CALL BIAS / PUT BIAS","Dashboard के technical rules का झुकाव; guaranteed signal या live option-chain सलाह नहीं।")
+    ]
+    for term, meaning in glossary_rows:
+        with st.expander(term):
+            st.write(meaning)
+    st.caption("नोट: अभी Dashboard live option-chain, वास्तविक Strike, Premium, OI या PCR feed नहीं दिखाता। ये शब्द शैक्षणिक जानकारी के लिए हैं।")
 
 st.divider()
 st.caption(f"Dashboard render: {NOW:%d-%m-%Y %H:%M:%S} IST | Yahoo Finance indicative data | Research only.")
