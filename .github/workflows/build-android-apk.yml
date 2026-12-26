@@ -7,6 +7,9 @@ on:
       - "android/**"
       - ".github/workflows/build-android-apk.yml"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,10 +28,20 @@ jobs:
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
         working-directory: android
-      - name: Upload APK
+      - name: Rename APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk NMG.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nifty-ai-market-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          name: NMG-Android-APK
+          path: NMG.apk
           retention-days: 30
+      - name: Publish direct APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nmg-latest
+          name: NMG Android App
+          body: "NMG — Nifty AI Market System. Download NMG.apk and install on Android."
+          files: NMG.apk
+          overwrite_files: true
+          make_latest: true
