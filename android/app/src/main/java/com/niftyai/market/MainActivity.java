@@ -108,12 +108,29 @@ public class MainActivity extends Activity {
 
     private void addLoading() {
         content.removeAllViews();
-        content.addView(text("NIFTY और विदेशी बाजारों का डेटा प्राप्त किया जा रहा है…", 14, MUTED, false));
+        content.addView(text("पहली बार डेटा लोड हो रहा है…", 14, MUTED, false));
     }
 
+    private void loadCachedData() {
+        try {
+            String cached = getSharedPreferences(PREFS, MODE_PRIVATE).getString(CACHE_KEY, "");
+            if (cached != null && !cached.isEmpty()) {
+                renderData(new JSONObject(cached), true);
+            }
+        } catch (Exception ignored) { }
+    }
+
+    private final Runnable autoRefresh = new Runnable() {
+        @Override public void run() {
+            if (!showingWeb) refreshData();
+            handler.postDelayed(this, REFRESH_MS);
+        }
+    };
+
     private void refreshData() {
-        if (showingWeb) return;
-        if (updated != null) updated.setText("डेटा अपडेट हो रहा है…");
+        if (showingWeb || fetching) return;
+        fetching = true;
+        if (updated != null) updated.setText("डेटा बैकग्राउंड में अपडेट हो रहा है…");
         new Thread(() -> {
             HttpURLConnection conn = null;
             try {
@@ -128,23 +145,27 @@ public class MainActivity extends Activity {
                     while ((line = reader.readLine()) != null) body.append(line);
                 }
                 JSONObject data = new JSONObject(body.toString());
-                handler.post(() -> renderData(data));
+                getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                        .putString(CACHE_KEY, data.toString()).apply();
+                handler.post(() -> renderData(data, false));
             } catch (Exception e) {
                 handler.post(() -> showLoadError());
             } finally {
                 if (conn != null) conn.disconnect();
+                handler.post(() -> fetching = false);
             }
         }).start();
     }
 
     private void showLoadError() {
         if (showingWeb) return;
-        content.removeAllViews();
-        content.addView(text("अभी बाजार डेटा नहीं मिल पाया। इंटरनेट जाँचें और Refresh दबाएँ।", 14, RED, true));
-        updated.setText("डेटा उपलब्ध नहीं");
+        if (content == null || content.getChildCount() == 0) {
+            content.addView(cardText("पहली बार डेटा लेने के लिए इंटरनेट चाहिए। कनेक्शन जाँचकर Refresh दबाएँ।", RED));
+        }
+        updated.setText("नेटवर्क उपलब्ध नहीं • पिछला सेव डेटा दिखाया जा रहा है");
     }
 
-    private void renderData(JSONObject data) {
+    private void renderData(JSONObject data, boolean cached) {
         if (showingWeb || content == null) return;
         content.removeAllViews();
 
@@ -179,7 +200,7 @@ public class MainActivity extends Activity {
 
         String generated = data.optString("generated_at_ist", "समय उपलब्ध नहीं");
         String source = data.optString("data_source", "Yahoo Finance");
-        updated.setText("Last update: " + generated + "  •  " + source
+        updated.setText((cached ? "सेव किया हुआ डेटा • " : "अभी अपडेट हुआ • ") + generated + "  •  " + source
                 + "  •  Market data delayed हो सकता है");
     }
 
@@ -361,6 +382,7 @@ public class MainActivity extends Activity {
                 webView = null;
             }
             showDashboard();
+            loadCachedData();
             refreshData();
         } else {
             super.onBackPressed();
