@@ -1,6 +1,6 @@
 # NMG on Oracle Cloud Always Free (Ubuntu)
 
-This deployment keeps the Streamlit process running under systemd and runs the market/news collector every five minutes. It does **not** guarantee exchange data 24/7: NSE is closed outside market hours, FYERS/Yahoo/API limits apply, and Oracle can reclaim idle Always Free compute instances. Oracle's published Always Free allowance currently includes up to 2 OCPUs and 12 GB RAM on Ampere A1, subject to region capacity and account eligibility.
+This deployment keeps the Streamlit process running under systemd and runs the market/news collector every ten minutes. It does **not** guarantee exchange data 24/7: NSE is closed outside market hours, FYERS/Yahoo/API limits apply, and Oracle can reclaim idle Always Free compute instances. Oracle's published Always Free allowance currently includes up to 2 OCPUs and 12 GB RAM on Ampere A1, subject to region capacity and account eligibility.
 
 ## 1. Create the VM (account owner action required)
 
@@ -22,7 +22,7 @@ cd nifty-ai-market-system
 sudo bash deploy/oci/install-ubuntu.sh
 ```
 
-The installer creates a restricted `nmg` service user, Python virtual environment, Streamlit systemd service, and five-minute systemd timer.
+The installer creates a restricted `nmg` service user, Python virtual environment, Streamlit systemd service, and ten-minute systemd timer.
 
 ## 3. Add secrets privately on the VM
 
@@ -68,5 +68,5 @@ The app listens on port 8501. Before opening it publicly, configure HTTPS with a
 
 - Oracle account creation, identity/payment verification, and VM provisioning must be completed by the account owner; this repository integration cannot create a cloud tenancy or accept billing/identity terms on the user's behalf.
 - Always Free capacity is not guaranteed in every region. Oracle states idle Always Free compute instances can be reclaimed under its utilization policy.
-- Five-minute collector runs are best effort, not a tick-by-tick exchange feed. Outside trading sessions, only the latest available candle/news can be reported.
+- Ten-minute collector runs are best effort, not a tick-by-tick exchange feed. Outside trading sessions, only the latest available candle/news can be reported.
 - Check that all provisioned resources are marked **Always Free**. Avoid paid shapes, boot volumes, IP/network extras, and trial-credit overages.
