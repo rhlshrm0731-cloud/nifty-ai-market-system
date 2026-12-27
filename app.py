@@ -684,7 +684,6 @@ if st.session_state.auth_role == "admin":
 
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
-df=constituent_data()
 
 with tabs[0]:
     st.subheader("Nifty 50 Overview")
@@ -731,11 +730,14 @@ with tabs[0]:
             with st.expander("Admin: Daily candle raw data"):
                 st.dataframe(nd.tail(10)[["Open","High","Low","Close","Volume"]],use_container_width=True)
     else: st.warning("Nifty data उपलब्ध नहीं है।")
-    valid=df.dropna(subset=["Change %"])
+    cloud_snapshot, _ = load_cloud_monitor()
+    breadth = (cloud_snapshot or {}).get("market_breadth", {})
     x,y,z=st.columns(3)
-    x.metric("Advances",int((valid["Change %"]>0).sum()))
-    y.metric("Declines",int((valid["Change %"]<0).sum()))
-    z.metric("Unchanged",int((valid["Change %"]==0).sum()))
+    x.metric("Advances",int(breadth.get("advances",0)))
+    y.metric("Declines",int(breadth.get("declines",0)))
+    z.metric("Unchanged",int(breadth.get("unchanged",0)))
+    if not breadth:
+        st.caption("Company breadth snapshot अभी उपलब्ध नहीं है।")
 
 with tabs[1]:
     st.subheader("अगले 30 मिनट का Nifty संकेत")
@@ -883,6 +885,8 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
+    with st.spinner("Nifty 50 कंपनियों का डेटा लोड हो रहा है…"):
+        df=constituent_data()
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
     valid=df.dropna(subset=["Change %"])
     if not valid.empty:
