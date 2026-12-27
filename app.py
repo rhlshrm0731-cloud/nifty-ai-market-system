@@ -1528,7 +1528,7 @@ with tabs[7]:
             )
             if scheduled_news.get("status") == "needs_secret":
                 st.warning("Automatic AI report के लिए GitHub Actions Secrets में GEMINI_API_KEY सेट करना बाकी है।")
-            for result in scheduled_news.get("analysis", []):
+            for result in scheduled_news.get("new_analysis", scheduled_news.get("analysis", [])):
                 if "batch_error" in result:
                     st.warning("एक AI batch पूरा नहीं हुआ: " + result["batch_error"])
                     continue
@@ -1560,6 +1560,11 @@ with tabs[7]:
                     st.write("Expected Close Zone: " + str(outlook.get("expected_close_zone", "डेटा उपलब्ध नहीं")))
                     st.write("Support: " + ", ".join(map(str, outlook.get("support_levels", []))))
                     st.write("Resistance: " + ", ".join(map(str, outlook.get("resistance_levels", []))))
+                    daily_chart = outlook.get("nifty_daily_chart", {})
+                    pivot_levels = daily_chart.get("classic_pivot_levels", {})
+                    if pivot_levels:
+                        st.markdown("**Daily candle से निकले Classic Pivot levels**")
+                        st.write("S2: " + str(pivot_levels.get("support_2")) + " • S1: " + str(pivot_levels.get("support_1")) + " • Pivot: " + str(pivot_levels.get("pivot")) + " • R1: " + str(pivot_levels.get("resistance_1")) + " • R2: " + str(pivot_levels.get("resistance_2")))
                     st.write("Chart Reading: " + str(outlook.get("chart_reading", "डेटा उपलब्ध नहीं")))
                     st.write("Expiry / Options Impact: " + str(outlook.get("expiry_and_options_impact", "Options data उपलब्ध नहीं")))
                     st.markdown("**मुख्य Drivers**")
@@ -1572,6 +1577,9 @@ with tabs[7]:
                             st.write("**वर्गीकरण:** " + str(stock.get("classification", "")))
                             st.write("**क्यों असर पड़ सकता है:** " + str(stock.get("why", "")))
                             st.write("**Open पर verify करें:** " + str(stock.get("what_to_verify_at_open", "")))
+                    for i, scenario in enumerate(outlook.get("next_2_sessions", [])[:2], start=1):
+                        with st.expander("अगले " + str(i) + " कारोबारी सत्र का scenario"):
+                            st.write(scenario)
                     for heading, field in [("Sector view","sector_view"),("जोखिम और उलटे संकेत","risks_and_counterpoints"),("Data gaps","data_gaps")]:
                         st.markdown("**" + heading + "**")
                         for item in outlook.get(field, []):
