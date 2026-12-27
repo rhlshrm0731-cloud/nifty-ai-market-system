@@ -1453,6 +1453,37 @@ with tabs[7]:
             st.caption("आखिरी cloud report: " + str(cloud_snapshot.get("generated_at_ist", "समय उपलब्ध नहीं")))
         st.markdown(cloud_report)
         st.download_button("Cloud Report डाउनलोड करें", cloud_report, "NMG-daily-market-report.md", "text/markdown")
+        try:
+            with open("reports/news-impact.json", "r", encoding="utf-8") as news_file:
+                scheduled_news = json.load(news_file)
+            st.divider()
+            st.markdown("### 🧠 Automatic News & Fundamental Impact")
+            st.caption(
+                f"Last analysis: {scheduled_news.get('generated_at_ist','—')} • "
+                f"News collected: {scheduled_news.get('news_count',0)} • "
+                f"Status: {scheduled_news.get('status','unknown')}"
+            )
+            if scheduled_news.get("status") == "needs_secret":
+                st.warning("Automatic AI report के लिए GitHub Actions Secrets में GEMINI_API_KEY सेट करना बाकी है।")
+            for result in scheduled_news.get("analysis", []):
+                if "batch_error" in result:
+                    st.warning("एक AI batch पूरा नहीं हुआ: " + result["batch_error"])
+                    continue
+                title = result.get("event_type", "News impact") + " • " + result.get("impact", "Neutral")
+                with st.expander(title):
+                    st.write(result.get("profit_valuation_channel", "कारण उपलब्ध नहीं।"))
+                    st.markdown("**प्रभावित कंपनियाँ**")
+                    for company in result.get("affected_companies", [])[:8]:
+                        st.write(f"- {company.get('name','')} — {company.get('impact','')}: {company.get('reason','')}")
+                    st.markdown("**प्रभावित सेक्टर**")
+                    for sector in result.get("affected_sectors", [])[:8]:
+                        st.write(f"- {sector.get('name','')} — {sector.get('impact','')}: {sector.get('reason','')}")
+                    st.markdown(f"**NIFTY:** {result.get('nifty_impact','Neutral')} ({result.get('nifty_score',0)}) — {result.get('nifty_reason','')}")
+                    st.caption(f"Confidence: {result.get('confidence','Low')} • Horizon: {result.get('horizon','')} • Missing data: {result.get('missing_data','')}")
+            if scheduled_news.get("news"):
+                st.download_button("News Impact JSON डाउनलोड करें", json.dumps(scheduled_news, ensure_ascii=False, indent=2), "NMG-news-impact.json", "application/json")
+        except (OSError, ValueError):
+            st.info("पहली scheduled news-intelligence run के बाद automatic impact यहाँ दिखाई देगा।")
     else:
         st.caption("पहली सफल Cloud Monitor run के बाद automatic report यहाँ दिखाई देगी।")
     st.divider()
