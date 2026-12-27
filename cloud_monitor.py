@@ -211,12 +211,17 @@ def build_nifty_daily_chart_context():
         recent_low = float(low.tail(20).min())
         prior_close = float(close.iloc[-6]) if len(close) >= 6 else last
         five_day_change = (last / prior_close - 1) * 100 if prior_close else None
+        # Classic floor pivots from the latest completed daily candle.
+        pivot = (float(high.iloc[-1]) + float(low.iloc[-1]) + last) / 3
+        day_range = float(high.iloc[-1]) - float(low.iloc[-1])
+        pivot_levels = {"pivot": round(pivot, 2), "support_1": round(2 * pivot - float(high.iloc[-1]), 2), "support_2": round(pivot - day_range, 2), "resistance_1": round(2 * pivot - float(low.iloc[-1]), 2), "resistance_2": round(pivot + day_range, 2)}
         return {
             "status":"ok","source":"Yahoo Finance ^NSEI daily candles; delayed data possible",
             "last_candle_date":str(frame.index[-1]),"bars":len(frame),"last_close":round(last,2),
             "sma20":round(sma20,2),"sma50":round(sma50,2),"rsi14":round(rsi14,2),
             "atr14_points":round(atr14,2),"five_session_change_pct":round(five_day_change,2),
             "recent_20_session_high":round(recent_high,2),"recent_20_session_low":round(recent_low,2),
+            "classic_pivot_levels":pivot_levels,
             "indicative_atr_close_range":[round(last-0.6*atr14,2),round(last+0.6*atr14,2)],
             "method_note":"ATR range is a volatility envelope, not a directional or guaranteed close forecast."
         }
@@ -263,7 +268,7 @@ flat = len(valid) - adv - dec
 payload = {
     "generated_at_ist": now.isoformat(),
     "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
-    "schedule": "GitHub Actions checks every 10 minutes; intraday candles update when providers publish new data",
+    "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
     "market_breadth": {"advances": adv, "declines": dec, "unchanged": flat},
     "indices": indices, "nifty50_companies": stocks,
     "top_gainers": gainers, "top_losers": losers
@@ -383,6 +388,7 @@ if daily_chart_context.get("status") == "ok":
         f"- SMA20 / SMA50: {daily_chart_context['sma20']:,.2f} / {daily_chart_context['sma50']:,.2f}",
         f"- RSI14: {daily_chart_context['rsi14']:.2f} | ATR14: {daily_chart_context['atr14_points']:.2f} points",
         f"- 20-session high / low: {daily_chart_context['recent_20_session_high']:,.2f} / {daily_chart_context['recent_20_session_low']:,.2f}",
+        f"- Classic Pivot S2/S1/P/R1/R2: {daily_chart_context['classic_pivot_levels']['support_2']:,.2f} / {daily_chart_context['classic_pivot_levels']['support_1']:,.2f} / {daily_chart_context['classic_pivot_levels']['pivot']:,.2f} / {daily_chart_context['classic_pivot_levels']['resistance_1']:,.2f} / {daily_chart_context['classic_pivot_levels']['resistance_2']:,.2f}",
         f"- ATR volatility envelope (not directional forecast): {daily_chart_context['indicative_atr_close_range'][0]:,.2f}–{daily_chart_context['indicative_atr_close_range'][1]:,.2f}"
     ]
 else:
