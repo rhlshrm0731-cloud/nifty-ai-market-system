@@ -1317,6 +1317,15 @@ with tabs[5]:
                         for sector in ai_item.get("affected_sectors", [])[:6]:
                             st.write(f"- {sector.get('name','')} — {sector.get('impact','')}: {sector.get('reason','')}")
                         st.markdown(f"**NIFTY Impact:** {ai_item.get('nifty_impact','Neutral')} — {ai_item.get('nifty_reason','')}")
+                        math_view = ai_item.get("financial_math", {})
+                        if math_view:
+                            st.markdown("**Profit & Valuation Math**")
+                            st.write(f"- Incremental Revenue: {math_view.get('incremental_revenue', 'Unavailable')}")
+                            st.write(f"- Incremental EBIT: {math_view.get('incremental_ebit', 'Unavailable')}")
+                            st.write(f"- Incremental PAT: {math_view.get('incremental_pat', 'Unavailable')}")
+                            st.write(f"- EPS Impact: {math_view.get('eps_impact', 'Unavailable')}")
+                            st.write(f"- Valuation Method: {math_view.get('valuation_method', 'Not established')}")
+                            st.write(f"- Indicative Value Impact: {math_view.get('indicative_value_impact', 'Unavailable')}")
                         st.caption(f"Confidence: {ai_item.get('confidence','Low')} • Horizon: {ai_item.get('horizon','')} • Facts: {ai_item.get('facts','')} • Assumptions: {ai_item.get('assumptions','')} • Missing data: {ai_item.get('missing_data','')}")
                     if item["Link"]: st.markdown(f"[पूरी घोषणा देखें]({item['Link']})")
             with impact_col:
