@@ -53,6 +53,18 @@ class PredictorScoringTests(unittest.TestCase):
         result = score_option_chain(pd.DataFrame({"ltp": [100]}))
         self.assertEqual(result["side"], "WAIT")
 
+    def test_missing_numeric_values_fail_safe_to_wait(self):
+        frame = chain_rows()
+        frame.loc[0, "oi"] = None
+        result = score_option_chain(frame)
+        self.assertEqual(result["side"], "WAIT")
+
+    def test_crossed_bid_ask_fails_safe_to_wait(self):
+        frame = chain_rows()
+        frame.loc[0, ["bid_price", "ask_price"]] = [101, 100]
+        result = score_option_chain(frame)
+        self.assertEqual(result["side"], "WAIT")
+
 
 if __name__ == "__main__":
     unittest.main()
