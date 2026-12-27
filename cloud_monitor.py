@@ -110,7 +110,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
             "results":results}
 
 
-data = yf.download(tickers=tickers, period="5d", interval="1d", group_by="ticker",
+data = yf.download(tickers=tickers, period="5d", interval="15m", group_by="ticker",
                    auto_adjust=False, threads=True, progress=False, timeout=25)
 rows = []
 for name, symbol in ALL.items():
@@ -149,7 +149,7 @@ flat = len(valid) - adv - dec
 payload = {
     "generated_at_ist": now.isoformat(),
     "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
-    "schedule": "GitHub Actions checks every 5 minutes; market data updates only when providers publish new data",
+    "schedule": "GitHub Actions checks every 10 minutes; intraday candles update when providers publish new data",
     "market_breadth": {"advances": adv, "declines": dec, "unchanged": flat},
     "indices": indices, "nifty50_companies": stocks,
     "top_gainers": gainers, "top_losers": losers
