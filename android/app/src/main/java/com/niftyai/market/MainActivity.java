@@ -5,186 +5,362 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
 import android.webkit.WebChromeClient;
-import android.webkit.WebResourceError;
-import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.DecimalFormat;
+import java.util.Locale;
 
 public class MainActivity extends Activity {
-    private static final String APP_URL =
-            "https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/";
-    private static final int MAX_RETRIES = 3;
-    private final Handler handler = new Handler(Looper.getMainLooper());
+    private static final String DATA_URL =
+        "https://raw.githubusercontent.com/rhlshrm0731-cloud/nifty-ai-market-system/main/reports/latest.json";
+    private static final String WEB_URL =
+        "https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/";
+    private static final int BG = Color.rgb(7, 17, 31);
+    private static final int PANEL = Color.rgb(15, 31, 51);
+    private static final int TEXT = Color.rgb(239, 246, 255);
+    private static final int MUTED = Color.rgb(155, 177, 201);
+    private static final int GREEN = Color.rgb(75, 230, 180);
+    private static final int RED = Color.rgb(255, 112, 132);
+
+    private LinearLayout root, content;
+    private TextView updated;
+    private ScrollView dashboardScroll;
     private WebView webView;
-    private LinearLayout errorPanel;
-    private ProgressBar progress;
-    private int retryCount = 0;
-    private boolean pageLoaded = false;
+    private boolean showingWeb = false;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final DecimalFormat number = new DecimalFormat("#,##0.00");
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        buildScreen();
-        configureWebView();
-        loadApp();
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        showDashboard();
+        refreshData();
     }
 
-    private void buildScreen() {
-        LinearLayout root = new LinearLayout(this);
+    private void showDashboard() {
+        showingWeb = false;
+        root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.WHITE);
+        root.setBackgroundColor(BG);
 
-        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        progress.setMax(100);
-        root.addView(progress, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, dp(3)));
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(dp(18), dp(18), dp(18), dp(12));
+        header.setOrientation(LinearLayout.HORIZONTAL);
 
-        webView = new WebView(this);
-        root.addView(webView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        LinearLayout brand = new LinearLayout(this);
+        brand.setOrientation(LinearLayout.VERTICAL);
+        TextView title = text("NMG  |  NIFTY DASHBOARD", 19, TEXT, true);
+        TextView subtitle = text("INDIA + GLOBAL MARKET MONITOR", 10, MUTED, true);
+        brand.addView(title); brand.addView(subtitle);
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
 
-        errorPanel = new LinearLayout(this);
-        errorPanel.setOrientation(LinearLayout.VERTICAL);
-        errorPanel.setGravity(Gravity.CENTER);
-        errorPanel.setPadding(dp(28), dp(24), dp(28), dp(24));
-        errorPanel.setBackgroundColor(Color.WHITE);
+        Button refresh = button("↻ Refresh");
+        refresh.setOnClickListener(v -> refreshData());
+        header.addView(refresh);
+        root.addView(header);
 
-        TextView title = new TextView(this);
-        title.setText("NMG से कनेक्शन नहीं हो पाया");
-        title.setTextColor(Color.BLACK);
-        title.setTextSize(20);
-        title.setGravity(Gravity.CENTER);
-        errorPanel.addView(title);
+        dashboardScroll = new ScrollView(this);
+        content = new LinearLayout(this);
+        content.setPadding(dp(16), dp(4), dp(16), dp(28));
+        content.setOrientation(LinearLayout.VERTICAL);
+        dashboardScroll.addView(content);
+        root.addView(dashboardScroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
-        TextView detail = new TextView(this);
-        detail.setText("इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।");
-        detail.setTextColor(Color.DKGRAY);
-        detail.setTextSize(15);
-        detail.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams detailParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        detailParams.topMargin = dp(12);
-        errorPanel.addView(detail, detailParams);
+        updated = text("Market data लोड हो रहा है…", 12, MUTED, false);
+        updated.setPadding(dp(18), dp(8), dp(18), dp(8));
+        root.addView(updated);
 
-        Button retry = new Button(this);
-        retry.setText("फिर से खोलें");
-        retry.setOnClickListener(v -> {
-            retryCount = 0;
-            loadApp();
-        });
-        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        buttonParams.topMargin = dp(18);
-        errorPanel.addView(retry, buttonParams);
+        Button full = button("पूरा NMG Analysis खोलें  →");
+        full.setOnClickListener(v -> openFullAnalysis());
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, dp(50));
+        fp.setMargins(dp(16), dp(4), dp(16), dp(16));
+        root.addView(full, fp);
 
-        errorPanel.setVisibility(View.GONE);
-        root.addView(errorPanel, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
+        addLoading();
     }
 
-    private void configureWebView() {
-        webView.setBackgroundColor(Color.WHITE);
-        webView.setWebChromeClient(new WebChromeClient() {
-            @Override
-            public void onProgressChanged(WebView view, int newProgress) {
-                progress.setProgress(newProgress);
-                progress.setVisibility(newProgress >= 100 ? View.GONE : View.VISIBLE);
-            }
-        });
-
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
-                pageLoaded = false;
-                errorPanel.setVisibility(View.GONE);
-                webView.setVisibility(View.VISIBLE);
-                progress.setVisibility(View.VISIBLE);
-            }
-
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                pageLoaded = true;
-                retryCount = 0;
-                progress.setVisibility(View.GONE);
-                errorPanel.setVisibility(View.GONE);
-                webView.setVisibility(View.VISIBLE);
-            }
-
-            @Override
-            public void onReceivedError(WebView view, WebResourceRequest request,
-                                        WebResourceError error) {
-                super.onReceivedError(view, request, error);
-                if (request.isForMainFrame()) scheduleRetry();
-            }
-        });
-
-        WebSettings settings = webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setDatabaseEnabled(true);
-        settings.setLoadWithOverviewMode(true);
-        settings.setUseWideViewPort(true);
-        settings.setJavaScriptCanOpenWindowsAutomatically(true);
-        settings.setSupportMultipleWindows(false);
-        settings.setLoadsImagesAutomatically(true);
-        settings.setCacheMode(WebSettings.LOAD_DEFAULT);
-        settings.setMediaPlaybackRequiresUserGesture(true);
-
-        webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
-            android.content.Intent intent = new android.content.Intent(
-                    android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url));
-            try { startActivity(intent); } catch (Exception ignored) { }
-        });
+    private void addLoading() {
+        content.removeAllViews();
+        content.addView(text("NIFTY और विदेशी बाजारों का डेटा प्राप्त किया जा रहा है…", 14, MUTED, false));
     }
 
-    private void loadApp() {
-        pageLoaded = false;
-        errorPanel.setVisibility(View.GONE);
-        webView.setVisibility(View.VISIBLE);
-        progress.setVisibility(View.VISIBLE);
-        webView.loadUrl(APP_URL);
-    }
-
-    private void scheduleRetry() {
-        if (pageLoaded) return;
-        if (retryCount < MAX_RETRIES) {
-            long delay = (long) Math.pow(2, retryCount) * 1500L;
-            retryCount++;
-            handler.postDelayed(() -> {
-                if (!pageLoaded && webView != null) webView.reload();
-            }, delay);
-        } else {
-            handler.postDelayed(() -> {
-                if (!pageLoaded) {
-                    progress.setVisibility(View.GONE);
-                    webView.setVisibility(View.GONE);
-                    errorPanel.setVisibility(View.VISIBLE);
+    private void refreshData() {
+        if (showingWeb) return;
+        if (updated != null) updated.setText("डेटा अपडेट हो रहा है…");
+        new Thread(() -> {
+            HttpURLConnection conn = null;
+            try {
+                conn = (HttpURLConnection) new URL(DATA_URL).openConnection();
+                conn.setConnectTimeout(12000);
+                conn.setReadTimeout(12000);
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                StringBuilder body = new StringBuilder();
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(conn.getInputStream(), "UTF-8"))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) body.append(line);
                 }
-            }, 1200);
+                JSONObject data = new JSONObject(body.toString());
+                handler.post(() -> renderData(data));
+            } catch (Exception e) {
+                handler.post(() -> showLoadError());
+            } finally {
+                if (conn != null) conn.disconnect();
+            }
+        }).start();
+    }
+
+    private void showLoadError() {
+        if (showingWeb) return;
+        content.removeAllViews();
+        content.addView(text("अभी बाजार डेटा नहीं मिल पाया। इंटरनेट जाँचें और Refresh दबाएँ।", 14, RED, true));
+        updated.setText("डेटा उपलब्ध नहीं");
+    }
+
+    private void renderData(JSONObject data) {
+        if (showingWeb || content == null) return;
+        content.removeAllViews();
+
+        JSONArray indices = data.optJSONArray("indices");
+        JSONObject nifty = findByName(indices, "Nifty 50");
+        section("NIFTY 50");
+        if (nifty != null) addIndexCard(nifty, true);
+        else content.addView(cardText("NIFTY 50 डेटा अभी उपलब्ध नहीं है", MUTED));
+
+        section("GLOBAL MARKETS");
+        String[] globalNames = {"Dow Jones", "NASDAQ", "S&P 500", "Nikkei 225",
+                "Hang Seng", "FTSE 100", "DAX", "KOSPI"};
+        for (String name : globalNames) {
+            JSONObject item = findByName(indices, name);
+            if (item != null) addIndexRow(item);
+        }
+
+        JSONObject breadth = data.optJSONObject("market_breadth");
+        section("NIFTY 50 MARKET BREADTH");
+        if (breadth != null) {
+            LinearLayout row = horizontal();
+            row.addView(metric("Advances", breadth.optInt("advances", 0), GREEN), weight());
+            row.addView(metric("Declines", breadth.optInt("declines", 0), RED), weight());
+            row.addView(metric("Unchanged", breadth.optInt("unchanged", 0), MUTED), weight());
+            content.addView(row);
+        }
+
+        section("TOP GAINERS");
+        addStocks(data.optJSONArray("top_gainers"), true);
+        section("TOP LOSERS");
+        addStocks(data.optJSONArray("top_losers"), false);
+
+        String generated = data.optString("generated_at_ist", "समय उपलब्ध नहीं");
+        String source = data.optString("data_source", "Yahoo Finance");
+        updated.setText("Last update: " + generated + "  •  " + source
+                + "  •  Market data delayed हो सकता है");
+    }
+
+    private JSONObject findByName(JSONArray array, String name) {
+        if (array == null) return null;
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject obj = array.optJSONObject(i);
+            if (obj != null && name.equalsIgnoreCase(obj.optString("name"))) return obj;
+        }
+        return null;
+    }
+
+    private void addIndexCard(JSONObject item, boolean featured) {
+        LinearLayout box = panel();
+        TextView name = text(item.optString("name"), 14, MUTED, true);
+        box.addView(name);
+        if ("ok".equals(item.optString("status"))) {
+            TextView value = text(format(item.optDouble("latest", 0)), 30, TEXT, true);
+            value.setPadding(0, dp(7), 0, 0);
+            box.addView(value);
+            double change = item.optDouble("change_pct", 0);
+            TextView delta = text(String.format(Locale.US, "%+.2f%%", change), 15,
+                    change >= 0 ? GREEN : RED, true);
+            box.addView(delta);
+            TextView range = text("Open  " + format(item.optDouble("open", 0))
+                    + "     High  " + format(item.optDouble("high", 0))
+                    + "     Low  " + format(item.optDouble("low", 0)), 11, MUTED, false);
+            range.setPadding(0, dp(9), 0, 0);
+            box.addView(range);
+        } else {
+            box.addView(text("डेटा उपलब्ध नहीं", 14, MUTED, false));
+        }
+        content.addView(box);
+    }
+
+    private void addIndexRow(JSONObject item) {
+        LinearLayout box = horizontal();
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setPadding(dp(13), dp(12), dp(13), dp(12));
+        box.setBackground(round(PANEL, 14));
+        TextView name = text(item.optString("name"), 14, TEXT, true);
+        box.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        if ("ok".equals(item.optString("status"))) {
+            TextView value = text(format(item.optDouble("latest", 0)), 13, TEXT, true);
+            value.setGravity(Gravity.RIGHT);
+            box.addView(value);
+            double pct = item.optDouble("change_pct", 0);
+            TextView change = text(String.format(Locale.US, "%+.2f%%", pct), 12,
+                    pct >= 0 ? GREEN : RED, true);
+            change.setGravity(Gravity.RIGHT);
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(dp(76), -2);
+            box.addView(change, cp);
+        } else {
+            box.addView(text("Unavailable", 11, MUTED, false));
+        }
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.bottomMargin = dp(7);
+        content.addView(box, p);
+    }
+
+    private void addStocks(JSONArray array, boolean positive) {
+        if (array == null || array.length() == 0) {
+            content.addView(cardText("अभी पर्याप्त डेटा उपलब्ध नहीं है", MUTED));
+            return;
+        }
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject stock = array.optJSONObject(i);
+            if (stock == null) continue;
+            LinearLayout row = horizontal();
+            row.setPadding(dp(13), dp(10), dp(13), dp(10));
+            row.setBackground(round(PANEL, 12));
+            TextView name = text(stock.optString("name"), 13, TEXT, true);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            double pct = stock.optDouble("change_pct", 0);
+            TextView value = text(String.format(Locale.US, "%+.2f%%", pct), 13,
+                    positive ? GREEN : RED, true);
+            row.addView(value);
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+            p.bottomMargin = dp(6);
+            content.addView(row, p);
         }
     }
 
+    private void section(String label) {
+        TextView t = text(label, 12, GREEN, true);
+        t.setLetterSpacing(0.08f);
+        t.setPadding(dp(2), dp(19), dp(2), dp(9));
+        content.addView(t);
+    }
+
+    private LinearLayout panel() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(16), dp(16), dp(16), dp(16));
+        box.setBackground(round(PANEL, 18));
+        return box;
+    }
+
+    private TextView cardText(String value, int color) {
+        TextView t = text(value, 13, color, false);
+        t.setPadding(dp(14), dp(14), dp(14), dp(14));
+        t.setBackground(round(PANEL, 14));
+        return t;
+    }
+
+    private LinearLayout metric(String label, int value, int color) {
+        LinearLayout box = panel();
+        TextView n = text(String.valueOf(value), 22, color, true);
+        TextView l = text(label, 11, MUTED, false);
+        box.addView(n); box.addView(l);
+        return box;
+    }
+
+    private LinearLayout horizontal() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        return l;
+    }
+
+    private LinearLayout.LayoutParams weight() {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
+        p.setMargins(dp(3), 0, dp(3), 0);
+        return p;
+    }
+
+    private TextView text(String value, int size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return t;
+    }
+
+    private Button button(String label) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setAllCaps(false);
+        b.setTextColor(Color.rgb(5, 28, 27));
+        b.setBackground(round(GREEN, 14));
+        return b;
+    }
+
+    private GradientDrawable round(int color, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        return d;
+    }
+
+    private String format(double value) { return number.format(value); }
     private int dp(int value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
     }
 
-    @Override
-    public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) webView.goBack();
-        else super.onBackPressed();
+    private void openFullAnalysis() {
+        showingWeb = true;
+        webView = new WebView(this);
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setDatabaseEnabled(true);
+        settings.setLoadsImagesAutomatically(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
+        settings.setSupportMultipleWindows(false);
+        webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new WebViewClient());
+        setContentView(webView);
+        webView.loadUrl(WEB_URL);
     }
 
-    @Override
-    protected void onDestroy() {
+    @Override public void onBackPressed() {
+        if (showingWeb) {
+            if (webView != null) {
+                webView.stopLoading();
+                webView.destroy();
+                webView = null;
+            }
+            showDashboard();
+            refreshData();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    @Override protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         if (webView != null) {
             webView.stopLoading();
