@@ -1550,7 +1550,13 @@ with tabs[7]:
                 st.caption("तैयार: " + str(outlook.get("generated_at_ist", "—")) +
                            " • Events: " + str(outlook.get("events_used", 0)) +
                            " • Status: " + str(outlook.get("status", "—")))
-                if outlook.get("status") == "complete":
+                if outlook.get("session_date"):
+                    st.caption("लक्षित Trading Session: " + str(outlook.get("session_date")))
+                if outlook.get("status") == "technical_fallback":
+                    st.info("AI/news outlook उपलब्ध नहीं था; नीचे का Open/Close range केवल technical data पर आधारित fallback है।")
+                if outlook.get("basis"):
+                    st.caption("Analysis basis: " + str(outlook.get("basis")))
+                if outlook.get("status") in ("complete", "technical_fallback"):
                     st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
                                 " • Confidence: " + str(outlook.get("confidence", "Low")))
                     st.write(outlook.get("nifty_view", ""))
