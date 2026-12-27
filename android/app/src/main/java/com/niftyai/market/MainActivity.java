@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -46,13 +47,19 @@ public class MainActivity extends Activity {
     private ScrollView dashboardScroll;
     private WebView webView;
     private boolean showingWeb = false;
+    private boolean fetching = false;
+    private static final String PREFS = "nmg_dashboard_cache";
+    private static final String CACHE_KEY = "latest_json";
+    private static final long REFRESH_MS = 5 * 60 * 1000L;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final DecimalFormat number = new DecimalFormat("#,##0.00");
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         showDashboard();
+        loadCachedData();
         refreshData();
+        handler.postDelayed(autoRefresh, REFRESH_MS);
     }
 
     private void showDashboard() {
