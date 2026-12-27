@@ -25,3 +25,9 @@ create index if not exists nmg_evaluations_prediction_idx on public.nmg_option_p
 alter table public.nmg_option_predictions enable row level security;
 alter table public.nmg_option_prediction_evaluations enable row level security;
 -- No public/client policies: server-side service-role access only.
+
+-- Explicit server-side access for the GitHub Actions evaluator and app backend.
+-- RLS remains enabled; no anon/authenticated policies are added.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.nmg_option_predictions to service_role;
+grant select, insert, update, delete on table public.nmg_option_prediction_evaluations to service_role;
