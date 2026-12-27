@@ -379,15 +379,15 @@ def supabase_user_by_email(email):
             return user
     return None
 
-def approved_by_admin(email):
-    if email == ADMIN_EMAIL:
-        return True
-    if email in APPROVED_EMAILS:
-        return True
-    if not SUPABASE_SERVICE_ROLE_KEY:
+def verified_supabase_user(user):
+    """Public access is granted to any Supabase-authenticated, email-verified account."""
+    if not isinstance(user, dict):
         return False
-    person = supabase_user_by_email(email)
-    return bool(person and (person.get("app_metadata") or {}).get("nmg_approved") is True)
+    return bool(user.get("email_confirmed_at") or user.get("confirmed_at"))
+
+def approved_by_admin(email):
+    """Legacy compatibility: public access no longer requires manual admin approval."""
+    return bool(str(email).strip())
 
 def set_user_approval(email, approved):
     person = supabase_user_by_email(email)
@@ -510,7 +510,7 @@ if not st.session_state.auth_access_token:
         try:
             restored = supabase_refresh(saved_refresh)
             restored_email = str(restored.get("user", {}).get("email", "")).strip().lower()
-            if restored_email and (restored_email == ADMIN_EMAIL or approved_by_admin(restored_email)):
+            if restored_email and (restored_email == ADMIN_EMAIL or verified_supabase_user(restored.get("user"))):
                 st.session_state.auth_email = restored_email
                 st.session_state.auth_role = "admin" if restored_email == ADMIN_EMAIL else "user"
                 st.session_state.auth_access_token = restored.get("access_token", "")
@@ -557,8 +557,8 @@ if not st.session_state.auth_access_token:
                 if not verified_email:
                     st.error("Supabase ने verified email नहीं लौटाया।")
                     st.stop()
-                if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
-                    st.warning("आपका अकाउंट बन चुका है, लेकिन Admin की मंजूरी बाकी है। मंजूरी मिलने के बाद Login करें।")
+                if verified_email != ADMIN_EMAIL and not verified_supabase_user(auth.get("user")):
+                    st.warning("पहले अपने ईमेल पर आए verification link से Email verify करें, फिर Login करें।")
                     st.stop()
                 st.session_state.auth_email = verified_email
                 st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
@@ -576,7 +576,7 @@ if not st.session_state.auth_access_token:
                 st.error(f"Supabase से संपर्क नहीं हो पाया: {exc}")
 
     with signup_tab:
-        st.write(("Create an account with your email and a password of at least 8 characters." if is_en else "नया अकाउंट बनाने के लिए अपना Email और कम से कम 8 अक्षर का Password डालें।"))
+        st.write(("Create your free public NMG account with an email and a password of at least 8 characters." if is_en else "NMG का Free Public Account बनाने के लिए Email और कम से कम 8 अक्षर का Password डालें।"))
         show_signup_password = st.checkbox("Show password" if is_en else "पासवर्ड दिखाएँ", key="nmg_show_signup_password")
         with st.form("supabase_signup_form"):
             signup_email = st.text_input("Email address" if is_en else "अपना ईमेल", key="signup_email", autocomplete="email")
@@ -594,7 +594,7 @@ if not st.session_state.auth_access_token:
             else:
                 try:
                     supabase_signup(email_value, signup_password)
-                    st.success("अकाउंट बन गया! अगर Email confirmation चालू है तो inbox में आए link से Email verify करें। इसके बाद Admin से access मंजूर करवाएँ; मंजूरी के बाद Login कर सकेंगे।")
+                    st.success("अकाउंट बन गया! अपने inbox में आए verification link से Email verify करें। Verification के बाद सभी NMG Signals और Analysis Free मिलेंगे।")
                 except urllib.error.HTTPError as exc:
                     try:
                         error_body = json.loads(exc.read().decode("utf-8"))
@@ -617,7 +617,7 @@ if not st.session_state.auth_access_token:
                 except Exception as exc:
                     st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
 
-    st.caption("Admin approval is required after sign up. Never share your password." if is_en else "Sign Up के बाद Admin की मंजूरी जरूरी है। Password किसी के साथ साझा न करें।")
+    st.caption("Email verification is required. NMG market signals and analysis are free for every registered user." if is_en else "Email verification जरूरी है। हर registered user को NMG के सभी Signals और Analysis Free मिलेंगे। Password किसी से साझा न करें।")
     st.stop()
 
 # Enforce the role from the canonical email on every rerun; never trust stale session role state.
@@ -634,48 +634,8 @@ if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_st
 
 
 if st.session_state.auth_role == "admin":
-    with st.expander("👑 Admin Panel — Signup Approval", expanded=True):
-        st.caption("नए signup को Allow या Disallow करें। केवल Admin ही यह panel देख सकता है।")
-        if not SUPABASE_SERVICE_ROLE_KEY:
-            st.error("Secrets में SUPABASE_SERVICE_ROLE_KEY जोड़ना जरूरी है।")
-        else:
-            try:
-                auth_users = supabase_admin_users()
-                pending = [u for u in auth_users
-                    if str(u.get("email", "")).strip().lower() != ADMIN_EMAIL
-                    and not (u.get("app_metadata") or {}).get("nmg_approved", False)]
-                approved = [u for u in auth_users
-                    if str(u.get("email", "")).strip().lower() != ADMIN_EMAIL
-                    and (u.get("app_metadata") or {}).get("nmg_approved", False)]
-                st.subheader("🆕 Pending signups")
-                if not pending:
-                    st.success("कोई pending signup नहीं है।")
-                for person in pending:
-                    email = str(person.get("email", "")).strip().lower()
-                    with st.container(border=True):
-                        st.write(email)
-                        a, b = st.columns(2)
-                        with a:
-                            if st.button("✅ Allow", key="nmg_allow_" + str(person.get("id"))):
-                                set_user_approval(email, True)
-                                st.success(email + " approved")
-                                st.rerun()
-                        with b:
-                            if st.button("❌ Disallow", key="nmg_deny_" + str(person.get("id"))):
-                                set_user_approval(email, False)
-                                st.warning(email + " को access नहीं मिलेगा।")
-                                st.rerun()
-                st.subheader("Approved users")
-                if approved:
-                    for person in approved:
-                        email = str(person.get("email", "")).strip().lower()
-                        a, b = st.columns([3, 1])
-                        a.write(email)
-                        if b.button("Revoke", key="nmg_revoke_" + str(person.get("id"))):
-                            set_user_approval(email, False)
-                            st.rerun()
-            except Exception as exc:
-                st.error("User approval panel error: " + str(exc)[:250])
+    with st.expander("👑 Admin Panel — Public Access Status", expanded=False):
+        st.caption("NMG Public Mode चालू है: Email-verified registered users को सभी market signals और analysis Free मिलते हैं। Admin approval की जरूरत नहीं है।")
 
 # Full NMG dashboard restored: market overview, company analysis, global markets, news, reports and option-chain research.
 
