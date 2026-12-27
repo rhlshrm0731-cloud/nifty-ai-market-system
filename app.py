@@ -668,9 +668,20 @@ def nse_news():
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
 tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat", "📊 NIFTY Option Chain" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis"]
-if st.session_state.auth_role != "admin":
+if st.session_state.auth_role == "admin":
+    tab_names.append("🧪 Historical Replay")
+else:
     tab_names.append("📘 User Guide")
 tabs = st.tabs(tab_names)
+
+if st.session_state.auth_role == "admin":
+    with tabs[10]:
+        try:
+            from nmg_backtesting import render_backtest
+            render_backtest()
+        except Exception as exc:
+            st.error("NMG Historical Replay module error: " + str(exc)[:250])
+
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 df=constituent_data()
