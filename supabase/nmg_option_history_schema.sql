@@ -15,3 +15,9 @@ create index if not exists nmg_option_candles_time_idx on public.nmg_option_cand
 create index if not exists nmg_option_candles_type_idx on public.nmg_option_candles(option_type, candle_at desc);
 alter table public.nmg_option_candles enable row level security;
 -- Server-side service-role access only. No client policies.
+
+
+-- Ensure the server-side service role can write through PostgREST.
+-- This does not create any public/client access; RLS remains enabled.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on table public.nmg_option_candles to service_role;
