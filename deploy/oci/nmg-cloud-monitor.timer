@@ -1,9 +1,9 @@
 [Unit]
-Description=Run NMG market and news collector every five minutes
+Description=Run NMG market and news collector every ten minutes
 
 [Timer]
 OnBootSec=2min
-OnUnitActiveSec=5min
+OnUnitActiveSec=10min
 AccuracySec=30s
 Persistent=true
 Unit=nmg-cloud-monitor.service
