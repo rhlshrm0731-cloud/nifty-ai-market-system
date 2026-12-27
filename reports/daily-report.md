@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 27-12-2026 03:52 AM IST
+- रिपोर्ट तैयार: 27-12-2026 07:22 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
