@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 import yfinance as yf
+from nifty_forecast import run_cycle as run_nifty_forecast_cycle
 
 IST = "Asia/Kolkata"
 OUT = Path("reports")
@@ -56,6 +57,9 @@ GLOBAL = {"Nifty 50":"^NSEI","Dow Jones":"^DJI","NASDAQ":"^IXIC","S&P 500":"^GSP
 ALL = {**GLOBAL, **STOCKS}
 tickers = list(ALL.values())
 now = datetime.now(timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo(IST))
+
+nifty_forecast_status = run_nifty_forecast_cycle()
+(OUT / "nifty-forecast-status.json").write_text(json.dumps({"generated_at_ist": now.isoformat(), **nifty_forecast_status}, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def fetch_macro_news(limit=80):
