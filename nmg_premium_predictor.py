@@ -145,6 +145,10 @@ def render_premium_predictor(chain, spot, is_admin=False):
                     "symbol": contract["symbol"], "option_type": contract["option_type"],
                     "strike": contract["strike"], "start_premium": contract["ltp"],
                     "nifty_spot": float(spot), "horizon_minutes": [10, 15],
+                    "target_10m_low": round(contract["ltp"] * 1.30, 2),
+                    "target_10m_high": round(contract["ltp"] * 1.40, 2),
+                    "target_15m_low": round(contract["ltp"] * 1.30, 2),
+                    "target_15m_high": round(contract["ltp"] * 1.40, 2),
                     "feature_snapshot": pred, "rationale": " | ".join(result["reasons"]),
                     "model_version": "nmg-evidence-v2", "status": "pending"
                 }
