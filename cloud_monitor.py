@@ -207,5 +207,5 @@ for result in ai_news.get("results", []):
     lines.append(f"  - Missing data: {result.get('missing_data','')}")
 if news_errors:
     lines += ["", "### Feed availability"] + [f"- {error}" for error in news_errors]
-(OUT / "daily-report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+(OUT / "daily-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"Updated report at {now.isoformat()}; indices={len(indices)}, stocks_ok={len(valid)}/{len(stocks)}")
