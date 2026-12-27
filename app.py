@@ -1031,11 +1031,9 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Compact navigation: related research panels share four clear workspaces.
-tab_names = ["🏠 Dashboard", "📈 Intraday AI", "🌐 Market & News", "🧠 Reports & Review"]
+# Keep each Streamlit tab as a unique container; reusing tab objects breaks rendering.
+tab_names = ["🏠 Dashboard", "📈 Intraday AI", "🤖 Options AI", "🏢 Companies", "🌍 Global", "📰 NSE News", "🧠 AI News", "📑 Reports", "💬 AI Assistant", "⛓️ Option Chain", "📘 Help"]
 tabs = st.tabs(tab_names)
-# Keep existing modules intact while grouping them into the compact navigation.
-tabs = [tabs[0], tabs[1], tabs[1], tabs[2], tabs[2], tabs[2], tabs[2], tabs[3], tabs[2], tabs[2], tabs[3]]
 
 if st.session_state.auth_role == "admin":
     with tabs[10]:
