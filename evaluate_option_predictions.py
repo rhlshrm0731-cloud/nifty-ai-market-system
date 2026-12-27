@@ -114,10 +114,10 @@ def evaluate():
                     "prediction_id": prediction["id"], "horizon_minutes": horizon,
                     "evaluated_at": now_utc.isoformat(), "actual_premium": actual,
                     "actual_change_pct": round(change, 4),
-                    "target_hit": 30 <= change <= 40,
+                    "target_hit": None,
                     "direction_correct": change > 0,
                     "data_status": "verified_checkpoint_quote",
-                    "notes": "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement."
+                    "notes": "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement. No percentage target is counted until validated."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
             except Exception as exc:
