@@ -331,9 +331,16 @@ if not st.session_state.auth_access_token:
             else:
                 nmg_cookies["refresh_token"] = ""
                 nmg_cookies.save()
+        except urllib.error.HTTPError as exc:
+            # Clear only a token that Supabase explicitly rejects. Server/rate-limit
+            # failures are transient and must not destroy a valid saved session.
+            if exc.code in (400, 401, 403):
+                nmg_cookies["refresh_token"] = ""
+                nmg_cookies.save()
+            else:
+                st.warning("Login session अभी restore नहीं हो पाई (server/network issue)। कृपया थोड़ी देर बाद फिर कोशिश करें; saved session सुरक्षित रखी गई है।")
         except Exception:
-            nmg_cookies["refresh_token"] = ""
-            nmg_cookies.save()
+            st.warning("Login session restore में अस्थायी network समस्या है। Saved session हटाई नहीं गई है; कृपया फिर कोशिश करें।")
 
 if not st.session_state.auth_access_token:
     st.markdown("""
