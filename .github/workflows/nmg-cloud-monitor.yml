@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "nmg-cloud-bot"
           git config user.email "nmg-cloud-bot@users.noreply.github.com"
-          git add reports/latest.json reports/daily-report.md reports/news-impact.json reports/nifty-forecast-status.json reports/history/
+          git add reports/latest.json reports/daily-report.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
