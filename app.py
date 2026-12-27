@@ -1543,6 +1543,37 @@ with tabs[7]:
                         st.write(f"- {sector.get('name','')} — {sector.get('impact','')}: {sector.get('reason','')}")
                     st.markdown(f"**NIFTY:** {result.get('nifty_impact','Neutral')} ({result.get('nifty_score',0)}) — {result.get('nifty_reason','')}")
                     st.caption(f"Confidence: {result.get('confidence','Low')} • Horizon: {result.get('horizon','')} • Missing data: {result.get('missing_data','')}")
+            if scheduled_news.get("next_session_outlook"):
+                outlook = scheduled_news["next_session_outlook"]
+                st.divider()
+                st.markdown("### 🔮 अगले Trading Session का News & Order Outlook")
+                st.caption("तैयार: " + str(outlook.get("generated_at_ist", "—")) +
+                           " • Events: " + str(outlook.get("events_used", 0)) +
+                           " • Status: " + str(outlook.get("status", "—")))
+                if outlook.get("status") == "complete":
+                    st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
+                                " • Confidence: " + str(outlook.get("confidence", "Low")))
+                    st.write(outlook.get("nifty_view", ""))
+                    st.markdown("**मुख्य Drivers**")
+                    for driver in outlook.get("key_drivers", []):
+                        st.write("• " + str(driver))
+                    st.markdown("**कल किन शेयरों पर नज़र रखें**")
+                    for stock in outlook.get("stocks_in_focus", []):
+                        with st.expander(str(stock.get("name", "Stock")) + " • " + str(stock.get("possible_impact", "Neutral"))):
+                            st.write("**घटना:** " + str(stock.get("event", "")))
+                            st.write("**वर्गीकरण:** " + str(stock.get("classification", "")))
+                            st.write("**क्यों असर पड़ सकता है:** " + str(stock.get("why", "")))
+                            st.write("**Open पर verify करें:** " + str(stock.get("what_to_verify_at_open", "")))
+                    for heading, field in [("Sector view","sector_view"),("जोखिम और उलटे संकेत","risks_and_counterpoints"),("Data gaps","data_gaps")]:
+                        st.markdown("**" + heading + "**")
+                        for item in outlook.get(field, []):
+                            st.write("• " + str(item))
+                    st.caption(outlook.get("disclaimer", "यह conditional event-based outlook है, guaranteed prediction नहीं।"))
+                    st.download_button("Next-session Outlook डाउनलोड करें",
+                        json.dumps(outlook, ensure_ascii=False, indent=2),
+                        "NMG-next-session-outlook.json", "application/json")
+                else:
+                    st.info(str(outlook.get("message", "अगले सत्र का outlook अभी उपलब्ध नहीं।")))
             if scheduled_news.get("news"):
                 st.download_button("News Impact JSON डाउनलोड करें", json.dumps(scheduled_news, ensure_ascii=False, indent=2), "NMG-news-impact.json", "application/json")
         except (OSError, ValueError):
