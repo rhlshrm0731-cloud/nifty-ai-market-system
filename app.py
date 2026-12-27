@@ -1031,12 +1031,11 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat", "📊 NIFTY Option Chain" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis"]
-if st.session_state.auth_role == "admin":
-    tab_names.append("🧪 Historical Replay")
-else:
-    tab_names.append("📘 User Guide")
+# Compact navigation: related research panels share four clear workspaces.
+tab_names = ["🏠 Dashboard", "📈 Intraday AI", "🌐 Market & News", "🧠 Reports & Review"]
 tabs = st.tabs(tab_names)
+# Keep existing modules intact while grouping them into the compact navigation.
+tabs = [tabs[0], tabs[1], tabs[1], tabs[2], tabs[2], tabs[2], tabs[2], tabs[3], tabs[2], tabs[2], tabs[3]]
 
 if st.session_state.auth_role == "admin":
     with tabs[10]:
