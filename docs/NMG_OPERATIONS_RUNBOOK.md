@@ -4,7 +4,8 @@ This document describes the current implementation and the checks required befor
 
 ## 1. Current architecture
 
-- **Streamlit app**: user interface and FYERS OAuth connection; live option-chain display refreshes approximately every 60 seconds while the page is open.
+- **Streamlit app**: public user interface with self-service Supabase email/password signup, verified-email login, and FYERS OAuth connection; live option-chain display refreshes approximately every 60 seconds while the page is open.
+- **Access model**: every public user must sign in; any email-verified account receives all standard market signals and analysis free. Manual admin approval is not required. Admin-only diagnostics and shared FYERS token management remain restricted.
 - **FYERS**: source for live NIFTY option-chain quotes and historical option candles.
 - **Supabase**: stores the shared FYERS access token in the admin user's `app_metadata.nmg_fyers_access_token`, rolling option candles in `nmg_option_candles`, and prediction/evaluation records in their respective tables.
 - **GitHub Actions — history collector**: scheduled every 15 minutes during the configured weekday UTC window; it checks the NSE session before collecting.
@@ -40,6 +41,13 @@ Optional app features:
 - `SUPABASE_SERVICE_ROLE_KEY`
 
 The Streamlit secret store and GitHub Actions secret store are separate. Adding a secret to one does not add it to the other. Never commit secrets, paste them into issues, or include them in screenshots. Rotate any credential that has been exposed.
+
+### Supabase Auth public signup settings
+
+- Enable email confirmations before allowing public registration.
+- Configure the Site URL and allowed redirect URLs for the Streamlit app and Android WebView login flow.
+- Keep password minimum length and rate limits enabled; configure a trusted SMTP sender before inviting a large public audience.
+- All verified users receive free signals and analysis; never expose the Supabase service-role key in the client or Android package.
 
 ## 3. FYERS connection
 
