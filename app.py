@@ -1286,7 +1286,35 @@ with tabs[5]:
         nifty_negative = nifty_views.count("Negative")
         nifty_mixed = nifty_views.count("Mixed")
         nifty_neutral = nifty_views.count("Neutral")
-        if positive_count > negative_count:
+        weighted_news, weighted_nifty = [], []
+        if ai_results:
+            for idx in range(1, min(len(items), 100) + 1):
+                result = ai_results.get(str(idx), {})
+                try:
+                    score = max(-100, min(100, float(result.get("impact_score", 0))))
+                    nscore = max(-100, min(100, float(result.get("nifty_score", 0))))
+                except (TypeError, ValueError):
+                    score, nscore = 0.0, 0.0
+                confidence_weight = {"High": 1.0, "Medium": 0.65, "Low": 0.35}.get(result.get("confidence"), 0.35)
+                strength_weight = {"High": 1.0, "Medium": 0.7, "Low": 0.4}.get(result.get("strength"), 0.4)
+                weight = confidence_weight * strength_weight
+                weighted_news.append((score, weight))
+                weighted_nifty.append((nscore, weight))
+        def _weighted_score(values):
+            total_weight = sum(weight for _, weight in values)
+            return sum(score * weight for score, weight in values) / total_weight if total_weight else 0.0
+        news_net_score = _weighted_score(weighted_news)
+        nifty_net_score = _weighted_score(weighted_nifty)
+        if ai_results and news_net_score >= 12:
+            overall_label, overall_color = "Positive", "#35c98b"
+            overall_note = "Confidence और impact strength के अनुसार weighted संकेत सकारात्मक हैं।"
+        elif ai_results and news_net_score <= -12:
+            overall_label, overall_color = "Negative", "#ff626d"
+            overall_note = "Confidence और impact strength के अनुसार weighted संकेत नकारात्मक हैं।"
+        elif ai_results and mixed_count:
+            overall_label, overall_color = "Mixed", "#f2b84b"
+            overall_note = "अलग-अलग सेक्टर/कंपनियों पर विपरीत असर है; net direction कमजोर है।"
+        elif positive_count > negative_count:
             overall_label, overall_color = "Positive", "#35c98b"
             overall_note = "दिखाई गई खबरों में सकारात्मक संकेत अधिक हैं।"
         elif negative_count > positive_count:
@@ -1294,7 +1322,7 @@ with tabs[5]:
             overall_note = "दिखाई गई खबरों में नकारात्मक संकेत अधिक हैं।"
         else:
             overall_label, overall_color = "Neutral", "#aab7c8"
-            overall_note = "सकारात्मक और नकारात्मक संकेत बराबर हैं या स्पष्ट दिशा नहीं है।"
+            overall_note = "खबरों से अभी स्पष्ट net direction नहीं निकल रही।"
         st.markdown(
             f'<div style="margin-top:18px;padding:16px;border:1px solid {overall_color};'
             f'border-radius:14px;background:rgba(16,36,58,.82)">'
@@ -1303,7 +1331,7 @@ with tabs[5]:
             f'<div style="color:#d5e1ee;font-size:13px">{overall_note}</div>'
             f'<div style="color:#c8d5e5;font-size:13px;margin-top:8px">'
             f'Positive: {positive_count}  •  Negative: {negative_count}  •  Mixed: {mixed_count}  •  Neutral: {neutral_count}</div>'
-            + (f'<div style="color:#d5e1ee;font-size:13px;margin-top:8px">NIFTY view — Positive: {nifty_positive} • Negative: {nifty_negative} • Mixed: {nifty_mixed} • Neutral: {nifty_neutral}</div>' if ai_results else '')
+            + (f'<div style="color:#d5e1ee;font-size:13px;margin-top:8px">NIFTY view — Positive: {nifty_positive} • Negative: {nifty_negative} • Mixed: {nifty_mixed} • Neutral: {nifty_neutral}</div><div style="color:#d5e1ee;font-size:13px">Weighted News Score: {news_net_score:+.1f}/100 • Weighted NIFTY Score: {nifty_net_score:+.1f}/100</div>' if ai_results else '')
             + f'<div style="color:#9fb0c4;font-size:11px;margin-top:7px">'
             + (f'AI ने {len(ai_results)} खबरों का business transmission और NIFTY impact विश्लेषित किया।' if ai_results else f'अभी keyword-based शुरुआती संकेत हैं; बेहतर परिणाम के लिए ऊपर AI Impact Analysis चलाएँ।')
             + f' यह निश्चित market direction या trading signal नहीं है।</div></div>',
