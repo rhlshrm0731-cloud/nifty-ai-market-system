@@ -371,6 +371,11 @@ outlook["nifty_daily_chart"] = daily_chart_context
 (OUT / "next-session-outlook.json").write_text(
     json.dumps(outlook, ensure_ascii=False, indent=2), encoding="utf-8"
 )
+# Keep the same outlook inside news-impact.json because the dashboard reads this combined report.
+news_payload["next_session_outlook"] = outlook
+(OUT / "news-impact.json").write_text(
+    json.dumps(news_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+)
 outlook_lines = ["", "## NIFTY Next Session Outlook", f"- Status: {outlook.get('status','unknown')}"]
 if daily_chart_context.get("status") == "ok":
     outlook_lines += [
