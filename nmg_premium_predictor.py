@@ -14,19 +14,30 @@ IST = ZoneInfo("Asia/Kolkata")
 
 def score_option_chain(chain):
     """Return a transparent CE/PE/WAIT decision from the supplied option-chain snapshot."""
-    required = {"option_type", "strike", "ltp"}
+    # A directional score is unsafe unless every independent input exists.
+    required = {"option_type", "strike", "ltp", "oi", "volume", "change_oi",
+                "bid_price", "ask_price"}
     missing = sorted(required - set(chain.columns))
     if missing:
-        return {"side": "WAIT", "reasons": ["आवश्यक fields missing: " + ", ".join(missing)],
+        return {"side": "WAIT", "reasons": ["अधूरा Option Chain डेटा; आवश्यक fields missing: " + ", ".join(missing)],
                 "evidence": {}, "contract": None}
 
     d = chain.copy()
     d["option_type"] = d["option_type"].astype(str).str.upper().str.strip()
     d = d[d.option_type.isin(["CE", "PE"])].copy()
-    for col in ["strike", "ltp", "oi", "volume", "change_oi", "bid_price", "ask_price"]:
-        if col not in d:
-            d[col] = 0.0
-        d[col] = pd.to_numeric(d[col], errors="coerce").fillna(0.0)
+    numeric_fields = ["strike", "ltp", "oi", "volume", "change_oi", "bid_price", "ask_price"]
+    for col in numeric_fields:
+        d[col] = pd.to_numeric(d[col], errors="coerce")
+    # Never convert missing OI/volume/quotes to zero: that can create a false bias.
+    if d[numeric_fields].isna().any().any():
+        return {"side": "WAIT", "reasons": ["Option Chain में कुछ OI/Volume/Bid/Ask values missing हैं; साफ snapshot मिलने तक WAIT।"],
+                "evidence": {}, "contract": None}
+    if (d[["strike", "ltp"]] <= 0).any().any() or (d[["oi", "volume"]] < 0).any().any():
+        return {"side": "WAIT", "reasons": ["Option Chain में invalid strike/price/OI/volume values मिलीं।"],
+                "evidence": {}, "contract": None}
+    if ((d.bid_price <= 0) | (d.ask_price <= 0) | (d.ask_price < d.bid_price)).any():
+        return {"side": "WAIT", "reasons": ["Bid/Ask quote invalid या crossed है; signal रोका गया।"],
+                "evidence": {}, "contract": None}
     d = d[(d.ltp > 0) & (d.strike > 0)].copy()
     if d.empty:
         return {"side": "WAIT", "reasons": ["Valid CE/PE quotes नहीं मिले।"],
@@ -145,10 +156,9 @@ def render_premium_predictor(chain, spot, is_admin=False):
                     "symbol": contract["symbol"], "option_type": contract["option_type"],
                     "strike": contract["strike"], "start_premium": contract["ltp"],
                     "nifty_spot": float(spot), "horizon_minutes": [10, 15],
-                    "target_10m_low": round(contract["ltp"] * 1.30, 2),
-                    "target_10m_high": round(contract["ltp"] * 1.40, 2),
-                    "target_15m_low": round(contract["ltp"] * 1.30, 2),
-                    "target_15m_high": round(contract["ltp"] * 1.40, 2),
+                    # Targets remain unset until measured historical evidence validates them.
+                    "target_10m_low": None, "target_10m_high": None,
+                    "target_15m_low": None, "target_15m_high": None,
                     "feature_snapshot": pred, "rationale": " | ".join(result["reasons"]),
                     "model_version": "nmg-evidence-v2", "status": "pending"
                 }
