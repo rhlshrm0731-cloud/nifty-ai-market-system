@@ -813,11 +813,27 @@ def nse_news():
             with urllib.request.urlopen(req, timeout=12) as response:
                 root = ET.fromstring(response.read())
             feed_rows = []
-            for item in root.findall(".//item"):
-                title = item.findtext("title", "") or ""
-                description = item.findtext("description", "") or ""
-                link = item.findtext("link", "") or ""
-                date = item.findtext("pubDate", "") or item.findtext("{http://www.w3.org/2005/Atom}updated", "") or ""
+            # Support both RSS <item> and Atom <entry> feeds.
+            entries = root.findall(".//item") + root.findall(".//{http://www.w3.org/2005/Atom}entry")
+            for item in entries:
+                def _child_text(node, names):
+                    for child in list(node):
+                        tag = child.tag.rsplit("}", 1)[-1].lower()
+                        if tag in names and child.text:
+                            return child.text.strip()
+                    return ""
+                title = _child_text(item, {"title"})
+                description = _child_text(item, {"description", "summary", "content"})
+                link = _child_text(item, {"link"})
+                if not link:
+                    for child in list(item):
+                        if child.tag.rsplit("}", 1)[-1].lower() == "link":
+                            rel = child.attrib.get("rel", "alternate")
+                            if rel == "alternate":
+                                link = child.attrib.get("href", "")
+                                if link:
+                                    break
+                date = _child_text(item, {"pubdate", "published", "updated", "date"})
                 key = (title.strip().lower(), link.strip())
                 if (title or description) and key not in seen:
                     seen.add(key)
