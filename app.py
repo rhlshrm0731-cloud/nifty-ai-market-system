@@ -1443,6 +1443,53 @@ Nifty पर संभावित असर, short/long term और अनि�
 
 with tabs[7]:
     st.subheader("Daily Market Report")
+    st.markdown("### ⏱️ NIFTY 15-minute Forecast & Scorecard")
+    try:
+        with open("reports/nifty-forecast-status.json", "r", encoding="utf-8") as status_file:
+            forecast_status = json.load(status_file)
+        st.caption("Last engine check: " + str(forecast_status.get("generated_at_ist", "—")) +
+                   " • Status: " + str(forecast_status.get("status", "waiting")))
+        if forecast_status.get("message"):
+            st.warning("Forecast engine: " + str(forecast_status["message"]))
+        c1, c2, c3 = st.columns(3)
+        c1.metric("नए Forecast", forecast_status.get("created", 0))
+        c2.metric("Evaluations", forecast_status.get("evaluated", 0))
+        c3.metric("कुल Forecast", forecast_status.get("forecast_count", 0))
+        def read_forecast_rows(path):
+            rows = []
+            try:
+                with open(path, "r", encoding="utf-8") as handle:
+                    for line in handle:
+                        try: rows.append(json.loads(line))
+                        except ValueError: pass
+            except OSError:
+                pass
+            return rows
+        forecast_rows = read_forecast_rows("reports/history/nifty-forecasts.jsonl")
+        evaluation_rows = read_forecast_rows("reports/history/nifty-evaluations.jsonl")
+        if forecast_rows:
+            st.markdown("**हाल के 15-minute forecasts**")
+            st.dataframe(pd.DataFrame([{
+                "समय": x.get("created_at_ist"), "Target": x.get("target_time"),
+                "दिशा": x.get("predicted_direction"), "Entry": x.get("entry_level"),
+                "अनुमानित स्तर": x.get("expected_level"), "Range Low": x.get("predicted_low"),
+                "Range High": x.get("predicted_high"), "Confidence": x.get("confidence_pct")
+            } for x in forecast_rows[-8:][::-1]]), use_container_width=True, hide_index=True)
+        if evaluation_rows:
+            st.markdown("**Actual बनाम Forecast**")
+            st.dataframe(pd.DataFrame([{
+                "Target Forecast": x.get("forecast_id"), "Actual समय": x.get("actual_bar_time"),
+                "दिशा सही": x.get("direction_hit"), "Range hit": x.get("range_hit"),
+                "Actual बदलाव (pts)": x.get("actual_change_points"),
+                "Error (pts)": x.get("absolute_error_points")
+            } for x in evaluation_rows[-8:][::-1]]), use_container_width=True, hide_index=True)
+            scored = [x for x in evaluation_rows if isinstance(x.get("direction_hit"), bool)]
+            if scored:
+                st.metric("Direction accuracy (अब तक)", f"{sum(x['direction_hit'] for x in scored) / len(scored) * 100:.1f}%",
+                          help=f"{len(scored)} evaluated forecasts; छोटा sample predictive accuracy साबित नहीं करता।")
+        st.caption("Experimental baseline only. Yahoo Finance 5m candles delayed/stale हो सकती हैं; यह guaranteed signal या investment advice नहीं है।")
+    except (OSError, ValueError):
+        st.info("पहली सफल market-hours cloud run के बाद 15-minute forecast और evaluation यहाँ दिखाई देंगे।")
     cloud_snapshot, cloud_report = load_cloud_monitor()
     if cloud_report:
         st.markdown("### ☁️ Automatic Cloud Report")
