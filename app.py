@@ -824,33 +824,61 @@ def nse_news():
 
 
 def classify_news_impact(item):
-    """Conservative keyword-based first-pass impact; ambiguous headlines stay Neutral."""
-    text = (str(item.get("Company", "")) + " " + str(item.get("News", ""))).lower()
-    positive = [
-        "profit rises", "profit increased", "net profit up", "revenue rises", "revenue increased",
-        "order win", "bags order", "receives order", "new contract", "dividend", "buyback",
-        "bonus issue", "capacity expansion", "plant commissioned", "approval received",
-        "评级 upgrade", "upgrade", "debt reduced", "debt-free", "fund raising completed",
-        "मुनाफा बढ़ा", "लाभ बढ़ा", "ऑर्डर मिला", "नया ऑर्डर", "अनुबंध मिला",
-        "डिविडेंड", "लाभांश", "बायबैक", "क्षमता विस्तार", "मंजूरी मिली"
+    """Rule-based event classification; never infer direction from vague announcements."""
+    raw = " ".join([
+        str(item.get("Company", "")),
+        str(item.get("News", "")),
+    ])
+    text = raw.lower()
+
+    # Strong negative events
+    negative_high = [
+        "fraud", "accounting irregularit", "insolvency", "bankruptcy", "wilful defaulter",
+        "defaulted on", "loan default", " sebi penalty", " sebi order", "ban imposed",
+        "license cancelled", "licence cancelled", "plant shutdown", "production halted",
+        "fire at plant", "major accident", "data breach", "resignation of auditor",
+        "qualified audit opinion", "कंपनी दिवालिया", "धोखाधड़ी", "लाइसेंस रद्द",
+        "उत्पादन बंद", "प्लांट में आग", "सेबी की कार्रवाई", "डिफॉल्ट"
     ]
-    negative = [
-        "profit falls", "profit declined", "net loss", "loss widened", "revenue falls",
-        "order cancelled", "contract terminated", "default", "insolvency", "fraud",
-        " sebi penalty", "penalty imposed", "fine imposed", "rating downgrade", "downgrade",
-        "plant shutdown", "production halted", "resignation", "promoter pledge increased",
-        "मुनाफा घटा", "घाटा बढ़ा", "ऑर्डर रद्द", "अनुबंध समाप्त", "डिफॉल्ट",
-        "जुर्माना", "दंड", "रेटिंग घटी", "उत्पादन बंद", "प्लांट बंद", "धोखाधड़ी"
+    negative_medium = [
+        "net loss", "loss widened", "profit declined", "profit falls", "revenue declined",
+        "revenue falls", "order cancelled", "contract terminated", "rating downgrade",
+        "credit rating downgraded", "promoter pledge increased", "pledge of shares increased",
+        "penalty imposed", "fine imposed", "regulatory action", "show cause notice",
+        "मुनाफा घटा", "घाटा बढ़ा", "ऑर्डर रद्द", "अनुबंध समाप्त", "जुर्माना", "रेटिंग घटी"
     ]
-    pos = [word for word in positive if word in text]
-    neg = [word for word in negative if word in text]
-    if pos and not neg:
-        return "Positive", "खबर में सकारात्मक संकेत मिला; वास्तविक असर घोषणा के विवरण पर निर्भर करेगा।"
-    if neg and not pos:
-        return "Negative", "खबर में नकारात्मक संकेत मिला; वास्तविक असर घोषणा के विवरण पर निर्भर करेगा।"
-    if pos and neg:
-        return "Neutral", "खबर में मिले-जुले संकेत हैं; स्पष्ट दिशा तय नहीं।"
-    return "Neutral", "शीर्षक/संक्षिप्त विवरण से असर स्पष्ट नहीं; पूरी घोषणा पढ़ें।"
+    # Positive events
+    positive_high = [
+        "large order", "major order", "landmark order", "multi-year contract",
+        "record order", "acquisition completed", "merger approved", "regulatory approval",
+        "usfda approval", "commercial production commenced", "debt-free",
+        "मंजूरी मिली", "बड़ा ऑर्डर", "बड़ी परियोजना", "अधिग्रहण पूरा", "कर्ज मुक्त"
+    ]
+    positive_medium = [
+        "order win", "bags order", "receives order", "received an order", "new contract",
+        "letter of award", "loa received", "work order", "dividend", "buyback",
+        "bonus issue", "capacity expansion", "plant commissioned", "profit rises",
+        "profit increased", "net profit up", "revenue rises", "revenue increased",
+        "debt reduced", "fund raising completed", "मुनाफा बढ़ा", "लाभ बढ़ा",
+        "ऑर्डर मिला", "नया ऑर्डर", "अनुबंध मिला", "लाभांश", "बायबैक", "क्षमता विस्तार"
+    ]
+
+    neg_hi = next((x for x in negative_high if x in text), None)
+    pos_hi = next((x for x in positive_high if x in text), None)
+    neg_med = next((x for x in negative_medium if x in text), None)
+    pos_med = next((x for x in positive_medium if x in text), None)
+
+    if (neg_hi or neg_med) and (pos_hi or pos_med):
+        return "Neutral", "Low", "खबर में सकारात्मक और नकारात्मक दोनों संकेत हैं; पूरा संदर्भ जरूरी है।"
+    if neg_hi:
+        return "Negative", "High", "गंभीर नकारात्मक घटना का संकेत; घोषणा और प्रभाव की पुष्टि करें।"
+    if pos_hi:
+        return "Positive", "High", "बड़ी सकारात्मक घटना का संकेत; ऑर्डर/मंजूरी की शर्तें जाँचें।"
+    if neg_med:
+        return "Negative", "Medium", "नकारात्मक कारोबारी/नियामकीय संकेत मिला; वित्तीय असर जाँचें।"
+    if pos_med:
+        return "Positive", "Medium", "सकारात्मक कारोबारी संकेत मिला; आकार और लाभप्रदता जाँचें।"
+    return "Neutral", "Low", "सिर्फ सामान्य/अस्पष्ट घोषणा से दिशा तय नहीं; पूरा विवरण पढ़ें।"
 
 # Use the precomputed cloud snapshot for instant breadth/gainers/losers.
 # The 50-symbol live Yahoo scan is opt-in from the Companies tab only.
@@ -1136,7 +1164,7 @@ with tabs[5]:
         source_label = items[0].get("Source", "News feed") if items else "No source"
         st.success(f"{len(items)} news items • {source_label}")
         for item in items[:40]:
-            impact, impact_reason = classify_news_impact(item)
+            impact, impact_strength, impact_reason = classify_news_impact(item)
             news_col, impact_col = st.columns([4.2, 1.55], gap="small")
             with news_col:
                 with st.expander(item["Company"][:120] or "NSE Announcement"):
@@ -1148,7 +1176,7 @@ with tabs[5]:
                 st.markdown(
                     f'<div style="margin-top:8px;padding:9px 7px;border:1px solid {impact_color};'
                     f'border-radius:10px;text-align:center;background:rgba(16,36,58,.75)">'
-                    f'<div style="font-size:11px;color:#edf4ff">IMPACT</div>'
+                    f'<div style="font-size:11px;color:#edf4ff">IMPACT • {impact_strength}</div>'
                     f'<div style="font-weight:700;color:{impact_color};font-size:14px">{impact}</div>'
                     f'<div style="font-size:10px;color:#c8d5e5;margin-top:4px">{impact_reason}</div></div>',
                     unsafe_allow_html=True
