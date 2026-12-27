@@ -852,9 +852,41 @@ def nse_news():
     return rows[:100]
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def get_macro_market_context():
+    """Fetch a compact five-session cross-asset snapshot for AI context."""
+    symbols = {
+        "^NSEI": "NIFTY 50", "^INDIAVIX": "India VIX",
+        "^GSPC": "S&P 500", "^IXIC": "NASDAQ", "^DJI": "Dow Jones",
+        "^FTSE": "FTSE 100", "^N225": "Nikkei 225", "^HSI": "Hang Seng",
+        "INR=X": "USD/INR", "CL=F": "WTI Crude", "GC=F": "Gold",
+    }
+    try:
+        data = yf.download(tickers=list(symbols.keys()), period="5d", interval="1d",
+                           group_by="ticker", auto_adjust=True, progress=False,
+                           threads=True, timeout=20)
+        snapshot = []
+        for symbol, label in symbols.items():
+            try:
+                frame = data[symbol].dropna(subset=["Close"])
+                if len(frame) < 1:
+                    continue
+                latest = float(frame["Close"].iloc[-1])
+                previous = float(frame["Close"].iloc[-2]) if len(frame) > 1 else None
+                change = ((latest / previous) - 1) * 100 if previous else None
+                snapshot.append({"name": label, "symbol": symbol, "latest": round(latest, 4),
+                                 "change_pct": round(change, 3) if change is not None else None,
+                                 "as_of": str(frame.index[-1])})
+            except Exception:
+                continue
+        return snapshot
+    except Exception:
+        return []
+
 def analyze_news_batch_with_ai(items, api_key):
     """Analyze up to 100 news items in small batches to avoid truncation and preserve IDs."""
     all_results = {}
+    market_context = get_macro_market_context()
     batch_size = 8
     for offset in range(0, min(len(items), 100), batch_size):
         compact = []
@@ -880,6 +912,11 @@ def analyze_news_batch_with_ai(items, api_key):
 - strength Low/Medium/High; confidence Low/Medium/High; horizon Immediate (1-5 sessions), Short (1-3 months), Long (3-12 months).
 - NIFTY 50 असर अलग score दें। एक non-index company की खबर को NIFTY-wide मत बनाएं; index weight/materiality और breadth देखें।
 - facts, assumptions और missing_data अलग रखें। खबर में न दिए गए आंकड़े न गढ़ें।
+- नीचे दिया गया latest cross-asset snapshot केवल context है; timestamp देखें, stale/market-closed data को live न कहें। खबर और market move में causation तभी मानें जब कारण समर्थित हो।
+- NIFTY score में global indices, crude, USD/INR और India VIX के साथ खबर के प्रभाव को जोड़कर बताएं; double-count न करें।
+
+वर्तमान cross-asset snapshot:
+""" + json.dumps(market_context, ensure_ascii=False) + """
 
 केवल JSON लौटाएं:
 {"results":[{"id":1,"event_type":"...","impact":"Positive|Negative|Mixed|Neutral","impact_score":0,"strength":"Low|Medium|High","confidence":"Low|Medium|High","horizon":"Immediate|Short|Long","affected_companies":[{"name":"...","ticker":"...","impact":"Positive|Negative|Mixed|Neutral","reason":"..."}],"affected_sectors":[{"name":"...","impact":"Positive|Negative|Mixed|Neutral","reason":"..."}],"profit_valuation_channel":"...","nifty_impact":"Positive|Negative|Mixed|Neutral","nifty_score":0,"nifty_reason":"...","facts":"...","assumptions":"...","missing_data":"..."}]}
@@ -898,6 +935,7 @@ def analyze_news_batch_with_ai(items, api_key):
         for result in parsed.get("results", []):
             if isinstance(result, dict) and "id" in result:
                 all_results[str(result["id"])] = result
+    all_results["_market_context"] = market_context
     return all_results
 
 def classify_news_impact(item):
@@ -1349,7 +1387,7 @@ with tabs[5]:
             f'Positive: {positive_count}  •  Negative: {negative_count}  •  Mixed: {mixed_count}  •  Neutral: {neutral_count}</div>'
             + (f'<div style="color:#d5e1ee;font-size:13px;margin-top:8px">NIFTY view — Positive: {nifty_positive} • Negative: {nifty_negative} • Mixed: {nifty_mixed} • Neutral: {nifty_neutral}</div><div style="color:#d5e1ee;font-size:13px">Weighted News Score: {news_net_score:+.1f}/100 • Weighted NIFTY Score: {nifty_net_score:+.1f}/100</div>' if ai_results else '')
             + f'<div style="color:#9fb0c4;font-size:11px;margin-top:7px">'
-            + (f'AI ने {len(ai_results)} खबरों का business transmission और NIFTY impact विश्लेषित किया।' if ai_results else f'अभी keyword-based शुरुआती संकेत हैं; बेहतर परिणाम के लिए ऊपर AI Impact Analysis चलाएँ।')
+            + (f'AI ने {sum(1 for k in ai_results if k.isdigit())} खबरों का business transmission और NIFTY impact विश्लेषित किया।' if ai_results else f'अभी keyword-based शुरुआती संकेत हैं; बेहतर परिणाम के लिए ऊपर AI Impact Analysis चलाएँ।')
             + f' यह निश्चित market direction या trading signal नहीं है।</div></div>',
             unsafe_allow_html=True
         )
