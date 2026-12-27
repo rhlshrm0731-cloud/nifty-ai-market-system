@@ -2,8 +2,8 @@ name: NMG 24x7 Cloud Market Monitor
 
 on:
   schedule:
-    # Best free-tier polling cadence; GitHub Actions is not a persistent 24/7 server.
-    - cron: "*/5 * * * *"
+    # 10-minute best-effort polling cadence; GitHub Actions is not a persistent 24/7 server.
+    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
