@@ -1,38 +1,54 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 27-12-2026 02:12 PM IST
+- रिपोर्ट तैयार: 28-12-2026 12:00 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 8 | Declines: 42 | Unchanged: 0
+- Advances: 30 | Declines: 19 | Unchanged: 1
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,280.40 (-0.96%)
-- Dow Jones: 50,539.15 (+0.86%)
-- NASDAQ: 25,187.15 (+0.63%)
-- S&P 500: 7,430.93 (+0.71%)
-- Nikkei 225: 60,245.04 (-0.61%)
-- Hang Seng: 22,697.41 (+0.46%)
-- FTSE 100: 10,938.00 (+0.28%)
-- DAX: 26,305.62 (+1.41%)
-- KOSPI: 5,246.43 (+0.44%)
+- Nifty 50: 25,263.65 (-0.03%)
+- Dow Jones: 50,536.18 (+0.10%)
+- NASDAQ: 25,190.58 (+0.13%)
+- S&P 500: 7,432.90 (+0.14%)
+- Nikkei 225: 60,280.10 (+0.02%)
+- Hang Seng: 22,674.88 (-0.00%)
+- FTSE 100: 10,946.32 (-0.03%)
+- DAX: 26,314.42 (-0.05%)
+- KOSPI: 5,262.06 (-0.17%)
 
 ## Top Gainers
-- Adani Enterprises: +1.19%
-- Grasim: +0.66%
-- Bajaj Auto: +0.34%
-- Trent: +0.23%
-- Hindalco: +0.20%
+- Tata Consumer: +0.99%
+- IndiGo: +0.45%
+- Bajaj Finserv: +0.38%
+- NTPC: +0.29%
+- Tech Mahindra: +0.28%
 
 ## Top Losers
-- Tech Mahindra: -3.61%
-- Hindustan Unilever: -2.92%
-- Bharat Electronics: -2.72%
-- Wipro: -2.64%
-- Bharti Airtel: -2.51%
+- HDFC Bank: -0.40%
+- Infosys: -0.32%
+- Apollo Hospitals: -0.27%
+- TCS: -0.23%
+- Axis Bank: -0.22%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
 - Global indices की नवीनतम उपलब्ध candle अलग-अलग time zones/market sessions की हो सकती है.
 - बाजार बंद होने पर नया कारोबार डेटा नहीं बनता; अंतिम उपलब्ध candle दिखाई जाती है.
+
+## Official Macro & Corporate News
+- News checked: 80 | New unique news: 80
+- Historical news retained: 80 | Market snapshots retained: 1
+- AI analysis status: needs_secret
+- AI status: GEMINI_API_KEY is not configured in GitHub Actions Secrets.
+
+## NIFTY Next Session Outlook
+- Status: technical_fallback
+- Daily close: 25,280.40
+- SMA20 / SMA50: 25,742.56 / 24,746.33
+- RSI14: 46.07 | ATR14: 300.22 points
+- 20-session high / low: 26,150.55 / 25,247.85
+- Classic Pivot S2/S1/P/R1/R2: 25,099.97 / 25,190.18 / 25,343.22 / 25,433.43 / 25,586.47
+- ATR volatility envelope (not directional forecast): 25,100.27–25,460.53
+- Outlook detail: AI report unavailable
