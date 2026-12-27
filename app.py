@@ -822,6 +822,36 @@ def nse_news():
             errors.append(source + ": " + str(exc)[:160])
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
+
+def classify_news_impact(item):
+    """Conservative keyword-based first-pass impact; ambiguous headlines stay Neutral."""
+    text = (str(item.get("Company", "")) + " " + str(item.get("News", ""))).lower()
+    positive = [
+        "profit rises", "profit increased", "net profit up", "revenue rises", "revenue increased",
+        "order win", "bags order", "receives order", "new contract", "dividend", "buyback",
+        "bonus issue", "capacity expansion", "plant commissioned", "approval received",
+        "评级 upgrade", "upgrade", "debt reduced", "debt-free", "fund raising completed",
+        "मुनाफा बढ़ा", "लाभ बढ़ा", "ऑर्डर मिला", "नया ऑर्डर", "अनुबंध मिला",
+        "डिविडेंड", "लाभांश", "बायबैक", "क्षमता विस्तार", "मंजूरी मिली"
+    ]
+    negative = [
+        "profit falls", "profit declined", "net loss", "loss widened", "revenue falls",
+        "order cancelled", "contract terminated", "default", "insolvency", "fraud",
+        " sebi penalty", "penalty imposed", "fine imposed", "rating downgrade", "downgrade",
+        "plant shutdown", "production halted", "resignation", "promoter pledge increased",
+        "मुनाफा घटा", "घाटा बढ़ा", "ऑर्डर रद्द", "अनुबंध समाप्त", "डिफॉल्ट",
+        "जुर्माना", "दंड", "रेटिंग घटी", "उत्पादन बंद", "प्लांट बंद", "धोखाधड़ी"
+    ]
+    pos = [word for word in positive if word in text]
+    neg = [word for word in negative if word in text]
+    if pos and not neg:
+        return "Positive", "खबर में सकारात्मक संकेत मिला; वास्तविक असर घोषणा के विवरण पर निर्भर करेगा।"
+    if neg and not pos:
+        return "Negative", "खबर में नकारात्मक संकेत मिला; वास्तविक असर घोषणा के विवरण पर निर्भर करेगा।"
+    if pos and neg:
+        return "Neutral", "खबर में मिले-जुले संकेत हैं; स्पष्ट दिशा तय नहीं।"
+    return "Neutral", "शीर्षक/संक्षिप्त विवरण से असर स्पष्ट नहीं; पूरी घोषणा पढ़ें।"
+
 # Use the precomputed cloud snapshot for instant breadth/gainers/losers.
 # The 50-symbol live Yahoo scan is opt-in from the Companies tab only.
 cloud_snapshot_main, _ = load_cloud_monitor()
@@ -1106,10 +1136,23 @@ with tabs[5]:
         source_label = items[0].get("Source", "News feed") if items else "No source"
         st.success(f"{len(items)} news items • {source_label}")
         for item in items[:40]:
-            with st.expander(item["Company"][:120] or "NSE Announcement"):
-                st.caption(item["Date"] + " • Source: " + item.get("Source", "NSE"))
-                st.write(item["News"])
-                if item["Link"]: st.markdown(f"[पूरी घोषणा देखें]({item['Link']})")
+            impact, impact_reason = classify_news_impact(item)
+            news_col, impact_col = st.columns([4.2, 1.55], gap="small")
+            with news_col:
+                with st.expander(item["Company"][:120] or "NSE Announcement"):
+                    st.caption(item["Date"] + " • Source: " + item.get("Source", "NSE"))
+                    st.write(item["News"])
+                    if item["Link"]: st.markdown(f"[पूरी घोषणा देखें]({item['Link']})")
+            with impact_col:
+                impact_color = "#35c98b" if impact == "Positive" else "#ff626d" if impact == "Negative" else "#aab7c8"
+                st.markdown(
+                    f'<div style="margin-top:8px;padding:9px 7px;border:1px solid {impact_color};'
+                    f'border-radius:10px;text-align:center;background:rgba(16,36,58,.75)">'
+                    f'<div style="font-size:11px;color:#edf4ff">IMPACT</div>'
+                    f'<div style="font-weight:700;color:{impact_color};font-size:14px">{impact}</div>'
+                    f'<div style="font-size:10px;color:#c8d5e5;margin-top:4px">{impact_reason}</div></div>',
+                    unsafe_allow_html=True
+                )
     except Exception as e:
         items=[]; st.warning(f"NSE news अभी उपलब्ध नहीं: {e}")
 
