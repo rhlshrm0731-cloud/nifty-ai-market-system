@@ -1253,10 +1253,20 @@ with tabs[5]:
                 )
 
         # Overall sentiment across the same announcements displayed above.
-        overall_impacts = [classify_news_impact(item)[0] for item in items[:40]]
+        ai_results = st.session_state.get("nmg_news_ai_impact", {})
+        if ai_results:
+            overall_impacts = [ai_results.get(str(idx), {}).get("impact", "Neutral") for idx, _ in enumerate(items[:40], 1)]
+        else:
+            overall_impacts = [classify_news_impact(item)[0] for item in items[:40]]
         positive_count = overall_impacts.count("Positive")
         negative_count = overall_impacts.count("Negative")
+        mixed_count = overall_impacts.count("Mixed")
         neutral_count = overall_impacts.count("Neutral")
+        nifty_views = [ai_results.get(str(idx), {}).get("nifty_impact", "Neutral") for idx, _ in enumerate(items[:40], 1)] if ai_results else []
+        nifty_positive = nifty_views.count("Positive")
+        nifty_negative = nifty_views.count("Negative")
+        nifty_mixed = nifty_views.count("Mixed")
+        nifty_neutral = nifty_views.count("Neutral")
         if positive_count > negative_count:
             overall_label, overall_color = "Positive", "#35c98b"
             overall_note = "दिखाई गई खबरों में सकारात्मक संकेत अधिक हैं।"
@@ -1273,10 +1283,11 @@ with tabs[5]:
             f'<div style="font-size:21px;font-weight:800;color:{overall_color};margin:6px 0">{overall_label}</div>'
             f'<div style="color:#d5e1ee;font-size:13px">{overall_note}</div>'
             f'<div style="color:#c8d5e5;font-size:13px;margin-top:8px">'
-            f'Positive: {positive_count}  •  Negative: {negative_count}  •  Neutral: {neutral_count}</div>'
-            f'<div style="color:#9fb0c4;font-size:11px;margin-top:7px">'
-            f'यह केवल उपलब्ध {len(overall_impacts)} खबरों के keyword-based वर्गीकरण का सार है, '
-            f'NIFTY की निश्चित दिशा या trading signal नहीं।</div></div>',
+            f'Positive: {positive_count}  •  Negative: {negative_count}  •  Mixed: {mixed_count}  •  Neutral: {neutral_count}</div>'
+            + (f'<div style="color:#d5e1ee;font-size:13px;margin-top:8px">NIFTY view — Positive: {nifty_positive} • Negative: {nifty_negative} • Mixed: {nifty_mixed} • Neutral: {nifty_neutral}</div>' if ai_results else '')
+            + f'<div style="color:#9fb0c4;font-size:11px;margin-top:7px">'
+            + (f'AI ने {len(ai_results)} खबरों का business transmission और NIFTY impact विश्लेषित किया।' if ai_results else f'अभी keyword-based शुरुआती संकेत हैं; बेहतर परिणाम के लिए ऊपर AI Impact Analysis चलाएँ।')
+            + f' यह निश्चित market direction या trading signal नहीं है।</div></div>',
             unsafe_allow_html=True
         )
     except Exception as e:
