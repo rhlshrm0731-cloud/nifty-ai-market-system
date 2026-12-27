@@ -11,6 +11,27 @@ import yfinance as yf
 IST = "Asia/Kolkata"
 OUT = Path("reports")
 OUT.mkdir(exist_ok=True)
+HISTORY = OUT / "history"
+HISTORY.mkdir(exist_ok=True)
+
+
+def read_jsonl(path):
+    if not path.exists():
+        return []
+    records = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            records.append(json.loads(line))
+        except json.JSONDecodeError:
+            continue
+    return records
+
+
+def append_jsonl(path, records):
+    if records:
+        with path.open("a", encoding="utf-8") as handle:
+            for record in records:
+                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
 
 STOCKS = {
     "Adani Enterprises":"ADANIENT.NS","Adani Ports":"ADANIPORTS.NS","Apollo Hospitals":"APOLLOHOSP.NS",
@@ -155,6 +176,9 @@ payload = {
     "top_gainers": gainers, "top_losers": losers
 }
 (OUT / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+market_history_path = HISTORY / "market-snapshots.jsonl"
+append_jsonl(market_history_path, [payload])
+market_snapshot_count = len(read_jsonl(market_history_path))
 lines = [
     "# NMG Daily Market Report",
     "",
@@ -184,18 +208,38 @@ lines += ["", "## Data Coverage", f"- Nifty 50 कंपनियों मे�
 
 # Scheduled official-news collection and AI fundamental impact analysis.
 news_items, news_errors = fetch_macro_news()
-ai_news = analyze_news_with_gemini(news_items, indices)
+news_history_path = HISTORY / "news-events.jsonl"
+old_news = read_jsonl(news_history_path)
+known_news = {str(x.get("link") or x.get("title", "")).strip().lower() for x in old_news}
+new_news = [x for x in news_items if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news]
+ai_news = analyze_news_with_gemini(new_news, indices)
+analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
+for i, item in enumerate(new_news, start=1):
+    record = dict(item)
+    record["collected_at_ist"] = now.isoformat()
+    record["analysis"] = analysis_by_id.get(i, {"status": ai_news.get("status", "pending")})
+    old_news.append(record)
+append_jsonl(news_history_path, [
+    dict(item, collected_at_ist=now.isoformat(),
+         analysis=analysis_by_id.get(i, {"status": ai_news.get("status", "pending")}))
+    for i, item in enumerate(new_news, start=1)
+])
 news_payload = {
     "generated_at_ist": now.isoformat(),
     "status": ai_news.get("status"),
     "message": ai_news.get("message"),
     "news_count": len(news_items),
+    "new_news_count": len(new_news),
+    "historical_news_count": len(old_news),
+    "market_snapshots_count": market_snapshot_count,
     "feed_errors": news_errors,
     "news": news_items,
-    "analysis": ai_news.get("results", [])
+    "new_analysis": ai_news.get("results", []),
+    "history_file": "reports/history/news-events.jsonl"
 }
 (OUT / "news-impact.json").write_text(json.dumps(news_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-lines += ["", "## Official Macro & Corporate News", f"- News collected: {len(news_items)}",
+lines += ["", "## Official Macro & Corporate News", f"- News checked: {len(news_items)} | New unique news: {len(new_news)}",
+          f"- Historical news retained: {len(old_news)} | Market snapshots retained: {market_snapshot_count}",
           f"- AI analysis status: {ai_news.get('status')}", f"- AI status: {ai_news.get('message')}"]
 for result in ai_news.get("results", []):
     if "batch_error" in result:
