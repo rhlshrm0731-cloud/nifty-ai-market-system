@@ -28,6 +28,7 @@ sudo -u nmg "${APP_DIR}/venv/bin/pip" install --upgrade pip
 sudo -u nmg "${APP_DIR}/venv/bin/pip" install -r "${APP_DIR}/requirements.txt"
 
 install -d -m 0750 -o root -g nmg /etc/nmg
+install -d -m 0700 -o nmg -g nmg "${APP_DIR}/.streamlit"
 if [[ ! -f /etc/nmg/nmg.env ]]; then
   install -m 0640 -o root -g nmg /dev/null /etc/nmg/nmg.env
   cat <<'EOF'
@@ -41,9 +42,9 @@ install -m 0644 "${APP_DIR}/deploy/oci/nmg-streamlit.service" /etc/systemd/syste
 install -m 0644 "${APP_DIR}/deploy/oci/nmg-cloud-monitor.service" /etc/systemd/system/
 install -m 0644 "${APP_DIR}/deploy/oci/nmg-cloud-monitor.timer" /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now nmg-streamlit.service
-systemctl enable --now nmg-cloud-monitor.timer
+systemctl enable nmg-streamlit.service
+systemctl enable nmg-cloud-monitor.timer
 
 echo "NMG services installed."
-echo "Next: configure /etc/nmg/nmg.env and /opt/nmg/.streamlit/secrets.toml, then restart nmg-streamlit and run the monitor once."
+echo "Next: configure /etc/nmg/nmg.env and /opt/nmg/.streamlit/secrets.toml, then start nmg-streamlit and nmg-cloud-monitor.timer."
 echo "Open TCP 8501 only in the OCI VCN security list/NSG for initial testing; use HTTPS reverse proxy before public launch."
