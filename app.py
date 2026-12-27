@@ -1475,6 +1475,15 @@ with tabs[7]:
                 "अनुमानित स्तर": x.get("expected_level"), "Range Low": x.get("predicted_low"),
                 "Range High": x.get("predicted_high"), "Confidence": x.get("confidence_pct")
             } for x in forecast_rows[-8:][::-1]]), use_container_width=True, hide_index=True)
+            for item in forecast_rows[-5:][::-1]:
+                with st.expander("Forecast कारण • " + str(item.get("forecast_id", "")) + " • " + str(item.get("predicted_direction", ""))):
+                    why = item.get("reasons", {})
+                    st.write(why.get("decision_explanation", "निर्णय का विवरण उपलब्ध नहीं।"))
+                    st.write("• " + why.get("trend_explanation", ""))
+                    st.write("• " + why.get("momentum_explanation", ""))
+                    st.write(why.get("range_explanation", ""))
+                    st.caption(why.get("limitations", ""))
+
         if evaluation_rows:
             st.markdown("**Actual बनाम Forecast**")
             st.dataframe(pd.DataFrame([{
@@ -1483,6 +1492,16 @@ with tabs[7]:
                 "Actual बदलाव (pts)": x.get("actual_change_points"),
                 "Error (pts)": x.get("absolute_error_points")
             } for x in evaluation_rows[-8:][::-1]]), use_container_width=True, hide_index=True)
+            for item in evaluation_rows[-5:][::-1]:
+                with st.expander("Result कारण • " + str(item.get("forecast_id", "")) + " • " + ("सही" if item.get("direction_hit") else "गलत")):
+                    st.write(item.get("result_explanation", ""))
+                    st.markdown("**वास्तविक चाल के technical संकेत**")
+                    for reason in item.get("why_actual_moved", []):
+                        st.write("• " + reason)
+                    metrics = item.get("observed_metrics", {})
+                    st.caption("EMA-5: " + str(metrics.get("ema5", "—")) + " • EMA-13: " + str(metrics.get("ema13", "—")) + " • Momentum: " + str(metrics.get("momentum_15m_pct", "—")) + "%")
+                    st.caption(item.get("causal_limit", ""))
+
             scored = [x for x in evaluation_rows if isinstance(x.get("direction_hit"), bool)]
             if scored:
                 st.metric("Direction accuracy (अब तक)", f"{sum(x['direction_hit'] for x in scored) / len(scored) * 100:.1f}%",
