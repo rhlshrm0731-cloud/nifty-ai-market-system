@@ -38,7 +38,7 @@ public class MainActivity extends Activity {
     private static final int BG = Color.rgb(7, 17, 31);
     private static final int PANEL = Color.rgb(15, 31, 51);
     private static final int TEXT = Color.rgb(239, 246, 255);
-    private static final int MUTED = Color.rgb(155, 177, 201);
+    private static final int MUTED = Color.rgb(195, 211, 228);
     private static final int GREEN = Color.rgb(75, 230, 180);
     private static final int RED = Color.rgb(255, 112, 132);
 
