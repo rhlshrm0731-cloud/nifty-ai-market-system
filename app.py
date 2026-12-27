@@ -792,36 +792,48 @@ def load_cloud_monitor():
 
 @st.cache_data(ttl=300, show_spinner=False)
 def nse_news():
-    """Prefer the official NSE RSS feed; fall back to Google News RSS and label the source."""
+    """Aggregate official Indian and major global policy/news RSS feeds."""
     feeds = [
-        ("NSE official announcements", "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"),
-        ("Google News fallback (NSE announcements)", "https://news.google.com/rss/search?q=site%3Anseindia.com+NSE+corporate+announcements&hl=en-IN&gl=IN&ceid=IN%3Aen"),
+        ("NSE official announcements", "India • Listed companies", "https://nsearchives.nseindia.com/content/RSS/Online_announcements.xml"),
+        ("RBI press releases", "India • Central bank", "https://www.rbi.org.in/pressreleases_rss.xml"),
+        ("RBI notifications", "India • Banking regulation", "https://www.rbi.org.in/notifications_rss.xml"),
+        ("SEBI announcements", "India • Market regulation", "https://www.sebi.gov.in/sebirss.xml"),
+        ("PIB Government releases", "India • Government policy", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"),
+        ("US Federal Reserve monetary policy", "Global • US rates", "https://www.federalreserve.gov/feeds/press_monetary.xml"),
+        ("US Federal Reserve press releases", "Global • US economy", "https://www.federalreserve.gov/feeds/press_all.xml"),
+        ("European Central Bank", "Global • Euro rates", "https://www.ecb.europa.eu/rss/press.html"),
     ]
-    errors = []
-    for source, url in feeds:
+    rows, errors, seen = [], [], set()
+    for source, category, url in feeds:
         try:
             req = urllib.request.Request(url, headers={
                 "User-Agent": "Mozilla/5.0 (compatible; NMGMarketResearch/1.0)",
                 "Accept": "application/rss+xml, application/xml, text/xml, */*"
             })
-            with urllib.request.urlopen(req, timeout=15) as response:
+            with urllib.request.urlopen(req, timeout=12) as response:
                 root = ET.fromstring(response.read())
-            rows = []
+            feed_rows = []
             for item in root.findall(".//item"):
                 title = item.findtext("title", "") or ""
                 description = item.findtext("description", "") or ""
                 link = item.findtext("link", "") or ""
-                date = item.findtext("pubDate", "") or ""
-                if title or description:
-                    rows.append({"Company": title, "Date": date, "News": description,
-                                 "Link": link, "Source": source})
-            if rows:
-                return rows
-            errors.append(source + ": feed empty")
+                date = item.findtext("pubDate", "") or item.findtext("{http://www.w3.org/2005/Atom}updated", "") or ""
+                key = (title.strip().lower(), link.strip())
+                if (title or description) and key not in seen:
+                    seen.add(key)
+                    feed_rows.append({
+                        "Company": title, "Date": date, "News": description,
+                        "Link": link, "Source": source, "Category": category
+                    })
+            rows.extend(feed_rows[:30])
+            if not feed_rows:
+                errors.append(source + ": no items")
         except Exception as exc:
-            errors.append(source + ": " + str(exc)[:160])
-    raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
-
+            errors.append(source + ": " + str(exc)[:120])
+    if not rows:
+        raise RuntimeError("सभी official news feeds अभी उपलब्ध नहीं। " + " | ".join(errors))
+    rows.sort(key=lambda x: x.get("Date", ""), reverse=True)
+    return rows[:100]
 
 
 def analyze_news_batch_with_ai(items, api_key):
