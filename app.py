@@ -823,6 +823,48 @@ def nse_news():
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
 
+
+def analyze_news_batch_with_ai(items, api_key):
+    """Analyze a batch of announcements by business/economic transmission, not keywords."""
+    compact = []
+    for idx, item in enumerate(items[:40], 1):
+        compact.append({
+            "id": idx,
+            "headline": str(item.get("Company", ""))[:350],
+            "details": str(item.get("News", ""))[:1800],
+            "date": str(item.get("Date", ""))[:80],
+        })
+    prompt = """आप NMG के भारतीय इक्विटी मार्केट रिसर्च विश्लेषक हैं। नीचे दी गई खबरों का केवल शब्दों से sentiment नहीं, बल्कि कारण-परिणाम और business economics के आधार पर विश्लेषण करें।
+
+हर खबर के लिए:
+1) असर किस पर पड़ेगा: खबर वाली कंपनी, दूसरी भारतीय listed कंपनियाँ, सेक्टर, बैंक/NBFC, उपभोक्ता, सरकार, निर्यातक/आयातक आदि। जहाँ संभव हो NSE-listed कंपनी के नाम और ticker दें; अनिश्चित ticker न गढ़ें।
+2) transmission: नियम/नीति/ट्रेड/टैरिफ/ब्याज/मुद्रा/कच्चा माल/मांग/आपूर्ति/लागत/प्रतिस्पर्धा/कैश फ्लो/मुनाफा/valuation में क्या बदलेगा।
+3) direction: Positive, Negative, Mixed या Neutral. Neutral का मतलब प्रभाव नहीं भी हो सकता है या असर अभी स्पष्ट नहीं; Mixed में अलग-अलग winners/losers बताएं।
+4) magnitude: Low, Medium, High; confidence: Low/Medium/High. ये qualitative judgement हैं, probability नहीं।
+5) time horizon: Immediate (1-5 trading days), Short (1-3 months), Long (3-12 months).
+6) NIFTY 50 पर असर: Positive/Negative/Mixed/Neutral और कारण। किसी एक कंपनी की खबर से पूरे Nifty को प्रभावित न बताएं जब तक उसका index weight/materiality न हो।
+7) तथ्य और अनुमान अलग रखें। खबर में जानकारी कम हो तो साफ बताएं और अनुमान न गढ़ें।
+
+मैक्रो खबरों के लिए RBI repo/CRR/SLR, CPI/WPI/inflation, GDP, fiscal policy, government schemes, taxation, regulation, geopolitics, foreign trade, tariffs, crude, USD/INR और global rates के transmission channels देखें।
+कंपनी खबरों के लिए order size बनाम revenue, margin, execution period, customer concentration, capex, debt, cash flow, dilution, regulatory conditions और one-off vs recurring impact देखें।
+किसी खबर को अपने आप positive न मानें: बड़ा order भी कम margin, लंबी execution या भारी working capital के कारण mixed/negative हो सकता है। Rate cut भी हर sector के लिए positive नहीं होता।
+
+केवल valid JSON लौटाएं, कोई markdown नहीं:
+{"results":[{"id":1,"impact":"Positive|Negative|Mixed|Neutral","strength":"Low|Medium|High","confidence":"Low|Medium|High","horizon":"Immediate|Short|Long","affected_companies":[{"name":"...","ticker":"...","impact":"Positive|Negative|Mixed|Neutral","reason":"..."}],"affected_sectors":[{"name":"...","impact":"Positive|Negative|Mixed|Neutral","reason":"..."}],"profit_valuation_channel":"...","nifty_impact":"Positive|Negative|Mixed|Neutral","nifty_reason":"...","facts":"...","assumptions":"...","missing_data":"..."}]}
+हर input id के लिए ठीक एक result दें। अगर तथ्य अपर्याप्त हैं तो Neutral/Mixed और Low confidence रखें।
+खबरें:
+""" + json.dumps(compact, ensure_ascii=False)
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 7000, "responseMimeType": "application/json"}
+    }
+    response = gemini_generate(payload, api_key)
+    raw = response["candidates"][0]["content"]["parts"][0]["text"].strip()
+    if raw.startswith("```"):
+        raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+    parsed = json.loads(raw)
+    return {str(x.get("id")): x for x in parsed.get("results", []) if isinstance(x, dict)}
+
 def classify_news_impact(item):
     """Rule-based event classification; never infer direction from vague announcements."""
     raw = " ".join([
@@ -1163,13 +1205,41 @@ with tabs[5]:
         items=nse_news()
         source_label = items[0].get("Source", "News feed") if items else "No source"
         st.success(f"{len(items)} news items • {source_label}")
-        for item in items[:40]:
-            impact, impact_strength, impact_reason = classify_news_impact(item)
+        st.caption("AI विश्लेषण खबर के business impact, affected companies/sectors और profit/valuation channel को समझेगा।")
+        if st.button("🧠 सभी खबरों का AI Impact Analysis", key="nse_batch_impact"):
+            key = st.secrets.get("GEMINI_API_KEY", "")
+            if not key:
+                st.error("Streamlit Secrets में GEMINI_API_KEY उपलब्ध नहीं है।")
+            else:
+                try:
+                    with st.spinner("सभी खबरों के sector, company और NIFTY impact का विश्लेषण हो रहा है..."):
+                        st.session_state["nmg_news_ai_impact"] = analyze_news_batch_with_ai(items, key)
+                    st.success("AI News Impact Analysis पूरा हुआ।")
+                except Exception as exc:
+                    st.error("AI analysis नहीं हो पाया: " + str(exc)[:350])
+        ai_results = st.session_state.get("nmg_news_ai_impact", {})
+        for news_idx, item in enumerate(items[:40], 1):
+            ai_item = ai_results.get(str(news_idx))
+            if ai_item:
+                impact = ai_item.get("impact", "Neutral")
+                impact_strength = ai_item.get("strength", "Low")
+                impact_reason = ai_item.get("profit_valuation_channel", "AI ने स्पष्ट कारण नहीं दिया।")
+            else:
+                impact, impact_strength, impact_reason = classify_news_impact(item)
             news_col, impact_col = st.columns([4.2, 1.55], gap="small")
             with news_col:
                 with st.expander(item["Company"][:120] or "NSE Announcement"):
                     st.caption(item["Date"] + " • Source: " + item.get("Source", "NSE"))
                     st.write(item["News"])
+                    if ai_item:
+                        st.markdown("**प्रभावित कंपनियाँ**")
+                        for company in ai_item.get("affected_companies", [])[:6]:
+                            st.write(f"- {company.get('name','')} ({company.get('ticker','')}) — {company.get('impact','')}: {company.get('reason','')}")
+                        st.markdown("**प्रभावित सेक्टर**")
+                        for sector in ai_item.get("affected_sectors", [])[:6]:
+                            st.write(f"- {sector.get('name','')} — {sector.get('impact','')}: {sector.get('reason','')}")
+                        st.markdown(f"**NIFTY Impact:** {ai_item.get('nifty_impact','Neutral')} — {ai_item.get('nifty_reason','')}")
+                        st.caption(f"Confidence: {ai_item.get('confidence','Low')} • Horizon: {ai_item.get('horizon','')} • Facts: {ai_item.get('facts','')} • Assumptions: {ai_item.get('assumptions','')} • Missing data: {ai_item.get('missing_data','')}")
                     if item["Link"]: st.markdown(f"[पूरी घोषणा देखें]({item['Link']})")
             with impact_col:
                 impact_color = "#35c98b" if impact == "Positive" else "#ff626d" if impact == "Negative" else "#aab7c8"
