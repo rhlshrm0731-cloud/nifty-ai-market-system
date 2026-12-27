@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 28-12-2026 12:00 AM IST
+- रिपोर्ट तैयार: 28-12-2026 04:06 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
@@ -8,7 +8,7 @@
 - Advances: 30 | Declines: 19 | Unchanged: 1
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,263.65 (-0.03%)
+- Nifty 50: 25,263.35 (-0.03%)
 - Dow Jones: 50,536.18 (+0.10%)
 - NASDAQ: 25,190.58 (+0.13%)
 - S&P 500: 7,432.90 (+0.14%)
@@ -38,8 +38,8 @@
 - बाजार बंद होने पर नया कारोबार डेटा नहीं बनता; अंतिम उपलब्ध candle दिखाई जाती है.
 
 ## Official Macro & Corporate News
-- News checked: 80 | New unique news: 80
-- Historical news retained: 80 | Market snapshots retained: 1
+- News checked: 80 | New unique news: 25
+- Historical news retained: 105 | Market snapshots retained: 2
 - AI analysis status: needs_secret
 - AI status: GEMINI_API_KEY is not configured in GitHub Actions Secrets.
 
