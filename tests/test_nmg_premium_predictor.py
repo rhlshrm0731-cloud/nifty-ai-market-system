@@ -47,7 +47,7 @@ class PredictorScoringTests(unittest.TestCase):
         frame.loc[frame.option_type.eq("CE"), ["bid_price", "ask_price"]] = [90, 100]
         result = score_option_chain(frame)
         self.assertEqual(result["side"], "WAIT")
-        self.assertTrue(any("spread filter" in x for x in result["reasons"]))
+        self.assertTrue(any("उचित liquidity" in x for x in result["reasons"]))
 
     def test_missing_columns_fail_safe_to_wait(self):
         result = score_option_chain(pd.DataFrame({"ltp": [100]}))
