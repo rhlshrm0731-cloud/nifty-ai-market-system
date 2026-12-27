@@ -138,6 +138,97 @@ div[data-testid="stTabs"] button, [data-testid="stMetricLabel"] *,
 .nmg-signal-title { color:#ffffff !important; font-size:clamp(26px,4vw,36px); font-weight:950; }
 .nmg-signal-note { color:#e5f1ff !important; font-size:15px; font-weight:650; }
 @media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
+
+/* NMG FINAL ACCESSIBILITY PASS — consistent contrast across every tab */
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
+[data-testid="stMainBlockContainer"], [data-testid="stSidebar"],
+[data-testid="stSidebar"] * {
+  color: #edf5ff;
+}
+/* General text, headings, captions, help text and markdown */
+[data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"] *,
+.stMarkdown, .stMarkdown *, .stText, [data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] *, [data-testid="stHelp"],
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary *,
+.stAlert, .stAlert * {
+  color: #e3edf8 !important;
+}
+h1,h2,h3,h4,h5,h6 { color:#f7fbff !important; }
+[data-testid="stCaptionContainer"] *, small, .stCaption {
+  color:#bfd0e2 !important;
+}
+/* Metrics and data tables */
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] *,
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] *,
+[data-testid="stMetricDelta"], [data-testid="stMetricDelta"] * {
+  color:#f4f8ff !important;
+}
+[data-testid="stDataFrame"], [data-testid="stDataFrame"] *,
+[data-testid="stTable"], [data-testid="stTable"] * {
+  color:#edf5ff !important;
+}
+[data-testid="stDataFrame"] [role="columnheader"],
+[data-testid="stDataFrame"] [role="columnheader"] * {
+  color:#ffffff !important; font-weight:800 !important;
+}
+[data-testid="stDataFrame"] [role="gridcell"],
+[data-testid="stDataFrame"] [role="gridcell"] * {
+  color:#eaf2fb !important;
+}
+/* Inputs: readable typed text and placeholders */
+input, textarea, [data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea {
+  color:#ffffff !important; background-color:#10243a !important;
+  -webkit-text-fill-color:#ffffff !important;
+}
+input::placeholder, textarea::placeholder {
+  color:#b9cadd !important; -webkit-text-fill-color:#b9cadd !important; opacity:1 !important;
+}
+[data-testid="stTextInput"] label, [data-testid="stNumberInput"] label,
+[data-testid="stTextArea"] label, [data-testid="stSelectbox"] label,
+[data-testid="stMultiSelect"] label, [data-testid="stDateInput"] label,
+[data-testid="stTimeInput"] label, [data-testid="stSlider"] label,
+[data-testid="stCheckbox"] label, [data-testid="stRadio"] label {
+  color:#eaf3ff !important;
+}
+/* Dropdowns and popovers: dark surface + bright readable options */
+[data-baseweb="popover"], [data-baseweb="menu"], [role="listbox"],
+[data-baseweb="select"] [role="listbox"] {
+  background:#10243a !important; border:1px solid #496783 !important;
+}
+[data-baseweb="menu"] *, [role="option"], [role="listbox"] *,
+[data-baseweb="popover"] * { color:#f0f6ff !important; }
+[aria-selected="true"][role="option"] { background:#1d4960 !important; }
+/* Tabs, navigation and buttons */
+div[data-testid="stTabs"] button,
+div[data-testid="stTabs"] button * { color:#dce9f7 !important; }
+div[data-testid="stTabs"] button[aria-selected="true"],
+div[data-testid="stTabs"] button[aria-selected="true"] * {
+  color:#63e8c0 !important;
+}
+.stButton>button, .stDownloadButton>button, .stLinkButton> a,
+.stFormSubmitButton>button, [data-testid="stPopover"] button {
+  color:#f5f9ff !important; background:#17334d !important;
+  border:1px solid #55748f !important;
+}
+.stButton>button[kind="primary"], .stFormSubmitButton>button[kind="primary"] {
+  color:#06251e !important; background:linear-gradient(100deg,#63e8c0,#8cf0ce) !important;
+  border:0 !important;
+}
+.stButton>button:disabled { color:#aebdcb !important; opacity:.7; }
+/* Code, JSON, alerts and expanders */
+[data-testid="stCode"], [data-testid="stCode"] *,
+[data-testid="stJson"], [data-testid="stJson"] * {
+  color:#eaf2fb !important;
+}
+[data-testid="stExpander"] { background:#10243a !important; }
+[data-testid="stAlert"] p, [data-testid="stAlert"] div { color:#f0f6ff !important; }
+/* Custom HTML cards and signal text */
+.nmg-brand-name, .nmg-hero-title, .nmg-signal-title { color:#ffffff !important; }
+.nmg-brand-sub, .nmg-hero-sub, .nmg-signal-note { color:#e0ebf7 !important; }
+.nmg-kicker, .nmg-pill, .nmg-live-line { color:#83f0ce !important; }
+
 </style>
 
 """, unsafe_allow_html=True)
