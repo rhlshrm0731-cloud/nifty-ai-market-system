@@ -1,15 +1,19 @@
-name: NMG Python Syntax Check
+name: NMG Python Syntax and Predictor Tests
 on:
   push:
     branches: [main]
   workflow_dispatch:
 jobs:
-  syntax:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile application modules
-        run: python -m py_compile app.py option_chain.py nmg_premium_predictor.py evaluate_option_predictions.py nmg_option_history_collector.py
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pandas streamlit
+      - name: Compile application and research modules
+        run: python -m py_compile app.py option_chain.py nmg_premium_predictor.py nmg_backtesting.py evaluate_option_predictions.py nmg_option_history_collector.py
+      - name: Run predictor unit tests
+        run: python -m unittest discover -s tests -v
