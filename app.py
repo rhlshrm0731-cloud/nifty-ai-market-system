@@ -139,6 +139,38 @@ div[data-testid="stTabs"] button, [data-testid="stMetricLabel"] *,
 .nmg-signal-note { color:#e5f1ff !important; font-size:15px; font-weight:650; }
 @media(max-width:700px){.block-container{padding:1rem .8rem 3rem}.nmg-hero{padding:20px 18px}.nmg-hero-title{font-size:27px}div[data-testid="stTabs"] button{font-size:12px;padding:7px 8px}}
 
+
+/* NMG HOTFIX: Streamlit status/notice cards were keeping pale default backgrounds
+   while their text was forced white. Use dark surfaces with readable status accents. */
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div,
+div[data-baseweb="notification"],
+div[data-testid="stNotification"] {
+  background:#142b40 !important;
+  color:#f4f8ff !important;
+  border:1px solid #52728e !important;
+  border-radius:14px !important;
+}
+[data-testid="stAlert"] *,
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] div,
+[data-testid="stAlert"] span,
+[data-testid="stAlert"] a,
+div[data-baseweb="notification"] * {
+  color:#f4f8ff !important;
+  -webkit-text-fill-color:#f4f8ff !important;
+  opacity:1 !important;
+}
+/* Success / info / warning / error states: distinguish by border, not pale fill */
+[data-testid="stAlert"]:has([data-testid="stSuccessIcon"]) { border-left:5px solid #42d6a4 !important; }
+[data-testid="stAlert"]:has([data-testid="stInfoIcon"]) { border-left:5px solid #65baff !important; }
+[data-testid="stAlert"]:has([data-testid="stWarningIcon"]) { border-left:5px solid #ffbf5f !important; }
+[data-testid="stAlert"]:has([data-testid="stErrorIcon"]) { border-left:5px solid #ff777f !important; }
+[data-testid="stAlert"] svg { fill:#dcecff !important; color:#dcecff !important; }
+/* Avoid white text on light native widgets or fallback panels */
+[data-testid="stAlert"] a { color:#7ee8ca !important; text-decoration:underline !important; }
+[data-testid="stAlert"] code { color:#fff !important; background:#203b54 !important; }
+
 /* NMG FINAL ACCESSIBILITY PASS — consistent contrast across every tab */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
 [data-testid="stMainBlockContainer"], [data-testid="stSidebar"],
