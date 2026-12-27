@@ -229,6 +229,58 @@ def build_nifty_daily_chart_context():
         return {"status":"error","reason":str(exc)[:250]}
 
 
+def build_technical_fallback(chart, generated_at):
+    """Produce a transparent technical-only next-session scenario when event AI is unavailable."""
+    if chart.get("status") != "ok":
+        return {"status":"insufficient_data",
+                "message":"NIFTY daily candles उपलब्ध नहीं; Open/Close अनुमान नहीं बनाया गया।",
+                "generated_at_ist":generated_at,"events_used":0}
+    from datetime import timedelta
+    from zoneinfo import ZoneInfo
+    now_ist = datetime.now(timezone.utc).astimezone(ZoneInfo(IST))
+    session = now_ist.date() + timedelta(days=1)
+    while session.weekday() >= 5:
+        session += timedelta(days=1)
+    close = float(chart["last_close"])
+    atr = float(chart["atr14_points"])
+    pivot = chart.get("classic_pivot_levels", {})
+    sma20, sma50, rsi = float(chart["sma20"]), float(chart["sma50"]), float(chart["rsi14"])
+    trend = "Positive" if close > sma20 and sma20 > sma50 else (
+        "Negative" if close < sma20 and sma20 < sma50 else "Neutral")
+    if trend == "Positive" and rsi >= 55:
+        bias = "Positive"
+    elif trend == "Negative" and rsi <= 45:
+        bias = "Negative"
+    else:
+        bias = "Mixed" if trend != "Neutral" else "Neutral"
+    open_band = max(0.1 * atr, 15.0)
+    close_band = max(0.6 * atr, 40.0)
+    supports = [pivot.get("support_1"), pivot.get("support_2"), chart.get("recent_20_session_low")]
+    resistances = [pivot.get("resistance_1"), pivot.get("resistance_2"), chart.get("recent_20_session_high")]
+    return {
+        "status":"technical_fallback","session_date":session.isoformat(),
+        "overall_bias":bias,"confidence":"Low",
+        "nifty_view":f"केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: {trend}.",
+        "expected_open_zone":f"{close-open_band:,.0f}–{close+open_band:,.0f} (previous close के आसपास indicative zone)",
+        "opening_gap_view":"Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
+        "expected_close_zone":f"{close-close_band:,.0f}–{close+close_band:,.0f} (ATR-based volatility range, directional target नहीं)",
+        "support_levels":[round(float(x),2) for x in supports if x is not None],
+        "resistance_levels":[round(float(x),2) for x in resistances if x is not None],
+        "chart_reading":f"Close {close:.2f}; SMA20 {sma20:.2f}; SMA50 {sma50:.2f}; RSI14 {rsi:.1f}; ATR14 {atr:.1f}.",
+        "expiry_and_options_impact":"Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
+        "key_drivers":["Daily trend and moving averages","RSI14 momentum","ATR14 volatility envelope","Classic pivot and 20-session swing levels"],
+        "stocks_in_focus":[],"sector_view":[],"risks_and_counterpoints":[
+            "Opening range live pre-open/Gift Nifty से बदल सकती है.",
+            "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
+        ],
+        "data_gaps":["Gift Nifty/overnight futures","Option-chain OI/PCR/Max Pain","Verified expiry calendar","FII/DII flows"],
+        "events_considered":[],"next_2_sessions":[],
+        "generated_at_ist":generated_at,"events_used":0,
+        "basis":"Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
+        "disclaimer":"यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।"
+    }
+
+
 data = yf.download(tickers=tickers, period="5d", interval="15m", group_by="ticker",
                    auto_adjust=False, threads=True, progress=False, timeout=25)
 rows = []
@@ -372,6 +424,19 @@ outlook = build_next_session_outlook(
     outlook_context,
     now.isoformat()
 )
+# Never leave the next-session panel blank: fall back to reproducible chart metrics
+# when Gemini/news is unavailable or has no recent events.
+technical_outlook = build_technical_fallback(daily_chart_context, now.isoformat())
+if outlook.get("status") != "complete" and technical_outlook.get("status") == "technical_fallback":
+    technical_outlook["ai_status"] = outlook.get("status", "unavailable")
+    technical_outlook["ai_message"] = outlook.get("message", outlook.get("reason", "AI outlook unavailable"))
+    outlook = technical_outlook
+elif outlook.get("status") == "complete":
+    for key in ("session_date", "support_levels", "resistance_levels", "chart_reading",
+                "expected_open_zone", "expected_close_zone", "opening_gap_view"):
+        if not outlook.get(key) and technical_outlook.get(key):
+            outlook[key] = technical_outlook[key]
+    outlook.setdefault("basis", "News/event analysis with technical chart context")
 outlook["nifty_daily_chart"] = daily_chart_context
 (OUT / "next-session-outlook.json").write_text(
     json.dumps(outlook, ensure_ascii=False, indent=2), encoding="utf-8"
