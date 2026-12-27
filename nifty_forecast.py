@@ -89,7 +89,8 @@ def run_cycle():
         append_jsonl(ep, new_evals)
 
         created = 0
-        slot = now.replace(second=0, microsecond=0)
+        # Anchor to observed candle time because GitHub schedule starts can be delayed.
+        slot = latest_time.to_pydatetime().replace(second=0, microsecond=0)
         if slot.minute % 10 == 0 and not any(x.get("forecast_id") == slot.strftime("%Y%m%d-%H%M") for x in forecasts):
             close = bars["Close"].astype(float)
             last = float(close.iloc[-1])
