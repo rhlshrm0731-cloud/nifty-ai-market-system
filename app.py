@@ -674,6 +674,18 @@ def nse_news():
             errors.append(source + ": " + str(exc)[:160])
     raise RuntimeError("NSE और fallback news feeds दोनों उपलब्ध नहीं। " + " | ".join(errors))
 
+# Use the precomputed cloud snapshot for instant breadth/gainers/losers.
+# The 50-symbol live Yahoo scan is opt-in from the Companies tab only.
+cloud_snapshot_main, _ = load_cloud_monitor()
+_snapshot_stocks = (cloud_snapshot_main or {}).get("nifty50_companies", [])
+df = pd.DataFrame([{
+    "Company": item.get("name"), "Symbol": item.get("symbol"),
+    "Open": item.get("open"), "High": item.get("high"), "Low": item.get("low"),
+    "Latest": item.get("latest"), "Previous Close": None,
+    "Change %": item.get("change_pct"), "Volume": item.get("volume"),
+    "Data": "Cloud snapshot"
+} for item in _snapshot_stocks])
+
 tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat", "📊 NIFTY Option Chain" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis"]
 if st.session_state.auth_role == "admin":
     tab_names.append("🧪 Historical Replay")
@@ -892,8 +904,15 @@ with tabs[2]:
 
 with tabs[3]:
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
-    with st.spinner("Nifty 50 कंपनियों का डेटा लोड हो रहा है…"):
-        df=constituent_data()
+    if st.button("↻ Yahoo से कंपनी डेटा अपडेट करें"):
+        with st.spinner("कंपनियों का डेटा अपडेट हो रहा है…"):
+            live_df = constituent_data()
+        if not live_df.empty:
+            df = live_df
+            st.session_state["nmg_live_companies"] = live_df.to_dict("records")
+    if "nmg_live_companies" in st.session_state:
+        df = pd.DataFrame(st.session_state["nmg_live_companies"])
+    st.caption("डिफॉल्ट: Cloud snapshot; Yahoo live scan केवल बटन दबाने पर चलेगा।")
     st.dataframe(df.sort_values("Change %",ascending=False,na_position="last"),use_container_width=True,hide_index=True)
     valid=df.dropna(subset=["Change %"])
     if not valid.empty:
