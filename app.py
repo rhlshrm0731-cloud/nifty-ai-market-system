@@ -927,10 +927,21 @@ def analyze_news_batch_with_ai(items, api_key):
 """ + json.dumps(compact, ensure_ascii=False)
         payload = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.1, "maxOutputTokens": 5000, "responseMimeType": "application/json"}
+            "generationConfig": {
+                "maxOutputTokens": 5000,
+                "responseMimeType": "application/json",
+                "thinkingConfig": {"thinkingLevel": "MEDIUM"}
+            }
         }
         response = gemini_generate(payload, api_key)
-        raw = response["candidates"][0]["content"]["parts"][0]["text"].strip()
+        candidates = response.get("candidates") or []
+        if not candidates:
+            feedback = response.get("promptFeedback", {})
+            raise RuntimeError("Gemini ने usable response नहीं दिया: " + json.dumps(feedback, ensure_ascii=False)[:400])
+        parts = candidates[0].get("content", {}).get("parts", [])
+        raw = "".join(part.get("text", "") for part in parts if part.get("text")).strip()
+        if not raw:
+            raise RuntimeError("Gemini response खाली है; safety block या output limit हो सकती है।")
         if raw.startswith("```"):
             raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
         parsed = json.loads(raw)
@@ -1425,7 +1436,7 @@ with tabs[6]:
 सारांश, संभावित Positive/Negative/Neutral असर और कारण, प्रभावित कंपनी/सेक्टर,
 Nifty पर संभावित असर, short/long term और अनिश्चितताएँ बताएं।
 तथ्य और अनुमान अलग रखें। यह trading signal नहीं है।"""
-                payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":800}}
+                payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"maxOutputTokens":1200,"thinkingConfig":{"thinkingLevel":"MEDIUM"}}}
                 try:
                     with st.spinner("AI विश्लेषण कर रहा है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
                         result = gemini_generate(payload, key)
