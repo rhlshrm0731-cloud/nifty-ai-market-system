@@ -56,10 +56,10 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        showDashboard();
-        loadCachedData();
-        refreshData();
-        handler.postDelayed(autoRefresh, REFRESH_MS);
+        // Public NMG requires Supabase email/password authentication.
+        // Start inside the app's authenticated Streamlit experience so the
+        // native cached market screen cannot bypass the login requirement.
+        openFullAnalysis();
     }
 
     private void showDashboard() {
@@ -363,6 +363,9 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setLoadsImagesAutomatically(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
@@ -375,18 +378,12 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if (showingWeb) {
-            if (webView != null) {
-                webView.stopLoading();
-                webView.destroy();
-                webView = null;
-            }
-            showDashboard();
-            loadCachedData();
-            refreshData();
-        } else {
-            super.onBackPressed();
+        if (showingWeb && webView != null && webView.canGoBack()) {
+            webView.goBack();
+            return;
         }
+        // Do not fall back to the old unauthenticated native market dashboard.
+        super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
