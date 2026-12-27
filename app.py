@@ -171,6 +171,71 @@ div[data-baseweb="notification"] * {
 [data-testid="stAlert"] a { color:#7ee8ca !important; text-decoration:underline !important; }
 [data-testid="stAlert"] code { color:#fff !important; background:#203b54 !important; }
 
+
+/* NMG PRO UI + MOBILE LAYOUT PASS */
+.nmg-appbar {
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:17px 20px; margin:2px 0 18px; border-radius:18px;
+  border:1px solid rgba(99,232,192,.26);
+  background:linear-gradient(115deg,rgba(15,47,65,.98),rgba(13,28,49,.98));
+  box-shadow:0 12px 32px rgba(0,0,0,.18);
+}
+.nmg-appbar-title { color:#f7fbff!important; font-size:clamp(19px,3vw,27px); font-weight:900; line-height:1.15; }
+.nmg-appbar-sub { color:#b9cde0!important; font-size:12px; margin-top:5px; letter-spacing:.35px; }
+.nmg-appbar-tag {
+  flex:0 0 auto; padding:7px 11px; border-radius:30px;
+  color:#8af0d0!important; background:rgba(27,105,91,.24);
+  border:1px solid rgba(99,232,192,.32); font-size:11px; font-weight:800;
+}
+div[data-testid="stTabs"] { margin-top:8px; }
+div[data-testid="stTabs"] [role="tablist"] {
+  gap:6px; border-bottom:1px solid rgba(117,157,190,.28);
+}
+div[data-testid="stTabs"] button[role="tab"] {
+  min-height:46px; padding:9px 13px; white-space:nowrap;
+  border-radius:11px 11px 0 0; font-weight:750;
+}
+[data-testid="stMetric"] { min-height:112px; display:flex; flex-direction:column; justify-content:center; }
+[data-testid="stDataFrame"], [data-testid="stTable"] { max-width:100%; }
+[data-testid="stPlotlyChart"], [data-testid="stVegaLiteChart"] { border:1px solid rgba(91,151,190,.18); border-radius:14px; overflow:hidden; }
+.stButton>button, .stDownloadButton>button, .stFormSubmitButton>button {
+  min-height:46px; transition:transform .15s ease, border-color .15s ease;
+}
+.stButton>button:hover, .stDownloadButton>button:hover, .stFormSubmitButton>button:hover {
+  border-color:#72e8c5!important; transform:translateY(-1px);
+}
+@media (max-width: 700px) {
+  .block-container { padding: .75rem .72rem 2.6rem !important; }
+  .nmg-appbar { align-items:flex-start; padding:14px; gap:8px; margin-bottom:13px; }
+  .nmg-appbar-title { font-size:19px; }
+  .nmg-appbar-sub { font-size:10px; line-height:1.45; }
+  .nmg-appbar-tag { font-size:9px; padding:6px 8px; }
+  div[data-testid="stTabs"] [role="tablist"] { gap:3px; }
+  div[data-testid="stTabs"] button[role="tab"] {
+    min-height:42px; padding:8px 10px; font-size:12px!important;
+  }
+  [data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.55rem!important; }
+  [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+    min-width:calc(50% - .4rem) !important; flex:1 1 calc(50% - .4rem) !important;
+  }
+  [data-testid="stMetric"] { min-height:96px; padding:12px!important; border-radius:13px; }
+  [data-testid="stMetricValue"] { font-size:clamp(20px,6vw,27px)!important; }
+  [data-testid="stMetricLabel"] { font-size:12px!important; }
+  [data-testid="stVegaLiteChart"], [data-testid="stPlotlyChart"] { margin-left:-2px; margin-right:-2px; }
+  [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea,
+  [data-baseweb="input"] input { font-size:16px!important; }
+  .stButton>button, .stDownloadButton>button, .stFormSubmitButton>button {
+    width:100%; min-height:46px; white-space:normal;
+  }
+  [data-testid="stDataFrame"] { overflow-x:auto!important; }
+}
+@media (max-width: 390px) {
+  .nmg-appbar-tag { display:none; }
+  [data-testid="stHorizontalBlock"] > [data-testid="column"] {
+    min-width:100% !important; flex-basis:100% !important;
+  }
+}
+
 /* NMG FINAL ACCESSIBILITY PASS — consistent contrast across every tab */
 .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
 [data-testid="stMainBlockContainer"], [data-testid="stSidebar"],
@@ -808,6 +873,17 @@ df = pd.DataFrame([{
     "Change %": item.get("change_pct"), "Volume": item.get("volume"),
     "Data": "Cloud snapshot"
 } for item in _snapshot_stocks])
+
+
+st.markdown("""
+<div class="nmg-appbar">
+  <div>
+    <div class="nmg-appbar-title">NMG <span style="color:#63e8c0">Market Desk</span></div>
+    <div class="nmg-appbar-sub">NIFTY 50 • GLOBAL MARKETS • OPTIONS RESEARCH • AI INSIGHTS</div>
+  </div>
+  <div class="nmg-appbar-tag">RESEARCH DASHBOARD</div>
+</div>
+""", unsafe_allow_html=True)
 
 tab_names = ["Market Overview","30-Min Analysis","Options Signal","Nifty 50 Companies","Global Markets","NSE News","AI News Analysis","Daily Report","💬 AI Chat", "📊 NIFTY Option Chain" if st.session_state.auth_role == "admin" else "📊 NIFTY Analysis"]
 if st.session_state.auth_role == "admin":
