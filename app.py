@@ -1554,6 +1554,14 @@ with tabs[7]:
                     st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
                                 " • Confidence: " + str(outlook.get("confidence", "Low")))
                     st.write(outlook.get("nifty_view", ""))
+                    st.markdown("**अगले सत्र का अनुमानित Open / Close**")
+                    st.write("Expected Open Zone: " + str(outlook.get("expected_open_zone", "डेटा उपलब्ध नहीं")))
+                    st.write("Opening Gap: " + str(outlook.get("opening_gap_view", "Gift Nifty/overnight data उपलब्ध नहीं")))
+                    st.write("Expected Close Zone: " + str(outlook.get("expected_close_zone", "डेटा उपलब्ध नहीं")))
+                    st.write("Support: " + ", ".join(map(str, outlook.get("support_levels", []))))
+                    st.write("Resistance: " + ", ".join(map(str, outlook.get("resistance_levels", []))))
+                    st.write("Chart Reading: " + str(outlook.get("chart_reading", "डेटा उपलब्ध नहीं")))
+                    st.write("Expiry / Options Impact: " + str(outlook.get("expiry_and_options_impact", "Options data उपलब्ध नहीं")))
                     st.markdown("**मुख्य Drivers**")
                     for driver in outlook.get("key_drivers", []):
                         st.write("• " + str(driver))
