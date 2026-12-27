@@ -1,0 +1,18 @@
+[Unit]
+Description=NMG Streamlit web application
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=nmg
+Group=nmg
+WorkingDirectory=/opt/nmg
+EnvironmentFile=-/etc/nmg/nmg.env
+ExecStart=/opt/nmg/venv/bin/streamlit run app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target
