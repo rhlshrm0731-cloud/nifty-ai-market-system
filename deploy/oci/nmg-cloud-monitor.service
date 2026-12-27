@@ -1,0 +1,13 @@
+[Unit]
+Description=NMG market and news snapshot collector
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=nmg
+Group=nmg
+WorkingDirectory=/opt/nmg
+EnvironmentFile=/etc/nmg/nmg.env
+ExecStart=/opt/nmg/venv/bin/python /opt/nmg/cloud_monitor.py
+Nice=10
