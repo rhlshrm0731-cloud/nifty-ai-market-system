@@ -1,10 +1,17 @@
 # NIFTY AI Market System
 
-Streamlit-based NIFTY market monitoring and options research application.
+Public Streamlit-based NIFTY market monitoring and options research application. All users create an account and verify their email; market signals and analysis are free for registered users.
 
 ## Documentation
 
 - [NMG Operations Runbook](docs/NMG_OPERATIONS_RUNBOOK.md) — architecture, required secrets, FYERS connection, Supabase tables, collector/evaluator behavior, Monday live-verification checklist, troubleshooting, and security.
+
+## Public access
+
+- Self-service Supabase email/password sign-up is enabled; admin approval is not required.
+- Email verification must be enabled in Supabase Auth before public launch.
+- All registered, verified users receive the same free market signals and analysis. Admin-only diagnostics and shared FYERS connection management remain restricted.
+- The Android app opens the in-app authenticated NMG experience; it no longer exposes the old unauthenticated cached dashboard.
 
 ## Important operating notes
 
