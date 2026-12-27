@@ -32,7 +32,7 @@ def append_jsonl(path, records):
     if records:
         with path.open("a", encoding="utf-8") as handle:
             for record in records:
-                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 STOCKS = {
     "Adani Enterprises":"ADANIENT.NS","Adani Ports":"ADANIPORTS.NS","Apollo Hospitals":"APOLLOHOSP.NS",
