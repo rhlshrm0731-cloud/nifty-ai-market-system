@@ -1275,7 +1275,10 @@ with tabs[4]:
 with tabs[5]:
     st.subheader("NSE Corporate Announcements")
     st.caption("पहले official NSE announcements feed; वह उपलब्ध न हो तो स्पष्ट label के साथ Google News fallback.")
-    if st.button("↻ News Refresh"): nse_news.clear()
+    if st.button("↻ News Refresh"):
+        nse_news.clear()
+        st.session_state.pop("nmg_news_ai_impact", None)
+        st.rerun()
     try:
         items=nse_news()
         source_label = items[0].get("Source", "News feed") if items else "No source"
