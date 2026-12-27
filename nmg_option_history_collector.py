@@ -1,4 +1,4 @@
-import os, json, urllib.request, urllib.parse
+import os, json, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timedelta, time, timezone
 from zoneinfo import ZoneInfo
 from fyers_apiv3 import fyersModel
@@ -18,9 +18,13 @@ def rest(path, method="GET", payload=None, prefer="return=representation"):
         "apikey": KEY, "Authorization": "Bearer " + KEY,
         "Content-Type": "application/json", "Prefer": prefer
     })
-    with urllib.request.urlopen(req, timeout=30) as r:
-        raw = r.read().decode()
-        return json.loads(raw) if raw else []
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            raw = r.read().decode()
+            return json.loads(raw) if raw else []
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode(errors="replace")[:1200]
+        raise RuntimeError(f"Supabase REST {method} {path.split('?')[0]} failed: HTTP {exc.code}: {detail}") from exc
 
 def token_from_admin():
     users = rest("/auth/v1/admin/users?page=1&per_page=100")
