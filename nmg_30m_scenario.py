@@ -80,8 +80,8 @@ def load_private(service_key):
         raise RuntimeError("Admin forecast archive decrypt नहीं हुआ; overwrite नहीं किया।") from exc
 
 
-def save_private(service_key, forecasts, evaluations):
-    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations},
+def save_private(service_key, forecasts, evaluations, alerts):
+    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations, "alerts": alerts},
                      ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     PRIVATE_STORE.write_bytes(private_cipher(service_key).encrypt(raw))
 
