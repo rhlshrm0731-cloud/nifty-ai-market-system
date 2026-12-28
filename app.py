@@ -1113,10 +1113,65 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Keep each Streamlit tab as a unique container; reusing tab objects breaks rendering.
-tab_names = ["📊 Daily NIFTY Report", "🎯 Options Prediction", "🧰 बाकी सभी सुविधाएँ"]
+tab_names = ["📊 Daily NIFTY Report", "🕒 30 मिनट Market Scenario", "🎯 Options Prediction", "🧰 बाकी सभी सुविधाएँ"]
 active_section = st.radio("मुख्य सेक्शन चुनें", tab_names, horizontal=True, label_visibility="collapsed")
 other_views = ["NIFTY Overview", "Intraday AI", "Companies High-Low", "Global Markets", "NSE News", "AI News Impact", "AI Assistant", "Help"] + (["Backtesting"] if st.session_state.auth_role == "admin" else [])
 other_view = st.selectbox("बाकी सुविधाओं में चुनें", other_views) if active_section == "🧰 बाकी सभी सुविधाएँ" else ""
+
+if active_section == "🕒 30 मिनट Market Scenario":
+    st.subheader("NIFTY + Option Chain • Automatic 30-minute Scenario")
+    st.caption("FYERS से अपने-आप snapshots • हर लगभग 5 मिनट अपडेट • किसी सवाल या बटन की जरूरत नहीं")
+    try:
+        from streamlit_autorefresh import st_autorefresh
+        st_autorefresh(interval=60_000, key="nmg_auto_30m_scenario_refresh")
+    except Exception:
+        pass
+    report_url = "https://raw.githubusercontent.com/rhlshrm0731-cloud/nifty-ai-market-system/main/reports/nifty-30m-scenario.json"
+    try:
+        req = urllib.request.Request(report_url, headers={"Cache-Control":"no-cache","User-Agent":"NMG-MarketDesk/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as response:
+            scenario = json.loads(response.read().decode("utf-8"))
+        status = scenario.get("status")
+        if status == "complete":
+            st.caption("तुलना: " + str(scenario.get("window_start_ist","")) + " से " + str(scenario.get("window_end_ist","")) + " IST")
+            bias = scenario.get("bias","WAIT")
+            if bias == "तेजी का झुकाव":
+                st.success("आज का 30-मिनट निष्कर्ष: " + bias)
+            elif bias == "मंदी का झुकाव":
+                st.error("आज का 30-मिनट निष्कर्ष: " + bias)
+            else:
+                st.warning("आज का 30-मिनट निष्कर्ष: " + bias)
+            a,b,c = st.columns(3)
+            a.metric("NIFTY Spot", f'{scenario["spot_now"]:,.2f}' if scenario.get("spot_now") is not None else "N/A",
+                     f'{scenario["spot_change_pct"]:+.2f}%' if scenario.get("spot_change_pct") is not None else None)
+            b.metric("PCR", f'{scenario["pcr_now"]:.3f}' if scenario.get("pcr_now") is not None else "N/A",
+                     f'{scenario["pcr_change_pct"]:+.2f}%' if scenario.get("pcr_change_pct") is not None else None)
+            c.metric("Same CE/PE contracts", str(scenario.get("common_contracts",0)))
+            d,e = st.columns(2)
+            d.metric("Put OI बदलाव", f'{scenario["put_oi_change"]:+,.0f}' if scenario.get("put_oi_change") is not None else "N/A",
+                     f'{scenario["put_oi_change_pct"]:+.2f}%' if scenario.get("put_oi_change_pct") is not None else None)
+            e.metric("Call OI बदलाव", f'{scenario["call_oi_change"]:+,.0f}' if scenario.get("call_oi_change") is not None else "N/A",
+                     f'{scenario["call_oi_change_pct"]:+.2f}%' if scenario.get("call_oi_change_pct") is not None else None)
+            st.markdown("### आसान भाषा में क्या हुआ?")
+            st.write(scenario.get("reason","पर्याप्त डेटा नहीं"))
+            st.markdown("### अगले 30 मिनट का scenario")
+            st.write(scenario.get("next_30m_scenario","पर्याप्त डेटा नहीं"))
+            st.markdown("### Premium में बदलाव")
+            ce,pe = st.columns(2)
+            ce.metric("CE median premium change", f'{scenario["ce_premium_median_change_pct"]:+.2f}%' if scenario.get("ce_premium_median_change_pct") is not None else "N/A")
+            pe.metric("PE median premium change", f'{scenario["pe_premium_median_change_pct"]:+.2f}%' if scenario.get("pe_premium_median_change_pct") is not None else "N/A")
+            st.caption(scenario.get("data_note",""))
+        elif status == "warming_up":
+            st.info(scenario.get("message","30-minute window बन रही है।"))
+            st.metric("आज के snapshots", str(scenario.get("snapshots_today",0)))
+            if scenario.get("latest_spot") is not None:
+                st.metric("Latest NIFTY spot", f'{scenario["latest_spot"]:,.2f}')
+        else:
+            st.warning("Automatic 30-minute report अभी उपलब्ध नहीं है। FYERS connection और market session जाँची जा रही है।")
+            st.caption(str(scenario.get("message","No report yet")))
+    except Exception as exc:
+        st.info("पहला automatic 30-minute report बन रहा है। Market खुलने के बाद लगभग 30–40 मिनट में तुलनीय data उपलब्ध होगा।")
+        st.caption("Status: " + str(exc)[:180])
 
 if st.session_state.auth_role == "admin":
     if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Backtesting" and st.session_state.auth_role == "admin":
