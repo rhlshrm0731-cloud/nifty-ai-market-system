@@ -694,6 +694,25 @@ def _nmg_read_jsonl(path):
         pass
     return rows
 
+def _nmg_read_private_30m():
+    import base64
+    import hashlib
+    from cryptography.fernet import Fernet, InvalidToken
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        return {"forecasts": [], "evaluations": []}
+    try:
+        with open("reports/history/nifty-30m-private.enc", "rb") as handle:
+            encrypted = handle.read()
+        key = base64.urlsafe_b64encode(hashlib.sha256(SUPABASE_SERVICE_ROLE_KEY.encode("utf-8")).digest())
+        data = json.loads(Fernet(key).decrypt(encrypted).decode("utf-8"))
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+    except FileNotFoundError:
+        return {"forecasts": [], "evaluations": []}
+    except (InvalidToken, ValueError, OSError):
+        st.error("Admin की private forecast history decrypt नहीं हो सकी।")
+        return {"forecasts": [], "evaluations": []}
+
+
 def _nmg_num(value, digits=2):
     try:
         return f"{float(value):,.{digits}f}"
@@ -754,8 +773,9 @@ if st.session_state.auth_role == "admin":
             except Exception as _admin_error:
                 st.error("Approval list नहीं खुली: " + str(_admin_error)[:220])
     with st.expander("🔒 Admin only: Prediction का मूल्यांकन", expanded=False):
-        _forecasts = _nmg_read_jsonl("reports/history/nifty-30m-forecasts.jsonl")
-        _evaluations = _nmg_read_jsonl("reports/history/nifty-30m-evaluations.jsonl")
+        _private_30m = _nmg_read_private_30m()
+        _forecasts = _private_30m["forecasts"]
+        _evaluations = _private_30m["evaluations"]
         _scored = [x for x in _evaluations if isinstance(x.get("direction_hit"), bool)]
         _a, _b, _c = st.columns(3)
         _a.metric("कुल Forecast", len(_forecasts))
@@ -817,14 +837,12 @@ if _nmg_choice == "📅 Daily NIFTY":
         st.write("**मंदी कब मजबूत होगी?** Support टूटे और NIFTY उसके नीचे बना रहे।")
         st.write("**कब इंतजार करें?** NIFTY दोनों स्तरों के बीच रहे या डेटा आपस में सहमत न हो।")
         st.markdown("### CE / PE का अनुमानित झुकाव")
-        _confidence = str(_daily.get("confidence", "Low")).lower()
-        _strength = 10 if _confidence == "low" else 20 if _confidence == "medium" else 30
-        _ce = 50 + (_strength if "bull" in _bias or "तेजी" in _bias else -_strength if "bear" in _bias or "मंदी" in _bias else 0)
-        _pe = 100 - _ce
-        _o1, _o2 = st.columns(2)
-        _o1.metric("CE की तरफ model weight", str(_ce) + "%")
-        _o2.metric("PE की तरफ model weight", str(_pe) + "%")
-        st.caption("ये model का directional weight है, जीतने की probability या actual order count नहीं।")
+        if "bull" in _bias or "तेजी" in _bias:
+            st.info("Daily रुझान: CE की तरफ झुकाव; अगले सत्र के live Option Chain से पुष्टि जरूरी।")
+        elif "bear" in _bias or "मंदी" in _bias:
+            st.info("Daily रुझान: PE की तरफ झुकाव; अगले सत्र के live Option Chain से पुष्टि जरूरी।")
+        else:
+            st.info("Daily रुझान: अभी CE/PE में स्पष्ट बढ़त नहीं। इसलिए 50/50 प्रतिशत नहीं दिखाए जा रहे।")
         _chain_rows = _nmg_read_jsonl("reports/history/nifty-option-snapshots.jsonl")
         _chain_today = [x for x in _chain_rows if x.get("market_date") == datetime.now(IST).date().isoformat()]
         if _chain_today:
@@ -839,7 +857,6 @@ if _nmg_choice == "📅 Daily NIFTY":
         else:
             st.caption("आज का live Option Chain OI अभी उपलब्ध नहीं है।")
         st.caption("Opening और Closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
-        st.caption("Opening और closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
     else:
         st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
 elif _nmg_choice == "🕒 30 Minutes":
@@ -864,11 +881,27 @@ elif _nmg_choice == "🕒 30 Minutes":
         _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
         st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
         st.markdown("### Option Chain का बदलाव")
+        _bias_ce, _bias_pe = _pred.get("ce_bias_pct"), _pred.get("pe_bias_pct")
+        if _bias_ce is not None and _bias_pe is not None:
+            st.markdown(f"**Model झुकाव:** CE {_bias_ce}% • PE {_bias_pe}%")
+            st.caption("यह डेटा-आधारित directional weight है, जीतने की probability नहीं।")
+        else:
+            st.info("CE/PE में अभी स्पष्ट बढ़त नहीं मिली; प्रतिशत जारी नहीं किया गया।")
         _oi1, _oi2, _oi3 = st.columns(3)
-        _oi1.metric("Call OI बदलाव", f'{float(_pred.get("call_oi_change", 0)):+,.0f}' if _pred.get("call_oi_change") is not None else "अभी नहीं")
-        _oi2.metric("Put OI बदलाव", f'{float(_pred.get("put_oi_change", 0)):+,.0f}' if _pred.get("put_oi_change") is not None else "अभी नहीं")
+        _oi1.metric("Call OI", f'{float(_pred.get("call_oi", 0)):,.0f}' if _pred.get("call_oi") is not None else "अभी नहीं")
+        _oi2.metric("Put OI", f'{float(_pred.get("put_oi", 0)):,.0f}' if _pred.get("put_oi") is not None else "अभी नहीं")
         _oi3.metric("PCR", _nmg_num(_pred.get("pcr")) if _pred.get("pcr") is not None else "अभी नहीं")
-        st.caption("OI = खुले हुए option contracts; यह कुल buy/sell orders की गिनती नहीं है। CE/PE प्रतिशत model का झुकाव है, पक्की probability नहीं।")
+        _v1, _v2, _v3 = st.columns(3)
+        _v1.metric("Call Volume", f'{float(_pred.get("ce_volume", 0)):,.0f}' if _pred.get("ce_volume") is not None else "अभी नहीं")
+        _v2.metric("Put Volume", f'{float(_pred.get("pe_volume", 0)):,.0f}' if _pred.get("pe_volume") is not None else "अभी नहीं")
+        _v3.metric("कुल Contracts Traded", f'{float(_pred.get("total_volume", 0)):,.0f}' if _pred.get("total_volume") is not None else "अभी नहीं")
+        _d1, _d2 = st.columns(2)
+        _d1.metric("Call OI बदलाव", f'{float(_pred.get("call_oi_change", 0)):+,.0f}' if _pred.get("call_oi_change") is not None else "अभी नहीं")
+        _d2.metric("Put OI बदलाव", f'{float(_pred.get("put_oi_change", 0)):+,.0f}' if _pred.get("put_oi_change") is not None else "अभी नहीं")
+        _d3, _d4 = st.columns(2)
+        _d3.metric("CE Premium बदलाव", f'{float(_pred.get("ce_premium_median_change_pct")):+.2f}%' if _pred.get("ce_premium_median_change_pct") is not None else "अभी नहीं")
+        _d4.metric("PE Premium बदलाव", f'{float(_pred.get("pe_premium_median_change_pct")):+.2f}%' if _pred.get("pe_premium_median_change_pct") is not None else "अभी नहीं")
+        st.caption("Volume = ट्रेड हुए contracts की मात्रा; यह अलग-अलग orders की संख्या नहीं। OI = खुले contracts, कुल buy/sell orders नहीं।")
         if _actual:
             st.markdown("### पिछले 30 मिनट का वास्तविक नतीजा")
             _r1, _r2, _r3 = st.columns(3)
