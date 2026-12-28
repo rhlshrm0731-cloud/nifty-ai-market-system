@@ -118,6 +118,7 @@ def evaluate():
                     raise ValueError("FYERS quote did not contain a positive last price.")
                 start = float(prediction["start_premium"])
                 change = (actual / start - 1) * 100
+                is_wait = prediction.get("option_type") == "WAIT"
                 # This is a scheduler checkpoint, not proof that the target was touched at any
                 # instant during the interval. GitHub Actions can start later than scheduled.
                 evaluation = {
@@ -125,9 +126,9 @@ def evaluate():
                     "evaluated_at": now_utc.isoformat(), "actual_premium": actual,
                     "actual_change_pct": round(change, 4),
                     "target_hit": None,
-                    "direction_correct": change > 0,
-                    "data_status": "verified_checkpoint_quote",
-                    "notes": "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement. No percentage target is counted until validated."
+                    "direction_correct": None if is_wait else change > 0,
+                    "data_status": "verified_wait_spot_checkpoint" if is_wait else "verified_checkpoint_quote",
+                    "notes": ("WAIT evaluation: NIFTY spot movement recorded for research; no directional call is scored. " if is_wait else "") + "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement. No percentage target is counted until validated."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
             except Exception as exc:
