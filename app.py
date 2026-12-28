@@ -35,8 +35,9 @@ def gemini_generate(payload, api_key, retries=3):
             time.sleep(2 ** (attempt + 1))
     raise RuntimeError("Gemini API retry limit समाप्त हो गई।")
 
-def openai_astra_generate(prompt, api_key, model="gpt-6.3-astra", max_output_tokens=3000):
+def openai_astra_generate(prompt, api_key, model=None, max_output_tokens=3000):
     """Generate analysis with OpenAI Responses API; never expose the API key."""
+    model = model or str(st.secrets.get("OPENAI_MODEL", "gpt-6.3-astra")).strip()
     url = "https://api.openai.com/v1/responses"
     payload = {
         "model": model,
