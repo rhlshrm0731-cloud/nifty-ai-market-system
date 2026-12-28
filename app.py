@@ -1034,9 +1034,11 @@ st.markdown("""
 # Keep each Streamlit tab as a unique container; reusing tab objects breaks rendering.
 tab_names = ["📊 Daily NIFTY Report", "🎯 Options Prediction", "🧰 बाकी सभी सुविधाएँ"]
 active_section = st.radio("मुख्य सेक्शन चुनें", tab_names, horizontal=True, label_visibility="collapsed")
+other_views = ["NIFTY Overview", "Intraday AI", "Companies High-Low", "Global Markets", "NSE News", "AI News Impact", "AI Assistant", "Help"]
+other_view = st.selectbox("बाकी सुविधाओं में चुनें", other_views) if active_section == "🧰 बाकी सभी सुविधाएँ" else ""
 
 if st.session_state.auth_role == "admin":
-    if active_section == "🧰 बाकी सभी सुविधाएँ":
+    if active_section == "🧰 बाकी सभी सुविधाएँ" and st.session_state.auth_role == "admin":
         try:
             from nmg_backtesting import render_backtest
             render_backtest()
@@ -1046,7 +1048,7 @@ if st.session_state.auth_role == "admin":
 nd=hist("^NSEI","1mo","1d")
 ni=hist("^NSEI","1d","5m")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "NIFTY Overview":
     st.subheader("Nifty 50 Overview")
     if st.session_state.auth_role == "admin":
         with st.expander("Admin: डेटा स्रोत और कनेक्टिविटी"):
@@ -1100,7 +1102,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ":
     if not breadth:
         st.caption("Company breadth snapshot अभी उपलब्ध नहीं है।")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Intraday AI":
     st.subheader("अगले 30 मिनट का Nifty संकेत")
     st.caption("सिर्फ आसान संकेत: UP = ऊपर का रुझान, DOWN = नीचे का रुझान, NO TRADE = अभी साफ दिशा नहीं।")
     st.caption("यह technical estimate है, guaranteed prediction नहीं। डेटा में देरी संभव है।")
@@ -1244,7 +1246,7 @@ if active_section == "🎯 Options Prediction":
         st.info("Signal बनाने के लिए कम-से-कम 30 intraday candles चाहिए।")
     st.warning("चेतावनी: मैं AI सहायक हूँ, आपका financial advisor नहीं। कोई भी trading decision लेने से पहले स्वयं जाँच करें।")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Companies High-Low":
     st.subheader("कंपनियों का Open / High / Low / Latest / Change")
     if st.button("↻ Yahoo से कंपनी डेटा अपडेट करें"):
         with st.spinner("कंपनियों का डेटा अपडेट हो रहा है…"):
@@ -1264,7 +1266,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ":
     st.download_button("CSV डाउनलोड करें",df.to_csv(index=False).encode("utf-8-sig"),"nifty50.csv","text/csv")
     st.caption("Nifty constituents/ symbols समय के साथ बदल सकते हैं; official NSE list से समय-समय पर मिलान जरूरी है।")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Global Markets":
     st.subheader("Global Indices")
     cloud_snapshot, _ = load_cloud_monitor()
     if cloud_snapshot:
@@ -1280,7 +1282,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ":
         st.dataframe(global_data(),use_container_width=True,hide_index=True)
     st.caption("अलग-अलग देशों के market hours अलग हैं। बाजार बंद होने पर आखिरी उपलब्ध candle दिखाई जाएगी।")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "NSE News":
     st.subheader("NSE Corporate Announcements")
     st.caption("पहले official NSE announcements feed; वह उपलब्ध न हो तो स्पष्ट label के साथ Google News fallback.")
     if st.button("↻ News Refresh"):
@@ -1416,7 +1418,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ":
     except Exception as e:
         items=[]; st.warning(f"NSE news अभी उपलब्ध नहीं: {e}")
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "AI News Impact":
     st.subheader("AI News Analysis — हिंदी")
     try: items=nse_news()
     except Exception: items=[]
@@ -1662,7 +1664,7 @@ if active_section == "📊 Daily NIFTY Report":
     else: st.warning("Daily report के लिए data उपलब्ध नहीं।")
 
 
-if active_section == "🧰 बाकी सभी सुविधाएँ":
+if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "AI Assistant":
     st.subheader("💬 NMG AI Market Assistant")
     st.caption("हिंदी या English में बाजार, Nifty, indicators और dashboard data के बारे में पूछें।")
     chat_key = st.secrets.get("GEMINI_API_KEY", "")
@@ -1727,7 +1729,7 @@ if active_section == "🎯 Options Prediction":
     )
 
 if st.session_state.auth_role != "admin":
-    if active_section == "🧰 बाकी सभी सुविधाएँ":
+    if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Help":
         st.subheader("📘 User Help • समस्याएँ और समाधान")
         st.markdown("""
         - **Login नहीं हो रहा:** Registered Email और सही password डालें। Password भूलने पर “Password भूल गए?” से reset करें।
