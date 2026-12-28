@@ -138,17 +138,25 @@ def render_premium_predictor(chain, spot, is_admin=False):
     st.caption("Rules-based evidence scorer • live FYERS option-chain snapshot • no order execution")
     if now.weekday() >= 5 or not (time(9, 15) <= now.time() <= time(15, 30)):
         st.info("Market बंद है। अगला live analysis NSE session में उपलब्ध होगा।")
-    elif st.button("इस समय का नया analysis चलाएँ", type="primary", key="nmg_premium_run"):
+    manual_run = st.button("इस समय का नया analysis चलाएँ", type="primary", key="nmg_premium_run")
+    # Auto-generate one research snapshot at each 15-minute boundary during market hours.
+    slot = now.replace(minute=(now.minute // 15) * 15, second=0, microsecond=0).isoformat()
+    auto_due = (now.minute % 15 == 0 and
+                st.session_state.get("nmg_last_auto_prediction_slot") != slot)
+    if manual_run or auto_due:
         if spot is None or chain is None or chain.empty:
             st.error("Valid NIFTY spot/option quote नहीं मिला।")
         else:
+            if auto_due:
+                st.session_state["nmg_last_auto_prediction_slot"] = slot
             d = chain.copy()
             d.attrs["spot"] = float(spot)
             result = score_option_chain(d)
             contract = result.get("contract")
             pred = {"side": result["side"], "reasons": result["reasons"],
                     "evidence": result["evidence"], "contract": contract,
-                    "spot": float(spot), "created_at": now.isoformat()}
+                    "spot": float(spot), "created_at": now.isoformat(),
+                    "run_mode": "automatic_15m" if auto_due and not manual_run else "manual"}
             st.session_state["nmg_last_pred"] = pred
             if contract:
                 payload = {
