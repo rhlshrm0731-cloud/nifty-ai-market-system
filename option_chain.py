@@ -103,24 +103,27 @@ def fyers_connection_panel(save_shared_token=None, shared_token=""):
 
     if shared_token:
         st.success("FYERS shared connection saved • Users को अलग login नहीं करना होगा।")
-        st.caption("FYERS security के कारण access token रोज़ expire हो सकता है; expiry पर Admin को Connect FYERS एक बार फिर करना होगा।")
+        st.caption("FYERS access token expire हो सकता है। Live API invalid-token error दे तो नीचे Reconnect FYERS दबाकर नया token बनाएं।")
     else:
-        if st.button("🔐 Connect FYERS", type="primary", key="fyers_connect"):
-            try:
-                state = make_signed_state()
-                login_session = fyersModel.SessionModel(
-                    client_id=app_id,
-                    secret_key=secret_key,
-                    redirect_uri=redirect_uri,
-                    response_type="code",
-                    grant_type="authorization_code",
-                    state=state
-                )
-                login_url = login_session.generate_authcode()
-                st.link_button("FYERS Login खोलें", login_url, use_container_width=True)
-                st.info("FYERS Login पर PIN/2FA पूरा करें। वापस आने पर signed state अपने-आप verify होगी।")
-            except Exception as exc:
-                st.error("FYERS login link नहीं बन पाया: " + str(exc)[:300])
+        st.warning("FYERS अभी connected नहीं है। Live Option Chain और Premium Predictor के लिए Admin connection जरूरी है।")
+
+    # Always expose OAuth reconnect, including when an expired token is still stored.
+    if st.button("🔐 Connect / Reconnect FYERS", type="primary", key="fyers_connect"):
+        try:
+            state = make_signed_state()
+            login_session = fyersModel.SessionModel(
+                client_id=app_id,
+                secret_key=secret_key,
+                redirect_uri=redirect_uri,
+                response_type="code",
+                grant_type="authorization_code",
+                state=state
+            )
+            login_url = login_session.generate_authcode()
+            st.link_button("FYERS Login खोलें", login_url, use_container_width=True)
+            st.info("FYERS Login पर PIN/2FA पूरा करें। वापस आने पर नया shared token verify होकर save होगा।")
+        except Exception as exc:
+            st.error("FYERS login link नहीं बन पाया: " + str(exc)[:300])
 
 def fetch_live_fyers_chain(access_token, app_id, strike_count=20):
     """Fetch official FYERS option-chain data; never synthesize market values."""
