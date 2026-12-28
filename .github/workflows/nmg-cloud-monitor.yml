@@ -66,7 +66,7 @@ jobs:
             git reset --soft origin/main
             # The GitHub App token cannot push workflow files; only publish generated report artifacts.
             git reset -- .github/workflows/nmg-cloud-monitor.yml
-            git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
+            git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/nifty-30m-scenario.json reports/history/
             git diff --cached --quiet && exit 0
             git commit -m "chore: refresh NMG cloud market snapshot"
             for attempt in 1 2 3; do
@@ -75,7 +75,7 @@ jobs:
               git fetch origin main
               git reset --soft origin/main
               git reset -- .github/workflows/nmg-cloud-monitor.yml
-              git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
+              git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/nifty-30m-scenario.json reports/history/
               git commit -m "chore: refresh NMG cloud market snapshot" || true
               sleep 3
             done
