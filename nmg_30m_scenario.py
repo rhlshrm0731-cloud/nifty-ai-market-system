@@ -1,12 +1,11 @@
-"""Automatic 30-minute NIFTY + option-chain scenario builder.
+"""NMG 30-minute forecast-first engine.
 
-Runs from GitHub Actions every five minutes during NSE hours. It persists real FYERS
-snapshots in reports/history and publishes a simple Hindi scenario for the app.
-No user prompt, Streamlit session, or Gemini quota is required.
+GitHub Actions polls FYERS approximately every five minutes during NSE hours.
+Each half-hour slot gets a prediction BEFORE its next 30-minute outcome; the
+next due run evaluates it against the observed NIFTY spot and stores the score.
 """
 import json
 import os
-import urllib.parse
 import urllib.request
 from datetime import datetime, time, timezone
 from pathlib import Path
@@ -20,22 +19,21 @@ HISTORY = OUT / "history"
 OUT.mkdir(exist_ok=True)
 HISTORY.mkdir(exist_ok=True)
 SNAPSHOTS = HISTORY / "nifty-option-snapshots.jsonl"
+FORECASTS = HISTORY / "nifty-30m-forecasts.jsonl"
+EVALUATIONS = HISTORY / "nifty-30m-evaluations.jsonl"
 REPORT = OUT / "nifty-30m-scenario.json"
-MARKET_OPEN = time(9, 15)
-MARKET_CLOSE = time(15, 30)
+OPEN = time(9, 15)
+CLOSE = time(15, 30)
 
 
 def rest(url, key):
-    req = urllib.request.Request(url, headers={
-        "apikey": key, "Authorization": "Bearer " + key,
-        "Content-Type": "application/json"
-    })
+    req = urllib.request.Request(url, headers={"apikey": key, "Authorization": "Bearer " + key})
     with urllib.request.urlopen(req, timeout=25) as response:
         raw = response.read().decode()
-        return json.loads(raw) if raw else []
+        return json.loads(raw) if raw else {}
 
 
-def get_shared_token(base, key):
+def shared_token(base, key):
     for page in range(1, 51):
         data = rest(base + f"/auth/v1/admin/users?page={page}&per_page=100", key)
         users = data.get("users", []) if isinstance(data, dict) else []
@@ -45,132 +43,187 @@ def get_shared_token(base, key):
                 return token
         if len(users) < 100:
             break
-    raise RuntimeError("Shared FYERS token missing. Admin must reconnect FYERS in NMG.")
+    raise RuntimeError("Admin का shared FYERS token Supabase में नहीं मिला।")
 
 
-def append_snapshot(snapshot):
-    with SNAPSHOTS.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(snapshot, ensure_ascii=False) + "\n")
-
-
-def read_snapshots():
+def read_jsonl(path):
     rows = []
-    if SNAPSHOTS.exists():
-        for line in SNAPSHOTS.read_text(encoding="utf-8").splitlines():
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
             try:
-                item = json.loads(line)
-                if item.get("market_date") == datetime.now(IST).date().isoformat():
-                    rows.append(item)
-            except Exception:
+                rows.append(json.loads(line))
+            except ValueError:
                 pass
-    return rows[-150:]
+    return rows
+
+
+def append_jsonl(path, item):
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 
 def pct(new, old):
-    return (new / old - 1) * 100 if old not in (None, 0) and new is not None else None
+    return ((new / old) - 1.0) * 100 if old not in (None, 0) and new is not None else 0.0
 
 
-def build_report(old, current, now):
-    contracts_old = old.get("contracts", {})
-    contracts_now = current.get("contracts", {})
-    common = []
-    for symbol in set(contracts_old) & set(contracts_now):
-        a, b = contracts_old[symbol], contracts_now[symbol]
-        if a.get("ltp") and b.get("ltp"):
-            common.append({"type": b.get("type"), "change_pct": pct(b["ltp"], a["ltp"]),
-                           "strike": b.get("strike"), "symbol": symbol})
-    ce = [x["change_pct"] for x in common if x["type"] == "CE" and x["change_pct"] is not None]
-    pe = [x["change_pct"] for x in common if x["type"] == "PE" and x["change_pct"] is not None]
-    spot_move = pct(current.get("spot"), old.get("spot"))
-    put_change = current["put_oi"] - old["put_oi"] if old.get("put_oi") is not None else None
-    call_change = current["call_oi"] - old["call_oi"] if old.get("call_oi") is not None else None
-    put_pct = pct(current["put_oi"], old.get("put_oi"))
-    call_pct = pct(current["call_oi"], old.get("call_oi"))
-    pcr = current["put_oi"] / current["call_oi"] if current.get("call_oi") else None
-    pcr_old = old["put_oi"] / old["call_oi"] if old.get("call_oi") else None
-    pcr_delta = pct(pcr, pcr_old)
-    bullish = spot_move is not None and spot_move > 0.08 and put_change is not None and put_change > 0 and (call_change is None or call_change <= 0)
-    bearish = spot_move is not None and spot_move < -0.08 and call_change is not None and call_change > 0 and (put_change is None or put_change <= 0)
-    if bullish:
-        bias, reason = "तेजी का झुकाव", "NIFTY ऊपर है और Put OI में बढ़ोतरी दिखी; यह संभावित support का संकेत है।"
-    elif bearish:
-        bias, reason = "मंदी का झुकाव", "NIFTY नीचे है और Call OI में बढ़ोतरी दिखी; यह संभावित resistance का संकेत है।"
-    else:
-        bias, reason = "मिला-जुला / WAIT", "Spot और OI में साफ एक-दिशा confirmation नहीं है; अभी WAIT बेहतर research stance है।"
-    top_ce = sorted([x for x in common if x["type"] == "CE" and x["change_pct"] is not None], key=lambda x: x["change_pct"], reverse=True)[:5]
-    top_pe = sorted([x for x in common if x["type"] == "PE" and x["change_pct"] is not None], key=lambda x: x["change_pct"], reverse=True)[:5]
-    return {
-        "status": "complete", "market_date": now.date().isoformat(),
-        "generated_at_ist": now.isoformat(), "window_start_ist": old["timestamp_ist"],
-        "window_end_ist": current["timestamp_ist"], "window_minutes": round((datetime.fromisoformat(current["timestamp_ist"]) - datetime.fromisoformat(old["timestamp_ist"])).total_seconds()/60, 1),
-        "spot_start": old.get("spot"), "spot_now": current.get("spot"), "spot_change_pct": spot_move,
-        "call_oi_start": old.get("call_oi"), "call_oi_now": current.get("call_oi"), "call_oi_change": call_change, "call_oi_change_pct": call_pct,
-        "put_oi_start": old.get("put_oi"), "put_oi_now": current.get("put_oi"), "put_oi_change": put_change, "put_oi_change_pct": put_pct,
-        "pcr_start": pcr_old, "pcr_now": pcr, "pcr_change_pct": pcr_delta,
-        "ce_premium_median_change_pct": sorted(ce)[len(ce)//2] if ce else None,
-        "pe_premium_median_change_pct": sorted(pe)[len(pe)//2] if pe else None,
-        "common_contracts": len(common), "top_ce_premium_movers": top_ce, "top_pe_premium_movers": top_pe,
-        "bias": bias, "reason": reason,
-        "next_30m_scenario": ("तेजी बनी रह सकती है, लेकिन spot ऊपर टिके और Put OI support कायम रहे तभी; spot/OI पलटे तो bias रद्द।" if bullish else
-                             "दबाव बना रह सकता है, लेकिन spot नीचे टिके और Call OI resistance कायम रहे तभी; spot/OI पलटे तो bias रद्द।" if bearish else
-                             "Sideways या तेज उतार-चढ़ाव संभव; साफ spot + OI confirmation आने तक CE/PE chase न करें।"),
-        "data_note": "FYERS option-chain API के returned strikes पर आधारित; full-market OI नहीं। Premium comparison केवल समान contracts का। यह conditional research scenario है, guaranteed forecast नहीं।"
-    }
+def get_direction(spot_change, put_change, call_change):
+    # Price action gets the largest weight; OI is confirmation, not a standalone signal.
+    score = 0
+    score += 2 if spot_change > 0.04 else -2 if spot_change < -0.04 else 0
+    score += 1 if put_change > 0 else -1 if put_change < 0 else 0
+    score += -1 if call_change > 0 else 1 if call_change < 0 else 0
+    if score >= 2:
+        return "UP", score
+    if score <= -2:
+        return "DOWN", score
+    return "SIDEWAYS", score
 
 
 def main():
     now = datetime.now(timezone.utc).astimezone(IST)
-    if now.weekday() >= 5 or not (MARKET_OPEN <= now.time() <= MARKET_CLOSE):
-        print("Outside NSE session; no snapshot:", now.isoformat())
+    if now.weekday() >= 5 or not (OPEN <= now.time() <= CLOSE):
+        print("NSE session बंद है; कोई नया snapshot नहीं:", now.isoformat())
         return
+
     base = os.environ["SUPABASE_URL"].rstrip("/")
-    key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+    service_key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
     app_id = os.environ["FYERS_APP_ID"]
-    token = get_shared_token(base, key)
+    token = shared_token(base, service_key)
     client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
-    response = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":30,"timestamp":"","greeks":"1"})
+    response = client.optionchain(data={"symbol": "NSE:NIFTY50-INDEX", "strikecount": 30, "timestamp": "", "greeks": "1"})
     if not isinstance(response, dict) or response.get("s") != "ok":
-        raise RuntimeError("FYERS optionchain failed: " + str(response)[:400])
+        raise RuntimeError("FYERS Option Chain response valid नहीं है: " + str(response)[:350])
     data = response.get("data") or {}
     rows = data.get("optionsChain") or []
-    if not rows:
-        raise RuntimeError("FYERS returned no option-chain rows.")
     spot = float(data.get("underlyingValue") or 0)
     call_oi = float(data.get("callOi") or 0)
     put_oi = float(data.get("putOi") or 0)
     contracts = {}
     for row in rows:
-        typ = str(row.get("option_type") or "").upper()
+        kind = str(row.get("option_type") or "").upper()
         symbol = str(row.get("symbol") or "")
-        if typ in ("CE", "PE") and symbol and row.get("ltp") is not None:
-            contracts[symbol] = {"type":typ, "strike":row.get("strike_price"),
-                                 "ltp":float(row["ltp"]), "oi":row.get("oi")}
+        if kind in ("CE", "PE") and symbol and row.get("ltp") is not None:
+            contracts[symbol] = {"type": kind, "strike": row.get("strike_price"),
+                                 "ltp": float(row["ltp"]), "oi": float(row.get("oi") or 0)}
     if spot <= 0 or not contracts:
-        raise RuntimeError("FYERS response missing NIFTY spot or option contracts.")
-    snapshot = {"timestamp_ist":now.isoformat(),"market_date":now.date().isoformat(),
-                "spot":spot,"call_oi":call_oi,"put_oi":put_oi,"contracts":contracts}
-    append_snapshot(snapshot)
-    history = read_snapshots()
-    # Pick the nearest snapshot at least 29 minutes old, to tolerate 5-minute scheduler jitter.
-    candidates = []
-    for item in history[:-1]:
-        try:
-            age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds()/60
-            if 29 <= age <= 42:
-                candidates.append((abs(age-30), item))
-        except Exception:
+        raise RuntimeError("FYERS से NIFTY spot या option contracts नहीं मिले।")
+
+    snapshot = {"timestamp_ist": now.isoformat(), "market_date": now.date().isoformat(),
+                "spot": spot, "call_oi": call_oi, "put_oi": put_oi, "contracts": contracts}
+    append_jsonl(SNAPSHOTS, snapshot)
+    snapshots = [x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]
+    snapshots = snapshots[-180:]
+
+    forecasts = read_jsonl(FORECASTS)
+    evaluations = read_jsonl(EVALUATIONS)
+    evaluated_ids = {x.get("forecast_id") for x in evaluations}
+    latest_eval = None
+
+    # Evaluate prior forecasts once the full 30-minute horizon has elapsed.
+    for forecast in forecasts:
+        fid = forecast.get("forecast_id")
+        if fid in evaluated_ids:
             continue
-    if not candidates:
-        report = {"status":"warming_up","market_date":now.date().isoformat(),
-                  "generated_at_ist":now.isoformat(),"message":"30-minute window बन रही है। 30 मिनट के पुराने और नए FYERS snapshots मिलने पर report अपने-आप बनेगी।",
-                  "snapshots_today":len(history),"latest_spot":spot,"data_source":"FYERS"}
-    else:
-        old = sorted(candidates,key=lambda x:x[0])[0][1]
-        report = build_report(old,snapshot,now)
-        report["snapshots_today"] = len(history)
-        report["data_source"] = "FYERS"
-    REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
-    print("NMG 30m scenario:",report["status"],"snapshots:",len(history),"spot:",spot,"bias:",report.get("bias","warming_up"))
+        try:
+            target = datetime.fromisoformat(forecast["target_time_ist"])
+            age = (now - target).total_seconds() / 60
+            if age < 0 or age > 60:
+                continue
+            eligible = [x for x in snapshots if datetime.fromisoformat(x["timestamp_ist"]) >= target]
+            if not eligible:
+                continue
+            actual = eligible[0]
+            actual_spot = float(actual["spot"])
+            change = actual_spot - float(forecast["entry_spot"])
+            actual_dir = "UP" if change > 0 else "DOWN" if change < 0 else "SIDEWAYS"
+            predicted_dir = forecast["predicted_direction"]
+            hit = (predicted_dir == "SIDEWAYS" and abs(change) <= float(forecast["sideways_band_points"])) or (predicted_dir == actual_dir)
+            low, high = float(forecast["predicted_low"]), float(forecast["predicted_high"])
+            evaluation = {
+                "forecast_id": fid, "forecast_time_ist": forecast["forecast_time_ist"],
+                "evaluated_at_ist": now.isoformat(), "actual_time_ist": actual["timestamp_ist"],
+                "entry_spot": forecast["entry_spot"], "actual_spot": actual_spot,
+                "actual_change_points": round(change, 2), "actual_direction": actual_dir,
+                "predicted_direction": predicted_dir, "direction_hit": bool(hit),
+                "range_hit": bool(low <= actual_spot <= high),
+                "absolute_error_points": round(abs(actual_spot - float(forecast["predicted_spot"])), 2),
+                "evaluation_note": ("अनुमान की दिशा/sideways सीमा सही रही।" if hit else "अनुमान की दिशा वास्तविक चाल से अलग रही।"),
+            }
+            append_jsonl(EVALUATIONS, evaluation)
+            evaluations.append(evaluation)
+            evaluated_ids.add(fid)
+            latest_eval = evaluation
+        except (KeyError, ValueError, TypeError):
+            continue
+
+    # Create one prediction near each half-hour boundary after 9:15.
+    minutes = int((now - now.replace(hour=9, minute=15, second=0, microsecond=0)).total_seconds() / 60)
+    slot = minutes // 30
+    slot_start = now.replace(hour=9, minute=15, second=0, microsecond=0)
+    slot_time = slot_start.replace(minute=15) if False else slot_start
+    boundary = slot_start.timestamp() + slot * 30 * 60
+    boundary_dt = datetime.fromtimestamp(boundary, IST)
+    slot_key = now.date().strftime("%Y%m%d") + "-" + boundary_dt.strftime("%H%M")
+    already = {x.get("forecast_id") for x in forecasts}
+    new_forecast = None
+    if minutes >= 30 and 0 <= (minutes % 30) <= 7 and slot_key not in already and len(snapshots) >= 5:
+        prior = None
+        for item in reversed(snapshots[:-1]):
+            age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds() / 60
+            if 25 <= age <= 40:
+                prior = item
+                break
+        if prior:
+            spot_change = pct(spot, float(prior["spot"]))
+            put_change = put_oi - float(prior.get("put_oi") or 0)
+            call_change = call_oi - float(prior.get("call_oi") or 0)
+            direction, score = get_direction(spot_change, put_change, call_change)
+            # Build a conservative range from observed movement and a minimum volatility floor.
+            recent_spots = [float(x["spot"]) for x in snapshots[-7:]]
+            observed_span = max(recent_spots) - min(recent_spots) if len(recent_spots) > 1 else 0
+            band = max(spot * 0.00065, observed_span * 1.35, 18.0)
+            momentum_points = max(-band * 0.55, min(band * 0.55, spot - float(prior["spot"])))
+            predicted = spot + (momentum_points if direction == "UP" else -abs(momentum_points) if direction == "DOWN" else 0)
+            strength = min(30, abs(score) * 7)
+            ce_weight = 50 + strength if direction == "UP" else 50 - strength if direction == "DOWN" else 50
+            simple_reason = (
+                "NIFTY का 30-मिनट momentum ऊपर है और Option Chain में Put/Call OI ने तेजी की पुष्टि की।" if direction == "UP" else
+                "NIFTY का 30-मिनट momentum नीचे है और Option Chain में Call/Put OI ने कमजोरी की पुष्टि की।" if direction == "DOWN" else
+                "Spot और Option Chain एक ही दिशा में साफ पुष्टि नहीं दे रहे; इसलिए अनुमान सीमित/Sideways है।"
+            )
+            new_forecast = {
+                "forecast_id": slot_key, "forecast_time_ist": now.isoformat(),
+                "target_time_ist": (now.replace(second=0, microsecond=0) + __import__("datetime").timedelta(minutes=30)).isoformat(),
+                "entry_spot": spot, "predicted_spot": round(predicted, 2),
+                "predicted_low": round(min(spot, predicted) - band, 2),
+                "predicted_high": round(max(spot, predicted) + band, 2),
+                "sideways_band_points": round(max(12.0, band * 0.45), 2),
+                "predicted_direction": direction, "ce_bias_pct": ce_weight,
+                "pe_bias_pct": 100 - ce_weight, "confidence_pct": 50 + strength,
+                "spot_change_30m_pct": round(spot_change, 4),
+                "call_oi_change": round(call_change), "put_oi_change": round(put_change),
+                "pcr": round(put_oi / call_oi, 3) if call_oi else None,
+                "simple_reason": simple_reason,
+                "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
+            }
+            append_jsonl(FORECASTS, new_forecast)
+            forecasts.append(new_forecast)
+
+    pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
+    latest_forecast = forecasts[-1] if forecasts else None
+    report = {
+        "status": "forecast_pending" if pending else "evaluated" if latest_eval or evaluations else "warming_up",
+        "market_date": now.date().isoformat(), "generated_at_ist": now.isoformat(),
+        "latest_spot": spot, "snapshots_today": len(snapshots),
+        "forecast": latest_forecast, "latest_evaluation": latest_eval or (evaluations[-1] if evaluations else None),
+        "pending_forecasts": len(pending), "evaluated_forecasts": len(evaluations),
+        "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
+        "data_source": "FYERS"
+    }
+    REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print("NMG 30m forecast engine:", report["status"], "spot:", spot,
+          "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
+          "evaluated:", len(evaluations))
 
 
 if __name__ == "__main__":
