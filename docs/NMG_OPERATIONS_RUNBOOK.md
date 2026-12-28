@@ -4,12 +4,13 @@ This document describes the current implementation and the checks required befor
 
 ## 1. Current architecture
 
-- **Streamlit app**: public user interface with self-service Supabase email/password signup, verified-email login, and FYERS OAuth connection; live option-chain display refreshes approximately every 60 seconds while the page is open.
-- **Access model**: every public user must sign in; any email-verified account receives all standard market signals and analysis free. Manual admin approval is not required. Admin-only diagnostics and shared FYERS token management remain restricted.
+- **Streamlit app**: simple mobile-first interface with Supabase email/password login, welcome screen, and only two user reports: Daily NIFTY and 30-minute NIFTY.
+- **Access model**: email verification plus explicit Admin approval is required. The Admin panel lists verified pending accounts. Users see forecast and market outcome only; prediction history, accuracy and diagnostics are Admin-only.
 - **FYERS**: source for live NIFTY option-chain quotes and historical option candles.
 - **Supabase**: stores the shared FYERS access token in the admin user's `app_metadata.nmg_fyers_access_token`, rolling option candles in `nmg_option_candles`, and prediction/evaluation records in their respective tables.
 - **GitHub Actions — history collector**: scheduled every 5 minutes during the configured weekday UTC window; it checks the NSE session before collecting.
 - **GitHub Actions — prediction evaluator**: scheduled every 5 minutes during the configured weekday UTC window; it evaluates due 10- and 15-minute prediction checkpoints.
+- **GitHub Actions — 30-minute forecast engine**: collects FYERS NIFTY/option-chain snapshots approximately every 5 minutes, issues a new 30-minute forecast near each half-hour boundary, then compares the forecast with the first available actual spot at/after its target time.
 
 ## 2. Required secrets
 
@@ -51,7 +52,7 @@ For scheduled Astra news-impact and next-session analysis, also add `OPENAI_API_
 - Enable email confirmations before allowing public registration.
 - Configure the Site URL and allowed redirect URLs for the Streamlit app and Android WebView login flow.
 - Keep password minimum length and rate limits enabled; configure a trusted SMTP sender before inviting a large public audience.
-- All verified users receive free signals and analysis; never expose the Supabase service-role key in the client or Android package.
+- Email verification and Admin approval are both required before a user can access the two reports. Keep the Supabase service-role key server-side; never expose it in the client or Android package.
 
 ## 3. FYERS connection
 
@@ -83,7 +84,7 @@ Current collector settings in `nmg_option_history_collector.py`:
 - Uses upsert on `(symbol, candle_at)` to avoid duplicate candle rows.
 - The manual backfill input requests a 45-calendar-day range and is now allowed to run outside NSE hours. It still needs the FYERS token and a successful option-chain response to discover the symbols to backfill; if FYERS does not return an option chain outside market hours, run the manual backfill during market hours. The normal scheduled incremental collector remains restricted to NSE hours.
 
-This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 5-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits.
+This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 5-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits. The separate 30-minute engine forecasts first and evaluates later; its CE/PE percentages are model weights, not calibrated win probabilities or order counts.
 
 ## 6. Prediction and evaluation behavior
 
