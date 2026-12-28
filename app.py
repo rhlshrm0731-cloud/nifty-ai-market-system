@@ -1781,7 +1781,7 @@ if active_section == "📊 Daily NIFTY Report":
                     if gaps:
                         st.warning("इस रिपोर्ट में live Gift Nifty, Option Chain OI/PCR/Max Pain और FII/DII flow की पुष्टि नहीं है। इसलिए इसे केवल technical fallback समझें।")
                     st.caption("बाजार खुलने पर live spot और option-chain data से इन levels की दोबारा पुष्टि करें।")
-                    with st.expander("Advanced technical details और पूरी raw report"):
+                    st.markdown("### Advanced technical details और पूरी रिपोर्ट")
                         st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
                                     " • Confidence: " + str(outlook.get("confidence", "Low")))
                     st.write(outlook.get("nifty_view", ""))
