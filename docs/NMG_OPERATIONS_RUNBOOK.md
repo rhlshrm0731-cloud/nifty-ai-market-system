@@ -8,7 +8,7 @@ This document describes the current implementation and the checks required befor
 - **Access model**: every public user must sign in; any email-verified account receives all standard market signals and analysis free. Manual admin approval is not required. Admin-only diagnostics and shared FYERS token management remain restricted.
 - **FYERS**: source for live NIFTY option-chain quotes and historical option candles.
 - **Supabase**: stores the shared FYERS access token in the admin user's `app_metadata.nmg_fyers_access_token`, rolling option candles in `nmg_option_candles`, and prediction/evaluation records in their respective tables.
-- **GitHub Actions — history collector**: scheduled every 15 minutes during the configured weekday UTC window; it checks the NSE session before collecting.
+- **GitHub Actions — history collector**: scheduled every 5 minutes during the configured weekday UTC window; it checks the NSE session before collecting.
 - **GitHub Actions — prediction evaluator**: scheduled every 5 minutes during the configured weekday UTC window; it evaluates due 10- and 15-minute prediction checkpoints.
 
 ## 2. Required secrets
@@ -73,13 +73,13 @@ The tables use Row Level Security with no public/client policies. Server-side se
 Current collector settings in `nmg_option_history_collector.py`:
 
 - NSE weekdays, 09:15–15:30 IST only. Outside this session the script exits without collecting.
-- Runs on a 15-minute schedule (GitHub Actions schedule is UTC).
+- Runs on a 5-minute best-effort schedule (GitHub Actions schedule is UTC).
 - Selects up to 24 option contracts within approximately ±300 NIFTY points of spot from the returned chain.
 - Requests 1-minute historical candles and retains approximately 45 calendar days.
 - Uses upsert on `(symbol, candle_at)` to avoid duplicate candle rows.
 - The manual backfill input requests a 45-calendar-day range and is now allowed to run outside NSE hours. It still needs the FYERS token and a successful option-chain response to discover the symbols to backfill; if FYERS does not return an option chain outside market hours, run the manual backfill during market hours. The normal scheduled incremental collector remains restricted to NSE hours.
 
-This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 15-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits.
+This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 5-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits.
 
 ## 6. Prediction and evaluation behavior
 
@@ -96,7 +96,7 @@ Perform these checks during NSE market hours:
 
 1. Open the Streamlit app and confirm the admin shared FYERS connection is present.
 2. Confirm NIFTY spot and CE/PE rows have current timestamps/values; check OI, volume, bid/ask and PCR are populated.
-3. Leave the page open for at least 15 minutes to allow the in-memory 15-minute signal window to form. A page reload resets this in-session UI history.
+3. Leave the Live Option Chain page open for at least 30 minutes to allow the in-memory comparison window to form. A lost Streamlit session/reload resets this in-session UI history. The report compares NIFTY spot, returned-strike CE/PE OI and PCR, plus median premium percentage changes for contracts present in both snapshots.
 4. Open GitHub Actions → **NMG 1-minute Option History Collector**. Open the latest scheduled run and inspect the `Collect active NIFTY option candles` step. A green workflow alone is insufficient; inspect its log for `contracts` and `rows_upserted`.
 5. Refresh Supabase Table Editor → `nmg_option_candles`. Confirm rows exist and `candle_at` values correspond to the current trading date.
 6. Open the **NMG Option Prediction Evaluator** workflow and inspect its run logs. It may have no work until a prediction has been saved and its horizons become due.
@@ -108,7 +108,7 @@ Perform these checks during NSE market hours:
 - No successful end-to-end evidence has yet been established that the collector wrote candle rows to Supabase.
 - The empty `nmg_option_candles` table means historical storage is not yet verified.
 - The saved FYERS connection banner does not by itself prove the token is currently valid; live quotes are the stronger check.
-- The current collector's 24-contract/15-minute scope is narrower than a complete option-chain history product.
+- The current collector's 24-contract/5-minute-schedule scope is narrower than a complete option-chain history product. The live 30-minute report is session-memory based and does not survive a lost session.
 - The app's live chain refresh depends on an open Streamlit session; it is not a standalone 24×7 quote stream.
 
 ## 9. Troubleshooting
