@@ -31,11 +31,21 @@ def evaluate():
         print("Outside NSE session; no evaluation attempted:", now_ist.isoformat())
         return
 
-    users = req(base + "/auth/v1/admin/users?page=1&per_page=100", key)
-    user = next((u for u in users.get("users", []) if u.get("email", "").lower() == admin), None)
-    token = ((user or {}).get("app_metadata") or {}).get("nmg_fyers_access_token")
+    # Find the shared token by metadata, not by a hard-coded admin email.
+    # This survives account email changes and paginates beyond the first 100 users.
+    token = None
+    for page in range(1, 51):
+        users_page = req(base + f"/auth/v1/admin/users?page={page}&per_page=100", key)
+        page_users = users_page.get("users", []) if isinstance(users_page, dict) else []
+        for user in page_users:
+            candidate = ((user.get("app_metadata") or {}).get("nmg_fyers_access_token"))
+            if candidate:
+                token = candidate
+                break
+        if token or len(page_users) < 100:
+            break
     if not token:
-        raise RuntimeError("Admin shared FYERS token unavailable/expired; reconnect FYERS in NMG.")
+        raise RuntimeError("Shared FYERS token unavailable; Admin must connect/reconnect FYERS in NMG.")
 
     client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
     query = urllib.parse.urlencode({
