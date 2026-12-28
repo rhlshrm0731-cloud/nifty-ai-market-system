@@ -105,6 +105,40 @@ def median_change(before, after, side):
     return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
 
 
+def chain_strike_summary(contracts):
+    by_strike = {}
+    for item in contracts.values():
+        strike = item.get("strike")
+        if strike is None:
+            continue
+        strike = float(strike)
+        row = by_strike.setdefault(strike, {"ce_oi": 0.0, "pe_oi": 0.0, "ce_volume": 0.0, "pe_volume": 0.0})
+        side = str(item.get("type", "")).upper()
+        if side == "CE":
+            row["ce_oi"] += float(item.get("oi") or 0)
+            row["ce_volume"] += float(item.get("volume") or 0)
+        elif side == "PE":
+            row["pe_oi"] += float(item.get("oi") or 0)
+            row["pe_volume"] += float(item.get("volume") or 0)
+    if not by_strike:
+        return {}
+    strikes = sorted(by_strike)
+    max_pain = min(
+        strikes,
+        key=lambda settle: sum(
+            max(settle - strike, 0) * row["ce_oi"] + max(strike - settle, 0) * row["pe_oi"]
+            for strike, row in by_strike.items()
+        )
+    )
+    ce_oi_strike = max(strikes, key=lambda strike: by_strike[strike]["ce_oi"])
+    pe_oi_strike = max(strikes, key=lambda strike: by_strike[strike]["pe_oi"])
+    ce_volume_strike = max(strikes, key=lambda strike: by_strike[strike]["ce_volume"])
+    pe_volume_strike = max(strikes, key=lambda strike: by_strike[strike]["pe_volume"])
+    return {"max_pain_strike": max_pain, "highest_call_oi_strike": ce_oi_strike,
+            "highest_put_oi_strike": pe_oi_strike, "highest_call_volume_strike": ce_volume_strike,
+            "highest_put_volume_strike": pe_volume_strike}
+
+
 def get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, pe_premium_pct):
     score, evidence = 0, []
     if spot_change is not None:
@@ -168,10 +202,11 @@ def main():
 
     ce_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "CE")
     pe_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "PE")
+    strike_summary = chain_strike_summary(contracts)
     snapshot = {"timestamp_ist": now.isoformat(), "market_date": now.date().isoformat(),
                 "spot": spot, "call_oi": call_oi, "put_oi": put_oi,
                 "ce_volume": ce_volume, "pe_volume": pe_volume,
-                "total_volume": ce_volume + pe_volume, "contracts": contracts}
+                "total_volume": ce_volume + pe_volume, **strike_summary, "contracts": contracts}
     append_jsonl(SNAPSHOTS, snapshot)
     snapshots = [x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]
     snapshots = snapshots[-180:]
@@ -289,6 +324,7 @@ def main():
                 "pcr": round(put_oi / call_oi, 3) if call_oi else None,
                 "ce_volume": round(ce_volume), "pe_volume": round(pe_volume),
                 "total_volume": round(ce_volume + pe_volume),
+                **strike_summary,
                 "ce_premium_median_change_pct": round(ce_premium_pct, 3) if ce_premium_pct is not None else None,
                 "pe_premium_median_change_pct": round(pe_premium_pct, 3) if pe_premium_pct is not None else None,
                 "evidence": evidence, "simple_reason": simple_reason + (" Evidence: " + "; ".join(evidence) if evidence else " निर्णायक पुष्टि नहीं मिली।"),
