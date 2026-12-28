@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T07:53:04.850738+05:30",
+  "generated_at_ist": "2026-12-28T13:02:45.916102+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
-  "new_news_count": 0,
-  "historical_news_count": 105,
-  "market_snapshots_count": 3,
+  "new_news_count": 30,
+  "historical_news_count": 135,
+  "market_snapshots_count": 4,
   "feed_errors": [],
   "news": [
     {
@@ -193,46 +193,6 @@
       "category": "India • Banking rules"
     },
     {
-      "title": "Scheme for writing books originally in Hindi on Economics/Banking/Financial subjects - Year 2025-26 - Declaration of Result",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>Reserve Bank of India had invited entries under the captioned scheme vide <a href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63282\" target=\"_blank\" class=\"links\">Press Release dated August 04, 2026</a>. On evaluation of the entries received, it has been decided to award the book &lsquo;&#2354;&#2379;&#2325; &#2357;&#2367;&#2340;&#2381;&#2340; (&#2360;&#2367;&#2342;&#2381;&#2343;&#2366;&#2306;&#2340;, &#2357;&#2381;&#2351;&#2357;&#2361;&#2366;&#2352; &#2324;&#2352; &#2360;&#2350;&#2325;&#2366;&#2354;&#2368;&#2344; &#2346;&#2352;&#2367;&#2346;&#2381;&#2352;&#2375;&#2325;&#2381;&#2359;&#2381;&#2351;)&rsquo;, co-authored by Dr. Sagar Sanwariya, Dr. Kanhaiya Lal and Dr. Priyanka Chaudhary, under the scheme for year 2025-26.</p>      <p align=\"right\"><span class=\"head\">(Brij Raj)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Chief General Manager</p>    <p class=\"head\">Press Release: 2026-2027/1773</p></td>  </tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64251",
-      "date": "Thu, 24 Dec 2026 16:25:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Government Stock - Full Auction Results",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><table width=\"95%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">      <tr>        <td colspan=\"6\" align=\"right\">(Amount in &#8377; Crore)</td>      </tr>      <tr class=\"head\">        <td colspan=\"2\" align=\"center\">Auction Results</td>        <td width=\"15%\" align=\"center\">6.20% GS 2029*</td>        <td width=\"15%\" align=\"center\">6.57% GS 2033</td>        <td width=\"15%\" align=\"center\">7.63% GS 2056</td>        <td width=\"15%\" align=\"center\">7.50% GOI SGrB 2056</td>      </tr>      <tr>        <td width=\"4%\" align=\"center\">I.</td>        <td width=\"36%\">Notified Amount </td>        <td align=\"right\">9,000</td>        <td align=\"right\">12,000</td>        <td align=\"right\">9,000</td>        <td align=\"right\">3,000</td>      </tr>      <tr>        <td rowspan=\"3\" align=\"center\" valign=\"top\">II.</td>        <td>Competitive Bids Received</td>        <td align=\"right\">&nbsp;</td>        <td align=\"right\">&nbsp;</td>        <td align=\"right\">&nbsp;</td>        <td align=\"right\">&nbsp;</td>      </tr>      <tr>        <td>(i) Number </td>        <td align=\"right\">78</td>        <td align=\"right\">163</td>        <td align=\"right\">235</td>        <td align=\"right\">68</td>      </tr>      <tr>        <td>(ii) Amount</td>        <td align=\"right\">14,298.000</td>        <td align=\"right\">22,276.000</td>        <td align=\"right\">22,500.000</td>        <td align=\"right\">7,916.605</td>      </tr>      <tr>        <td rowspan=\"2\" align=\"center\" valign=\"top\">III.</td>        <td rowspan=\"2\" valign=\"top\">Cut-off price (&#8377;) / Yield </td>        <td align=\"right\">98.23</td>        <td align=\"right\">96.59</td>        <td align=\"right\">98.86</td>        <td align=\"right\">97.69</td>      </",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64250",
-      "date": "Thu, 24 Dec 2026 15:25:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Government Stock - Auction Results: Cut-off",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><table width=\"90%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">      <tr>        <td width=\"5%\">&nbsp;</td>        <td width=\"35%\">&nbsp;</td>        <td width=\"15%\" align=\"center\" class=\"head\">6.20% GS 2029*</td>        <td width=\"15%\" align=\"center\" class=\"head\">6.57% GS 2033</td>        <td width=\"15%\" align=\"center\" class=\"head\">7.63% GS 2056</td>        <td width=\"15%\" align=\"center\" class=\"head\">7.50% GOI SGrB 2056</td>      </tr>      <tr>        <td align=\"center\">I.</td>        <td>Notified Amount</td>        <td align=\"right\">&#8377;9,000 crore</td>        <td align=\"right\">&#8377;12,000 crore</td>        <td align=\"right\">&#8377;9,000 crore</td>        <td align=\"right\">&#8377;3,000 crore</td>      </tr>      <tr>        <td align=\"center\">II.</td>        <td>Cut off Price (&#8377;) / Implicit Yield at cut-off </td>        <td align=\"right\">98.23/6.9419%</td>        <td align=\"right\">96.59/7.2236%</td>        <td align=\"right\">98.86/7.7269%</td>        <td align=\"right\">97.69/7.6982%</td>      </tr>      <tr>        <td align=\"center\">III.</td>        <td>Amount accepted in the auction</td>        <td align=\"right\">&#8377;2,619.957 crore</td>        <td align=\"right\">&#8377;12,000 crore</td>        <td align=\"right\">&#8377;9,000 crore</td>        <td align=\"right\">&#8377;3,000 crore</td>      </tr>      <tr>        <td align=\"center\">IV.</td>        <td>Devolvement on Primary Dealers</td>        <td align=\"right\">NIL</td>        <td align=\"right\">NIL</td>        <td align=\"right\">NIL</td>        <td align=\"right\">NIL</td>      </tr>      <tr>        <td colspan=\"6\">* Partial amount of &#8377;2,619.957 crore has been accepted</td>      </tr>    </table>      <p",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64249",
-      "date": "Thu, 24 Dec 2026 14:15:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Result of Underwriting Auction conducted on December 24, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>In the underwriting auction conducted on December 24, 2026, for Additional Competitive Underwriting (ACU) of the undernoted Government securities, the Reserve Bank of India has set the cut-off rate for underwriting commission payable to Primary Dealers as given below:</p>      <table width=\"95%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">        <tr class=\"head\">          <td width=\"29%\" align=\"center\">Nomenclature of the Security</td>          <td width=\"13%\" align=\"center\">Notified Amount<br>          (&#8377; crore)</td>          <td width=\"15%\" align=\"center\">Minimum Underwriting Commitment (MUC) Amount<br>          (&#8377; crore)</td>          <td width=\"15%\" align=\"center\">Additional Competitive Underwriting Amount Accepted<br>          (&#8377; crore)</td>          <td width=\"14%\" align=\"center\">Total Amount underwritten<br>          (&#8377; crore)</td>          <td width=\"14%\" align=\"center\">ACU Commission Cut-off rate<br>          (paise per &#8377;100)</td>        </tr>        <tr>          <td align=\"center\">6.20% GS 2029</td>          <td align=\"right\">9,000</td>          <td align=\"right\">4,515</td>          <td align=\"right\">4,485</td>          <td align=\"right\">9,000</td>          <td align=\"right\">1.00</td>        </tr>        <tr>          <td align=\"center\">6.57% GS 2033</td>          <td align=\"right\">12,000</td>          <td align=\"right\">6,006</td>          <td align=\"right\">5,994</td>          <td align=\"right\">12,000</td>          <td align=\"right\">0.55</td>        </tr>        <tr>          <td align=\"center\">7.63% GS 2056</td>          <td align=\"right\">9,000</td>          <td align=\"right\">4,515</td>          <td align=\"right\">4,485</td>  ",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64248",
-      "date": "Thu, 24 Dec 2026 10:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Money Market Operations as on December 23, 2026",
-      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64247",
-      "date": "Thu, 24 Dec 2026 09:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": " Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
@@ -319,6 +279,46 @@
       "date": "Thu, 10 Dec 2026 08:00:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Money Market Operations as on December 27, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64261",
+      "date": "Mon, 28 Dec 2026 12:15:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Money Market Operations as on December 26, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64260",
+      "date": "Mon, 28 Dec 2026 12:10:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Money Market Operations as on December 25, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64259",
+      "date": "Mon, 28 Dec 2026 12:05:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Overseas Direct Investment for October 2026",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>The Reserve Bank of India has today released the data on <a href=\"https://rbidocs.rbi.org.in/rdocs/content/docs/OFDINOV2026.xlsx\" target=\"_blank\" class=\"links\">Overseas Direct Investment</a>, both under Automatic Route and the Approval Route, for the month of November 2026.</p>      <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Deputy General Manager<br>        (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>    <p class=\"head\">Press Release: 2026-2027/1780</p></td>  </tr></table>",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64258",
+      "date": "Mon, 28 Dec 2026 11:00:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Money Market Operations as on December 24, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64257",
+      "date": "Mon, 28 Dec 2026 09:00:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
     },
     {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
@@ -449,207 +449,228 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Power & Instrumentation (Gujarat) Limited",
-      "details": "Power & Instrument (Gujarat) Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_16089_WebXMLFile_20261228_005746528.xml",
-      "date": "28-Dec-2026 00:57:47",
+      "title": "Mahindra Logistics Limited",
+      "details": "In compliance with Regulation 30(6) read with Schedule III and other applicable provisions of the SEBI Listing Regulations, we hereby inform you that an earnings conference call for the unaudited Standalone and Consolidated Financial Results of the Company for the third quarter and nine months ended 31 December 2026, is scheduled to be held on 25 January 2027 |SUBJECT: Analysts/Institutional Investor Meet/Con. Call Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/MAHLOG18_28122026130018_SEintimationEarningscallQ3FY27.pdf",
+      "date": "28-Dec-2026 13:01:30",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Power & Instrumentation (Gujarat) Limited",
-      "details": "Power & Instrumentation (Gujarat) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PIGL_28122026005631_Closure_of_trading_window_SD.pdf",
-      "date": "28-Dec-2026 00:56:46",
+      "title": "Tembo Global Industries Limited",
+      "details": "Tembo Global Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TEMBO_28122026125839_Closure_of_Trading_Window.pdf",
+      "date": "28-Dec-2026 13:01:18",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Hubtown Limited",
-      "details": "Hubtown Limited has informed the Exchange about Action(s) initiated by Regulatory Authority |SUBJECT: Action(s) initiated or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/HUBTOWN_28122026001037_Reg3028122026.pdf",
-      "date": "28-Dec-2026 00:11:01",
+      "title": "P S Raj Steels Limited",
+      "details": "The Exchange had sought clarification from P S Raj Steels Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company was required to clarify the following:   The response of the Company is enclosed. |SUBJECT: Reply to Clarification- Financial results",
+      "link": "https://nsearchives.nseindia.in/corporate/PSRAJ_16122026180328_Reply_FS_Stt_Utilisation_of_IPO_Proceeds.pdf",
+      "date": "28-Dec-2026 13:00:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Adani Enterprises Limited",
+      "details": "Adani Enterprises Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_424_WebXMLFile_20261228_125959417.xml",
+      "date": "28-Dec-2026 13:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
-      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Signatureglobal (India) Limited",
+      "details": "SIGNATUREGLOBAL (INDIA) LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20913_WebXMLFile_20261228_125953808.xml",
+      "date": "28-Dec-2026 12:59:54",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Sejal Glass Limited",
+      "details": "Sejal Glass Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SEJALLTD_28122026125849_Intimation_to_SE_-_Trading_window_closure_signed.pdf",
+      "date": "28-Dec-2026 12:59:52",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Baazar Style Retail Limited",
+      "details": "Baazar Style Retail Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/BSRL2024_28122026125911_ClosureofTradingWindow.pdf",
+      "date": "28-Dec-2026 12:59:50",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Adani Enterprises Limited",
+      "details": "Adani Enterprises Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/nishant_joshi_adani_com_28122026125845_IntimationTradingWindowClosure31122026.pdf",
+      "date": "28-Dec-2026 12:58:57",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Framework for deployment of funds by Clearing Corporations",
-      "details": "Framework for deployment of funds by Clearing Corporations",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Indian Railway Catering And Tourism Corporation Limited",
+      "details": "Indian Railway Catering And Tourism Corporation Limited has informed the Exchange about communication regarding Tax Deducted at Source (TDS) on Interim Dividend for the Financial Year 2026-27. |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/IRCTC_28122026125709_STXTDSDEC2026.pdf",
+      "date": "28-Dec-2026 12:58:25",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "JNK India Limited",
+      "details": "JNK INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22449_WebXMLFile_20261228_125816769.xml",
+      "date": "28-Dec-2026 12:58:17",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Juniper Hotels Limited",
+      "details": "Juniper Hotels Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/9930371292_28122026125737_Cover_Letter_-_Trading_window_closure.pdf",
+      "date": "28-Dec-2026 12:57:53",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Electrotherm (India) Limited",
+      "details": "ELECTROTHERM (INDIA) LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1496_WebXMLFile_20261228_125745827.xml",
+      "date": "28-Dec-2026 12:57:46",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Adani Enterprises Limited",
+      "details": "Adani Enterprises Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_424_WebXMLFile_20261228_125717957.xml",
+      "date": "28-Dec-2026 12:57:18",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Signatureglobal (India) Limited",
+      "details": "Signatureglobal (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SGLOBAL_28122026125654_TW.pdf",
+      "date": "28-Dec-2026 12:57:12",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "MODISON LIMITED",
+      "details": "MODISON LIMITED has informed the Exchange regarding Appointment of   as Company Secretary & Compliance Officer of the company w.e.f. December 28, 2026. |SUBJECT: Appointment",
+      "link": "https://nsearchives.nseindia.in/corporate/MODISNME_28122026125509_Upload_Outcome_BM_28122026.pdf",
+      "date": "28-Dec-2026 12:57:11",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Baazar Style Retail Limited",
+      "details": "Baazar Style Retail Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23456_WebXMLFile_20261228_125648438.xml",
+      "date": "28-Dec-2026 12:56:49",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "details": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "TRANSWORLD SHIPPING LINES LIMITED",
+      "details": "TRANSWORLD SHIPPING LINES LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TRANSWORLD_28122026125336_Intimation_of_Closure_of_Trading_Window-signed.pdf",
+      "date": "28-Dec-2026 12:56:46",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Spectrum Talent Management Limited",
+      "details": "SPECTRUM TALENT MANAGEMENT LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_21633_WebXMLFile_20261228_125635224.xml",
+      "date": "28-Dec-2026 12:56:36",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "details": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Electrotherm (India) Limited",
+      "details": "Electrotherm (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ELECTHERM_28122026125515_SE_Letter.pdf",
+      "date": "28-Dec-2026 12:55:54",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15937-and-15938-of-2026-dated-december-21-2026-against-tirumala-lakshmi-venkata-ramesh-pan-admpt9962d-defaulter-in-the-matter-_106453.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "De Nora India Limited",
+      "details": "DE NORA INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1447_WebXMLFile_20261228_125530716.xml",
+      "date": "28-Dec-2026 12:55:31",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "details": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Venky's (India) Limited",
+      "details": "The Exchange had sought clarification from Venky's (India) Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company was required to clarify the following:   The response of the Company is enclosed. |SUBJECT: Reply to Clarification- Financial results",
+      "link": "https://nsearchives.nseindia.in/corporate/VENKEYS_14122026145547_VIL_Clarification_on_XBRL_14_Dec_26__.pdf",
+      "date": "28-Dec-2026 12:55:28",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "details": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "W S Industries (I) Limited",
+      "details": "W S Industries (I) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.inWSI_28122026125448_WSI_INTIMATION_TWC_DEC_2026_SIGNED.PDF",
+      "date": "28-Dec-2026 12:55:23",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "details": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Anupam Rasayan India Limited",
+      "details": "Anupam Rasayan India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19024_WebXMLFile_20261228_125521219.xml",
+      "date": "28-Dec-2026 12:55:22",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "details": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "NDR INVIT Trust",
+      "details": "Outcome of Board Meeting |SUBJECT: Outcome of Board Meeting",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/NDRINVIT_28122026125443_OutcomeofBM28122026Signed.pdf",
+      "date": "28-Dec-2026 12:55:15",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "details": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Yaap Digital Limited",
+      "details": "The Exchange had sought clarification from Yaap Digital Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company was required to clarify the following:   The response of the Company is enclosed. |SUBJECT: Reply to Clarification- Financial results",
+      "link": "https://nsearchives.nseindia.in/corporate/YAAPDIGITAL_15122026152322_Reply_Letter_Financial_Results.pdf",
+      "date": "28-Dec-2026 12:54:08",
+      "source": "NSE",
+      "category": "India • Corporate"
     }
   ],
-  "new_analysis": [],
+  "new_analysis": [
+    {
+      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_start_id": 1
+    },
+    {
+      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_start_id": 7
+    },
+    {
+      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_start_id": 13
+    },
+    {
+      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_start_id": 19
+    },
+    {
+      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_start_id": 25
+    }
+  ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
     "status": "technical_fallback",
@@ -657,20 +678,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,250–25,310 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,284–25,343 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,100–25,461 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,137–25,490 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25190.18,
-      25099.97,
-      25247.85
+      25193.52,
+      25073.53,
+      25163.55
     ],
     "resistance_levels": [
-      25433.43,
-      25586.47,
+      25403.52,
+      25493.53,
       26150.55
     ],
-    "chart_reading": "Close 25280.40; SMA20 25742.56; SMA50 24746.33; RSI14 46.1; ATR14 300.2.",
+    "chart_reading": "Close 25313.50; SMA20 25727.88; SMA50 24798.16; RSI14 46.9; ATR14 293.8.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -692,7 +713,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T07:53:04.850738+05:30",
+    "generated_at_ist": "2026-12-28T13:02:45.916102+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -701,26 +722,26 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-24 00:00:00",
-      "bars": 186,
-      "last_close": 25280.4,
-      "sma20": 25742.56,
-      "sma50": 24746.33,
-      "rsi14": 46.07,
-      "atr14_points": 300.22,
-      "five_session_change_pct": -1.48,
+      "last_candle_date": "2026-12-28 00:00:00",
+      "bars": 184,
+      "last_close": 25313.5,
+      "sma20": 25727.88,
+      "sma50": 24798.16,
+      "rsi14": 46.94,
+      "atr14_points": 293.77,
+      "five_session_change_pct": -1.61,
       "recent_20_session_high": 26150.55,
-      "recent_20_session_low": 25247.85,
+      "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25343.22,
-        "support_1": 25190.18,
-        "support_2": 25099.97,
-        "resistance_1": 25433.43,
-        "resistance_2": 25586.47
+        "pivot": 25283.53,
+        "support_1": 25193.52,
+        "support_2": 25073.53,
+        "resistance_1": 25403.52,
+        "resistance_2": 25493.53
       },
       "indicative_atr_close_range": [
-        25100.27,
-        25460.53
+        25137.24,
+        25489.76
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
