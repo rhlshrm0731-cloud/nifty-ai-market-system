@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas streamlit
+        run: python -m pip install --upgrade pip -r requirements.txt
       - name: Compile application and research modules
         run: python -m py_compile app.py cloud_monitor.py option_chain.py nmg_premium_predictor.py nmg_backtesting.py evaluate_option_predictions.py nmg_option_history_collector.py
       - name: Run predictor unit tests
