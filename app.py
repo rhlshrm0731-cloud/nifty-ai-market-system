@@ -639,7 +639,7 @@ if not st.session_state.auth_access_token:
             else:
                 try:
                     supabase_signup(email_value, signup_password)
-                    st.success("अकाउंट बन गया! अपने inbox में आए verification link से Email verify करें। Verification के बाद सभी NMG Signals और Analysis Free मिलेंगे।")
+                    st.success("अकाउंट बन गया! पहले Email verification link खोलें। उसके बाद Admin की मंजूरी मिलते ही Login कर पाएँगे।")
                 except urllib.error.HTTPError as exc:
                     try:
                         error_body = json.loads(exc.read().decode("utf-8"))
@@ -662,7 +662,7 @@ if not st.session_state.auth_access_token:
                 except Exception as exc:
                     st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
 
-    st.caption("Email verification is required. NMG market signals and analysis are free for every registered user." if is_en else "Email verification जरूरी है। हर registered user को NMG के सभी Signals और Analysis Free मिलेंगे। Password किसी से साझा न करें।")
+    st.caption("Email verification and Admin approval are required before access." if is_en else "पहले Email verify करें। Admin की मंजूरी के बाद ही दोनों रिपोर्ट खुलेंगी। Password किसी से साझा न करें।")
     st.stop()
 
 # Enforce the role from the canonical email on every rerun; never trust stale session role state.
