@@ -31,3 +31,12 @@ alter table public.nmg_option_prediction_evaluations enable row level security;
 grant usage on schema public to service_role;
 grant select, insert, update, delete on table public.nmg_option_predictions to service_role;
 grant select, insert, update, delete on table public.nmg_option_prediction_evaluations to service_role;
+
+
+-- Allow WAIT research snapshots. WAIT rows store the NIFTY index quote as
+-- their reference price; they are never treated as CE/PE trade recommendations.
+alter table public.nmg_option_predictions
+  drop constraint if exists nmg_option_predictions_option_type_check;
+alter table public.nmg_option_predictions
+  add constraint nmg_option_predictions_option_type_check
+  check (option_type in ('CE','PE','WAIT'));
