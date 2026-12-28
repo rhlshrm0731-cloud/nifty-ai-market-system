@@ -426,7 +426,19 @@ for result in ai_news.get("results", []):
         continue
     lines.append(f"- {result.get('impact','Neutral')} | {result.get('event_type','Event')} | NIFTY: {result.get('nifty_impact','Neutral')} ({result.get('nifty_score',0)})")
     lines.append(f"  - {result.get('profit_valuation_channel','')}")
-    lines.append("  - Companies: " + ", ".join(c.get("name","") + " (" + c.get("impact","") + ")" for c in result.get("affected_companies",[])[:5]))
+    affected = result.get("affected_companies", [])
+    company_labels = []
+    if isinstance(affected, dict):
+        affected = list(affected.values())
+    if isinstance(affected, list):
+        for company in affected[:5]:
+            if isinstance(company, dict):
+                name = str(company.get("name") or company.get("symbol") or "Company")
+                impact = str(company.get("impact") or "Unspecified")
+                company_labels.append(f"{name} ({impact})")
+            elif isinstance(company, str) and company.strip():
+                company_labels.append(company.strip())
+    lines.append("  - Companies: " + (", ".join(company_labels) if company_labels else "No company-level detail returned"))
     lines.append(f"  - Missing data: {result.get('missing_data','')}")
 if news_errors:
     lines += ["", "### Feed availability"] + [f"- {error}" for error in news_errors]
