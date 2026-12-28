@@ -21,6 +21,7 @@ class ThirtyMinuteReportTests(unittest.TestCase):
         self.assertAlmostEqual(result["ce_premium_median_pct"], 10.0)
         self.assertAlmostEqual(result["pe_premium_median_pct"], -10 / 110 * 100)
         self.assertEqual(result["common_contracts"], 2)
+        self.assertGreater(result["pcr_change_pct"], 0)
 
     def test_bearish_spot_and_call_oi_confirmation(self):
         result = compare_30m_snapshots(snapshot(22000, 1000, 1500), snapshot(21900, 1100, 1490))
