@@ -66,8 +66,12 @@ def compare_30m_snapshots(old, current):
     else:
         signal="मिला-जुला / साइडवेज"
         reason="भाव और Call-Put OI में एक जैसी दिशा की पुष्टि नहीं है; इसलिए मजबूत तेजी या मंदी कहना ठीक नहीं।"
+    old_pcr=(old_put/old_call) if old_call else None
+    new_pcr=(put_now/call_now) if call_now else None
+    pcr_change_pct=((new_pcr/old_pcr)-1)*100 if old_pcr and new_pcr is not None else None
     return {"spot_move_pct":spot_move,"put_oi_change":put_add,"call_oi_change":call_add,
         "put_oi_change_pct":put_pct,"call_oi_change_pct":call_pct,
+        "old_pcr":old_pcr,"new_pcr":new_pcr,"pcr_change_pct":pcr_change_pct,
         "ce_premium_median_pct":median("CE"),"pe_premium_median_pct":median("PE"),
         "premium_changes":premium_df,"common_contracts":len(set(before).intersection(after)),
         "signal":signal,"reason":reason}
@@ -269,7 +273,7 @@ def render_live_chain(access_token,app_id):
         c1.metric("NIFTY बदलाव",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
         c2.metric("Put OI बदलाव",f"{put_add:+,.0f}" if put_add is not None else "N/A",f"{put_pct:+.2f}%" if put_pct is not None else None)
         c3.metric("Call OI बदलाव",f"{call_add:+,.0f}" if call_add is not None else "N/A",f"{call_pct:+.2f}%" if call_pct is not None else None)
-        c4.metric("PCR अभी",f"{pcr:.3f}" if pcr is not None else "N/A")
+        c4.metric("PCR बदलाव",f"{report["new_pcr"]:.3f}" if report["new_pcr"] is not None else "N/A",f"{report["pcr_change_pct"]:+.2f}%" if report["pcr_change_pct"] is not None else None)
         c5,c6=st.columns(2)
         c5.metric("CE Premium median बदलाव",f"{ce_med:+.2f}%" if ce_med is not None else "N/A")
         c6.metric("PE Premium median बदलाव",f"{pe_med:+.2f}%" if pe_med is not None else "N/A")
