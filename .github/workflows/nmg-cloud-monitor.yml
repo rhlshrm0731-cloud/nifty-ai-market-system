@@ -3,6 +3,8 @@ name: NMG 24x7 Cloud Market Monitor
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "reports/**"
   schedule:
     # 5-minute best-effort polling enables 15-minute forecast evaluation checkpoints.
     - cron: "*/5 * * * *"
