@@ -246,11 +246,12 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
                 chain = raw[opt_types.isin(["CE","PE"])].copy()
                 from nmg_premium_predictor import render_premium_predictor
                 render_premium_predictor(chain, spot, is_admin=is_admin)
-            except Exception:
+            except Exception as exc:
                 if is_admin:
-                    st.error("Predictor के लिए live data उपलब्ध नहीं।")
+                    st.error("AI Premium Move Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
+                    st.info("पहले Live Option Chain (Admin) में FYERS Reconnect पूरा करें। Valid token आने के बाद Predictor में ‘इस समय का नया analysis चलाएँ’ दबाएँ।")
                 else:
-                    st.warning("अभी डेटा उपलब्ध नहीं है। कृपया थोड़ी देर बाद Refresh करें।")
+                    st.warning("अभी live market data उपलब्ध नहीं है। Admin connection ठीक होने के बाद Refresh करें।")
     else:
         if is_admin:
             st.warning("Live data feed connected नहीं है। Admin को connection पूरा करना होगा।")
