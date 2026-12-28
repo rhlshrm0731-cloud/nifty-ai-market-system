@@ -233,7 +233,7 @@ def build_daily_ai_summary(market_payload, news_payload, outlook, generated_at):
         "top_gainers": market_payload.get("top_gainers", []),
         "top_losers": market_payload.get("top_losers", []),
         "news_status": news_payload.get("status"),
-        "news_analysis": news_payload.get("new_analysis", [])[-12:],
+        "news_analysis": [x.get("analysis", {}) for x in read_jsonl(HISTORY / "news-events.jsonl")[-12:] if isinstance(x.get("analysis"), dict)],
         "next_session_outlook": outlook,
     }
     prompt = """आप NMG के वरिष्ठ भारतीय बाजार विश्लेषक हैं। दिए गए snapshot से अपने-आप पूरी दैनिक NIFTY रिपोर्ट तैयार करें।
