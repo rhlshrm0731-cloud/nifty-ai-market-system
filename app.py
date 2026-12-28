@@ -694,6 +694,27 @@ def _nmg_read_jsonl(path):
         pass
     return rows
 
+def _nmg_read_private_30m():
+    import base64
+    import hashlib
+    from cryptography.fernet import Fernet, InvalidToken
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        return {"forecasts": [], "evaluations": []}
+    path = "reports/history/nifty-30m-private.enc"
+    try:
+        with open(path, "rb") as handle:
+            encrypted = handle.read()
+        key = base64.urlsafe_b64encode(hashlib.sha256(SUPABASE_SERVICE_ROLE_KEY.encode("utf-8")).digest())
+        payload = Fernet(key).decrypt(encrypted)
+        data = json.loads(payload.decode("utf-8"))
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+    except FileNotFoundError:
+        return {"forecasts": [], "evaluations": []}
+    except (InvalidToken, ValueError, OSError):
+        st.error("Admin की private evaluation history decrypt नहीं हो सकी।")
+        return {"forecasts": [], "evaluations": []}
+
+
 def _nmg_num(value, digits=2):
     try:
         return f"{float(value):,.{digits}f}"
@@ -754,8 +775,9 @@ if st.session_state.auth_role == "admin":
             except Exception as _admin_error:
                 st.error("Approval list नहीं खुली: " + str(_admin_error)[:220])
     with st.expander("🔒 Admin only: Prediction का मूल्यांकन", expanded=False):
-        _forecasts = _nmg_read_jsonl("reports/history/nifty-30m-forecasts.jsonl")
-        _evaluations = _nmg_read_jsonl("reports/history/nifty-30m-evaluations.jsonl")
+        _private_30m = _nmg_read_private_30m()
+        _forecasts = _private_30m["forecasts"]
+        _evaluations = _private_30m["evaluations"]
         _scored = [x for x in _evaluations if isinstance(x.get("direction_hit"), bool)]
         _a, _b, _c = st.columns(3)
         _a.metric("कुल Forecast", len(_forecasts))
