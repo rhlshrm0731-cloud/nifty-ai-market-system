@@ -1726,8 +1726,64 @@ if active_section == "📊 Daily NIFTY Report":
                 if outlook.get("basis"):
                     st.caption("Analysis basis: " + str(outlook.get("basis")))
                 if outlook.get("status") in ("complete", "technical_fallback"):
-                    st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
-                                " • Confidence: " + str(outlook.get("confidence", "Low")))
+                    # Plain-language first view: show the actionable meaning before raw indicators.
+                    st.markdown("## 🧭 कल NIFTY में क्या देखना है? (आसान भाषा)")
+                    bias = str(outlook.get("overall_bias", "Neutral"))
+                    confidence = str(outlook.get("confidence", "Low"))
+                    if bias.lower() == "bullish":
+                        st.success("रुझान: तेजी की तरफ • लेकिन स्तर टूटने और टिकने की पुष्टि जरूरी है।")
+                    elif bias.lower() == "bearish":
+                        st.error("रुझान: मंदी की तरफ • लेकिन स्तर टूटने और टिकने की पुष्टि जरूरी है।")
+                    else:
+                        st.warning("रुझान: अभी साफ दिशा नहीं • जल्दबाजी में CE/PE लेने के बजाय पुष्टि का इंतजार करें।")
+                    st.caption("विश्वास स्तर: " + confidence + " • यह उपलब्ध डेटा का scenario है, पक्का अनुमान नहीं।")
+
+                    open_zone = str(outlook.get("expected_open_zone", "डेटा उपलब्ध नहीं"))
+                    close_zone = str(outlook.get("expected_close_zone", "डेटा उपलब्ध नहीं"))
+                    m1, m2 = st.columns(2)
+                    m1.metric("संभावित Opening Zone", open_zone)
+                    m2.metric("दिन की संभावित Volatility Range", close_zone)
+                    st.caption("ध्यान दें: Volatility Range केवल संभावित उतार-चढ़ाव की सीमा है; इसे ऊपर/नीचे का target न समझें।")
+                    st.markdown("### 🪜 जरूरी स्तर — इन्हें ऐसे समझें")
+                    supports = outlook.get("support_levels", [])
+                    resistances = outlook.get("resistance_levels", [])
+                    s1, s2 = st.columns(2)
+                    s1.metric("Support 1 — पहला सहारा", f'{float(supports[0]):,.2f}' if len(supports)>0 else "N/A")
+                    s2.metric("Resistance 1 — पहली रुकावट", f'{float(resistances[0]):,.2f}' if len(resistances)>0 else "N/A")
+                    s3, s4 = st.columns(2)
+                    s3.metric("Support 2 — अगला सहारा", f'{float(supports[1]):,.2f}' if len(supports)>1 else "N/A")
+                    s4.metric("Resistance 2 — अगली रुकावट", f'{float(resistances[1]):,.2f}' if len(resistances)>1 else "N/A")
+                    st.markdown("### ✅ कल के लिए सरल नियम")
+                    st.write("• **तेजी कब मजबूत मानी जाएगी?** NIFTY पहली रुकावट के ऊपर निकले और वहाँ टिके; फिर retest पर भी स्तर न टूटे।")
+                    st.write("• **मंदी कब मजबूत मानी जाएगी?** NIFTY पहले सहारे के नीचे निकले और वापस ऊपर टिक न पाए।")
+                    st.write("• **कब WAIT करें?** NIFTY Support और Resistance के बीच घूमे, या breakout के बाद तुरंत वापस range में आ जाए।")
+                    st.write("• **Option Chain:** CE/PE चुनने से पहले live PCR, Call/Put OI बदलाव और premium की पुष्टि जरूरी है। इस fallback रिपोर्ट में ये inputs उपलब्ध नहीं हैं।")
+                    st.markdown("### 📘 आज के indicators का सीधा मतलब")
+                    chart = outlook.get("nifty_daily_chart", {})
+                    close_value = chart.get("last_close")
+                    sma20 = chart.get("sma20")
+                    sma50 = chart.get("sma50")
+                    rsi = chart.get("rsi14")
+                    atr = chart.get("atr14_points")
+                    if close_value is not None:
+                        st.write(f"• **NIFTY Close:** {float(close_value):,.2f} — पिछला उपलब्ध दैनिक बंद स्तर।")
+                    if sma20 is not None:
+                        st.write(f"• **20-day average:** {float(sma20):,.2f} — Close इससे नीचे है।" if close_value is not None and float(close_value)<float(sma20) else f"• **20-day average:** {float(sma20):,.2f} — Close इसके ऊपर है।" if close_value is not None else f"• **20-day average:** {float(sma20):,.2f}")
+                    if sma50 is not None:
+                        st.write(f"• **50-day average:** {float(sma50):,.2f} — Close इससे ऊपर है।" if close_value is not None and float(close_value)>float(sma50) else f"• **50-day average:** {float(sma50):,.2f} — Close इसके नीचे है।" if close_value is not None else f"• **50-day average:** {float(sma50):,.2f}")
+                    if rsi is not None:
+                        rsi_meaning = "momentum कमजोर" if float(rsi)<45 else "momentum मजबूत" if float(rsi)>55 else "momentum लगभग neutral"
+                        st.write(f"• **RSI {float(rsi):.1f}:** {rsi_meaning}; यह अकेले Buy/Sell संकेत नहीं है।")
+                    if atr is not None:
+                        st.write(f"• **ATR {float(atr):.0f} अंक:** बाजार में रोजाना उतार-चढ़ाव का मोटा माप; दिशा नहीं बताता।")
+                    st.markdown("### ⚠️ कौन-सी जानकारी अभी नहीं मिली?")
+                    gaps = outlook.get("data_gaps", [])
+                    if gaps:
+                        st.warning("इस रिपोर्ट में live Gift Nifty, Option Chain OI/PCR/Max Pain और FII/DII flow की पुष्टि नहीं है। इसलिए इसे केवल technical fallback समझें।")
+                    st.caption("बाजार खुलने पर live spot और option-chain data से इन levels की दोबारा पुष्टि करें।")
+                    with st.expander("Advanced technical details और पूरी raw report"):
+                        st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
+                                    " • Confidence: " + str(outlook.get("confidence", "Low")))
                     st.write(outlook.get("nifty_view", ""))
                     st.markdown("**अगले सत्र का अनुमानित Open / Close**")
                     st.write("Expected Open Zone: " + str(outlook.get("expected_open_zone", "डेटा उपलब्ध नहीं")))
