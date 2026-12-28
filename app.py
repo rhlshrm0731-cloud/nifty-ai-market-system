@@ -878,8 +878,15 @@ elif _nmg_choice == "🕒 30 Minutes":
         _p2.metric("अनुमानित Range", _nmg_num(_pred.get("predicted_low")) + " – " + _nmg_num(_pred.get("predicted_high")))
         _p3, _p4 = st.columns(2)
         _p3.metric("शुरुआती NIFTY", _nmg_num(_pred.get("entry_spot")))
-        _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
+        _ce_bias, _pe_bias = _pred.get("ce_bias_pct"), _pred.get("pe_bias_pct")
+        _p4.metric("CE / PE झुकाव", f"{_ce_bias}% / {_pe_bias}%" if _ce_bias is not None and _pe_bias is not None else "स्पष्ट नहीं")
         st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
+        _alerts = _report.get("latest_alerts", [])
+        if _alerts:
+            st.markdown("### 🚨 अचानक बड़ा बदलाव")
+            for _alert in _alerts[-3:][::-1]:
+                st.warning(str(_alert.get("title", "Market alert")) + " — " + str(_alert.get("message", "")))
+                st.caption("समय: " + str(_alert.get("timestamp_ist", "")) + " • " + str(_alert.get("push_delivery", "In-app alert")))
         st.markdown("### Option Chain का बदलाव")
         _bias_ce, _bias_pe = _pred.get("ce_bias_pct"), _pred.get("pe_bias_pct")
         if _bias_ce is not None and _bias_pe is not None:
