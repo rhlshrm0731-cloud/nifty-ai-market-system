@@ -1,14 +1,12 @@
 {
-  "generated_at_ist": "2026-12-28T17:17:38.600906+05:30",
+  "generated_at_ist": "2026-12-28T17:20:19.910249+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 257,
-  "market_snapshots_count": 18,
-  "feed_errors": [
-    "NSE: no element found: line 1, column 622790"
-  ],
+  "historical_news_count": 263,
+  "market_snapshots_count": 19,
+  "feed_errors": [],
   "news": [
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -451,204 +449,204 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Poly Medicure Limited",
+      "details": "POLY MEDICURE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_5391_WebXMLFile_20261228_172000981.xml",
+      "date": "28-Dec-2026 17:20:02",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
-      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Gulf Oil Lubricants India Limited",
+      "details": "Gulf Oil Lubricants India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_10359_WebXMLFile_20261228_172000644.xml",
+      "date": "28-Dec-2026 17:20:01",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Shalimar Paints Limited",
+      "details": "SHALIMAR PAINTS LIMITED has informed the Exchange about Schedule of Analysts or Institutional Investors Meet |SUBJECT: Analyst/Investor Meet Para A-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_403_WebXMLFile_20261228_171939379.xml",
+      "date": "28-Dec-2026 17:19:41",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "NMDC Steel Limited",
+      "details": "NMDC STEEL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21229_WebXMLFile_20261228_171932229.xml",
+      "date": "28-Dec-2026 17:19:33",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Sical Logistics Limited",
+      "details": "Sical Logistics Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SICALLOG_28122026171845_SUBMISSION.pdf",
+      "date": "28-Dec-2026 17:19:28",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Framework for deployment of funds by Clearing Corporations",
-      "details": "Framework for deployment of funds by Clearing Corporations",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Direct Growth",
+      "details": "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Direct Growth as on December 24, 2026 is Rs. 9.9341. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "28-Dec-2026 17:19:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Direct IDCW Option",
+      "details": "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Direct IDCW Option as on December 24, 2026 is Rs. 9.9341. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "28-Dec-2026 17:19:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Regular Growth",
+      "details": "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Regular Growth as on December 24, 2026 is Rs. 9.9281. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "28-Dec-2026 17:19:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Regular IDCW Option",
+      "details": "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund - H-SIF Hybrid Long-Short Fund Regular IDCW Option as on December 24, 2026 is Rs. 9.9281. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "28-Dec-2026 17:19:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "HDFC Mutual Fund-H-SIF Hybrid Long-Short Fund Regular IDCWReinvestment",
+      "details": "HDFC Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of HDFC Mutual Fund-H-SIF Hybrid Long-Short Fund Regular IDCWReinvestment as on December 24, 2026 is Rs. 9.9281. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "28-Dec-2026 17:19:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Maithan Alloys Limited",
+      "details": "MAITHAN ALLOYS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_5004_WebXMLFile_20261228_171858509.xml",
+      "date": "28-Dec-2026 17:18:59",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "JK Tyre & Industries Limited",
+      "details": "JK TYRE & INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2557_WebXMLFile_20261228_171856342.xml",
+      "date": "28-Dec-2026 17:18:57",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Orbit Exports Limited",
+      "details": "Orbit Exports Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
+      "link": "https://nsearchives.nseindia.in/corporate/ORBTEXP_28122026171740_Credit_Rating_Orbit.pdf",
+      "date": "28-Dec-2026 17:18:32",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "details": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Vedanta Iron and Steel Limited",
+      "details": "VEDANTA IRON AND STEEL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_28559_WebXMLFile_20261228_171827886.xml",
+      "date": "28-Dec-2026 17:18:28",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Walchandnagar Industries Limited",
+      "details": "WALCHANDNAGAR INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_860_WebXMLFile_20261228_171815893.xml",
+      "date": "28-Dec-2026 17:18:16",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "details": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "VMS TMT Limited",
+      "details": "VMS TMT LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24632_WebXMLFile_20261228_171813670.xml",
+      "date": "28-Dec-2026 17:18:14",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15937-and-15938-of-2026-dated-december-21-2026-against-tirumala-lakshmi-venkata-ramesh-pan-admpt9962d-defaulter-in-the-matter-_106453.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Gujarat Fluorochemicals Limited",
+      "details": "Gujarat Fluorochemicals Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17611_WebXMLFile_20261228_171808878.xml",
+      "date": "28-Dec-2026 17:18:09",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "details": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Neuland Laboratories Limited",
+      "details": "NEULAND LABORATORIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_465_WebXMLFile_20261228_171801926.xml",
+      "date": "28-Dec-2026 17:18:02",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "details": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Welspun Corp Limited",
+      "details": "Welspun Corp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2285_WebXMLFile_20261228_171754848.xml",
+      "date": "28-Dec-2026 17:17:55",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "details": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Sheela Foam Limited",
+      "details": "Sheela Foam Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SFL_28122026171746_Closure_of_Trading_Window_Q3_2027.pdf",
+      "date": "28-Dec-2026 17:17:54",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "details": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Madras Fertilizers Limited",
+      "details": "MADRAS FERTILIZERS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1592_WebXMLFile_20261228_171746876.xml",
+      "date": "28-Dec-2026 17:17:47",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "details": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Poly Medicure Limited",
+      "details": "Poly Medicure Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/POLYMED_28122026171721_Notice_of_closure_of_trading_window_signed.pdf",
+      "date": "28-Dec-2026 17:17:45",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "details": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Hindustan Composites Limited",
+      "details": "Hindustan Composites Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/HINDCOMPOS_28122026171650_HCLTradingWindowClosureDecember2026.pdf",
+      "date": "28-Dec-2026 17:17:44",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "details": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
-      "date": "18 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Brandman Retail Limited",
+      "details": "BRANDMAN RETAIL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_25796_WebXMLFile_20261228_171740407.xml",
+      "date": "28-Dec-2026 17:17:41",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
-      "details": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-35-of-2015-sebi-v-prakash-fotran-softech-ltd-and-anr-_106403.html",
-      "date": "18 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Felix Industries Limited",
+      "details": "Felix Industries Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15600_WebXMLFile_20261228_171718817.xml",
+      "date": "28-Dec-2026 17:17:19",
+      "source": "NSE",
+      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -699,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T17:17:38.600906+05:30",
+    "generated_at_ist": "2026-12-28T17:20:19.910249+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
