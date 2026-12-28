@@ -120,17 +120,30 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=180) as response:
-                data = json.loads(response.read().decode("utf-8"))
-            candidates = data.get("candidates") or []
-            parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
-            raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
-            if raw.startswith("```"):
-                raw = raw.split("\n",1)[1].rsplit("```",1)[0].strip()
-            results.extend(json.loads(raw).get("results", []))
-        except Exception as exc:
-            results.append({"batch_error": str(exc)[:400], "batch_start_id": offset+1})
+        last_error = None
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=90) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                candidates = data.get("candidates") or []
+                parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
+                raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
+                if raw.startswith("```"):
+                    raw = raw.split("\n",1)[1].rsplit("```",1)[0].strip()
+                batch_results = json.loads(raw).get("results", [])
+                if not isinstance(batch_results, list) or not batch_results:
+                    raise ValueError("Gemini returned no structured news results")
+                results.extend(batch_results)
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = exc
+                if attempt < 2:
+                    wait_seconds = 10 * (attempt + 1)
+                    print(f"Gemini news batch retry {attempt + 1}/2 after {str(exc)[:180]}; waiting {wait_seconds}s")
+                    time.sleep(wait_seconds)
+        if last_error is not None:
+            results.append({"batch_error": str(last_error)[:400], "batch_start_id": offset+1})
     return {"status":"complete" if results and not any("batch_error" in x for x in results) else "partial",
             "message":"Analysis is directional; unavailable financial inputs are not fabricated.",
             "results":results}
@@ -389,8 +402,17 @@ lines += ["", "## Data Coverage", f"- Nifty 50 कंपनियों मे�
 news_items, news_errors = fetch_macro_news()
 news_history_path = HISTORY / "news-events.jsonl"
 old_news = read_jsonl(news_history_path)
-known_news = {str(x.get("link") or x.get("title", "")).strip().lower() for x in old_news}
-new_news = [x for x in news_items if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news]
+known_news = {
+    str(x.get("link") or x.get("title", "")).strip().lower()
+    for x in old_news
+    if isinstance(x.get("analysis"), dict) and x["analysis"].get("impact")
+}
+# Process one small batch per 5-minute cycle. Failed/unanalysed items remain eligible
+# on the next run instead of being permanently marked as handled.
+new_news = [
+    x for x in news_items
+    if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news
+][:6]
 ai_news = analyze_news_with_gemini(new_news, indices)
 analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
 for i, item in enumerate(new_news, start=1):
