@@ -287,7 +287,7 @@ def build_technical_fallback(chart, generated_at):
 
 
 data = yf.download(tickers=tickers, period="5d", interval="15m", group_by="ticker",
-                   auto_adjust=False, threads=True, progress=False, timeout=25)
+                   auto_adjust=False, threads=False, progress=False, timeout=40)
 rows = []
 for name, symbol in ALL.items():
     try:
