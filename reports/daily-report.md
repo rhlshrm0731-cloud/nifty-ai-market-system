@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 28-12-2026 03:45 PM IST
+- रिपोर्ट तैयार: 28-12-2026 04:03 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
@@ -15,7 +15,7 @@
 - Nikkei 225: 60,010.18 (+0.11%)
 - Hang Seng: 22,383.55 (+0.16%)
 - FTSE 100: 10,946.32 (-0.03%)
-- DAX: 26,361.71 (+0.04%)
+- DAX: 26,345.78 (-0.02%)
 - KOSPI: 5,136.52 (-0.08%)
 
 ## Top Gainers
@@ -39,10 +39,13 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 221 | Market snapshots retained: 12
+- Historical news retained: 227 | Market snapshots retained: 13
 - AI analysis status: partial
 - AI status: Analysis is directional; unavailable financial inputs are not fabricated.
-- AI batch error: HTTP Error 429: Too Many Requests
+- AI batch error: HTTP Error 400: Bad Request
+
+### Feed availability
+- NSE: unclosed token: line 1, column 437022
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
