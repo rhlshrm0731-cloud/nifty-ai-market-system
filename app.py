@@ -1372,9 +1372,10 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
         st.success(f"{len(items)} news items • {source_label}")
         st.caption("AI विश्लेषण खबर के business impact, affected companies/sectors और profit/valuation channel को समझेगा।")
         if st.button("🧠 सभी खबरों का AI Impact Analysis", key="nse_batch_impact"):
-            key = st.secrets.get("GEMINI_API_KEY", "")
-            if not key:
-                st.error("Streamlit Secrets में GEMINI_API_KEY उपलब्ध नहीं है।")
+            key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+            openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+            if not key and not openai_key:
+                st.error("Streamlit Secrets में OPENAI_API_KEY या GEMINI_API_KEY उपलब्ध नहीं है।")
             else:
                 try:
                     with st.spinner("सभी खबरों के sector, company और NIFTY impact का विश्लेषण हो रहा है..."):
@@ -1502,8 +1503,9 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
     if items:
         chosen=st.selectbox("खबर चुनें",items[:40],format_func=lambda x:x.get("Company","NSE News")[:120])
         if st.button("AI से विश्लेषण करें"):
-            key=st.secrets.get("GEMINI_API_KEY","")
-            if not key: st.error("Streamlit Secrets में GEMINI_API_KEY सेट नहीं है। API key chat में साझा न करें।")
+            key=str(st.secrets.get("GEMINI_API_KEY","")).strip()
+            openai_key=str(st.secrets.get("OPENAI_API_KEY","")).strip()
+            if not key and not openai_key: st.error("Streamlit Secrets में OPENAI_API_KEY या GEMINI_API_KEY सेट नहीं है। API key chat में साझा न करें।")
             else:
                 prompt=f"""इस NSE घोषणा का हिंदी में तथ्य-आधारित विश्लेषण करें।
 शीर्षक: {chosen.get('Company','')}
@@ -1514,9 +1516,13 @@ Nifty पर संभावित असर, short/long term और अनि�
 तथ्य और अनुमान अलग रखें। यह trading signal नहीं है।"""
                 payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"maxOutputTokens":1200,"thinkingConfig":{"thinkingLevel":"MEDIUM"}}}
                 try:
-                    with st.spinner("AI विश्लेषण कर रहा है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
-                        result = gemini_generate(payload, key)
-                    st.markdown(result["candidates"][0]["content"]["parts"][0]["text"])
+                    with st.spinner("AI विश्लेषण कर रहा है..."):
+                        if openai_key:
+                            analysis_text = openai_astra_generate(prompt, openai_key, max_output_tokens=1500)
+                        else:
+                            result = gemini_generate(payload, key)
+                            analysis_text = result["candidates"][0]["content"]["parts"][0]["text"]
+                    st.markdown(analysis_text)
                 except Exception as e: st.error(f"AI analysis नहीं हो पाया: {e}")
     else: st.info("NSE news उपलब्ध होने पर AI analysis कर सकेंगे।")
 
