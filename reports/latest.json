@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-28T18:34:33.054630+05:30",
+  "generated_at_ist": "2026-12-29T02:16:07.330900+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
@@ -24,37 +24,37 @@
       "name": "Dow Jones",
       "symbol": "^DJI",
       "status": "ok",
-      "latest": 50536.18,
-      "change_pct": 0.1,
-      "open": 50489.05,
-      "high": 50540.97,
-      "low": 50474.79,
-      "volume": 25223557,
-      "candle_date": "2026-12-24 23:15:00+05:30"
+      "latest": 50477.79,
+      "change_pct": -0.01,
+      "open": 50481.7,
+      "high": 50488.25,
+      "low": 50475.09,
+      "volume": 1127853,
+      "candle_date": "2026-12-29 02:15:00+05:30"
     },
     {
       "name": "NASDAQ",
       "symbol": "^IXIC",
       "status": "ok",
-      "latest": 25190.58,
-      "change_pct": 0.13,
-      "open": 25160.9,
-      "high": 25192.85,
-      "low": 25148.83,
-      "volume": 345976000,
-      "candle_date": "2026-12-24 23:15:00+05:30"
+      "latest": 25057.41,
+      "change_pct": -0.04,
+      "open": 25066.3,
+      "high": 25066.3,
+      "low": 25056.29,
+      "volume": 26352000,
+      "candle_date": "2026-12-29 02:15:00+05:30"
     },
     {
       "name": "S&P 500",
       "symbol": "^GSPC",
       "status": "ok",
-      "latest": 7432.9,
-      "change_pct": 0.14,
-      "open": 7422.89,
-      "high": 7433.03,
-      "low": 7421.15,
-      "volume": 155871562,
-      "candle_date": "2026-12-24 23:15:00+05:30"
+      "latest": 7413.18,
+      "change_pct": -0.02,
+      "open": 7414.78,
+      "high": 7415.22,
+      "low": 7412.83,
+      "volume": 6680000,
+      "candle_date": "2026-12-29 02:15:00+05:30"
     },
     {
       "name": "Nikkei 225",
@@ -96,13 +96,13 @@
       "name": "DAX",
       "symbol": "^GDAXI",
       "status": "ok",
-      "latest": 26351.57,
-      "change_pct": -0.0,
-      "open": 26351.56,
-      "high": 26351.57,
-      "low": 26342.63,
+      "latest": 26442.83,
+      "change_pct": -0.04,
+      "open": 26454.58,
+      "high": 26464.16,
+      "low": 26437.06,
       "volume": 0,
-      "candle_date": "2026-12-28 18:15:00+05:30"
+      "candle_date": "2026-12-28 21:45:00+05:30"
     },
     {
       "name": "KOSPI",

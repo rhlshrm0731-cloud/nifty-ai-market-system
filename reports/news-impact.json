@@ -1,12 +1,14 @@
 {
-  "generated_at_ist": "2026-12-28T18:34:33.054630+05:30",
+  "generated_at_ist": "2026-12-29T02:16:07.330900+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 275,
-  "market_snapshots_count": 21,
-  "feed_errors": [],
+  "historical_news_count": 281,
+  "market_snapshots_count": 22,
+  "feed_errors": [
+    "PIB: not well-formed (invalid token): line 8, column 766"
+  ],
   "news": [
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -449,204 +451,204 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Authum Investment & Infrastructure Limited",
-      "details": "Authum Investment & Infrastructure Limited has informed the Exchange regarding Cessation of  Ms. Purvi Sanghavi as Internal Auditor of the company w.e.f. December 24, 2026 plesase note that this announcement is an update of the original announcement dated December 24, 2026 and resignation letter is enclosed herewith as per para 7C of SEBI (LODR) REg. 2015 |SUBJECT: Cessation",
-      "link": "https://nsearchives.nseindia.in/corporate/Authum123_28122026183322_CoveringLetterwith_Resignation.pdf",
-      "date": "28-Dec-2026 18:33:37",
+      "title": "Info Edge (India) Limited",
+      "details": "Info Edge (India) Limited has informed the Exchange regarding 'Intimation of Cyber Security Incident'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/NAUKRI2_29122026001107_IEILReg30_Cyber_Attack.pdf",
+      "date": "29-Dec-2026 00:11:49",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Rays of Belief Limited",
-      "details": "Rays of Belief Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26756_WebXMLFile_20261228_183326386.xml",
-      "date": "28-Dec-2026 18:33:27",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
+      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
+      "date": "24 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Vaibhav Global Limited",
-      "details": "Vaibhav Global Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/VAIBHAVGBL_28122026183110_TradingWindow.pdf",
-      "date": "28-Dec-2026 18:33:18",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
+      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
+      "date": "24 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Tieramet Limited",
-      "details": "Tieramet Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_29472_WebXMLFile_20261228_183310974.xml",
-      "date": "28-Dec-2026 18:33:11",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
+      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
+      "date": "24 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "V.L.Infraprojects Limited",
-      "details": "V.L.Infraprojects Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
-      "link": "https://nsearchives.nseindia.in/corporate/VLINFRA_28122026183141_WorkOrder.pdf",
-      "date": "28-Dec-2026 18:32:42",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
+      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
+      "date": "23 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Brigade Hotel Ventures Limited",
-      "details": "Brigade Hotel Ventures Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24796_WebXMLFile_20261228_183142675.xml",
-      "date": "28-Dec-2026 18:31:43",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
+      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
+      "date": "23 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Gateway Distriparks Limited",
-      "details": "GATEWAY DISTRIPARKS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20273_WebXMLFile_20261228_182951803.xml",
-      "date": "28-Dec-2026 18:29:52",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Framework for deployment of funds by Clearing Corporations",
+      "details": "Framework for deployment of funds by Clearing Corporations",
+      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
+      "date": "23 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Surana Solar Limited",
-      "details": "Surana Solar Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SURANASOL_28122026182933_SE_Intimation_TW_Closure.pdf",
-      "date": "28-Dec-2026 18:29:44",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
+      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
+      "date": "23 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Brigade Hotel Ventures Limited",
-      "details": "Brigade Hotel Ventures Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/BRIGADE2_28122026182903_BHVLIntimationTradingWindowClosure.pdf",
-      "date": "28-Dec-2026 18:29:31",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
+      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
+      "date": "23 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Jeena Sikho Lifecare Limited",
-      "details": "Jeena Sikho Lifecare Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20048_WebXMLFile_20261228_182929106.xml",
-      "date": "28-Dec-2026 18:29:30",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
+      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Astec LifeSciences Limited",
-      "details": "ASTEC LIFESCIENCES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2976_WebXMLFile_20261228_182913361.xml",
-      "date": "28-Dec-2026 18:29:14",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
+      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Greenply Industries Limited",
-      "details": "GREENPLY INDUSTRIES LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1274_WebXMLFile_20261228_182901600.xml",
-      "date": "28-Dec-2026 18:29:04",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
+      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "GP Petroleums Limited",
-      "details": "GP Petroleums Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2235_WebXMLFile_20261228_182851079.xml",
-      "date": "28-Dec-2026 18:28:51",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "IOL Chemicals and Pharmaceuticals Limited",
-      "details": "IOL Chemicals and Pharmaceuticals Limited has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_3706_WebXMLFile_20261228_182832918.xml",
-      "date": "28-Dec-2026 18:28:33",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
+      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Gateway Distriparks Limited",
-      "details": "Gateway Distriparks Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/GATEWAY_28122026182720_TW.pdf",
-      "date": "28-Dec-2026 18:27:59",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+      "details": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Authum Investment & Infrastructure Limited",
-      "details": "Authum Investment & Infrastructure Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
-      "link": "https://nsearchives.nseindia.in/corporate/AIIL_ROID_106390_KMP_Doc.zip",
-      "date": "28-Dec-2026 18:27:47",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Brigade Enterprises Limited",
-      "details": "BRIGADE ENTERPRISES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2700_WebXMLFile_20261228_182727344.xml",
-      "date": "28-Dec-2026 18:27:28",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
+      "details": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
+      "date": "22 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Skyways Air Services Limited",
-      "details": "Skyways Air Services Limited has informed the Exchange regarding 'Disclosure under Regulation 7(2)(b) of the Securities and Exchange Board of India (Prohibition of Insider Trading) Regulations, 2015'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/SKYWAYS_28122026182637_222222.pdf",
-      "date": "28-Dec-2026 18:27:13",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
+      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15937-and-15938-of-2026-dated-december-21-2026-against-tirumala-lakshmi-venkata-ramesh-pan-admpt9962d-defaulter-in-the-matter-_106453.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Religare Enterprises Limited",
-      "details": "RELIGARE ENTERPRISES LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_2677_WebXMLFile_20261228_182709443.xml",
-      "date": "28-Dec-2026 18:27:10",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
+      "details": "Appeal No. 7205 of 2026 filed by Nitin Goel",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Advait Energy Transitions Limited",
-      "details": "Advait Energy Transitions Limited has informed the Exchange regarding Outcome of Board Meeting held on December 28, 2026. |SUBJECT: Outcome of Board Meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/ADVAITENERGY_28122026182459_Outcome_of_BM.pdf",
-      "date": "28-Dec-2026 18:26:35",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
+      "details": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Premier Explosives Limited",
-      "details": "PREMIER EXPLOSIVES LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_13935_WebXMLFile_20261228_182619659.xml",
-      "date": "28-Dec-2026 18:26:20",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
+      "details": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "PC Jeweller Limited",
-      "details": "PC Jeweller Limited has informed regarding Outcome of the meeting of Qualified Institutions Placement Committee dated December 28, 2026 |SUBJECT: Disclosure of material issue",
-      "link": "https://nsearchives.nseindia.in/corporate/PCJEWELLER_28122026182547_QIPCommitteeOutcome28122026.pdf",
-      "date": "28-Dec-2026 18:26:00",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
+      "details": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "United Foodbrands Limited",
-      "details": "United Foodbrands Limited has informed the Exchange about Schedule of Analysts or Institutional Investors Meet |SUBJECT: Analyst/Investor Meet Para A-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_17767_WebXMLFile_20261228_182558737.xml",
-      "date": "28-Dec-2026 18:26:00",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
+      "details": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Bhagyanagar India Limited",
-      "details": "Bhagyanagar India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15073_WebXMLFile_20261228_182531178.xml",
-      "date": "28-Dec-2026 18:25:32",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
+      "details": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
+      "date": "21 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     },
     {
-      "title": "Tieramet Limited",
-      "details": "Tieramet Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/TIERAMET_28122026182517_SEletter_Sd.pdf",
-      "date": "28-Dec-2026 18:25:29",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
+      "details": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
+      "date": "18 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
     }
   ],
   "new_analysis": [
@@ -662,20 +664,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,361–25,420 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,250–25,310 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,214–25,568 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,100–25,461 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25239.25,
-      25087.85,
-      25163.55
+      25190.18,
+      25099.97,
+      25247.85
     ],
     "resistance_levels": [
-      25466.35,
-      25542.05,
+      25433.43,
+      25586.47,
       26150.55
     ],
-    "chart_reading": "Close 25390.65; SMA20 25731.74; SMA50 24799.70; RSI14 48.9; ATR14 295.0.",
+    "chart_reading": "Close 25280.40; SMA20 25742.56; SMA50 24746.33; RSI14 46.1; ATR14 300.2.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,7 +699,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T18:34:33.054630+05:30",
+    "generated_at_ist": "2026-12-29T02:16:07.330900+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -706,26 +708,26 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-28 00:00:00",
-      "bars": 184,
-      "last_close": 25390.65,
-      "sma20": 25731.74,
-      "sma50": 24799.7,
-      "rsi14": 48.88,
-      "atr14_points": 295.0,
-      "five_session_change_pct": -1.31,
+      "last_candle_date": "2026-12-24 00:00:00",
+      "bars": 183,
+      "last_close": 25280.4,
+      "sma20": 25742.56,
+      "sma50": 24746.33,
+      "rsi14": 46.07,
+      "atr14_points": 300.22,
+      "five_session_change_pct": -1.48,
       "recent_20_session_high": 26150.55,
-      "recent_20_session_low": 25163.55,
+      "recent_20_session_low": 25247.85,
       "classic_pivot_levels": {
-        "pivot": 25314.95,
-        "support_1": 25239.25,
-        "support_2": 25087.85,
-        "resistance_1": 25466.35,
-        "resistance_2": 25542.05
+        "pivot": 25343.22,
+        "support_1": 25190.18,
+        "support_2": 25099.97,
+        "resistance_1": 25433.43,
+        "resistance_2": 25586.47
       },
       "indicative_atr_close_range": [
-        25213.65,
-        25567.65
+        25100.27,
+        25460.53
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

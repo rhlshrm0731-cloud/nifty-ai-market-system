@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 28-12-2026 06:34 PM IST
+- रिपोर्ट तैयार: 29-12-2026 02:16 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
@@ -9,13 +9,13 @@
 
 ## प्रमुख इंडेक्स
 - Nifty 50: 25,351.90 (-0.00%)
-- Dow Jones: 50,536.18 (+0.10%)
-- NASDAQ: 25,190.58 (+0.13%)
-- S&P 500: 7,432.90 (+0.14%)
+- Dow Jones: 50,477.79 (-0.01%)
+- NASDAQ: 25,057.41 (-0.04%)
+- S&P 500: 7,413.18 (-0.02%)
 - Nikkei 225: 60,010.18 (+0.11%)
 - Hang Seng: 22,383.55 (+0.16%)
 - FTSE 100: 10,946.32 (-0.03%)
-- DAX: 26,351.57 (-0.00%)
+- DAX: 26,442.83 (-0.04%)
 - KOSPI: 5,136.52 (-0.08%)
 
 ## Top Gainers
@@ -39,17 +39,20 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 275 | Market snapshots retained: 21
+- Historical news retained: 281 | Market snapshots retained: 22
 - AI analysis status: partial
 - AI status: Analysis is directional; unavailable financial inputs are not fabricated.
 - AI batch error: HTTP Error 400: Bad Request
 
+### Feed availability
+- PIB: not well-formed (invalid token): line 8, column 766
+
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
-- Daily close: 25,390.65
-- SMA20 / SMA50: 25,731.74 / 24,799.70
-- RSI14: 48.88 | ATR14: 295.00 points
-- 20-session high / low: 26,150.55 / 25,163.55
-- Classic Pivot S2/S1/P/R1/R2: 25,087.85 / 25,239.25 / 25,314.95 / 25,466.35 / 25,542.05
-- ATR volatility envelope (not directional forecast): 25,213.65–25,567.65
+- Daily close: 25,280.40
+- SMA20 / SMA50: 25,742.56 / 24,746.33
+- RSI14: 46.07 | ATR14: 300.22 points
+- 20-session high / low: 26,150.55 / 25,247.85
+- Classic Pivot S2/S1/P/R1/R2: 25,099.97 / 25,190.18 / 25,343.22 / 25,433.43 / 25,586.47
+- ATR volatility envelope (not directional forecast): 25,100.27–25,460.53
 - Outlook detail: AI report unavailable
