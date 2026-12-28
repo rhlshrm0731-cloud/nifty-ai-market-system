@@ -31,6 +31,15 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python cloud_monitor.py
+      - name: Install FYERS evaluator dependency
+        run: python -m pip install fyers-apiv3
+      - name: Evaluate due NIFTY predictions at 10m and 15m
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+          NMG_ADMIN_EMAIL: rsgour2323@gmail.com
+        run: python evaluate_option_predictions.py
       - name: Save latest snapshot and report
         run: |
           git config user.name "nmg-cloud-bot"
