@@ -53,5 +53,8 @@ jobs:
             echo "No report changes to commit."
           else
             git commit -m "chore: refresh NMG cloud market snapshot"
+            # Another scheduled run or code push may update main while this job runs.
+            # Rebase the generated report commit before pushing to avoid non-fast-forward failures.
+            git pull --rebase origin main
             git push
           fi
