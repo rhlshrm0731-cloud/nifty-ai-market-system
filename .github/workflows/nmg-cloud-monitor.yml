@@ -39,6 +39,12 @@ jobs:
         run: python cloud_monitor.py
       - name: Install FYERS evaluator dependency
         run: python -m pip install fyers-apiv3
+      - name: Build automatic 30-minute NIFTY option-chain scenario
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+        run: python nmg_30m_scenario.py
       - name: Evaluate due NIFTY predictions at 10m and 15m
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -50,7 +56,7 @@ jobs:
         run: |
           git config user.name "nmg-cloud-bot"
           git config user.email "nmg-cloud-bot@users.noreply.github.com"
-          git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
+          git add reports/latest.json reports/daily-report.md reports/ai-daily-summary.json reports/ai-daily-summary.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/nifty-30m-scenario.json reports/history/
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
