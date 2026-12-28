@@ -1020,6 +1020,24 @@ df = pd.DataFrame([{
     "Data": "Cloud snapshot"
 } for item in _snapshot_stocks])
 
+# Never present an old scheduled snapshot as if it were live market data.
+_snapshot_stamp = (cloud_snapshot_main or {}).get("generated_at_ist")
+if _snapshot_stamp:
+    try:
+        _snapshot_dt = datetime.fromisoformat(str(_snapshot_stamp))
+        if _snapshot_dt.tzinfo is None:
+            _snapshot_dt = _snapshot_dt.replace(tzinfo=IST)
+        _snapshot_age = max(0, (NOW - _snapshot_dt.astimezone(IST)).total_seconds() / 60)
+        st.caption(f"Cloud snapshot: {_snapshot_age:.0f} मिनट पुराना • {_snapshot_stamp} • Yahoo data delayed हो सकता है।")
+        _market_open_now = NOW.weekday() < 5 and datetime.strptime("09:15", "%H:%M").time() <= NOW.time() <= datetime.strptime("15:30", "%H:%M").time()
+        if _market_open_now and _snapshot_age > 20:
+            st.warning("पुराना Cloud snapshot: 20 मिनट से अधिक पुराना डेटा है। इसे LIVE quote या trade entry के लिए इस्तेमाल न करें।")
+        elif _snapshot_age > 60:
+            st.info("यह आखिरी उपलब्ध snapshot है, live market feed नहीं। नया सफल cloud update आने तक इसे संदर्भ डेटा मानें।")
+    except (TypeError, ValueError):
+        st.warning("Cloud snapshot timestamp पढ़ा नहीं जा सका; data freshness verify नहीं है।")
+else:
+    st.warning("Cloud snapshot timestamp उपलब्ध नहीं; data freshness verify नहीं है।")
 
 st.markdown("""
 <div class="nmg-appbar">
