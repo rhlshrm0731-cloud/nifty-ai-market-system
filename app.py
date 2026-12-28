@@ -1039,6 +1039,31 @@ if _snapshot_stamp:
 else:
     st.warning("Cloud snapshot timestamp उपलब्ध नहीं; data freshness verify नहीं है।")
 
+# A newly generated JSON file can still contain old provider candles. Check the
+# actual NIFTY candle timestamp separately; snapshot generation time alone is not
+# evidence that the underlying market quote is fresh.
+_nifty_cloud_row = next(
+    (item for item in (cloud_snapshot_main or {}).get("indices", [])
+     if item.get("symbol") == "^NSEI" or item.get("name") == "Nifty 50"),
+    None
+)
+_nifty_candle_stamp = (_nifty_cloud_row or {}).get("candle_date")
+if _nifty_candle_stamp:
+    try:
+        _nifty_candle_dt = datetime.fromisoformat(str(_nifty_candle_stamp))
+        if _nifty_candle_dt.tzinfo is None:
+            _nifty_candle_dt = _nifty_candle_dt.replace(tzinfo=IST)
+        _nifty_candle_age = max(0, (NOW - _nifty_candle_dt.astimezone(IST)).total_seconds() / 60)
+        st.caption(f"NIFTY source candle: {_nifty_candle_stamp} • लगभग {_nifty_candle_age:.0f} मिनट पुरानी।")
+        if _market_open_now and _nifty_candle_age > 30:
+            st.error("NIFTY का असली source candle 30 मिनट से अधिक पुराना है। नया candle मिलने तक इसे LIVE quote या trade entry के लिए इस्तेमाल न करें।")
+        elif _nifty_candle_age > 24 * 60:
+            st.warning("NIFTY का आखिरी source candle 24 घंटे से अधिक पुराना है; cloud report नया होने पर भी market data stale है।")
+    except (TypeError, ValueError):
+        st.warning("NIFTY source candle timestamp पढ़ा नहीं जा सका; live freshness verify नहीं है।")
+else:
+    st.warning("NIFTY source candle timestamp उपलब्ध नहीं; live freshness verify नहीं है।")
+
 st.markdown("""
 <div class="nmg-appbar">
   <div>
