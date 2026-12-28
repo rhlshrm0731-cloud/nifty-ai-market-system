@@ -160,7 +160,7 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=90) as response:
+        with urllib.request.urlopen(req, timeout=180) as response:
             data = json.loads(response.read().decode("utf-8"))
         candidates = data.get("candidates") or []
         parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
