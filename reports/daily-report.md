@@ -1,22 +1,22 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 28-12-2026 04:06 AM IST
+- रिपोर्ट तैयार: 28-12-2026 07:53 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 30 | Declines: 19 | Unchanged: 1
+- Advances: 29 | Declines: 19 | Unchanged: 1
 
 ## प्रमुख इंडेक्स
 - Nifty 50: 25,263.35 (-0.03%)
 - Dow Jones: 50,536.18 (+0.10%)
 - NASDAQ: 25,190.58 (+0.13%)
 - S&P 500: 7,432.90 (+0.14%)
-- Nikkei 225: 60,280.10 (+0.02%)
-- Hang Seng: 22,674.88 (-0.00%)
+- Nikkei 225: 59,985.56 (-0.07%)
+- Hang Seng: 22,482.55 (+0.11%)
 - FTSE 100: 10,946.32 (-0.03%)
 - DAX: 26,314.42 (-0.05%)
-- KOSPI: 5,262.06 (-0.17%)
+- KOSPI: 5,181.22 (-0.15%)
 
 ## Top Gainers
 - Tata Consumer: +0.99%
@@ -33,15 +33,15 @@
 - Axis Bank: -0.22%
 
 ## Data Coverage
-- Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
+- Nifty 50 कंपनियों में 49/50 के बदलाव उपलब्ध।
 - Global indices की नवीनतम उपलब्ध candle अलग-अलग time zones/market sessions की हो सकती है.
 - बाजार बंद होने पर नया कारोबार डेटा नहीं बनता; अंतिम उपलब्ध candle दिखाई जाती है.
 
 ## Official Macro & Corporate News
-- News checked: 80 | New unique news: 25
-- Historical news retained: 105 | Market snapshots retained: 2
-- AI analysis status: needs_secret
-- AI status: GEMINI_API_KEY is not configured in GitHub Actions Secrets.
+- News checked: 80 | New unique news: 0
+- Historical news retained: 105 | Market snapshots retained: 3
+- AI analysis status: partial
+- AI status: Analysis is directional; unavailable financial inputs are not fabricated.
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback

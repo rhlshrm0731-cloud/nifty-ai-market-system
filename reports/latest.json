@@ -1,9 +1,9 @@
 {
-  "generated_at_ist": "2026-12-28T04:06:40.286402+05:30",
+  "generated_at_ist": "2026-12-28T07:53:04.850738+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
-    "advances": 30,
+    "advances": 29,
     "declines": 19,
     "unchanged": 1
   },
@@ -60,25 +60,25 @@
       "name": "Nikkei 225",
       "symbol": "^N225",
       "status": "ok",
-      "latest": 60280.1,
-      "change_pct": 0.02,
-      "open": 60265.83,
-      "high": 60303.92,
-      "low": 60261.52,
+      "latest": 59985.56,
+      "change_pct": -0.07,
+      "open": 60039.3,
+      "high": 60091.55,
+      "low": 59968.56,
       "volume": 0,
-      "candle_date": "2026-12-25 11:45:00+05:30"
+      "candle_date": "2026-12-28 07:30:00+05:30"
     },
     {
       "name": "Hang Seng",
       "symbol": "^HSI",
       "status": "ok",
-      "latest": 22674.88,
-      "change_pct": -0.0,
-      "open": 22674.88,
-      "high": 22674.88,
-      "low": 22674.88,
+      "latest": 22482.55,
+      "change_pct": 0.11,
+      "open": 22470.43,
+      "high": 22485.05,
+      "low": 22449.67,
       "volume": 0,
-      "candle_date": "2026-12-24 09:30:00+05:30"
+      "candle_date": "2026-12-28 07:30:00+05:30"
     },
     {
       "name": "FTSE 100",
@@ -108,13 +108,13 @@
       "name": "KOSPI",
       "symbol": "^KS11",
       "status": "ok",
-      "latest": 5262.06,
-      "change_pct": -0.17,
-      "open": 5272.32,
-      "high": 5272.48,
-      "low": 5261.73,
-      "volume": 4809,
-      "candle_date": "2026-12-24 11:15:00+05:30"
+      "latest": 5181.22,
+      "change_pct": -0.15,
+      "open": 5188.95,
+      "high": 5191.09,
+      "low": 5181.22,
+      "volume": 1966,
+      "candle_date": "2026-12-28 07:30:00+05:30"
     }
   ],
   "nifty50_companies": [
@@ -433,14 +433,7 @@
     {
       "name": "JSW Steel",
       "symbol": "JSWSTEEL.NS",
-      "status": "ok",
-      "latest": 1303.9,
-      "change_pct": 0.07,
-      "open": 1302.7,
-      "high": 1304.0,
-      "low": 1301.6,
-      "volume": 61964,
-      "candle_date": "2026-12-24 15:15:00+05:30"
+      "status": "unavailable"
     },
     {
       "name": "Kotak Mahindra Bank",
