@@ -960,7 +960,7 @@ def analyze_news_batch_with_ai(items, api_key):
             "generationConfig": {
                 "maxOutputTokens": 5000,
                 "responseMimeType": "application/json",
-                "thinkingConfig": {"thinkingLevel": "MEDIUM"}
+                "thinkingConfig": {"thinkingLevel":"low"}
             }
         }
         openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
@@ -1515,7 +1515,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
 सारांश, संभावित Positive/Negative/Neutral असर और कारण, प्रभावित कंपनी/सेक्टर,
 Nifty पर संभावित असर, short/long term और अनिश्चितताएँ बताएं।
 तथ्य और अनुमान अलग रखें। यह trading signal नहीं है।"""
-                payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"maxOutputTokens":1200,"thinkingConfig":{"thinkingLevel":"MEDIUM"}}}
+                payload={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"maxOutputTokens":1200,"thinkingConfig":{"thinkingLevel":"low"}}}
                 try:
                     with st.spinner("AI विश्लेषण कर रहा है..."):
                         if openai_key:
