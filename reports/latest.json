@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-28T16:43:16.870368+05:30",
+  "generated_at_ist": "2026-12-28T17:04:36.255320+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
@@ -96,13 +96,13 @@
       "name": "DAX",
       "symbol": "^GDAXI",
       "status": "ok",
-      "latest": 26335.68,
-      "change_pct": 0.05,
-      "open": 26323.28,
-      "high": 26338.8,
-      "low": 26319.38,
+      "latest": 26319.12,
+      "change_pct": -0.05,
+      "open": 26332.62,
+      "high": 26332.62,
+      "low": 26317.8,
       "volume": 0,
-      "candle_date": "2026-12-28 16:15:00+05:30"
+      "candle_date": "2026-12-28 16:45:00+05:30"
     },
     {
       "name": "KOSPI",
