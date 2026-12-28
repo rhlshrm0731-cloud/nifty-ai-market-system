@@ -1034,11 +1034,11 @@ st.markdown("""
 # Keep each Streamlit tab as a unique container; reusing tab objects breaks rendering.
 tab_names = ["📊 Daily NIFTY Report", "🎯 Options Prediction", "🧰 बाकी सभी सुविधाएँ"]
 active_section = st.radio("मुख्य सेक्शन चुनें", tab_names, horizontal=True, label_visibility="collapsed")
-other_views = ["NIFTY Overview", "Intraday AI", "Companies High-Low", "Global Markets", "NSE News", "AI News Impact", "AI Assistant", "Help"]
+other_views = ["NIFTY Overview", "Intraday AI", "Companies High-Low", "Global Markets", "NSE News", "AI News Impact", "AI Assistant", "Help"] + (["Backtesting"] if st.session_state.auth_role == "admin" else [])
 other_view = st.selectbox("बाकी सुविधाओं में चुनें", other_views) if active_section == "🧰 बाकी सभी सुविधाएँ" else ""
 
 if st.session_state.auth_role == "admin":
-    if active_section == "🧰 बाकी सभी सुविधाएँ" and st.session_state.auth_role == "admin":
+    if active_section == "🧰 बाकी सभी सुविधाएँ" and other_view == "Backtesting" and st.session_state.auth_role == "admin":
         try:
             from nmg_backtesting import render_backtest
             render_backtest()
