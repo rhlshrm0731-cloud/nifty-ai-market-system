@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T15:23:14.331103+05:30",
+  "generated_at_ist": "2026-12-28T15:27:41.292742+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 203,
-  "market_snapshots_count": 9,
+  "historical_news_count": 209,
+  "market_snapshots_count": 10,
   "feed_errors": [],
   "news": [
     {
@@ -449,6 +449,86 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Bohra Industries Limited",
+      "details": "Bohra Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/BOHRAINDUSTRIES_28122026152618_Intimation_for_trading_window_closure_SING.pdf",
+      "date": "28-Dec-2026 15:26:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bank of Baroda",
+      "details": "Bank Of Baroda has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1583_WebXMLFile_20261228_152542444.xml",
+      "date": "28-Dec-2026 15:25:43",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "PNB Housing Finance Limited",
+      "details": "PNB Housing Finance Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PNBHOUSING_28122026152352_SE_Intimation_closure_of_Trading_window_December_2026.pdf",
+      "date": "28-Dec-2026 15:25:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Gokaldas Exports Limited",
+      "details": "GOKALDAS EXPORTS LIMITED has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_2276_WebXMLFile_20261228_152504449.xml",
+      "date": "28-Dec-2026 15:25:05",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Faze Three Limited",
+      "details": "FAZE THREE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21202_WebXMLFile_20261228_152353068.xml",
+      "date": "28-Dec-2026 15:23:54",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Silgo Retail Limited",
+      "details": "Silgo Retail Limited has informed the Exchange regarding Outcome of Board Meeting held on December 28, 2026. |SUBJECT: Outcome of Board Meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/SILGO_28122026152237_Outcome_of_BM_28122026.pdf",
+      "date": "28-Dec-2026 15:23:52",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vedanta Limited",
+      "details": "Vedanta Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VEDL_28122026152244_VEDLSEIntimationTradingWindowClosureQ3FY27signed.pdf",
+      "date": "28-Dec-2026 15:23:31",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "CP Capital Limited",
+      "details": "CP Capital Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/CAREERP_28122026152240_CPCAP_TWC_Q3_26-27.pdf",
+      "date": "28-Dec-2026 15:23:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bank of Baroda",
+      "details": "Bank Of Baroda has informed the Exchange about Closure of Trading Window |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/BANKBARODA_28122026152232_SETRADINGWINDOW.pdf",
+      "date": "28-Dec-2026 15:23:02",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Mazagon Dock Shipbuilders Limited",
+      "details": "Mazagon Dock Shipbuilders Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.inMAZDOCK_28122026151910_SE_Dis_Closure_of_trading_window_31122026.PDF",
+      "date": "28-Dec-2026 15:22:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Triveni Power Transmission Limited",
       "details": "Triveni Power Transmission Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/TRIVENIPT_28122026152209_TradingwindowDec26.pdf",
@@ -567,91 +647,11 @@
       "date": "28-Dec-2026 15:14:41",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Vishnu Prakash R Punglia Limited",
-      "details": "Vishnu Prakash R Punglia Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/VPRPL_28122026151259_Trading_Window_Closure_Q3_S.pdf",
-      "date": "28-Dec-2026 15:14:39",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "VISA Chrome Limited",
-      "details": "VISA Chrome Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/VISASTEEL_28122026151353_Trading_window.pdf",
-      "date": "28-Dec-2026 15:14:09",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "BLS International Services Limited",
-      "details": "BLS International Services Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/BLS_28122026151250_Intimation_of_trading_window_closure_28122026_signed.pdf",
-      "date": "28-Dec-2026 15:13:32",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Dalmia Bharat Sugar and Industries Limited",
-      "details": "Dalmia Bharat Sugar and Industries Limited has informed the Exchange regarding 'Disclosure pursuant to Regulation 7(2) of SEBI (Prohibition of Insider Trading)Regulations, 2015 ( SEBI PIT Regulations )'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/DALMIACEM_28122026151229_DBSILSE_IntFORMC_DPL.pdf",
-      "date": "28-Dec-2026 15:12:48",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "MONTEIL LIMITED",
-      "details": "MONTEIL LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/LAL_28122026151204_Trading_Window_closure_sd.pdf",
-      "date": "28-Dec-2026 15:12:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Orchasp Limited",
-      "details": "Orchasp Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/ORCHASP_28122026151049_Upload.pdf",
-      "date": "28-Dec-2026 15:12:27",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vishwaraj Sugar Industries Limited",
-      "details": "The Exchange had sought clarification from Vishwaraj Sugar Industries Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company was required to clarify the following:   The response of the Company is enclosed. |SUBJECT: Reply to Clarification- Financial results",
-      "link": "https://nsearchives.nseindia.in/corporate/VISHWA_28122026133141_Clarification_regarding_segment_report_-_30-09-2026_-_NSE_Query.pdf",
-      "date": "28-Dec-2026 15:12:16",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Supreme Petrochem Limited",
-      "details": "Supreme Petrochem Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/FINIAN_28122026150809_TradingwindowQ3signed.pdf",
-      "date": "28-Dec-2026 15:10:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Dishman Carbogen Amcis Limited",
-      "details": "Dishman Carbogen Amcis Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/DCAL_28122026150857_TradingWindowClosure28122026.pdf",
-      "date": "28-Dec-2026 15:10:49",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Pearl Global Industries Limited",
-      "details": "Pearl Global Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PGIL_28122026151012_Closure_of_Trading_Window.pdf",
-      "date": "28-Dec-2026 15:10:27",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "HTTP Error 503: Service Unavailable",
+      "batch_error": "HTTP Error 429: Too Many Requests",
       "batch_start_id": 1
     }
   ],
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T15:23:14.331103+05:30",
+    "generated_at_ist": "2026-12-28T15:27:41.292742+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
