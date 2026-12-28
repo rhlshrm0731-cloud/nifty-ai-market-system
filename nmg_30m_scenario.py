@@ -64,6 +64,28 @@ def append_jsonl(path, item):
         handle.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 
+def private_cipher(service_key):
+    derived = base64.urlsafe_b64encode(hashlib.sha256(service_key.encode("utf-8")).digest())
+    return Fernet(derived)
+
+
+def load_private(path, service_key):
+    if not path.exists():
+        return {"forecasts": [], "evaluations": []}
+    try:
+        payload = private_cipher(service_key).decrypt(path.read_bytes())
+        data = json.loads(payload.decode("utf-8"))
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+    except (InvalidToken, ValueError, OSError):
+        raise RuntimeError("Encrypted admin forecast history cannot be decrypted; refusing to overwrite it.")
+
+
+def save_private(path, service_key, forecasts, evaluations):
+    payload = json.dumps({"forecasts": forecasts, "evaluations": evaluations},
+                         ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(private_cipher(service_key).encrypt(payload))
+
+
 def pct(new, old):
     return ((new / old) - 1.0) * 100 if old not in (None, 0) and new is not None else 0.0
 
@@ -162,7 +184,6 @@ def main():
     minutes = int((now - now.replace(hour=9, minute=15, second=0, microsecond=0)).total_seconds() / 60)
     slot = minutes // 30
     slot_start = now.replace(hour=9, minute=15, second=0, microsecond=0)
-    slot_time = slot_start.replace(minute=15) if False else slot_start
     boundary = slot_start.timestamp() + slot * 30 * 60
     boundary_dt = datetime.fromtimestamp(boundary, IST)
     slot_key = now.date().strftime("%Y%m%d") + "-" + boundary_dt.strftime("%H%M")
