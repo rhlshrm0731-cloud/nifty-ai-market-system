@@ -127,7 +127,10 @@ def get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, 
             score += 1; evidence.append("CE premium, PE से मजबूत")
         elif spread <= -1.0:
             score -= 1; evidence.append("PE premium, CE से मजबूत")
-    return ("UP" if score >= 2 else "DOWN" if score <= -2 else "SIDEWAYS"), score, evidence
+    # A single indicator cannot trigger a directional call; require two independent confirmations.
+    confirmed = len(evidence) >= 2
+    direction = "UP" if score >= 2 and confirmed else "DOWN" if score <= -2 and confirmed else "SIDEWAYS"
+    return direction, score, evidence
 
 
 def main():
