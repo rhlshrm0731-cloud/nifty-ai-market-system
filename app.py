@@ -639,7 +639,7 @@ if not st.session_state.auth_access_token:
             else:
                 try:
                     supabase_signup(email_value, signup_password)
-                    st.success("अकाउंट बन गया! अपने inbox में आए verification link से Email verify करें। Verification के बाद सभी NMG Signals और Analysis Free मिलेंगे।")
+                    st.success("अकाउंट बन गया! पहले Email verification link खोलें। उसके बाद Admin की मंजूरी मिलते ही Login कर पाएँगे।")
                 except urllib.error.HTTPError as exc:
                     try:
                         error_body = json.loads(exc.read().decode("utf-8"))
@@ -662,7 +662,7 @@ if not st.session_state.auth_access_token:
                 except Exception as exc:
                     st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
 
-    st.caption("Email verification is required. NMG market signals and analysis are free for every registered user." if is_en else "Email verification जरूरी है। हर registered user को NMG के सभी Signals और Analysis Free मिलेंगे। Password किसी से साझा न करें।")
+    st.caption("Email verification and Admin approval are required before access." if is_en else "पहले Email verify करें। Admin की मंजूरी के बाद ही दोनों रिपोर्ट खुलेंगी। Password किसी से साझा न करें।")
     st.stop()
 
 # Enforce the role from the canonical email on every rerun; never trust stale session role state.
@@ -693,27 +693,6 @@ def _nmg_read_jsonl(path):
     except OSError:
         pass
     return rows
-
-def _nmg_read_private_30m():
-    import base64
-    import hashlib
-    from cryptography.fernet import Fernet, InvalidToken
-    if not SUPABASE_SERVICE_ROLE_KEY:
-        return {"forecasts": [], "evaluations": []}
-    path = "reports/history/nifty-30m-private.enc"
-    try:
-        with open(path, "rb") as handle:
-            encrypted = handle.read()
-        key = base64.urlsafe_b64encode(hashlib.sha256(SUPABASE_SERVICE_ROLE_KEY.encode("utf-8")).digest())
-        payload = Fernet(key).decrypt(encrypted)
-        data = json.loads(payload.decode("utf-8"))
-        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
-    except FileNotFoundError:
-        return {"forecasts": [], "evaluations": []}
-    except (InvalidToken, ValueError, OSError):
-        st.error("Admin की private evaluation history decrypt नहीं हो सकी।")
-        return {"forecasts": [], "evaluations": []}
-
 
 def _nmg_num(value, digits=2):
     try:
@@ -775,9 +754,8 @@ if st.session_state.auth_role == "admin":
             except Exception as _admin_error:
                 st.error("Approval list नहीं खुली: " + str(_admin_error)[:220])
     with st.expander("🔒 Admin only: Prediction का मूल्यांकन", expanded=False):
-        _private_30m = _nmg_read_private_30m()
-        _forecasts = _private_30m["forecasts"]
-        _evaluations = _private_30m["evaluations"]
+        _forecasts = _nmg_read_jsonl("reports/history/nifty-30m-forecasts.jsonl")
+        _evaluations = _nmg_read_jsonl("reports/history/nifty-30m-evaluations.jsonl")
         _scored = [x for x in _evaluations if isinstance(x.get("direction_hit"), bool)]
         _a, _b, _c = st.columns(3)
         _a.metric("कुल Forecast", len(_forecasts))
@@ -885,6 +863,12 @@ elif _nmg_choice == "🕒 30 Minutes":
         _p3.metric("शुरुआती NIFTY", _nmg_num(_pred.get("entry_spot")))
         _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
         st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
+        st.markdown("### Option Chain का बदलाव")
+        _oi1, _oi2, _oi3 = st.columns(3)
+        _oi1.metric("Call OI बदलाव", f'{float(_pred.get("call_oi_change", 0)):+,.0f}' if _pred.get("call_oi_change") is not None else "अभी नहीं")
+        _oi2.metric("Put OI बदलाव", f'{float(_pred.get("put_oi_change", 0)):+,.0f}' if _pred.get("put_oi_change") is not None else "अभी नहीं")
+        _oi3.metric("PCR", _nmg_num(_pred.get("pcr")) if _pred.get("pcr") is not None else "अभी नहीं")
+        st.caption("OI = खुले हुए option contracts; यह कुल buy/sell orders की गिनती नहीं है। CE/PE प्रतिशत model का झुकाव है, पक्की probability नहीं।")
         if _actual:
             st.markdown("### पिछले 30 मिनट का वास्तविक नतीजा")
             _r1, _r2, _r3 = st.columns(3)

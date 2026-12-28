@@ -4,12 +4,9 @@ GitHub Actions polls FYERS approximately every five minutes during NSE hours.
 Each half-hour slot gets a prediction BEFORE its next 30-minute outcome; the
 next due run evaluates it against the observed NIFTY spot and stores the score.
 """
-import base64
-import hashlib
 import json
 import os
 import urllib.request
-from cryptography.fernet import Fernet, InvalidToken
 from datetime import datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -22,7 +19,8 @@ HISTORY = OUT / "history"
 OUT.mkdir(exist_ok=True)
 HISTORY.mkdir(exist_ok=True)
 SNAPSHOTS = HISTORY / "nifty-option-snapshots.jsonl"
-PRIVATE_STORE = HISTORY / "nifty-30m-private.enc"
+FORECASTS = HISTORY / "nifty-30m-forecasts.jsonl"
+EVALUATIONS = HISTORY / "nifty-30m-evaluations.jsonl"
 REPORT = OUT / "nifty-30m-scenario.json"
 OPEN = time(9, 15)
 CLOSE = time(15, 30)
@@ -62,28 +60,6 @@ def read_jsonl(path):
 def append_jsonl(path, item):
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(item, ensure_ascii=False) + "\n")
-
-
-def private_cipher(service_key):
-    derived = base64.urlsafe_b64encode(hashlib.sha256(service_key.encode("utf-8")).digest())
-    return Fernet(derived)
-
-
-def load_private(path, service_key):
-    if not path.exists():
-        return {"forecasts": [], "evaluations": []}
-    try:
-        payload = private_cipher(service_key).decrypt(path.read_bytes())
-        data = json.loads(payload.decode("utf-8"))
-        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
-    except (InvalidToken, ValueError, OSError):
-        raise RuntimeError("Encrypted admin forecast history cannot be decrypted; refusing to overwrite it.")
-
-
-def save_private(path, service_key, forecasts, evaluations):
-    payload = json.dumps({"forecasts": forecasts, "evaluations": evaluations},
-                         ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    path.write_bytes(private_cipher(service_key).encrypt(payload))
 
 
 def pct(new, old):
@@ -138,9 +114,8 @@ def main():
     snapshots = [x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]
     snapshots = snapshots[-180:]
 
-    private_data = load_private(PRIVATE_STORE, service_key)
-    forecasts = private_data["forecasts"]
-    evaluations = private_data["evaluations"]
+    forecasts = read_jsonl(FORECASTS)
+    evaluations = read_jsonl(EVALUATIONS)
     evaluated_ids = {x.get("forecast_id") for x in evaluations}
     latest_eval = None
 
@@ -174,6 +149,7 @@ def main():
                 "absolute_error_points": round(abs(actual_spot - float(forecast["predicted_spot"])), 2),
                 "evaluation_note": ("अनुमान की दिशा/sideways सीमा सही रही।" if hit else "अनुमान की दिशा वास्तविक चाल से अलग रही।"),
             }
+            append_jsonl(EVALUATIONS, evaluation)
             evaluations.append(evaluation)
             evaluated_ids.add(fid)
             latest_eval = evaluation
@@ -184,12 +160,13 @@ def main():
     minutes = int((now - now.replace(hour=9, minute=15, second=0, microsecond=0)).total_seconds() / 60)
     slot = minutes // 30
     slot_start = now.replace(hour=9, minute=15, second=0, microsecond=0)
+    slot_time = slot_start.replace(minute=15) if False else slot_start
     boundary = slot_start.timestamp() + slot * 30 * 60
     boundary_dt = datetime.fromtimestamp(boundary, IST)
     slot_key = now.date().strftime("%Y%m%d") + "-" + boundary_dt.strftime("%H%M")
     already = {x.get("forecast_id") for x in forecasts}
     new_forecast = None
-    if minutes >= 30 and 0 <= (minutes % 30) <= 7 and slot_key not in already and len(snapshots) >= 5:
+    if now.time() <= time(15, 0) and minutes >= 30 and 0 <= (minutes % 30) <= 7 and slot_key not in already and len(snapshots) >= 5:
         prior = None
         for item in reversed(snapshots[:-1]):
             age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds() / 60
@@ -229,6 +206,7 @@ def main():
                 "simple_reason": simple_reason,
                 "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
             }
+            append_jsonl(FORECASTS, new_forecast)
             forecasts.append(new_forecast)
 
     pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
@@ -242,7 +220,6 @@ def main():
         "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
         "data_source": "FYERS"
     }
-    save_private(PRIVATE_STORE, service_key, forecasts, evaluations)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("NMG 30m forecast engine:", report["status"], "spot:", spot,
           "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
