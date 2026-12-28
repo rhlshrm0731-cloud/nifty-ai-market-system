@@ -332,17 +332,15 @@ def main():
             }
             forecasts.append(new_forecast)
 
-    today_forecasts = [x for x in forecasts
-                       if str(x.get("forecast_time_ist", "")).startswith(now.date().isoformat())]
-    pending = [x for x in today_forecasts if x.get("forecast_id") not in evaluated_ids]
-    latest_forecast = today_forecasts[-1] if today_forecasts else None
+    pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
+    latest_forecast = forecasts[-1] if forecasts else None
     report = {
-        "status": "forecast_pending" if pending else "evaluated" if latest_forecast and (latest_eval or evaluations) else "warming_up",
+        "status": "forecast_pending" if pending else "evaluated" if latest_eval or evaluations else "warming_up",
         "market_date": now.date().isoformat(), "generated_at_ist": now.isoformat(),
         "latest_spot": spot, "snapshots_today": len(snapshots),
         "forecast": latest_forecast, "latest_evaluation": latest_eval or (evaluations[-1] if evaluations else None),
         "pending_forecasts": len(pending), "evaluated_forecasts": len(evaluations),
-        "message": "आज का पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
+        "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
         "data_source": "FYERS"
     }
     save_private(service_key, forecasts, evaluations)
