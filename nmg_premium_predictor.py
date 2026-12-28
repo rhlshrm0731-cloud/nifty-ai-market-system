@@ -192,26 +192,30 @@ def render_premium_predictor(chain, spot, is_admin=False):
                     "spot": float(spot), "created_at": now.isoformat(),
                     "run_mode": "automatic_15m" if auto_due and not manual_run else "manual"}
             st.session_state["nmg_last_pred"] = pred
-            if contract:
-                payload = {
-                    "created_at": now.isoformat(), "market_date": now.date().isoformat(),
-                    "symbol": contract["symbol"], "option_type": contract["option_type"],
-                    "strike": contract["strike"], "start_premium": contract["ltp"],
-                    "nifty_spot": float(spot), "horizon_minutes": [10, 15],
-                    # Targets remain unset until measured historical evidence validates them.
-                    "target_10m_low": None, "target_10m_high": None,
-                    "target_15m_low": None, "target_15m_high": None,
-                    "feature_snapshot": pred, "rationale": " | ".join(result["reasons"]),
-                    "model_version": "nmg-evidence-v2", "status": "pending"
-                }
-                try:
-                    saved = _db("POST", "nmg_option_predictions", payload)
-                    st.session_state["nmg_last_pred_id"] = saved[0].get("id") if saved else None
-                    st.success("CE/PE prediction permanent history में save हुआ।")
-                except Exception as exc:
-                    st.warning("Signal दिख रहा है, लेकिन Supabase history save नहीं हुई: " + str(exc)[:180])
-            else:
-                st.info("इस snapshot पर trade direction/contract filter पास नहीं हुआ। WAIT को भी साफ कारणों सहित दिखाया गया है।")
+            # Persist every analysis, including WAIT. WAIT rows use the NIFTY
+            # index as their neutral reference instrument; no option is recommended.
+            payload = {
+                "created_at": now.isoformat(), "market_date": now.date().isoformat(),
+                "symbol": contract["symbol"] if contract else "NSE:NIFTY50-INDEX",
+                "option_type": contract["option_type"] if contract else "WAIT",
+                "strike": contract["strike"] if contract else float(spot),
+                "start_premium": contract["ltp"] if contract else float(spot),
+                "nifty_spot": float(spot), "horizon_minutes": [10, 15],
+                "target_10m_low": None, "target_10m_high": None,
+                "target_15m_low": None, "target_15m_high": None,
+                "feature_snapshot": pred, "rationale": " | ".join(result["reasons"]),
+                "model_version": "nmg-evidence-v3", "status": "pending"
+            }
+            try:
+                saved = _db("POST", "nmg_option_predictions", payload)
+                st.session_state["nmg_last_pred_id"] = saved[0].get("id") if saved else None
+                if contract:
+                    st.success("CE/PE research prediction permanent history में save हुआ।")
+                else:
+                    st.info("WAIT analysis भी permanent history में save हुआ; इसे trade signal नहीं माना जाएगा।")
+            except Exception as exc:
+                st.error("Analysis बन गया, लेकिन permanent history save नहीं हुई: " + str(exc)[:220])
+
 
     pred = st.session_state.get("nmg_last_pred")
     if pred:
