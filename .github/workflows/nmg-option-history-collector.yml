@@ -1,7 +1,8 @@
 name: NMG 1-minute Option History Collector
 on:
   schedule:
-    - cron: '*/15 3-10 * * 1-5'
+    # Poll every 5 minutes during the NSE session; each FYERS history request stores 1-minute candles.
+    - cron: '*/5 3-10 * * 1-5'
   workflow_dispatch:
     inputs:
       backfill:
