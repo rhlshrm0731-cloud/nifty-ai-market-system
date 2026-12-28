@@ -89,18 +89,10 @@ def evaluate():
                 missed_rows += 1
                 continue
 
-            # Five-minute cron is best-effort. If a horizon is over five minutes late,
-            # record it as missed rather than mislabel a later quote as the requested slab.
-            if age_minutes > horizon + 5:
-                evaluation = {
-                    "prediction_id": prediction["id"], "horizon_minutes": horizon,
-                    "evaluated_at": now_utc.isoformat(), "target_hit": False,
-                    "direction_correct": False, "data_status": "missed_checkpoint",
-                    "notes": "No quote was captured within the five-minute checkpoint tolerance; later prices are not substituted."
-                }
-                req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
-                missed_rows += 1
-                continue
+            # If GitHub scheduling was late, still capture the current same-session
+            # quote as a clearly labelled late observation. Never mislabel it as exact
+            # 10m/15m data, but preserve useful actual-price evidence for review.
+            late_checkpoint = age_minutes > horizon + 5
 
             # If the requested horizon would fall beyond market close, it is not a valid intraday target.
             from datetime import timedelta
@@ -133,8 +125,8 @@ def evaluate():
                     "actual_change_pct": round(change, 4),
                     "target_hit": None,
                     "direction_correct": None if is_wait else change > 0,
-                    "data_status": "verified_wait_spot_checkpoint" if is_wait else "verified_checkpoint_quote",
-                    "notes": ("WAIT evaluation: NIFTY spot movement recorded for research; no directional call is scored. " if is_wait else "") + "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement. No percentage target is counted until validated."
+                    "data_status": ("late_wait_observation" if is_wait else "late_checkpoint_observation") if late_checkpoint else ("verified_wait_spot_checkpoint" if is_wait else "verified_checkpoint_quote"),
+                    "notes": ("Late same-session observation; not an exact 10m/15m checkpoint. " if late_checkpoint else "") + ("WAIT evaluation: NIFTY spot movement recorded for research; no directional call is scored. " if is_wait else "") + "Observed quote is recorded at evaluated_at; no intrahorizon high/low or target-hit claim is made."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
                 evaluated_rows += 1
