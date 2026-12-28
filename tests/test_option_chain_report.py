@@ -19,7 +19,7 @@ class ThirtyMinuteReportTests(unittest.TestCase):
         self.assertAlmostEqual(result["spot_move_pct"], 100 / 22000 * 100)
         self.assertAlmostEqual(result["put_oi_change_pct"], 100 / 1500 * 100)
         self.assertAlmostEqual(result["ce_premium_median_pct"], 10.0)
-        self.assertAlmostEqual(result["pe_premium_median_pct"], -100 / 110 * 100)
+        self.assertAlmostEqual(result["pe_premium_median_pct"], -10 / 110 * 100)
         self.assertEqual(result["common_contracts"], 2)
 
     def test_bearish_spot_and_call_oi_confirmation(self):
