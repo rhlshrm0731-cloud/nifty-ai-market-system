@@ -138,11 +138,45 @@ def render_premium_predictor(chain, spot, is_admin=False):
     st.caption("Rules-based evidence scorer • live FYERS option-chain snapshot • no order execution")
     if now.weekday() >= 5 or not (time(9, 15) <= now.time() <= time(15, 30)):
         st.info("Market बंद है। अगला live analysis NSE session में उपलब्ध होगा।")
+    # Restore the last saved signal after a browser refresh or a new Streamlit session.
+    if "nmg_last_pred" not in st.session_state:
+        try:
+            saved_rows = _db(
+                "GET", "nmg_option_predictions",
+                query="select=created_at,feature_snapshot&order=created_at.desc&limit=1"
+            )
+            if saved_rows and isinstance(saved_rows[0].get("feature_snapshot"), dict):
+                restored = dict(saved_rows[0]["feature_snapshot"])
+                restored.setdefault("created_at", saved_rows[0].get("created_at", ""))
+                restored["run_mode"] = "restored_from_history"
+                st.session_state["nmg_last_pred"] = restored
+                st.caption("पिछला saved signal database से restore किया गया है।")
+        except Exception as exc:
+            st.caption("Saved signal restore नहीं हुआ: " + str(exc)[:160])
+
+    # Show feed completeness before interpreting any signal.
+    required_fields = ["option_type", "strike", "ltp", "oi", "volume",
+                       "change_oi", "bid_price", "ask_price"]
+    missing_fields = [field for field in required_fields if field not in chain.columns]
+    ce_count = int(chain["option_type"].astype(str).str.upper().eq("CE").sum()) if "option_type" in chain else 0
+    pe_count = int(chain["option_type"].astype(str).str.upper().eq("PE").sum()) if "option_type" in chain else 0
+    st.caption(
+        f"Live snapshot: {ce_count} CE + {pe_count} PE rows • "
+        + ("Missing fields: " + ", ".join(missing_fields) if missing_fields else "Required fields present")
+        + f" • Received {now:%H:%M:%S} IST"
+    )
+
     manual_run = st.button("इस समय का नया analysis चलाएँ", type="primary", key="nmg_premium_run")
-    # Auto-generate one research snapshot at each 15-minute boundary during market hours.
-    slot = now.replace(minute=(now.minute // 15) * 15, second=0, microsecond=0).isoformat()
-    auto_due = (now.minute % 15 == 0 and
-                st.session_state.get("nmg_last_auto_prediction_slot") != slot)
+    # Allow a short 5-minute execution window after each quarter-hour boundary.
+    # This avoids missing the slot when Streamlit refresh is a few seconds late.
+    slot_start = now.replace(minute=(now.minute // 15) * 15, second=0, microsecond=0)
+    slot = slot_start.isoformat()
+    within_slot_window = (now.minute % 15) <= 4
+    auto_due = (
+        now.weekday() < 5 and time(9, 15) <= now.time() <= time(15, 30)
+        and within_slot_window
+        and st.session_state.get("nmg_last_auto_prediction_slot") != slot
+    )
     if manual_run or auto_due:
         if spot is None or chain is None or chain.empty:
             st.error("Valid NIFTY spot/option quote नहीं मिला।")
