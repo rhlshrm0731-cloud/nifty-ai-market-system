@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-28T16:40:24.277635+05:30",
+  "generated_at_ist": "2026-12-28T16:41:43.761730+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
@@ -450,6 +450,38 @@
     },
     {
       "title": "Ashima Limited",
+      "details": "ASHIMA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_414_WebXMLFile_20261228_164125492.xml",
+      "date": "28-Dec-2026 16:41:26",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Kohinoor Foods Limited",
+      "details": "Kohinoor Foods Limited has informed the Exchange regarding 'UFR for the period ended 30-Jun-2022 in Machine Readable Form / Legible copy'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/KOHINOOR_28122026164102_20220708162257.pdf",
+      "date": "28-Dec-2026 16:41:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "HandsOn Global Management (HGM) Limited",
+      "details": "HandsOn Global Management (HGM) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/HOVS_28122026164048_NoticeofTWCQ3FY202627.pdf",
+      "date": "28-Dec-2026 16:41:07",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Engineers India Limited",
+      "details": "Engineers India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ENGINERSIN_28122026163922_windowclosure281226.pdf",
+      "date": "28-Dec-2026 16:39:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Ashima Limited",
       "details": "Ashima Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/ASHIMASYN_28122026163849_Intimation.pdf",
       "date": "28-Dec-2026 16:39:09",
@@ -615,38 +647,6 @@
       "date": "28-Dec-2026 16:36:01",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Talwalkars Better Value Fitness Limited",
-      "details": "Talwalkars Better Value Fitness Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3255_WebXMLFile_20261228_163555248.xml",
-      "date": "28-Dec-2026 16:35:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Jubilant Ingrevia Limited",
-      "details": "Updates |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/JUBLINGREA_28122026163529_SEIntimationwindowclosure.pdf",
-      "date": "28-Dec-2026 16:35:40",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Suraksha Diagnostic Limited",
-      "details": "Suraksha Diagnostic Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24149_WebXMLFile_20261228_163534964.xml",
-      "date": "28-Dec-2026 16:35:35",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indian Railway Catering And Tourism Corporation Limited",
-      "details": "Indian Railway Catering and Tourism Corporation Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17586_WebXMLFile_20261228_163527990.xml",
-      "date": "28-Dec-2026 16:35:28",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T16:40:24.277635+05:30",
+    "generated_at_ist": "2026-12-28T16:41:43.761730+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
