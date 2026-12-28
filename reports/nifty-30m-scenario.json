@@ -1,0 +1,8 @@
+{
+  "status": "warming_up",
+  "market_date": "2026-12-28",
+  "generated_at_ist": "2026-12-28T17:00:00+05:30",
+  "message": "अगले NSE कारोबारी सत्र में FYERS से snapshots अपने-आप इकट्ठे होंगे। कम से कम 30 मिनट का वास्तविक डेटा मिलने पर पहला scenario बनेगा।",
+  "snapshots_today": 0,
+  "data_source": "FYERS"
+}
