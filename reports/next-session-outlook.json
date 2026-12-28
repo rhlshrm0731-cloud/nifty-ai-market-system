@@ -1,174 +1,73 @@
 {
+  "status": "technical_fallback",
   "session_date": "2026-12-29",
   "overall_bias": "Neutral",
-  "confidence": "Medium",
-  "nifty_view": "NIFTY वर्तमान में 20 DMA (25,727) के नीचे और 50 DMA (24,798) के ऊपर ट्रेड कर रहा है। यदि सूचकांक क्लासिक पिवट 25,279.50 के ऊपर टिकता है, तो 25,395 - 25,490 के रेजिस्टेंस जोन की ओर कंसोलिडेशन देखने को मिल सकता है; वहीं 25,279 के नीचे फिसलने पर हालिया स्विंग लो 25,163 - 25,185 (S1) का सपोर्ट टेस्ट हो सकता है। मार्केट ब्रेड्थ (11 एडवांसेज / 38 डिक्लाइन्स) कमजोर होने के कारण रुझान सतर्क और सीमित दायरे में रहने का अनुमान है।",
-  "expected_open_zone": "unavailable",
-  "opening_gap_view": "unavailable",
-  "expected_close_zone": "25125.14 - 25477.67",
+  "confidence": "Low",
+  "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
+  "expected_open_zone": "25,293–25,352 (previous close के आसपास indicative zone)",
+  "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
+  "expected_close_zone": "25,147–25,499 (ATR-based volatility range, directional target नहीं)",
   "support_levels": [
-    25279.5,
-    25185.45,
-    25163.55,
-    25069.5
+    25199.75,
+    25076.65,
+    25163.55
   ],
   "resistance_levels": [
-    25395.45,
-    25489.5,
-    25727.28,
+    25409.75,
+    25496.65,
     26150.55
   ],
-  "chart_reading": "डेली चार्ट पर NIFTY 25,301.40 पर बंद हुआ है। RSI 14 का स्तर 46.62 है, जो मोमेंटम में सुस्ती का संकेत देता है। 20-डे एसएमए (25,727.28) ओवरहेड रेजिस्टेंस बना हुआ है, जबकि 50-डे एसएमए (24,797.92) मध्यम अवधि का मुख्य बेस है। 14-दिन का ATR 293.77 अंक है, जो विस्तृत ट्रेडिंग रेंज और उतार-चढ़ाव की संभावना को रेखांकित करता है।",
-  "expiry_and_options_impact": "ऑप्शन चेन, ओपन इंटरेस्ट (OI), पुट-कॉल रेशियो (PCR) और मैक्स पेन डेटा इनपुट में उपलब्ध नहीं है। अतः डेरिवेटिव स्तर आधारित प्रभाव का आकलन अनुपलब्ध है।",
+  "chart_reading": "Close 25322.85; SMA20 25728.35; SMA50 24798.34; RSI14 47.2; ATR14 293.8.",
+  "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
   "key_drivers": [
-    "वैश्विक बाजारों (Dow Jones +0.10%, S&P 500 +0.14%, Nikkei +0.11%) से मिले-जुले से सपाट संकेत।",
-    "घरेलू बाजार में कमजोर मार्केट ब्रेड्थ (38 डिक्लाइन्स बनाम 11 एडवांसेज)।",
-    "तिमाही समाप्त होने के कारण कंपनियों द्वारा ट्रेडिंग विंडो क्लोजर और रूटीन कॉर्पोरेट फाइलिंग्स।"
+    "Daily trend and moving averages",
+    "RSI14 momentum",
+    "ATR14 volatility envelope",
+    "Classic pivot and 20-session swing levels"
   ],
-  "stocks_in_focus": [
-    {
-      "name": "Orient Technologies Limited",
-      "symbol": "ORIENTTECH",
-      "event": "अधिग्रहण (Acquisition / Agreement to acquire) की घोषणा।",
-      "classification": "capex/expansion",
-      "possible_impact": "Positive",
-      "why": "अधिग्रहण से कंपनी के कारोबार या क्षमता विस्तार की संभावना बनती है, बशर्ते अधिग्रहण की लागत और तालमेल अनुकूल हो।",
-      "what_to_verify_at_open": "अधिग्रहण का आकार (deal size), वैल्यूएशन, लक्षित कंपनी का कारोबार और फंडिंग का तरीका।"
-    },
-    {
-      "name": "Vodafone Idea Limited",
-      "symbol": "IDEA",
-      "event": "नियामक/विधिक प्राधिकारी द्वारा कार्रवाई या आदेश पारित (Action taken or orders passed sub-para 20)।",
-      "classification": "policy/macro",
-      "possible_impact": "Mixed",
-      "why": "आदेश टैक्स पेनल्टी, डिमांड या रूटीन कंप्लायंस संबंधी हो सकता है; वित्तीय प्रभाव स्पष्ट होने तक प्रतिक्रिया सतर्क रहेगी।",
-      "what_to_verify_at_open": "पारित आदेश का वित्तीय दायित्व, पेनल्टी राशि और क्या कंपनी इसके खिलाफ अपील करने की योजना बना रही है।"
-    },
-    {
-      "name": "Gokaldas Exports Limited",
-      "symbol": "GOKEX",
-      "event": "BRFL Textiles Private Limited के साथ समामेलन योजना के तहत इक्विटी शेयरों का आवंटन।",
-      "classification": "approval pending",
-      "possible_impact": "Neutral",
-      "why": "यह पूर्व-स्वीकृत मर्जर स्कीम के तहत शेयर आवंटन की प्रक्रियात्मक कॉर्पोरेट कार्रवाई है; इक्विटी बेस में विस्तार होगा।",
-      "what_to_verify_at_open": "आवंटित शेयरों की संख्या और नए शेयरों के लिस्टिंग/ट्रेडिंग की प्रभावी तिथि।"
-    },
-    {
-      "name": "Eureka Forbes Limited",
-      "symbol": "EUREKAFORB",
-      "event": "लंबित मुकदमेबाजी या विवाद (Pendency of litigation or disputes sub-para 8) की सूचना।",
-      "classification": "clarification/denial",
-      "possible_impact": "Negative",
-      "why": "कानूनी विवाद या पेंडिंग लिटिगेशन अनिश्चितता पैदा करते हैं, जिसका असर सेंटीमेंट पर पड़ सकता है।",
-      "what_to_verify_at_open": "विवाद की प्रकृति, दावे की कुल राशि और संभावित वित्तीय या परिचालन जोखिम।"
-    },
-    {
-      "name": "Venky's (India) Limited",
-      "symbol": "VENKEYS",
-      "event": "30-सितंबर 2026 तिमाही वित्तीय परिणामों के संबंध में एक्सचेंज द्वारा मांगी गई स्पष्टता पर जवाब दाखिल।",
-      "classification": "clarification/denial",
-      "possible_impact": "Neutral",
-      "why": "एक्सचेंज की रिपोर्टिंग क्वेरी पर स्पष्टीकरण रूटीन कंप्लायंस का हिस्सा है, जब तक कि नतीजों में कोई बड़ा संशोधन न हो।",
-      "what_to_verify_at_open": "स्पष्टीकरण में रिपोर्ट किए गए आंकड़ों या अकाउंटिंग नोट्स में कोई भौतिक बदलाव तो नहीं है।"
-    }
-  ],
-  "sector_view": [
-    {
-      "sector": "Information Technology",
-      "view": "Neutral",
-      "rationale": "Orient Technologies के अधिग्रहण अपडेट से चुनिंदा आईटी स्मॉलकैप में हलचल रह सकती है, लेकिन व्यापक आईटी क्षेत्र के लिए बड़े ट्रिगर का अभाव है।"
-    },
-    {
-      "sector": "Telecom",
-      "view": "Cautious",
-      "rationale": "Vodafone Idea पर रेगुलेटरी/अथॉरिटी ऑर्डर की घोषणा से शेयर विशेष में उतार-चढ़ाव रह सकता है।"
-    },
-    {
-      "sector": "Textiles & Apparel",
-      "view": "Neutral",
-      "rationale": "Gokaldas Exports में मर्जर के शेयर आवंटन की रूटीन प्रक्रिया पूरी हुई है; व्यापक सेक्टर में कोई नया मैक्रो ट्रिगर नहीं दिखा है।"
-    }
-  ],
+  "stocks_in_focus": [],
+  "sector_view": [],
   "risks_and_counterpoints": [
-    "मार्केट ब्रेड्थ काफी कमजोर है (11 एडवांसेज के मुकाबले 38 डिक्लाइन्स), जो आंतरिक कमजोरी दर्शाता है।",
-    "सूचकांक 20 DMA (25,727) से नीचे फिसल चुका है; किसी भी तकनीकी उछाल पर बिकवाली का दबाव आ सकता है।",
-    "वैश्विक सूचकांक बहुत संकीर्ण दायरे में कारोबार कर रहे हैं, जिससे मजबूत विदेशी संकेतों का अभाव है।"
+    "Opening range live pre-open/Gift Nifty से बदल सकती है.",
+    "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
   ],
   "data_gaps": [
-    "Gift Nifty लाइव कोट्स अनुपलब्ध होने के कारण ओपनिंग गैप का सटीक आकलन संभव नहीं है।",
-    "ऑप्शन चेन (OI, PCR, मैक्स पेन) डेटा फीड उपलब्ध नहीं है।",
-    "FII एवं DII के कैश मार्केट फ्लो डेटा अनुपलब्ध हैं।",
-    "Vodafone Idea और Eureka Forbes के आदेशों/विवादों की पूर्ण वित्तीय राशि की विस्तृत प्रति फाइलिंग सारांश में शामिल नहीं है।"
+    "Gift Nifty/overnight futures",
+    "Option-chain OI/PCR/Max Pain",
+    "Verified expiry calendar",
+    "FII/DII flows"
   ],
-  "events_considered": [
-    {
-      "title": "Orient Technologies Limited - Acquisition",
-      "date": "28-Dec-2026 13:26:24",
-      "collected_at": "2026-12-28T13:34:19.711711+05:30"
-    },
-    {
-      "title": "Vodafone Idea Limited - Orders Passed",
-      "date": "28-Dec-2026 13:29:44",
-      "collected_at": "2026-12-28T13:34:19.711711+05:30"
-    },
-    {
-      "title": "Gokaldas Exports Limited - Allotment pursuant to Amalgamation",
-      "date": "28-Dec-2026 13:31:29",
-      "collected_at": "2026-12-28T13:34:19.711711+05:30"
-    },
-    {
-      "title": "Eureka Forbes Limited - Litigation Update",
-      "date": "28-Dec-2026 13:34:08",
-      "collected_at": "2026-12-28T13:34:19.711711+05:30"
-    },
-    {
-      "title": "Venky's (India) Limited - Clarification on Financial Results",
-      "date": "28-Dec-2026 12:55:28",
-      "collected_at": "2026-12-28T13:02:45.916102+05:30"
-    }
-  ],
-  "next_2_sessions": [
-    {
-      "session": "2026-12-30",
-      "scenario": "Consolidation / Range-bound",
-      "expected_range": "25150 - 25450",
-      "catalysts": "कैलेंडर वर्ष के अंत के कारण संस्थागत भागीदारी सीमित रहने की संभावना; ज्ञात मैक्रो इवेंट डेटा मिसिंग है।"
-    },
-    {
-      "session": "2026-12-31",
-      "scenario": "Support Test or Year-end Positioning",
-      "expected_range": "25070 - 25500",
-      "catalysts": "वर्ष समाप्ति की NAV और विंडो ड्रेसिंग एक्टिविटी; यदि 25,163 का हालिया लो टूटता है तो 25,070 तक गिरावट संभव। विशिष्ट निर्धारित इवेंट मिसिंग हैं।"
-    }
-  ],
-  "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए सार्वजनिक रूप से उपलब्ध आंकड़ों और एक्सचेंज फाइलिंग्स के आधार पर तैयार किया गया है। यह किसी भी प्रकार की वित्तीय या निवेश सलाह, खरीद या बिक्री की सिफारिश नहीं है।",
-  "status": "complete",
-  "generated_at_ist": "2026-12-28T13:34:19.711711+05:30",
-  "events_used": 35,
-  "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
+  "events_considered": [],
+  "next_2_sessions": [],
+  "generated_at_ist": "2026-12-28T13:47:16.914757+05:30",
+  "events_used": 0,
+  "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
+  "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
+  "ai_status": "error",
+  "ai_message": "HTTP Error 429: Too Many Requests",
   "nifty_daily_chart": {
     "status": "ok",
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
     "last_candle_date": "2026-12-28 00:00:00",
     "bars": 184,
-    "last_close": 25301.4,
-    "sma20": 25727.28,
-    "sma50": 24797.92,
-    "rsi14": 46.62,
+    "last_close": 25322.85,
+    "sma20": 25728.35,
+    "sma50": 24798.34,
+    "rsi14": 47.18,
     "atr14_points": 293.77,
-    "five_session_change_pct": -1.66,
+    "five_session_change_pct": -1.58,
     "recent_20_session_high": 26150.55,
     "recent_20_session_low": 25163.55,
     "classic_pivot_levels": {
-      "pivot": 25279.5,
-      "support_1": 25185.45,
-      "support_2": 25069.5,
-      "resistance_1": 25395.45,
-      "resistance_2": 25489.5
+      "pivot": 25286.65,
+      "support_1": 25199.75,
+      "support_2": 25076.65,
+      "resistance_1": 25409.75,
+      "resistance_2": 25496.65
     },
     "indicative_atr_close_range": [
-      25125.14,
-      25477.67
+      25146.58,
+      25499.11
     ],
     "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
   }
