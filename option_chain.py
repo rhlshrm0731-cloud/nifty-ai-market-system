@@ -273,7 +273,7 @@ def render_live_chain(access_token,app_id):
         c1.metric("NIFTY बदलाव",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
         c2.metric("Put OI बदलाव",f"{put_add:+,.0f}" if put_add is not None else "N/A",f"{put_pct:+.2f}%" if put_pct is not None else None)
         c3.metric("Call OI बदलाव",f"{call_add:+,.0f}" if call_add is not None else "N/A",f"{call_pct:+.2f}%" if call_pct is not None else None)
-        c4.metric("PCR बदलाव",f"{report["new_pcr"]:.3f}" if report["new_pcr"] is not None else "N/A",f"{report["pcr_change_pct"]:+.2f}%" if report["pcr_change_pct"] is not None else None)
+        c4.metric("PCR बदलाव",f"{report['new_pcr']:.3f}" if report['new_pcr'] is not None else "N/A",f"{report['pcr_change_pct']:+.2f}%" if report['pcr_change_pct'] is not None else None)
         c5,c6=st.columns(2)
         c5.metric("CE Premium median बदलाव",f"{ce_med:+.2f}%" if ce_med is not None else "N/A")
         c6.metric("PE Premium median बदलाव",f"{pe_med:+.2f}%" if pe_med is not None else "N/A")
