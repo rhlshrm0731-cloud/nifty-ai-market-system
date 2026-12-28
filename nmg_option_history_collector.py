@@ -27,12 +27,19 @@ def rest(path, method="GET", payload=None, prefer="return=representation"):
         raise RuntimeError(f"Supabase REST {method} {path.split('?')[0]} failed: HTTP {exc.code}: {detail}") from exc
 
 def token_from_admin():
-    users = rest("/auth/v1/admin/users?page=1&per_page=100")
-    user = next((u for u in users.get("users", []) if u.get("email", "").lower() == ADMIN), None)
-    token = ((user or {}).get("app_metadata") or {}).get("nmg_fyers_access_token")
-    if not token:
-        raise RuntimeError("FYERS token missing/expired; Admin must reconnect.")
-    return token
+    # The OAuth token is stored in the admin user's app_metadata. Do not bind
+    # collectors to a hard-coded email: account email changes and users beyond
+    # the first 100 must not silently break scheduled collection.
+    for page in range(1, 51):
+        result = rest(f"/auth/v1/admin/users?page={page}&per_page=100")
+        users = result.get("users", []) if isinstance(result, dict) else []
+        for user in users:
+            token = ((user.get("app_metadata") or {}).get("nmg_fyers_access_token"))
+            if token:
+                return token
+        if len(users) < 100:
+            break
+    raise RuntimeError("Shared FYERS token missing; Admin must connect/reconnect FYERS in NMG.")
 
 def run():
     now = datetime.now(IST)
