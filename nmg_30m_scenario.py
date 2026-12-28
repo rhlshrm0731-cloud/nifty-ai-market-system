@@ -166,7 +166,7 @@ def main():
     slot_key = now.date().strftime("%Y%m%d") + "-" + boundary_dt.strftime("%H%M")
     already = {x.get("forecast_id") for x in forecasts}
     new_forecast = None
-    if now.time() <= time(15, 0) and minutes >= 30 and 0 <= (minutes % 30) <= 7 and slot_key not in already and len(snapshots) >= 5:
+    if minutes >= 30 and 0 <= (minutes % 30) <= 7 and slot_key not in already and len(snapshots) >= 5:
         prior = None
         for item in reversed(snapshots[:-1]):
             age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds() / 60

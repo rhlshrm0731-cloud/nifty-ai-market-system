@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T17:09:42.764221+05:30",
+  "generated_at_ist": "2026-12-28T17:16:24.280806+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 251,
-  "market_snapshots_count": 17,
+  "historical_news_count": 257,
+  "market_snapshots_count": 18,
   "feed_errors": [],
   "news": [
     {
@@ -145,14 +145,6 @@
       "category": "India • Monetary policy"
     },
     {
-      "title": "RBI Bulletin – December 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p> Today, the Reserve Bank released the <a href=\"https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?yr=2026&mon=12\" class=\"links\" target=\"_blank\">December 2026</a> issue of its monthly Bulletin. The Bulletin includes three speeches, four articles and current statistics.</p>      <p> The four articles are: I. State of the Economy; II. Monetary Indicators and Their Information Content for Policy: Evidence from Pre- and Post-FIT Regimes; III. Government Finances 2026-27: A Half-Yearly Review; and IV. Complaint Typologies: Insights from the RBI Ombudsman Scheme. </p>      <p class=\"head\">I. State of the Economy</p>      <p> The global economy sustained its expansion in a challenging macroeconomic environment. The global conditions have since improved with a decline in oil prices and favourable geopolitical developments. However, there are emerging sources of risks. Broad-based inflationary pressures have prompted major central banks to tighten monetary policy in November and December. Global liquidity is tightening, leading to higher borrowing costs, while public debt remains elevated. Investor sentiments are impacted by the uncertainties over the prospects of artificial intelligence related investments. </p>      <p> The Indian economy continues to be resilient, witnessing strong growth in Q2:2026-27. The high frequency indicators for Q3 suggest continuing momentum. However, inflationary pressures are becoming more entrenched and broad-based. With inflation exceeding the upper tolerance level, the Monetary Policy Committee raised the policy rate by 50 basis points while maintaining the calibrated tightening stance. India&rsquo;s external sector is gaining strength with high growth in merchandise expor",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254",
-      "date": "Thu, 24 Dec 2026 18:20:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
       "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DPSS/2026-27/485<br>CO.DPSS.POLC.No.S993/02-10-007/2026-2027</p>    <p align=\"right\">December 24, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Payment Systems &ndash; Miscellaneous) Directions, 2026</p>    <table width=\"90%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">      <tr>        <td align=\"center\" class=\"head\">Table of Contents</td>      </tr>      <tr>        <td><a href=\"#C1\" class=\"links\">Chapter I - Preliminary</a></td>      </tr>      <tr>        <td><a href=\"#C11\" class=\"links\">1. Short Title and Commencement</a></td>      </tr>      <tr>        <td><a href=\"#C12\" class=\"links\">2. Applicability</a></td>      </tr>      <tr>        <td><a href=\"#C13\" class=\"links\">3. Definitions</a></td>      </tr>      <tr>        <td><a href=\"#C2\" class=\"links\">Chapter &ndash; II &ndash; Payment System - General</a></td>      </tr>      <tr>        <td><a href=\"#C24\" class=\"links\">4. Streamlining QR Code infrastructure</a></td>      </tr>      <tr>        <td><a href=\"#C25\" class=\"links\">5. Framework for Geo-tagging of Payment System Touch Points</a></td>      </tr>      <tr>        <td><a href=\"#C26\" class=\"links\">6. Framework for Facilitating Small Value Digital Payments in Offline Mode</a></td>      </tr>      <tr>        <td><a href=\"#C27\" class=\"links\">7. Facilitating accessibility to digital payment systems for Persons with Disabilities</a></td>      </tr>      <tr>        <td><a href=\"#C28\" class=\"links\">8. Reporting to Central Payments Fraud Information Registry</a></td>      </tr>      <tr>        <td><a href=\"#C3\" class=\"links\">Chapter III &ndash; Payment System - Specific</a></td>      </tr>      <tr>        <td><a href=\"#C3A\" class=\"l",
       "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0",
@@ -263,6 +255,14 @@
       "date": "Thu, 10 Dec 2026 08:00:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "RBI releases ‘Statistical Tables Relating to Banks in India: 2025-26’",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>Today, the Reserve Bank of India released its annual web publication entitled &lsquo;<a href=\"https://www.rbi.org.in/scripts/AnnualPublications.aspx?head=Statistical%20Tables%20Relating%20to%20Banks%20in%20India\" target=\"_blank\" class=\"links\">Statistical Tables Relating to Banks in India: 2025-26</a>&rsquo; covering the activities of the Indian banking sector.</p>    <p>2. The publication presents entity-wise information on major items of liabilities and assets along with their maturity profile; income and expenses; select financial ratios; capital to risk weighted asset ratios (CRARs); number of employees; movement of non-performing assets (NPAs); exposure to sensitive sectors and contingent liabilities of scheduled commercial banks (excluding regional rural banks). In addition, details of priority sector advances, unclaimed deposits of scheduled commercial banks, and state wise distribution of consolidated balance sheet of rural co-operative banks are also presented<sup data-toggle=\"tooltip\" title=\"The main points of these data are covered in the ‘Report on Trend and Progress of Banking in India 2025-26’ which is being released simultaneously\"><a href=\"#F1\" class=\"links\">1</a></sup>.</p>    <p>3. The publication can be accessed on the RBI&rsquo;s Database on Indian Economy (DBIE) (<a href=\"https://data.rbi.org.in\" target=\"_blank\" class=\"links\">https://data.rbi.org.in</a>) portal under the &lsquo;<a href=\"https://data.rbi.org.in/#/dbie/reports/Publication/Time-Series%20Publications/Statistical%20Tables%20Relating%20to%20Banks%20in%20India\" target=\"_blank\" class=\"links\">Publications</a>&rsquo; tab, where updated time series data are available.</p>    <p align=\"right\"><span class=\"head\">(Brij Raj)<",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64264",
+      "date": "Mon, 28 Dec 2026 17:15:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
     },
     {
       "title": "Report on Trend and Progress of Banking in India 2025-26",
@@ -449,202 +449,202 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Power & Instrumentation (Gujarat) Limited",
-      "details": "Power & Instrumentation (Gujarat) Limited has informed the Exchange regarding a press release dated December 28, 2026, titled \"PFA \". |SUBJECT: Press Release",
-      "link": "https://nsearchives.nseindia.in/corporate/PIGL_28122026170840_PIGL_Press_Release_Order_BaggedSD.pdf",
-      "date": "28-Dec-2026 17:08:51",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "AWL Agri Business Limited",
-      "details": "AWL Agri Business Limited has informed the Exchange regarding voting results of  Postal Ballot |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/AWL_28122026170838_2.pdf",
-      "date": "28-Dec-2026 17:08:50",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Oriental Nagpur Betul Highway Limited",
-      "details": "Trading Window |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ONBHL_28122026170833_Intimation.pdf",
-      "date": "28-Dec-2026 17:08:39",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vraj Iron and Steel Limited",
-      "details": "Vraj Iron and Steel Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23019_WebXMLFile_20261228_170835608.xml",
-      "date": "28-Dec-2026 17:08:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "A2Z Infra Engineering Limited",
-      "details": "A2Z Infra Engineering Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/A2ZINFRA_28122026170752_ClosureOfTradingWindow31122026.pdf",
-      "date": "28-Dec-2026 17:08:33",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vision Infra Equipment Solutions Limited",
-      "details": "Vision Infra Equipment Solutions Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23752_WebXMLFile_20261228_170818355.xml",
-      "date": "28-Dec-2026 17:08:19",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Campus Activewear Limited",
-      "details": "CAMPUS ACTIVEWEAR LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20295_WebXMLFile_20261228_170813406.xml",
-      "date": "28-Dec-2026 17:08:14",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "HDB Financial Services Limited",
-      "details": "HDB Financial Services Limited has informed the Exchange about Board Meeting to be held on 14-Jan-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended December 2026 . |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_24797_WebXMLFile_20261228_170742190.xml",
-      "date": "28-Dec-2026 17:07:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "AWL Agri Business Limited",
-      "details": "AWL Agri Business Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/AWL_28122026170711_2.pdf",
-      "date": "28-Dec-2026 17:07:22",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Eveready Industries India Limited",
-      "details": "EVEREADY INDUSTRIES INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2275_WebXMLFile_20261228_170658633.xml",
-      "date": "28-Dec-2026 17:06:59",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "DS Kulkarni Developers Limited",
-      "details": "D S KULKARNI DEVELOPERS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1042_WebXMLFile_20261228_170639450.xml",
-      "date": "28-Dec-2026 17:06:40",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "TREJHARA SOLUTIONS LIMITED",
-      "details": "TREJHARA SOLUTIONS LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/TREJHARA2017_28122026170455_TSL_Trading_Window_Closure_December_2026.pdf",
-      "date": "28-Dec-2026 17:06:37",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Intrasoft Technologies Limited",
-      "details": "INTRASOFT TECHNOLOGIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3155_WebXMLFile_20261228_170632863.xml",
-      "date": "28-Dec-2026 17:06:33",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Fine Organic Industries Limited",
-      "details": "Fine Organic Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/FINEORG_28122026170331_Intimation_of_closure_of_trading_window.pdf",
-      "date": "28-Dec-2026 17:06:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "GANESH HOUSING LIMITED",
-      "details": "GANESH HOUSING LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1508_WebXMLFile_20261228_170620818.xml",
-      "date": "28-Dec-2026 17:06:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vision Infra Equipment Solutions Limited",
-      "details": "Trading Window |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/VISION_28122026170601_Trading_WindowClosure_Intimation_Dec_2026.pdf",
-      "date": "28-Dec-2026 17:06:12",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Ahlada Engineers Limited",
-      "details": "Ahlada Engineers Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/AHLADA_28122026170546_AEL_CTW_31122026_signed.pdf",
-      "date": "28-Dec-2026 17:06:02",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
       "title": "Lincoln Pharmaceuticals Limited",
-      "details": "LINCOLN PHARMACEUTICALS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_13296_WebXMLFile_20261228_170532551.xml",
-      "date": "28-Dec-2026 17:05:33",
+      "details": "Lincoln Pharmaceuticals Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.inLINCOLN_28122026171446_Intimation.PDF",
+      "date": "28-Dec-2026 17:16:01",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Vision Infra Equipment Solutions Limited",
-      "details": "Vision Infra Equipment Solutions Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/VISION_28122026170420_Trading_WindowClosure_Intimation_Dec_2026.pdf",
-      "date": "28-Dec-2026 17:05:30",
+      "title": "VMS TMT Limited",
+      "details": "VMS TMT Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VMSTMTLTD_28122026171527_Closureoftradingwindow.pdf",
+      "date": "28-Dec-2026 17:15:52",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Gujarat Fluorochemicals Limited",
-      "details": "Gujarat Fluorochemicals Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/FLUOROCHEM_28122026165912_GFCL-TradingWindowClosure-31December2026.pdf",
-      "date": "28-Dec-2026 17:05:14",
+      "title": "Aptus Value Housing Finance India Limited",
+      "details": "Aptus Value Housing Finance India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/APTUS_28122026171538_Closure_of_trading_window_Q3_2027_sd.pdf",
+      "date": "28-Dec-2026 17:15:49",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Ravindra Energy Limited",
-      "details": "Ravindra Energy Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/RAVINDRA_28122026170444_1.pdf",
-      "date": "28-Dec-2026 17:05:03",
+      "title": "Kansai Nerolac Paints Limited",
+      "details": "KANSAI NEROLAC PAINTS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1149_WebXMLFile_20261228_171537495.xml",
+      "date": "28-Dec-2026 17:15:38",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Edelweiss Financial Services Limited",
-      "details": "Edelweiss Financial Services Limited has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_2688_WebXMLFile_20261228_170457881.xml",
-      "date": "28-Dec-2026 17:04:58",
+      "title": "IFB Industries Limited",
+      "details": "IFB Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/IFBIND1_28122026171501_TWC_DEC2026.pdf",
+      "date": "28-Dec-2026 17:15:23",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Huhtamaki India Limited",
-      "details": "Huhtamaki India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/HUHTAMAKI_28122026170252_Trading_window_closure_for_Q4_2026.pdf",
-      "date": "28-Dec-2026 17:04:51",
+      "title": "Maheshwari Logistics Limited",
+      "details": "MAHESHWARI LOGISTICS LIMITED has informed the Exchange about Board Meeting to be held on 04-Jan-2027 to consider Other business. |SUBJECT: Board Meeting Intimation",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_14468_WebXMLFile_20261228_171517915.xml",
+      "date": "28-Dec-2026 17:15:18",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vertis Infrastructure Trust",
+      "details": "Vertis Infrastructure Trust has informed the Exchange regarding outcome of the meeting of the Finance Standing Committee held on Monday, December 28, 2026. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/HIGHWAYS_28122026171438_Intimation-FSC_28-12-26.pdf",
+      "date": "28-Dec-2026 17:15:07",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Gokul Agro Resources Limited",
+      "details": "Gokul Agro Resources Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/GOKULAGRO_28122026171455_111.pdf",
+      "date": "28-Dec-2026 17:15:05",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vedanta Iron and Steel Limited",
+      "details": "Vedanta Iron and Steel Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VEDANTAIRONSTEEL_28122026171429_TradingwindowclosureQ3signed.pdf",
+      "date": "28-Dec-2026 17:14:58",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Anand Rathi Share and Stock Brokers Limited",
+      "details": "Anand Rathi Share and Stock Brokers Limited has informed the Exchange regarding 'Announcement under Regulation 31A- Submission of Application to the Exchanges'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/ARSSBL_2024_28122026171406_Submission_of_Application_sd.pdf",
+      "date": "28-Dec-2026 17:14:52",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vedanta Power Limited",
+      "details": "Vedanta Power Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17932_WebXMLFile_20261228_171436828.xml",
+      "date": "28-Dec-2026 17:14:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Godrej Industries Limited",
+      "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/Anupama_28122026171406_74CPRedemption_28122026_sd.pdf",
+      "date": "28-Dec-2026 17:14:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Felix Industries Limited",
+      "details": "Felix Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/FELIX_28122026171055_Trading_window_closure.pdf",
+      "date": "28-Dec-2026 17:14:19",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SKF India (Industrial) Limited",
+      "details": "This is to inform that the Company conducted the Postal Ballot through remote e-voting process, seeking approval of the Members for the resolutions as set out in the Notice of Postal Ballot ( Notice ) dated Monday, 23rd November 2026. In this regard, please find enclosed the following   1) Pursuant to Regulation 30 and  44(3) of the SEBI LODR, the Results of the Postal Ballot through remove e-voting on the aforesaid resolutions are enclosed  in the prescribed format as  Annexure - A.  2) Pursuant to Section 108 of the Companies Act, 2013 and Rule 20 (4) (xii) of the Companies (Management and Administration), Rules 2014, the Scrutinizer s Report dated Monday, 28th December 2026 on remote e-voting is enclosed herewith as an Annexure - B. |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/SKFINDUS25_28122026171112_NSE.pdf",
+      "date": "28-Dec-2026 17:14:16",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
       "title": "Manaksia Coated Metals & Industries Limited",
-      "details": "MANAKSIA COATED METALS AND INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_11754_WebXMLFile_20261228_170450886.xml",
-      "date": "28-Dec-2026 17:04:51",
+      "details": "Manaksia Coated Metals & Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/MANAKCOAT_28122026171349_Closure_of_Trading_Window.pdf",
+      "date": "28-Dec-2026 17:14:13",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Bansal Wire Industries Limited",
-      "details": "Bansal Wire Industries Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23147_WebXMLFile_20261228_170438898.xml",
-      "date": "28-Dec-2026 17:04:39",
+      "title": "SBI Factors Limited",
+      "details": "Trading Window |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/SBIGFL_28122026171107_LettertoNSEdated28122026ClosureofTradingWindowfortheDecember2026.pdf",
+      "date": "28-Dec-2026 17:14:02",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "TAKE Limited",
+      "details": "TAKE Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TAKE_28122026171303_Tradingwindowclosure.pdf",
+      "date": "28-Dec-2026 17:13:55",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Airpro Technology India Limited",
+      "details": "Significant movement in price has been observed in Airpro Technology India Limited. The Exchange, in order to ensure that investors have latest relevant information about the company and to inform the market place so that the interest of the investors is safeguarded, has written to the company. The response from the company is awaited. |SUBJECT: Price movement",
+      "link": "",
+      "date": "28-Dec-2026 17:13:40",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Commercial Syn Bags Limited",
+      "details": "Commercial Syn Bags Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22749_WebXMLFile_20261228_171328613.xml",
+      "date": "28-Dec-2026 17:13:29",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ARC Insulation & Insulators Limited",
+      "details": "Significant movement in price has been observed in ARC Insulation & Insulators Limited. The Exchange, in order to ensure that investors have latest relevant information about the company and to inform the market place so that the interest of the investors is safeguarded, has written to the company. The response from the company is awaited. |SUBJECT: Price movement",
+      "link": "",
+      "date": "28-Dec-2026 17:13:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bharat Forge Limited",
+      "details": "Bharat Forge Limited has informed the Exchange about Acquisition |SUBJECT: Acquisition",
+      "link": "https://nsearchives.nseindia.in/corporate/ANILSHINDE_28122026171218_SEIntimationInvestmentBFGH.pdf",
+      "date": "28-Dec-2026 17:12:53",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SECUREKLOUD TECHNOLOGIES LIMITED",
+      "details": "SECUREKLOUD TECHNOLOGIES LIMITED has informed the Exchange regarding Disclosure in relation to Default |SUBJECT: Fraud/Default/Arrest-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ANN_FRAUD_8380_WebXMLFile_20261228_171250269.xml",
+      "date": "28-Dec-2026 17:12:51",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "BirlaNu Limited",
+      "details": "BIRLANU LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1040_WebXMLFile_20261228_171232040.xml",
+      "date": "28-Dec-2026 17:12:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Shipping Corporation of India Land and Assets Limited",
+      "details": "SHIPPING CORPORATION OF INDIA LAND AND ASSETS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21986_WebXMLFile_20261228_171213237.xml",
+      "date": "28-Dec-2026 17:12:14",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SECUREKLOUD TECHNOLOGIES LIMITED",
+      "details": "Subsequent Intimation on payment of Interest on Loans from Banks/ Financial Institutions.'. |SUBJECT: Defaults on Payment of Interest/Principal",
+      "link": "https://nsearchives.nseindia.in/corporate/SECURKLOUD_28122026171102_E48_IB_CC_Interest_default_Subsequent_Intimation.pdf",
+      "date": "28-Dec-2026 17:12:01",
       "source": "NSE",
       "category": "India • Corporate"
     }
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T17:09:42.764221+05:30",
+    "generated_at_ist": "2026-12-28T17:16:24.280806+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
