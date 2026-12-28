@@ -38,7 +38,7 @@ jobs:
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: python cloud_monitor.py
       - name: Install FYERS evaluator dependency
-        run: python -m pip install fyers-apiv3
+        run: python -m pip install fyers-apiv3 cryptography
       - name: Build automatic 30-minute NIFTY option-chain scenario
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
