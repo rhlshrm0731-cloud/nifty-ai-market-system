@@ -4,9 +4,12 @@ GitHub Actions polls FYERS approximately every five minutes during NSE hours.
 Each half-hour slot gets a prediction BEFORE its next 30-minute outcome; the
 next due run evaluates it against the observed NIFTY spot and stores the score.
 """
+import base64
+import hashlib
 import json
 import os
 import urllib.request
+from cryptography.fernet import Fernet, InvalidToken
 from datetime import datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -19,8 +22,7 @@ HISTORY = OUT / "history"
 OUT.mkdir(exist_ok=True)
 HISTORY.mkdir(exist_ok=True)
 SNAPSHOTS = HISTORY / "nifty-option-snapshots.jsonl"
-FORECASTS = HISTORY / "nifty-30m-forecasts.jsonl"
-EVALUATIONS = HISTORY / "nifty-30m-evaluations.jsonl"
+PRIVATE_STORE = HISTORY / "nifty-30m-private.enc"
 REPORT = OUT / "nifty-30m-scenario.json"
 OPEN = time(9, 15)
 CLOSE = time(15, 30)
@@ -114,8 +116,9 @@ def main():
     snapshots = [x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]
     snapshots = snapshots[-180:]
 
-    forecasts = read_jsonl(FORECASTS)
-    evaluations = read_jsonl(EVALUATIONS)
+    private_data = load_private(PRIVATE_STORE, service_key)
+    forecasts = private_data["forecasts"]
+    evaluations = private_data["evaluations"]
     evaluated_ids = {x.get("forecast_id") for x in evaluations}
     latest_eval = None
 
@@ -149,7 +152,6 @@ def main():
                 "absolute_error_points": round(abs(actual_spot - float(forecast["predicted_spot"])), 2),
                 "evaluation_note": ("अनुमान की दिशा/sideways सीमा सही रही।" if hit else "अनुमान की दिशा वास्तविक चाल से अलग रही।"),
             }
-            append_jsonl(EVALUATIONS, evaluation)
             evaluations.append(evaluation)
             evaluated_ids.add(fid)
             latest_eval = evaluation
@@ -206,7 +208,6 @@ def main():
                 "simple_reason": simple_reason,
                 "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
             }
-            append_jsonl(FORECASTS, new_forecast)
             forecasts.append(new_forecast)
 
     pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
@@ -220,6 +221,7 @@ def main():
         "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
         "data_source": "FYERS"
     }
+    save_private(PRIVATE_STORE, service_key, forecasts, evaluations)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("NMG 30m forecast engine:", report["status"], "spot:", spot,
           "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
