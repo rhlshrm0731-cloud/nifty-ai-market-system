@@ -4,6 +4,8 @@ GitHub Actions polls FYERS approximately every five minutes during NSE hours.
 Each half-hour slot gets a prediction BEFORE its next 30-minute outcome; the
 next due run evaluates it against the observed NIFTY spot and stores the score.
 """
+import base64
+import hashlib
 import json
 import os
 import urllib.request
@@ -11,6 +13,7 @@ from datetime import datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from cryptography.fernet import Fernet, InvalidToken
 from fyers_apiv3 import fyersModel
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -19,8 +22,7 @@ HISTORY = OUT / "history"
 OUT.mkdir(exist_ok=True)
 HISTORY.mkdir(exist_ok=True)
 SNAPSHOTS = HISTORY / "nifty-option-snapshots.jsonl"
-FORECASTS = HISTORY / "nifty-30m-forecasts.jsonl"
-EVALUATIONS = HISTORY / "nifty-30m-evaluations.jsonl"
+PRIVATE_STORE = HISTORY / "nifty-30m-private.enc"
 REPORT = OUT / "nifty-30m-scenario.json"
 OPEN = time(9, 15)
 CLOSE = time(15, 30)
@@ -59,24 +61,73 @@ def read_jsonl(path):
 
 def append_jsonl(path, item):
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+        handle.write(json.dumps(item, ensure_ascii=False) + "\\n")
+
+
+def private_cipher(service_key):
+    key = base64.urlsafe_b64encode(hashlib.sha256(service_key.encode("utf-8")).digest())
+    return Fernet(key)
+
+
+def load_private(service_key):
+    if not PRIVATE_STORE.exists():
+        return {"forecasts": [], "evaluations": []}
+    try:
+        raw = private_cipher(service_key).decrypt(PRIVATE_STORE.read_bytes())
+        data = json.loads(raw.decode("utf-8"))
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+    except (InvalidToken, ValueError, OSError) as exc:
+        raise RuntimeError("Admin forecast archive decrypt नहीं हुआ; overwrite नहीं किया।") from exc
+
+
+def save_private(service_key, forecasts, evaluations):
+    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations},
+                     ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    PRIVATE_STORE.write_bytes(private_cipher(service_key).encrypt(raw))
 
 
 def pct(new, old):
-    return ((new / old) - 1.0) * 100 if old not in (None, 0) and new is not None else 0.0
+    return ((new / old) - 1.0) * 100 if old not in (None, 0) and new is not None else None
 
 
-def get_direction(spot_change, put_change, call_change):
-    # Price action gets the largest weight; OI is confirmation, not a standalone signal.
-    score = 0
-    score += 2 if spot_change > 0.04 else -2 if spot_change < -0.04 else 0
-    score += 1 if put_change > 0 else -1 if put_change < 0 else 0
-    score += -1 if call_change > 0 else 1 if call_change < 0 else 0
-    if score >= 2:
-        return "UP", score
-    if score <= -2:
-        return "DOWN", score
-    return "SIDEWAYS", score
+def median_change(before, after, side):
+    values = []
+    for symbol in set(before).intersection(after):
+        a, b = before[symbol], after[symbol]
+        if a.get("type") == side and a.get("ltp") is not None and b.get("ltp") is not None:
+            old_value, new_value = float(a["ltp"]), float(b["ltp"])
+            if old_value > 0:
+                values.append((new_value / old_value - 1.0) * 100)
+    if not values:
+        return None
+    values.sort()
+    mid = len(values) // 2
+    return values[mid] if len(values) % 2 else (values[mid - 1] + values[mid]) / 2
+
+
+def get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, pe_premium_pct):
+    score, evidence = 0, []
+    if spot_change is not None:
+        if spot_change >= 0.06:
+            score += 2; evidence.append("NIFTY momentum ऊपर")
+        elif spot_change <= -0.06:
+            score -= 2; evidence.append("NIFTY momentum नीचे")
+    if put_change_pct is not None and call_change_pct is not None:
+        if put_change_pct >= 0.25 and call_change_pct <= 0:
+            score += 2; evidence.append("Put OI बढ़ा और Call OI घटा/स्थिर")
+        elif call_change_pct >= 0.25 and put_change_pct <= 0:
+            score -= 2; evidence.append("Call OI बढ़ा और Put OI घटा/स्थिर")
+        elif put_change_pct > call_change_pct + 0.25:
+            score += 1; evidence.append("Put OI की बढ़त Call से अधिक")
+        elif call_change_pct > put_change_pct + 0.25:
+            score -= 1; evidence.append("Call OI की बढ़त Put से अधिक")
+    if ce_premium_pct is not None and pe_premium_pct is not None:
+        spread = ce_premium_pct - pe_premium_pct
+        if spread >= 1.0:
+            score += 1; evidence.append("CE premium, PE से मजबूत")
+        elif spread <= -1.0:
+            score -= 1; evidence.append("PE premium, CE से मजबूत")
+    return ("UP" if score >= 2 else "DOWN" if score <= -2 else "SIDEWAYS"), score, evidence
 
 
 def main():
@@ -104,18 +155,27 @@ def main():
         symbol = str(row.get("symbol") or "")
         if kind in ("CE", "PE") and symbol and row.get("ltp") is not None:
             contracts[symbol] = {"type": kind, "strike": row.get("strike_price"),
-                                 "ltp": float(row["ltp"]), "oi": float(row.get("oi") or 0)}
+                                 "ltp": float(row["ltp"]), "oi": float(row.get("oi") or 0),
+                                 "volume": float(row.get("volume") or 0),
+                                 "change_oi": float(row.get("change_oi") or 0),
+                                 "bid": float(row.get("bid") or 0), "ask": float(row.get("ask") or 0),
+                                 "iv": float(row.get("iv") or 0)}
     if spot <= 0 or not contracts:
         raise RuntimeError("FYERS से NIFTY spot या option contracts नहीं मिले।")
 
+    ce_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "CE")
+    pe_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "PE")
     snapshot = {"timestamp_ist": now.isoformat(), "market_date": now.date().isoformat(),
-                "spot": spot, "call_oi": call_oi, "put_oi": put_oi, "contracts": contracts}
+                "spot": spot, "call_oi": call_oi, "put_oi": put_oi,
+                "ce_volume": ce_volume, "pe_volume": pe_volume,
+                "total_volume": ce_volume + pe_volume, "contracts": contracts}
     append_jsonl(SNAPSHOTS, snapshot)
     snapshots = [x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]
     snapshots = snapshots[-180:]
 
-    forecasts = read_jsonl(FORECASTS)
-    evaluations = read_jsonl(EVALUATIONS)
+    private_data = load_private(service_key)
+    forecasts = private_data["forecasts"]
+    evaluations = private_data["evaluations"]
     evaluated_ids = {x.get("forecast_id") for x in evaluations}
     latest_eval = None
 
@@ -149,7 +209,6 @@ def main():
                 "absolute_error_points": round(abs(actual_spot - float(forecast["predicted_spot"])), 2),
                 "evaluation_note": ("अनुमान की दिशा/sideways सीमा सही रही।" if hit else "अनुमान की दिशा वास्तविक चाल से अलग रही।"),
             }
-            append_jsonl(EVALUATIONS, evaluation)
             evaluations.append(evaluation)
             evaluated_ids.add(fid)
             latest_eval = evaluation
@@ -178,15 +237,20 @@ def main():
             spot_change = pct(spot, float(prior["spot"]))
             put_change = put_oi - float(prior.get("put_oi") or 0)
             call_change = call_oi - float(prior.get("call_oi") or 0)
-            direction, score = get_direction(spot_change, put_change, call_change)
+            put_change_pct = pct(put_oi, float(prior.get("put_oi") or 0))
+            call_change_pct = pct(call_oi, float(prior.get("call_oi") or 0))
+            ce_premium_pct = median_change(prior.get("contracts", {}), contracts, "CE")
+            pe_premium_pct = median_change(prior.get("contracts", {}), contracts, "PE")
+            direction, score, evidence = get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, pe_premium_pct)
             # Build a conservative range from observed movement and a minimum volatility floor.
             recent_spots = [float(x["spot"]) for x in snapshots[-7:]]
             observed_span = max(recent_spots) - min(recent_spots) if len(recent_spots) > 1 else 0
             band = max(spot * 0.00065, observed_span * 1.35, 18.0)
             momentum_points = max(-band * 0.55, min(band * 0.55, spot - float(prior["spot"])))
             predicted = spot + (momentum_points if direction == "UP" else -abs(momentum_points) if direction == "DOWN" else 0)
-            strength = min(30, abs(score) * 7)
-            ce_weight = 50 + strength if direction == "UP" else 50 - strength if direction == "DOWN" else 50
+            strength = min(24, abs(score) * 5)
+            ce_weight = (50 + strength) if direction == "UP" else (50 - strength) if direction == "DOWN" else None
+            confidence = min(78, 45 + abs(score) * 7) if direction != "SIDEWAYS" else None
             simple_reason = (
                 "NIFTY का 30-मिनट momentum ऊपर है और Option Chain में Put/Call OI ने तेजी की पुष्टि की।" if direction == "UP" else
                 "NIFTY का 30-मिनट momentum नीचे है और Option Chain में Call/Put OI ने कमजोरी की पुष्टि की।" if direction == "DOWN" else
@@ -200,14 +264,21 @@ def main():
                 "predicted_high": round(max(spot, predicted) + band, 2),
                 "sideways_band_points": round(max(12.0, band * 0.45), 2),
                 "predicted_direction": direction, "ce_bias_pct": ce_weight,
-                "pe_bias_pct": 100 - ce_weight, "confidence_pct": 50 + strength,
-                "spot_change_30m_pct": round(spot_change, 4),
+                "pe_bias_pct": (100 - ce_weight) if ce_weight is not None else None,
+                "confidence_pct": confidence,
+                "spot_change_30m_pct": round(spot_change, 4) if spot_change is not None else None,
+                "call_oi": round(call_oi), "put_oi": round(put_oi),
                 "call_oi_change": round(call_change), "put_oi_change": round(put_change),
+                "call_oi_change_pct": round(call_change_pct, 3) if call_change_pct is not None else None,
+                "put_oi_change_pct": round(put_change_pct, 3) if put_change_pct is not None else None,
                 "pcr": round(put_oi / call_oi, 3) if call_oi else None,
-                "simple_reason": simple_reason,
+                "ce_volume": round(ce_volume), "pe_volume": round(pe_volume),
+                "total_volume": round(ce_volume + pe_volume),
+                "ce_premium_median_change_pct": round(ce_premium_pct, 3) if ce_premium_pct is not None else None,
+                "pe_premium_median_change_pct": round(pe_premium_pct, 3) if pe_premium_pct is not None else None,
+                "evidence": evidence, "simple_reason": simple_reason,
                 "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
             }
-            append_jsonl(FORECASTS, new_forecast)
             forecasts.append(new_forecast)
 
     pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
@@ -221,6 +292,7 @@ def main():
         "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
         "data_source": "FYERS"
     }
+    save_private(service_key, forecasts, evaluations)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("NMG 30m forecast engine:", report["status"], "spot:", spot,
           "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
