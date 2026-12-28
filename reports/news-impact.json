@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-28T18:33:19.373067+05:30",
+  "generated_at_ist": "2026-12-28T18:34:33.054630+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
@@ -449,6 +449,38 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Authum Investment & Infrastructure Limited",
+      "details": "Authum Investment & Infrastructure Limited has informed the Exchange regarding Cessation of  Ms. Purvi Sanghavi as Internal Auditor of the company w.e.f. December 24, 2026 plesase note that this announcement is an update of the original announcement dated December 24, 2026 and resignation letter is enclosed herewith as per para 7C of SEBI (LODR) REg. 2015 |SUBJECT: Cessation",
+      "link": "https://nsearchives.nseindia.in/corporate/Authum123_28122026183322_CoveringLetterwith_Resignation.pdf",
+      "date": "28-Dec-2026 18:33:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Rays of Belief Limited",
+      "details": "Rays of Belief Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26756_WebXMLFile_20261228_183326386.xml",
+      "date": "28-Dec-2026 18:33:27",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vaibhav Global Limited",
+      "details": "Vaibhav Global Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VAIBHAVGBL_28122026183110_TradingWindow.pdf",
+      "date": "28-Dec-2026 18:33:18",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Tieramet Limited",
+      "details": "Tieramet Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_29472_WebXMLFile_20261228_183310974.xml",
+      "date": "28-Dec-2026 18:33:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "V.L.Infraprojects Limited",
       "details": "V.L.Infraprojects Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
       "link": "https://nsearchives.nseindia.in/corporate/VLINFRA_28122026183141_WorkOrder.pdf",
@@ -615,38 +647,6 @@
       "date": "28-Dec-2026 18:25:29",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Jeena Sikho Lifecare Limited",
-      "details": "Jeena Sikho Lifecare Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/JEENASIKHO_28122026182510_Intimation-Trading_Window_Closure_signed.pdf",
-      "date": "28-Dec-2026 18:25:19",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Delta Manufacturing Limited",
-      "details": "Delta Manufacturing Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/DELTAMAGNT_28122026182436_DML.pdf",
-      "date": "28-Dec-2026 18:25:15",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "KRBL Limited",
-      "details": "KRBL Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1927_WebXMLFile_20261228_182444190.xml",
-      "date": "28-Dec-2026 18:24:45",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ABC Industries India Limited",
-      "details": "ABC INDUSTRIES INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19522_WebXMLFile_20261228_182443419.xml",
-      "date": "28-Dec-2026 18:24:44",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T18:33:19.373067+05:30",
+    "generated_at_ist": "2026-12-28T18:34:33.054630+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
