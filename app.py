@@ -1513,6 +1513,31 @@ if active_section == "📊 Daily NIFTY Report":
             return rows
         forecast_rows = read_forecast_rows("reports/history/nifty-forecasts.jsonl")
         evaluation_rows = read_forecast_rows("reports/history/nifty-evaluations.jsonl")
+
+        # In-app alert center: visible on the dashboard whenever new forecast/evaluation data arrives.
+        st.markdown("### 🔔 App Notifications")
+        latest_forecast = forecast_rows[-1] if forecast_rows else None
+        latest_evaluation = evaluation_rows[-1] if evaluation_rows else None
+        if latest_forecast:
+            st.info(
+                "📈 नया 15-minute NIFTY forecast • " +
+                str(latest_forecast.get("predicted_direction", "—")) +
+                " • Entry " + str(latest_forecast.get("entry_level", "—")) +
+                " • Expected " + str(latest_forecast.get("expected_level", "—")) +
+                " • समय " + str(latest_forecast.get("created_at_ist", "—"))
+            )
+        else:
+            st.warning("अभी कोई 15-minute forecast record नहीं मिला। Data आते ही notification यहाँ दिखेगा।")
+        if latest_evaluation:
+            verdict = "सही" if latest_evaluation.get("direction_hit") else "गलत"
+            (st.success if latest_evaluation.get("direction_hit") else st.error)(
+                "🧾 15-minute evaluation • " + verdict +
+                " • Forecast " + str(latest_evaluation.get("forecast_id", "—")) +
+                " • Actual " + str(latest_evaluation.get("actual_level", "—")) +
+                " • बदलाव " + str(latest_evaluation.get("actual_change_points", "—")) + " points"
+            )
+        else:
+            st.caption("15 मिनट पूरे होने और actual candle मिलने के बाद evaluation notification यहाँ आएगा।")
         if forecast_rows:
             st.markdown("**हाल के 15-minute forecasts**")
             st.dataframe(pd.DataFrame([{
