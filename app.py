@@ -419,8 +419,17 @@ def verified_supabase_user(user):
     return bool(user.get("email_confirmed_at") or user.get("confirmed_at"))
 
 def approved_by_admin(email):
-    """Legacy compatibility: public access no longer requires manual admin approval."""
-    return bool(str(email).strip())
+    """Only admin-approved, email-verified accounts may enter the NMG user app."""
+    normalized = str(email).strip().lower()
+    if not normalized:
+        return False
+    if normalized == ADMIN_EMAIL or normalized in APPROVED_EMAILS:
+        return True
+    if not SUPABASE_SERVICE_ROLE_KEY:
+        return False
+    person = supabase_user_by_email(normalized)
+    metadata = (person or {}).get("app_metadata") or {}
+    return bool(metadata.get("nmg_approved"))
 
 def set_user_approval(email, approved):
     person = supabase_user_by_email(email)
@@ -593,6 +602,9 @@ if not st.session_state.auth_access_token:
                 if verified_email != ADMIN_EMAIL and not verified_supabase_user(auth.get("user")):
                     st.warning("पहले अपने ईमेल पर आए verification link से Email verify करें, फिर Login करें।")
                     st.stop()
+                if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
+                    st.warning("आपका अकाउंट बन गया है। Admin की मंजूरी मिलने के बाद Login कर पाएँगे।")
+                    st.stop()
                 st.session_state.auth_email = verified_email
                 st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
                 st.session_state.auth_access_token = auth.get("access_token", "")
@@ -660,6 +672,196 @@ if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_st
         st.session_state.pop(key, None)
     st.warning("आपका access Admin ने मंजूर नहीं किया है या वापस ले लिया है।")
     st.stop()
+
+# NMG SIMPLE REPORT APP — only two user-facing reports.
+def _nmg_read_json(path):
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)
+    except (OSError, ValueError):
+        return {}
+
+def _nmg_read_jsonl(path):
+    rows = []
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    continue
+    except OSError:
+        pass
+    return rows
+
+def _nmg_num(value, digits=2):
+    try:
+        return f"{float(value):,.{digits}f}"
+    except (TypeError, ValueError):
+        return "अभी उपलब्ध नहीं"
+
+def _nmg_logout():
+    access_token = str(st.session_state.get("auth_access_token", ""))
+    if access_token:
+        try:
+            req = urllib.request.Request(
+                SUPABASE_URL + "/auth/v1/logout", data=b"",
+                headers={"apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + access_token},
+                method="POST")
+            with urllib.request.urlopen(req, timeout=10):
+                pass
+        except Exception:
+            pass
+    for key in list(st.session_state.keys()):
+        if key.startswith("auth_") or key == "nmg_started":
+            st.session_state.pop(key, None)
+    nmg_cookies["refresh_token"] = ""
+    nmg_cookies.save()
+    st.rerun()
+
+st.markdown("""
+<div class="nmg-brand"><div class="nmg-brand-mark">NMG</div>
+<div><div class="nmg-brand-name">NIFTY <span>AI</span> MARKET SYSTEM</div>
+<div class="nmg-brand-sub">केवल दो रिपोर्ट • सरल हिंदी • रोज़ का मूल्यांकन</div></div></div>
+""", unsafe_allow_html=True)
+with st.container():
+    top_a, top_b = st.columns([4, 1])
+    top_a.caption("लॉगिन: " + str(st.session_state.auth_email))
+    if top_b.button("Logout", key="nmg_simple_logout"):
+        _nmg_logout()
+
+# Admin-only approval and private model scorecard. Never render these to users.
+if st.session_state.auth_role == "admin":
+    with st.expander("👑 Admin: नए अकाउंट मंजूर करें", expanded=False):
+        if not SUPABASE_SERVICE_ROLE_KEY:
+            st.warning("Admin approval के लिए SUPABASE_SERVICE_ROLE_KEY आवश्यक है।")
+        else:
+            try:
+                _people = supabase_admin_users()
+                _pending = [u for u in _people if u.get("email") and u.get("email_confirmed_at")
+                            and not (u.get("app_metadata") or {}).get("nmg_approved")
+                            and str(u.get("email","")).lower() != ADMIN_EMAIL]
+                if not _pending:
+                    st.caption("कोई verified pending account नहीं है।")
+                for _person in _pending:
+                    _email = str(_person.get("email"))
+                    _left, _right = st.columns([3, 1])
+                    _left.write(_email)
+                    if _right.button("Approve", key="nmg_approve_" + str(_person.get("id"))):
+                        set_user_approval(_email, True)
+                        st.success(_email + " को मंजूरी मिल गई।")
+                        st.rerun()
+            except Exception as _admin_error:
+                st.error("Approval list नहीं खुली: " + str(_admin_error)[:220])
+    with st.expander("🔒 Admin only: Prediction का मूल्यांकन", expanded=False):
+        _forecasts = _nmg_read_jsonl("reports/history/nifty-30m-forecasts.jsonl")
+        _evaluations = _nmg_read_jsonl("reports/history/nifty-30m-evaluations.jsonl")
+        _scored = [x for x in _evaluations if isinstance(x.get("direction_hit"), bool)]
+        _a, _b, _c = st.columns(3)
+        _a.metric("कुल Forecast", len(_forecasts))
+        _b.metric("मूल्यांकन", len(_scored))
+        _c.metric("दिशा की सफलता", (f"{sum(x['direction_hit'] for x in _scored)/len(_scored)*100:.1f}%") if _scored else "अभी नहीं")
+        if _evaluations:
+            st.dataframe(pd.DataFrame([{
+                "समय":x.get("forecast_time_ist"),"अनुमान":x.get("predicted_direction"),
+                "वास्तविक":x.get("actual_direction"),"सही":x.get("direction_hit"),
+                "अनुमानित स्तर":x.get("predicted_spot"),"वास्तविक स्तर":x.get("actual_spot"),
+                "अंतर (अंक)":x.get("absolute_error_points"),"कारण":x.get("evaluation_note")
+            } for x in _evaluations[-20:][::-1]]), use_container_width=True, hide_index=True)
+        st.caption("यह पूरा मूल्यांकन केवल Admin को दिखता है; User को सिर्फ बाजार की रिपोर्ट दिखती है।")
+
+if "nmg_started" not in st.session_state:
+    st.session_state.nmg_started = False
+if not st.session_state.nmg_started:
+    st.markdown("## नमस्कार! NMG में आपका स्वागत है।")
+    st.write("NMG आपको NIFTY की दो आसान रिपोर्ट देता है: अगले कारोबारी दिन की Daily Report और हर 30 मिनट का Market Report।")
+    st.info("यह रिसर्च ऐप है। यह खुद कोई ऑर्डर नहीं लगाता और अनुमान की गारंटी नहीं देता।")
+    if st.button("Get Started", type="primary", use_container_width=True):
+        st.session_state.nmg_started = True
+        st.rerun()
+    st.stop()
+
+st.markdown("## आपकी NIFTY रिपोर्ट")
+_nmg_choice = st.radio("रिपोर्ट चुनें", ["📅 Daily NIFTY", "🕒 30 Minutes"], horizontal=True, label_visibility="collapsed")
+
+if _nmg_choice == "📅 Daily NIFTY":
+    _daily = _nmg_read_json("reports/next-session-outlook.json")
+    _chart = _daily.get("nifty_daily_chart", {})
+    st.markdown("### 📅 अगले कारोबारी दिन का NIFTY राशिफल")
+    st.caption("बनने का समय: " + str(_daily.get("generated_at_ist", "रिपोर्ट की प्रतीक्षा")) +
+               " • लक्ष्य तारीख: " + str(_daily.get("session_date", "अगला कारोबारी दिन")))
+    if _daily.get("status") in ("complete", "technical_fallback"):
+        _bias = str(_daily.get("overall_bias", "Neutral")).lower()
+        if "bull" in _bias or "तेजी" in _bias:
+            st.success("आज का अनुमान: तेजी की तरफ")
+        elif "bear" in _bias or "मंदी" in _bias:
+            st.error("आज का अनुमान: मंदी की तरफ")
+        else:
+            st.warning("आज का अनुमान: सीमित / मिला-जुला रुझान")
+        st.caption("विश्वास स्तर: " + str(_daily.get("confidence", "Low")) +
+                   " • " + ("AI + तकनीकी विश्लेषण" if _daily.get("status") == "complete" else "तकनीकी अनुमान; AI/overnight डेटा अधूरा"))
+        _x1, _x2 = st.columns(2)
+        _x1.metric("संभावित Opening", str(_daily.get("expected_open_zone", "उपलब्ध नहीं")))
+        _x2.metric("संभावित दिन की Range", str(_daily.get("expected_close_zone", "उपलब्ध नहीं")))
+        _x3, _x4 = st.columns(2)
+        _sup = _daily.get("support_levels", [])
+        _res = _daily.get("resistance_levels", [])
+        _x3.metric("पहला Support", _nmg_num(_sup[0]) if len(_sup)>0 else "उपलब्ध नहीं")
+        _x4.metric("पहला Resistance", _nmg_num(_res[0]) if len(_res)>0 else "उपलब्ध नहीं")
+        _x5, _x6 = st.columns(2)
+        _x5.metric("दूसरा Support", _nmg_num(_sup[1]) if len(_sup)>1 else "उपलब्ध नहीं")
+        _x6.metric("दूसरा Resistance", _nmg_num(_res[1]) if len(_res)>1 else "उपलब्ध नहीं")
+        st.markdown("### आसान भाषा में कल क्या हो सकता है?")
+        st.write(_daily.get("nifty_view", "डेटा उपलब्ध नहीं।"))
+        st.write("**तेजी कब मजबूत होगी?** Resistance के ऊपर निकलकर NIFTY वहाँ टिके और option-chain भी समर्थन करे।")
+        st.write("**मंदी कब मजबूत होगी?** Support टूटे और NIFTY उसके नीचे बना रहे।")
+        st.write("**कब इंतजार करें?** NIFTY दोनों स्तरों के बीच रहे या डेटा आपस में सहमत न हो।")
+        st.markdown("### CE / PE का अनुमानित झुकाव")
+        _confidence = str(_daily.get("confidence", "Low")).lower()
+        _strength = 10 if _confidence == "low" else 20 if _confidence == "medium" else 30
+        _ce = 50 + (_strength if "bull" in _bias or "तेजी" in _bias else -_strength if "bear" in _bias or "मंदी" in _bias else 0)
+        _pe = 100 - _ce
+        _o1, _o2 = st.columns(2)
+        _o1.metric("CE की तरफ model weight", str(_ce) + "%")
+        _o2.metric("PE की तरफ model weight", str(_pe) + "%")
+        st.caption("ये model का directional weight है, जीतने की probability या actual order count नहीं। Live Call/Put OI और order count इस daily fallback में उपलब्ध नहीं हैं।")
+        st.caption("Opening और closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
+    else:
+        st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
+elif _nmg_choice == "🕒 30 Minutes":
+    _report = _nmg_read_json("reports/nifty-30m-scenario.json")
+    st.markdown("### 🕒 हर 30 मिनट का NIFTY अनुमान")
+    st.caption("हर आधे घंटे पहले अनुमान बनेगा, फिर समय पूरा होने पर वास्तविक बाजार से मिलान होगा।")
+    if _report.get("status") in ("forecast_pending", "evaluated", "complete"):
+        _pred = _report.get("forecast", _report)
+        _actual = _report.get("latest_evaluation", {})
+        _direction = str(_pred.get("predicted_direction", "WAIT")).upper()
+        if _direction == "UP":
+            st.success("अगले 30 मिनट का अनुमान: NIFTY ऊपर")
+        elif _direction == "DOWN":
+            st.error("अगले 30 मिनट का अनुमान: NIFTY नीचे")
+        else:
+            st.warning("अगले 30 मिनट का अनुमान: सीमित / SIDEWAYS")
+        _p1, _p2 = st.columns(2)
+        _p1.metric("अनुमानित NIFTY स्तर", _nmg_num(_pred.get("predicted_spot")))
+        _p2.metric("अनुमानित Range", _nmg_num(_pred.get("predicted_low")) + " – " + _nmg_num(_pred.get("predicted_high")))
+        _p3, _p4 = st.columns(2)
+        _p3.metric("शुरुआती NIFTY", _nmg_num(_pred.get("entry_spot")))
+        _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
+        st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
+        if _actual:
+            st.markdown("### पिछले 30 मिनट का वास्तविक नतीजा")
+            _r1, _r2, _r3 = st.columns(3)
+            _r1.metric("वास्तविक NIFTY", _nmg_num(_actual.get("actual_spot")))
+            _r2.metric("वास्तविक बदलाव", _nmg_num(_actual.get("actual_change_points")) + " अंक")
+            _r3.metric("अनुमान का नतीजा", "सही" if _actual.get("direction_hit") else "गलत")
+            st.caption(str(_actual.get("evaluation_note", "")))
+        st.caption("यह market research estimate है; guaranteed result या trade instruction नहीं।")
+    elif _report.get("status") == "warming_up":
+        st.info(_report.get("message", "पहला 30 मिनट का data window तैयार हो रहा है।"))
+    else:
+        st.info("पहला 30-minute forecast अगले NSE सत्र में अपने-आप बनेगा।")
+st.stop()
 
 # My Account is displayed at the top of the main page.
 
@@ -1782,7 +1984,7 @@ if active_section == "📊 Daily NIFTY Report":
                         st.warning("इस रिपोर्ट में live Gift Nifty, Option Chain OI/PCR/Max Pain और FII/DII flow की पुष्टि नहीं है। इसलिए इसे केवल technical fallback समझें।")
                     st.caption("बाजार खुलने पर live spot और option-chain data से इन levels की दोबारा पुष्टि करें।")
                     st.markdown("### Advanced technical details और पूरी रिपोर्ट")
-                        st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
+                    st.markdown("**NIFTY का conditional bias:** " + str(outlook.get("overall_bias", "Insufficient data")) +
                                     " • Confidence: " + str(outlook.get("confidence", "Low")))
                     st.write(outlook.get("nifty_view", ""))
                     st.markdown("**अगले सत्र का अनुमानित Open / Close**")
