@@ -1,5 +1,6 @@
 import json
 import os
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -294,8 +295,31 @@ for name, symbol in ALL.items():
         frame = data[symbol].dropna(subset=["Close"]) if isinstance(data.columns, pd.MultiIndex) and symbol in data.columns.get_level_values(0) else pd.DataFrame()
         if frame.empty and len(tickers) == 1:
             frame = data.dropna(subset=["Close"])
+
+        # A single Yahoo ticker can fail inside a large batch (transient cache/SQLite
+        # lock, rate limit, or upstream timeout). Retry that symbol independently so
+        # one failed constituent does not leave the full NIFTY snapshot incomplete.
         if frame.empty:
-            rows.append({"name": name, "symbol": symbol, "status": "unavailable"})
+            for attempt in range(3):
+                try:
+                    single = yf.download(
+                        symbol, period="5d", interval="15m", auto_adjust=False,
+                        progress=False, threads=False, timeout=25
+                    )
+                    if isinstance(single.columns, pd.MultiIndex):
+                        single.columns = single.columns.get_level_values(0)
+                    if not single.empty and "Close" in single.columns:
+                        frame = single.dropna(subset=["Close"]).copy()
+                    if not frame.empty:
+                        break
+                except Exception as retry_exc:
+                    print(f"Retry {attempt + 1}/3 failed for {symbol}: {str(retry_exc)[:180]}")
+                if attempt < 2:
+                    time.sleep(2 ** attempt)
+
+        if frame.empty:
+            rows.append({"name": name, "symbol": symbol, "status": "unavailable",
+                         "error": "Yahoo batch and 3 individual retries returned no candles"})
             continue
         last = frame.iloc[-1]
         prev = frame.iloc[-2] if len(frame) > 1 else None
