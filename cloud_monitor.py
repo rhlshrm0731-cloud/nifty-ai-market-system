@@ -120,7 +120,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=90) as response:
+            with urllib.request.urlopen(req, timeout=180) as response:
                 data = json.loads(response.read().decode("utf-8"))
             candidates = data.get("candidates") or []
             parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
@@ -238,7 +238,12 @@ def build_technical_fallback(chart, generated_at):
     from datetime import timedelta
     from zoneinfo import ZoneInfo
     now_ist = datetime.now(timezone.utc).astimezone(ZoneInfo(IST))
-    session = now_ist.date() + timedelta(days=1)
+    # Before the NSE open, forecast today's session; after the open, forecast the next session.
+    from datetime import time as clock_time
+    if now_ist.weekday() < 5 and now_ist.time() < clock_time(9, 15):
+        session = now_ist.date()
+    else:
+        session = now_ist.date() + timedelta(days=1)
     while session.weekday() >= 5:
         session += timedelta(days=1)
     close = float(chart["last_close"])
