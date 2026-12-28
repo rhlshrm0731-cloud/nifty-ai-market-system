@@ -1,9 +1,9 @@
 {
-  "generated_at_ist": "2026-12-28T13:02:45.916102+05:30",
+  "generated_at_ist": "2026-12-28T13:34:19.711711+05:30",
   "status": "ok",
   "created": 1,
-  "evaluated": 0,
-  "forecast_count": 1,
-  "evaluation_count": 0,
-  "latest_bar_time": "2026-12-28T13:00:00+05:30"
+  "evaluated": 1,
+  "forecast_count": 2,
+  "evaluation_count": 1,
+  "latest_bar_time": "2026-12-28T13:30:00+05:30"
 }
