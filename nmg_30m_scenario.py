@@ -187,7 +187,19 @@ def main():
         try:
             target = datetime.fromisoformat(forecast["target_time_ist"])
             age = (now - target).total_seconds() / 60
-            if age < 0 or age > 60:
+            if age < 0:
+                continue
+            if age > 60:
+                missed = {
+                    "forecast_id": fid, "forecast_time_ist": forecast.get("forecast_time_ist"),
+                    "evaluated_at_ist": now.isoformat(), "entry_spot": forecast.get("entry_spot"),
+                    "predicted_direction": forecast.get("predicted_direction"),
+                    "direction_hit": None, "range_hit": None, "status": "missed_data_window",
+                    "evaluation_note": "Target window के बाद 60 मिनट तक सत्यापित FYERS spot नहीं मिला; accuracy में शामिल नहीं।"
+                }
+                evaluations.append(missed)
+                evaluated_ids.add(fid)
+                latest_eval = missed
                 continue
             eligible = [x for x in snapshots if datetime.fromisoformat(x["timestamp_ist"]) >= target]
             if not eligible:
@@ -201,7 +213,7 @@ def main():
             low, high = float(forecast["predicted_low"]), float(forecast["predicted_high"])
             evaluation = {
                 "forecast_id": fid, "forecast_time_ist": forecast["forecast_time_ist"],
-                "evaluated_at_ist": now.isoformat(), "actual_time_ist": actual["timestamp_ist"],
+                "evaluated_at_ist": now.isoformat(), "actual_time_ist": actual["timestamp_ist"], "status": "scored",
                 "entry_spot": forecast["entry_spot"], "actual_spot": actual_spot,
                 "actual_change_points": round(change, 2), "actual_direction": actual_dir,
                 "predicted_direction": predicted_dir, "direction_hit": bool(hit),
