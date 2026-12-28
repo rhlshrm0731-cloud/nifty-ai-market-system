@@ -193,44 +193,81 @@ def render_live_chain(access_token,app_id):
         st.write(f"**PCR {pcr:.2f}:** इस snapshot में Put OI ÷ Call OI. 1 से ऊपर का मतलब returned strikes में Put OI ज्यादा; इससे अकेले तेजी/मंदी तय नहीं होती।")
     st.info("सरल पढ़ाई: Put side का बड़ा OI संभावित support क्षेत्र और Call side का बड़ा OI संभावित resistance क्षेत्र दिखा सकता है। बाजार इन स्तरों को तोड़ भी सकता है।")
     st.caption("ध्यान दें: ये गणना FYERS से अभी मिले strikes पर है; पूरे market की guarantee या trade call नहीं।")
-    # Keep a rolling 20-minute in-session snapshot history for measured changes.
+    # Rolling in-session history: compare like-for-like returned contracts over a full 30-minute window.
     now=datetime.now(IST)
+    contract_rows={}
+    for _, row in chain.iterrows():
+        symbol=str(row.get("symbol") or "")
+        if symbol:
+            contract_rows[symbol]={"type":str(row.get("option_type","")).upper(),
+                "strike":float(row["strike"]) if pd.notna(row.get("strike")) else None,
+                "ltp":float(row["ltp"]) if pd.notna(row.get("ltp")) else None,
+                "oi":float(row["oi"]) if pd.notna(row.get("oi")) else None}
     snap={"time":now,"spot":spot,"spot_change_pct":spot_change_pct,
-          "call_oi":ce,"put_oi":pe,
-          "call_oich":float(chain.loc[chain.option_type.astype(str).str.upper().eq("CE"),"change_oi"].fillna(0).sum()) if "change_oi" in chain else None,
-          "put_oich":float(chain.loc[chain.option_type.astype(str).str.upper().eq("PE"),"change_oi"].fillna(0).sum()) if "change_oi" in chain else None}
+          "call_oi":ce,"put_oi":pe,"contracts":contract_rows}
     if "nmg_signal_history" not in st.session_state: st.session_state.nmg_signal_history=[]
     st.session_state.nmg_signal_history.append(snap)
-    st.session_state.nmg_signal_history=[x for x in st.session_state.nmg_signal_history if (now-x["time"]).total_seconds()<=1800][-40:]
+    st.session_state.nmg_signal_history=[x for x in st.session_state.nmg_signal_history if (now-x["time"]).total_seconds()<=3900][-75:]
     history=st.session_state.nmg_signal_history
-    old=next((x for x in history if (now-x["time"]).total_seconds()>=840),None)
-    st.subheader("🚦 NMG Market Signal • 15-minute evidence")
-    st.caption("Source: FYERS Option Chain API • Auto-refresh ~60 sec • "+now.strftime("%H:%M:%S IST"))
+    old=next((x for x in history if (now-x["time"]).total_seconds()>=1740),None)
+    st.subheader("🕒 पिछला 30 मिनट • असली डेटा की तुलना")
+    st.caption("FYERS snapshots • लगभग हर 60 सेकंड • 30 मिनट पूरे होने पर तुलना खुलेगी")
     if old is None:
-        st.warning("Signal तैयार हो रहा है: 15 मिनट का तुलनीय live history जमा होने दें। अभी BUY/SELL जैसा निष्कर्ष नहीं दिया जाएगा।")
-        st.info("FYERS option-chain से प्राप्त spot, OI, OI change और PCR दिख रहे हैं; 15-minute confirmation के लिए कम-से-कम 15 मिनट चाहिए।")
+        st.warning("30 मिनट की रिपोर्ट तैयार हो रही है। ऐप खुला रखें; कम-से-कम 30 मिनट पुराने और अभी के तुलनीय snapshots चाहिए।")
+        st.info("इस दौरान spot और live option chain दिखते रहेंगे। पुराना डेटा उपलब्ध न होने पर सिस्टम कोई प्रतिशत या कारण नहीं गढ़ेगा।")
     else:
-        spot_move=((spot-old["spot"])/old["spot"]*100) if spot is not None and old["spot"] else None
-        put_add=(snap["put_oi"]-old["put_oi"]) if old["put_oi"] is not None else None
-        call_add=(snap["call_oi"]-old["call_oi"]) if old["call_oi"] is not None else None
-        # Require price and OI confirmation; otherwise deliberately remain neutral.
-        bullish=(spot_move is not None and spot_move>0.08 and put_add is not None and call_add is not None and put_add>0 and call_add<=0)
-        bearish=(spot_move is not None and spot_move<-0.08 and call_add is not None and put_add is not None and call_add>0 and put_add<=0)
-        if bullish:
-            st.success("BULLISH BIAS • price up + Put OI build + Call OI not building")
-            signal="Bullish bias"
-        elif bearish:
-            st.error("BEARISH BIAS • price down + Call OI build + Put OI not building")
-            signal="Bearish bias"
+        spot_move=((spot-old["spot"])/old["spot"]*100) if spot is not None and old.get("spot") else None
+        put_add=pe-float(old.get("put_oi") or 0)
+        call_add=ce-float(old.get("call_oi") or 0)
+        put_pct=(put_add/old["put_oi"]*100) if old.get("put_oi") else None
+        call_pct=(call_add/old["call_oi"]*100) if old.get("call_oi") else None
+        common=set(contract_rows).intersection(old.get("contracts",{}))
+        premium_changes=[]
+        for symbol in common:
+            before=old["contracts"][symbol]; after=contract_rows[symbol]
+            if before.get("ltp") and after.get("ltp") is not None and before["ltp"]>0:
+                premium_changes.append({"Contract":symbol,"Type":after["type"],"Strike":after["strike"],
+                    "पुराना Premium":before["ltp"],"अभी Premium":after["ltp"],
+                    "Premium बदलाव %":(after["ltp"]/before["ltp"]-1)*100,
+                    "OI बदलाव":(after["oi"]-before["oi"]) if before.get("oi") is not None and after.get("oi") is not None else None})
+        premium_df=pd.DataFrame(premium_changes)
+        ce_prem=premium_df[premium_df["Type"].eq("CE")] if not premium_df.empty else pd.DataFrame()
+        pe_prem=premium_df[premium_df["Type"].eq("PE")] if not premium_df.empty else pd.DataFrame()
+        def median_premium(frame):
+            return float(frame["Premium बदलाव %"].median()) if not frame.empty else None
+        ce_med,pe_med=median_premium(ce_prem),median_premium(pe_prem)
+        st.caption(f"तुलना अवधि: {old['time']:%H:%M:%S} से {now:%H:%M:%S} IST • {len(common)} समान contracts")
+        c1,c2,c3,c4=st.columns(4)
+        c1.metric("NIFTY बदलाव",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
+        c2.metric("Put OI बदलाव",f"{put_add:+,.0f}",f"{put_pct:+.2f}%" if put_pct is not None else None)
+        c3.metric("Call OI बदलाव",f"{call_add:+,.0f}",f"{call_pct:+.2f}%" if call_pct is not None else None)
+        c4.metric("PCR अभी",f"{pcr:.3f}" if pcr is not None else "N/A")
+        c5,c6=st.columns(2)
+        c5.metric("CE Premium median बदलाव",f"{ce_med:+.2f}%" if ce_med is not None else "N/A")
+        c6.metric("PE Premium median बदलाव",f"{pe_med:+.2f}%" if pe_med is not None else "N/A")
+        if premium_df.empty:
+            st.warning("पुराने और नए snapshot में समान contract नहीं मिले; premium percentage उपलब्ध नहीं है।")
         else:
-            st.warning("SIDEWAYS / MIXED • price और OI में साफ़ confirmation नहीं")
-            signal="Sideways / Mixed"
-        x,y,z=st.columns(3)
-        x.metric("15-min spot move",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
-        y.metric("15-min Put OI change",f"{put_add:+,.0f}" if put_add is not None else "N/A")
-        z.metric("15-min Call OI change",f"{call_add:+,.0f}" if call_add is not None else "N/A")
-        st.caption(f"Window: {old['time']:%H:%M:%S}–{now:%H:%M:%S} IST • PCR now {pcr:.3f}" if pcr is not None else f"Window: {old['time']:%H:%M:%S}–{now:%H:%M:%S} IST")
-        st.info("यह केवल नियम-आधारित market bias है, trade entry/exit या guaranteed prediction नहीं। OI totals returned strikes तक सीमित हैं; signal तभी meaningful है जब API snapshots लगातार उपलब्ध हों।")
+            st.markdown("**सबसे ज्यादा premium बढ़े/घटे contracts**")
+            st.dataframe(premium_df.sort_values("Premium बदलाव %",ascending=False),use_container_width=True,hide_index=True)
+        # Plain-language explanation is based only on measured spot/OI/premium changes.
+        if spot_move is not None and spot_move>0.08 and put_add>0 and (call_add<=0 or (call_pct is not None and call_pct<0)):
+            signal="तेजी का झुकाव"
+            reason="NIFTY ऊपर गया और Put OI बढ़ा, जबकि Call OI नहीं बढ़ा/घटा। यह support बनने का संकेत हो सकता है।"
+        elif spot_move is not None and spot_move<-0.08 and call_add>0 and (put_add<=0 or (put_pct is not None and put_pct<0)):
+            signal="मंदी का झुकाव"
+            reason="NIFTY नीचे आया और Call OI बढ़ा, जबकि Put OI नहीं बढ़ा/घटा। यह ऊपर resistance बनने का संकेत हो सकता है।"
+        else:
+            signal="मिला-जुला / साइडवेज"
+            reason="भाव और Call-Put OI में एक जैसी दिशा की पुष्टि नहीं है; इसलिए मजबूत तेजी या मंदी कहना ठीक नहीं।"
+        st.markdown("### आसान भाषा में पिछले 30 मिनट का नतीजा")
+        st.subheader(signal)
+        st.write(reason)
+        st.write(f"**कितना बदला?** NIFTY {spot_move:+.2f}% • Put OI {put_pct:+.2f}% • Call OI {call_pct:+.2f}%." if spot_move is not None and put_pct is not None and call_pct is not None else "कुछ प्रतिशत गणना के लिए शुरुआती OI/spot शून्य या अनुपलब्ध था।")
+        st.markdown("### अगले 30 मिनट का संभावित परिदृश्य")
+        st.write("यदि अगली snapshots में यही price और OI confirmation बनी रहती है, तो "+("ऊपर की तरफ दबाव बने रहने की संभावना है।" if signal=="तेजी का झुकाव" else "नीचे की तरफ दबाव बने रहने की संभावना है।" if signal=="मंदी का झुकाव" else "दिशा स्पष्ट होने तक sideways/mixed चाल संभव है।"))
+        st.caption("यह conditional scenario है, निश्चित भविष्यवाणी नहीं। अगले 30 मिनट के वास्तविक कारण केवल इस डेटा से सिद्ध नहीं होते; समाचार/घोषणा अलग से verify करनी होगी।")
+        st.info("OI totals केवल API से लौटे strikes के हैं; premium median केवल समान returned contracts का है। Strike set बदलने पर तुलना प्रभावित हो सकती है।")
 
     cols=[x for x in ["strike","option_type","symbol","ltp","ltp_change_pct","oi","change_oi","volume","bid_price","ask_price","previous_oi"] if x in chain.columns]
     st.dataframe(chain[cols].sort_values(["strike","option_type"]),use_container_width=True,hide_index=True)
