@@ -1788,19 +1788,6 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
     else:
         if chat_key:
             st.success("AI Engine: Gemini Free API (primary)")
-            if st.button("🔎 Gemini API कनेक्शन टेस्ट करें", key="nmg_gemini_connection_test"):
-                try:
-                    with st.spinner("Gemini API से छोटा test भेज रहे हैं..."):
-                        test_result = gemini_generate({"contents":[{"parts":[{"text":"Reply with exactly NMG_OK"}]}],"generationConfig":{"maxOutputTokens":20,"thinkingConfig":{"thinkingLevel":"low"}}}, chat_key, retries=1)
-                    test_candidates = test_result.get("candidates") or []
-                    test_parts = test_candidates[0].get("content",{}).get("parts",[]) if test_candidates else []
-                    test_text = "".join(p.get("text","") for p in test_parts if p.get("text")).strip()
-                    if test_text:
-                        st.success("Gemini API कनेक्शन सफल है। अब AI Chat में सवाल पूछें।")
-                    else:
-                        st.error("API ने जवाब नहीं दिया। Response status/finish reason जाँचें।")
-                except Exception as test_exc:
-                    st.error("Gemini API कनेक्शन असफल: " + str(test_exc)[:500])
         else:
             st.warning("Gemini API key missing. Add GEMINI_API_KEY in Streamlit Secrets to use the free AI engine.")
         if "nmg_chat_history" not in st.session_state:

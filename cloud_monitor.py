@@ -125,7 +125,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
 हर input के लिए एक result दें। News: """ + json.dumps([{"id":offset+i+1, **x} for i,x in enumerate(batch)], ensure_ascii=False)
         payload = {"contents":[{"parts":[{"text":prompt}]}],
                    "generationConfig":{"maxOutputTokens":6500,"responseMimeType":"application/json",
-                                       "thinkingConfig":{"thinkingLevel":"low"}}}
+                                       "thinkingConfig":{"thinkingLevel":"MEDIUM"}}}
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
             data=json.dumps(payload).encode("utf-8"),
@@ -181,7 +181,7 @@ Market context: """ + json.dumps(market_context, ensure_ascii=False) + """
 Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
     payload = {"contents":[{"parts":[{"text":prompt}]}],
                "generationConfig":{"maxOutputTokens":6500,"responseMimeType":"application/json",
-                                   "thinkingConfig":{"thinkingLevel":"low"}}}
+                                   "thinkingConfig":{"thinkingLevel":"MEDIUM"}}}
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
         data=json.dumps(payload).encode("utf-8"),
