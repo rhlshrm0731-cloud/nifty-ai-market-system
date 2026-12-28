@@ -53,6 +53,9 @@ def evaluate():
         "status": "eq.pending", "order": "created_at.asc", "limit": "200"
     })
     predictions = req(base + "/rest/v1/nmg_option_predictions?" + query, key)
+    print(f"Pending predictions fetched: {len(predictions)} at {now_ist.isoformat()}")
+    evaluated_rows = 0
+    missed_rows = 0
 
     for prediction in predictions:
         created = datetime.fromisoformat(prediction["created_at"].replace("Z", "+00:00"))
@@ -83,6 +86,7 @@ def evaluate():
                     "notes": "No same-session checkpoint was captured; next-session prices are intentionally not used."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
+                missed_rows += 1
                 continue
 
             # Five-minute cron is best-effort. If a horizon is over five minutes late,
@@ -95,6 +99,7 @@ def evaluate():
                     "notes": "No quote was captured within the five-minute checkpoint tolerance; later prices are not substituted."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
+                missed_rows += 1
                 continue
 
             # If the requested horizon would fall beyond market close, it is not a valid intraday target.
@@ -108,6 +113,7 @@ def evaluate():
                     "notes": "Requested horizon extends beyond NSE session; no after-hours/next-day quote used."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
+                missed_rows += 1
                 continue
 
             try:
@@ -131,6 +137,7 @@ def evaluate():
                     "notes": ("WAIT evaluation: NIFTY spot movement recorded for research; no directional call is scored. " if is_wait else "") + "First available 5-minute workflow checkpoint after horizon; not an exact-minute or intrahorizon high/low measurement. No percentage target is counted until validated."
                 }
                 req(base + "/rest/v1/nmg_option_prediction_evaluations", key, "POST", evaluation)
+                evaluated_rows += 1
             except Exception as exc:
                 print("Quote unavailable for", prediction["id"], horizon, str(exc)[:200])
 
@@ -144,7 +151,7 @@ def evaluate():
                 key, "PATCH", {"status": "evaluated"}
             )
 
-    print("Evaluator finished:", now_ist.isoformat())
+    print(f"Evaluator finished: {now_ist.isoformat()} | pending={len(predictions)} | checkpoints_saved={evaluated_rows} | missed={missed_rows}")
 
 if __name__ == "__main__":
     evaluate()
