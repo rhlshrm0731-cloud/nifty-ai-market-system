@@ -802,7 +802,7 @@ if _nmg_choice == "📅 Daily NIFTY":
                    " • " + ("AI + तकनीकी विश्लेषण" if _daily.get("status") == "complete" else "तकनीकी अनुमान; AI/overnight डेटा अधूरा"))
         _x1, _x2 = st.columns(2)
         _x1.metric("संभावित Opening", str(_daily.get("expected_open_zone", "उपलब्ध नहीं")))
-        _x2.metric("संभावित दिन की Range", str(_daily.get("expected_close_zone", "उपलब्ध नहीं")))
+        _x2.metric("संभावित Closing / दिन की Range", str(_daily.get("expected_close_zone", "उपलब्ध नहीं")))
         _x3, _x4 = st.columns(2)
         _sup = _daily.get("support_levels", [])
         _res = _daily.get("resistance_levels", [])
@@ -824,7 +824,21 @@ if _nmg_choice == "📅 Daily NIFTY":
         _o1, _o2 = st.columns(2)
         _o1.metric("CE की तरफ model weight", str(_ce) + "%")
         _o2.metric("PE की तरफ model weight", str(_pe) + "%")
-        st.caption("ये model का directional weight है, जीतने की probability या actual order count नहीं। Live Call/Put OI और order count इस daily fallback में उपलब्ध नहीं हैं।")
+        st.caption("ये model का directional weight है, जीतने की probability या actual order count नहीं।")
+        _chain_rows = _nmg_read_jsonl("reports/history/nifty-option-snapshots.jsonl")
+        _chain_today = [x for x in _chain_rows if x.get("market_date") == datetime.now(IST).date().isoformat()]
+        if _chain_today:
+            _chain = _chain_today[-1]
+            _call_oi = float(_chain.get("call_oi") or 0)
+            _put_oi = float(_chain.get("put_oi") or 0)
+            _q1, _q2, _q3 = st.columns(3)
+            _q1.metric("Call OI", f"{_call_oi:,.0f}")
+            _q2.metric("Put OI", f"{_put_oi:,.0f}")
+            _q3.metric("PCR", f"{(_put_oi/_call_oi):.2f}" if _call_oi else "N/A")
+            st.caption("ये पिछले उपलब्ध Option Chain के कुल OI हैं; OI contracts की संख्या है, वास्तविक buy/sell order count नहीं।")
+        else:
+            st.caption("आज का live Option Chain OI अभी उपलब्ध नहीं है।")
+        st.caption("Opening और Closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
         st.caption("Opening और closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
     else:
         st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
