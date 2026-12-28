@@ -165,6 +165,34 @@ def render_live_chain(access_token,app_id):
     a,b,d,e=st.columns(4)
     a.metric("NIFTY Spot",f"{spot:,.2f}" if spot is not None else "N/A")
     b.metric("Call OI",f"{ce:,.0f}"); d.metric("Put OI",f"{pe:,.0f}"); e.metric("PCR",f"{pcr:.3f}" if pcr is not None else "N/A")
+    # Plain-Hindi summary: explain the live chain before showing the raw contract table.
+    ce_rows=chain[chain.option_type.astype(str).str.upper().eq("CE")].copy()
+    pe_rows=chain[chain.option_type.astype(str).str.upper().eq("PE")].copy()
+    st.markdown("### 🧾 आसान भाषा में Option Chain का मतलब")
+    st.caption("CE = Call option • PE = Put option • LTP = अभी का आखिरी traded premium • OI = खुले contracts. OI वाले स्तर संकेत हैं, पक्के support/resistance नहीं।")
+    def oi_level(rows):
+        valid=rows.dropna(subset=["oi"])
+        if valid.empty: return "डेटा उपलब्ध नहीं"
+        row=valid.loc[valid["oi"].idxmax()]
+        return f'{float(row["strike"]):,.0f} (OI {float(row["oi"]):,.0f})'
+    def change_leader(rows):
+        if "change_oi" not in rows: return "डेटा उपलब्ध नहीं"
+        valid=rows.dropna(subset=["change_oi"])
+        if valid.empty: return "डेटा उपलब्ध नहीं"
+        row=valid.loc[valid["change_oi"].abs().idxmax()]
+        return f'{float(row["strike"]):,.0f} ({float(row["change_oi"]):+,.0f})'
+    support_hint=oi_level(pe_rows)
+    resistance_hint=oi_level(ce_rows)
+    x1,x2=st.columns(2)
+    x1.metric("Put side का सबसे बड़ा OI",support_hint)
+    x2.metric("Call side का सबसे बड़ा OI",resistance_hint)
+    x1,x2=st.columns(2)
+    x1.metric("Put OI में सबसे बड़ा बदलाव",change_leader(pe_rows))
+    x2.metric("Call OI में सबसे बड़ा बदलाव",change_leader(ce_rows))
+    if pcr is not None:
+        st.write(f"**PCR {pcr:.2f}:** इस snapshot में Put OI ÷ Call OI. 1 से ऊपर का मतलब returned strikes में Put OI ज्यादा; इससे अकेले तेजी/मंदी तय नहीं होती।")
+    st.info("सरल पढ़ाई: Put side का बड़ा OI संभावित support क्षेत्र और Call side का बड़ा OI संभावित resistance क्षेत्र दिखा सकता है। बाजार इन स्तरों को तोड़ भी सकता है।")
+    st.caption("ध्यान दें: ये गणना FYERS से अभी मिले strikes पर है; पूरे market की guarantee या trade call नहीं।")
     # Keep a rolling 20-minute in-session snapshot history for measured changes.
     now=datetime.now(IST)
     snap={"time":now,"spot":spot,"spot_change_pct":spot_change_pct,
