@@ -36,7 +36,7 @@ Optional app features:
 - `OPENAI_MODEL` (optional; defaults to `gpt-6.3-astra`)
 - `GEMINI_API_KEY` (optional fallback for AI Chat/news/report if OpenAI key is not configured; dashboard and option-chain features can still run without either AI key)
 
-**Important billing note:** ChatGPT Plus/Pro subscription does not include API usage. Create an API key in the OpenAI API platform and enable billing/credits separately, then add it only in Streamlit Cloud Secrets as `OPENAI_API_KEY`. Never paste the key into chat or commit it. The app makes API calls only when an AI action is requested; this change does not yet run Astra automatically every 30 minutes.
+**Important billing note:** ChatGPT Plus/Pro subscription does not include API usage. Create an API key in the OpenAI API platform and enable billing/credits separately, then add it only in Streamlit Cloud Secrets as `OPENAI_API_KEY`. Never paste the key into chat or commit it. The app uses Astra for on-demand AI actions and, when a completed 30-minute option-chain comparison exists, requests one Astra explanation per half-hour window while the Live Option Chain page is open. The scheduled cloud monitor uses Astra for news impact and next-session analysis when the Actions secret is present. Gemini remains a fallback for cloud news analysis when OpenAI is not configured.
 
 ### GitHub repository → Settings → Secrets and variables → Actions
 
@@ -44,7 +44,7 @@ Optional app features:
 - `SUPABASE_URL`
 - `SUPABASE_SERVICE_ROLE_KEY`
 
-The Streamlit secret store and GitHub Actions secret store are separate. Adding a secret to one does not add it to the other. Never commit secrets, paste them into issues, or include them in screenshots. Rotate any credential that has been exposed.
+For scheduled Astra news-impact and next-session analysis, also add `OPENAI_API_KEY` under GitHub Actions Secrets. `OPENAI_MODEL` may be added under Actions Variables; default is `gpt-6.3-astra`. The Streamlit secret store and GitHub Actions secret store are separate. Adding a secret to one does not add it to the other. Never commit secrets, paste them into issues, or include them in screenshots. Rotate any credential that has been exposed.
 
 ### Supabase Auth public signup settings
 
