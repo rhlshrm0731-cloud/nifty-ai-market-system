@@ -524,7 +524,9 @@ new_news = [
     x for x in news_items
     if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news
 ][:6]
-ai_news = analyze_news_with_gemini(new_news, indices)
+ai_news = analyze_news_with_gemini(new_news, indices) if new_news else {
+    "status": "no_new_news", "message": "इस cycle में कोई नई unanalysed खबर नहीं मिली; पहले का analysis history में सुरक्षित है।", "results": []
+}
 analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
 for i, item in enumerate(new_news, start=1):
     record = dict(item)
@@ -592,7 +594,25 @@ outlook_context = {
         "FII/DII cash flow and expiry calendar are included only if present in dated news/events."
     ]
 }
-outlook = build_next_session_outlook(
+# Reuse a recent outlook when no new news arrived. This prevents a 5-minute
+# scheduler from burning the Gemini daily request quota on identical prompts.
+previous_outlook = {}
+outlook_path = OUT / "next-session-outlook.json"
+if outlook_path.exists():
+    try:
+        previous_outlook = json.loads(outlook_path.read_text(encoding="utf-8"))
+    except Exception:
+        previous_outlook = {}
+reuse_outlook = False
+previous_stamp = previous_outlook.get("generated_at_ist")
+if previous_stamp and not new_news:
+    try:
+        previous_time = datetime.fromisoformat(previous_stamp)
+        current_time = datetime.fromisoformat(now.isoformat())
+        reuse_outlook = previous_time.date() == current_time.date() and (current_time - previous_time).total_seconds() < 7200
+    except Exception:
+        reuse_outlook = False
+outlook = previous_outlook if reuse_outlook else build_next_session_outlook(
     os.environ.get("GEMINI_API_KEY", "").strip(),
     old_news[-35:],
     outlook_context,
