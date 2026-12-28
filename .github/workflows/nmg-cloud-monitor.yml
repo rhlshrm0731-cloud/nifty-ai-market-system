@@ -52,9 +52,22 @@ jobs:
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
+            git fetch origin main
+            # Reports are generated artifacts. Prefer this run's fresh outputs over
+            # conflicting older snapshots/history written by another scheduled run.
+            git reset --soft origin/main
+            git add reports/latest.json reports/daily-report.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
+            git diff --cached --quiet && exit 0
             git commit -m "chore: refresh NMG cloud market snapshot"
-            # Another scheduled run or code push may update main while this job runs.
-            # Rebase the generated report commit before pushing to avoid non-fast-forward failures.
-            git pull --rebase origin main
-            git push
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then exit 0; fi
+              echo "Push race; refreshing main and retrying ($attempt/3)"
+              git fetch origin main
+              git reset --soft origin/main
+              git add reports/latest.json reports/daily-report.md reports/news-impact.json reports/nifty-forecast-status.json reports/next-session-outlook.json reports/history/
+              git commit -m "chore: refresh NMG cloud market snapshot" || true
+              sleep 3
+            done
+            echo "Unable to push generated report after three attempts."
+            exit 1
           fi
