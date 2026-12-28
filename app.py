@@ -863,6 +863,12 @@ elif _nmg_choice == "🕒 30 Minutes":
         _p3.metric("शुरुआती NIFTY", _nmg_num(_pred.get("entry_spot")))
         _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
         st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
+        st.markdown("### Option Chain का बदलाव")
+        _oi1, _oi2, _oi3 = st.columns(3)
+        _oi1.metric("Call OI बदलाव", f'{float(_pred.get("call_oi_change", 0)):+,.0f}' if _pred.get("call_oi_change") is not None else "अभी नहीं")
+        _oi2.metric("Put OI बदलाव", f'{float(_pred.get("put_oi_change", 0)):+,.0f}' if _pred.get("put_oi_change") is not None else "अभी नहीं")
+        _oi3.metric("PCR", _nmg_num(_pred.get("pcr")) if _pred.get("pcr") is not None else "अभी नहीं")
+        st.caption("OI = खुले हुए option contracts; यह कुल buy/sell orders की गिनती नहीं है। CE/PE प्रतिशत model का झुकाव है, पक्की probability नहीं।")
         if _actual:
             st.markdown("### पिछले 30 मिनट का वास्तविक नतीजा")
             _r1, _r2, _r3 = st.columns(3)
