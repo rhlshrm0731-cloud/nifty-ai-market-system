@@ -206,101 +206,6 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
                 "events_used":len(recent_events)}
 
 
-
-def build_daily_ai_summary(market_payload, news_payload, outlook, generated_at):
-    """Create one automatic end-of-session Hindi report per market date; never require a user prompt."""
-    day = datetime.now(__import__("zoneinfo").ZoneInfo(IST)).date().isoformat()
-    report_path = OUT / "ai-daily-summary.json"
-    previous = {}
-    if report_path.exists():
-        try:
-            previous = json.loads(report_path.read_text(encoding="utf-8"))
-        except Exception:
-            previous = {}
-    if previous.get("market_date") == day and previous.get("status") in ("complete", "technical_fallback"):
-        return previous
-
-    valid = [x for x in market_payload.get("nifty50_companies", [])
-             if x.get("status") == "ok" and x.get("change_pct") is not None]
-    context = {
-        "market_date": day,
-        "generated_at_ist": generated_at,
-        "data_source": market_payload.get("data_source"),
-        "market_breadth": market_payload.get("market_breadth"),
-        "indices": market_payload.get("indices", []),
-        "nifty50_valid_count": len(valid),
-        "nifty50_total_count": len(market_payload.get("nifty50_companies", [])),
-        "top_gainers": market_payload.get("top_gainers", []),
-        "top_losers": market_payload.get("top_losers", []),
-        "news_status": news_payload.get("status"),
-        "news_analysis": [x.get("analysis", {}) for x in read_jsonl(HISTORY / "news-events.jsonl")[-12:] if isinstance(x.get("analysis"), dict)],
-        "next_session_outlook": outlook,
-    }
-    prompt = """आप NMG के वरिष्ठ भारतीय बाजार विश्लेषक हैं। दिए गए snapshot से अपने-आप पूरी दैनिक NIFTY रिपोर्ट तैयार करें।
-सरल हिंदी में ये sections अनिवार्य रखें:
-1) आज बाजार में क्या हुआ (तथ्य और बदलाव)
-2) NIFTY की मजबूती/कमजोरी और market breadth
-3) Top gainers/losers और संभावित sector संकेत (कारण केवल input में हो तभी)
-4) Global indices का संदर्भ और data timestamps/limitations
-5) News का positive/negative/mixed प्रभाव और किन कंपनियों पर असर
-6) अगले कारोबारी सत्र का conditional outlook, support/resistance केवल दिए गए data से
-7) क्या confirm करना है, जोखिम और missing data
-8) अंत में 5-line आसान निष्कर्ष।
-कोई price, news, OI, PCR, Gift Nifty, FII/DII या कारण न गढ़ें। यदि data stale/market closed हो तो साफ लिखें। यह शोध रिपोर्ट है, guaranteed prediction या trade order नहीं।
-नीचे दिए गए data को ही आधार बनाएं:
-""" + json.dumps(context, ensure_ascii=False)
-    text = ""
-    status = "technical_fallback"
-    error = ""
-    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    try:
-        if openai_key:
-            text = openai_responses_text(prompt, 3200)
-        elif gemini_key:
-            payload = {"contents":[{"parts":[{"text":prompt}]}],
-                       "generationConfig":{"temperature":0.2,"maxOutputTokens":3200,
-                                           "thinkingConfig":{"thinkingLevel":"low"}}}
-            req = urllib.request.Request(
-                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-                data=json.dumps(payload).encode("utf-8"),
-                headers={"Content-Type":"application/json","x-goog-api-key":gemini_key}, method="POST")
-            with urllib.request.urlopen(req, timeout=120) as response:
-                data = json.loads(response.read().decode("utf-8"))
-            candidates = data.get("candidates") or []
-            parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
-            text = "".join(p.get("text","") for p in parts if p.get("text")).strip()
-        if text:
-            status = "complete"
-        else:
-            error = "AI ने खाली जवाब दिया या API key configured नहीं है।"
-    except Exception as exc:
-        error = str(exc)[:350]
-
-    if not text:
-        breadth = market_payload.get("market_breadth", {})
-        text = (
-            "# NMG दैनिक NIFTY रिपोर्ट — स्वचालित डेटा-आधारित सार\\n\\n"
-            f"**रिपोर्ट समय:** {generated_at}\\n\\n"
-            "## बाजार की स्थिति\\n"
-            f"- Advances: {breadth.get('advances','N/A')} | Declines: {breadth.get('declines','N/A')} | Unchanged: {breadth.get('unchanged','N/A')}\\n"
-            f"- NIFTY 50 कंपनियों का उपलब्ध डेटा: {len(valid)}/{len(market_payload.get('nifty50_companies', []))}\\n"
-            "## Top Gainers\\n" +
-            ("\\n".join(f"- {x.get('name')}: {x.get('change_pct')}%" for x in market_payload.get("top_gainers", [])) or "- डेटा उपलब्ध नहीं") +
-            "\\n\\n## Top Losers\\n" +
-            ("\\n".join(f"- {x.get('name')}: {x.get('change_pct')}%" for x in market_payload.get("top_losers", [])) or "- डेटा उपलब्ध नहीं") +
-            "\\n\\n## अगले सत्र का outlook\\n" +
-            str(outlook.get("nifty_view") or outlook.get("message") or "पर्याप्त verified data उपलब्ध नहीं।") +
-            "\\n\\n## AI स्थिति और सीमाएँ\\n" +
-            f"- AI analysis उपलब्ध नहीं: {error or 'API key not configured'}\\n" +
-            "- यह उपलब्ध market data का fallback सार है; इसमें मनगढ़ंत prediction नहीं जोड़ा गया है।"
-        )
-    result = {"market_date":day,"generated_at_ist":generated_at,"status":status,
-              "ai_error":error,"report_markdown":text,"data_source":market_payload.get("data_source")}
-    report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    return result
-
-
 def build_nifty_daily_chart_context():
     """Fetch daily NIFTY history and calculate transparent, reproducible technical metrics."""
     try:
@@ -524,9 +429,7 @@ new_news = [
     x for x in news_items
     if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news
 ][:6]
-ai_news = analyze_news_with_gemini(new_news, indices) if new_news else {
-    "status": "no_new_news", "message": "इस cycle में कोई नई unanalysed खबर नहीं मिली; पहले का analysis history में सुरक्षित है।", "results": []
-}
+ai_news = analyze_news_with_gemini(new_news, indices)
 analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
 for i, item in enumerate(new_news, start=1):
     record = dict(item)
@@ -594,25 +497,7 @@ outlook_context = {
         "FII/DII cash flow and expiry calendar are included only if present in dated news/events."
     ]
 }
-# Reuse a recent outlook when no new news arrived. This prevents a 5-minute
-# scheduler from burning the Gemini daily request quota on identical prompts.
-previous_outlook = {}
-outlook_path = OUT / "next-session-outlook.json"
-if outlook_path.exists():
-    try:
-        previous_outlook = json.loads(outlook_path.read_text(encoding="utf-8"))
-    except Exception:
-        previous_outlook = {}
-reuse_outlook = False
-previous_stamp = previous_outlook.get("generated_at_ist")
-if previous_stamp and not new_news:
-    try:
-        previous_time = datetime.fromisoformat(previous_stamp)
-        current_time = datetime.fromisoformat(now.isoformat())
-        reuse_outlook = previous_time.date() == current_time.date() and (current_time - previous_time).total_seconds() < 7200
-    except Exception:
-        reuse_outlook = False
-outlook = previous_outlook if reuse_outlook else build_next_session_outlook(
+outlook = build_next_session_outlook(
     os.environ.get("GEMINI_API_KEY", "").strip(),
     old_news[-35:],
     outlook_context,
@@ -666,14 +551,3 @@ else:
 with (OUT / "daily-report.md").open("a", encoding="utf-8") as handle:
     handle.write("\n".join(outlook_lines) + "\n")
 print("NMG next-session chart/news outlook:", outlook.get("status"), "daily chart:", daily_chart_context.get("status"))
-
-# Automatically create one complete end-of-session report per market date.
-# The report is generated by the cloud workflow; no user prompt or button is required.
-if now.weekday() < 5 and (now.hour > 15 or (now.hour == 15 and now.minute >= 35)):
-    daily_ai = build_daily_ai_summary(payload, news_payload, outlook, now.isoformat())
-    (OUT / "ai-daily-summary.md").write_text(daily_ai.get("report_markdown", ""), encoding="utf-8")
-    with (OUT / "daily-report.md").open("a", encoding="utf-8") as handle:
-        handle.write("\\n\\n---\\n\\n")
-        handle.write(daily_ai.get("report_markdown", ""))
-    print("NMG automatic daily AI report:", daily_ai.get("status"), daily_ai.get("market_date"))
-

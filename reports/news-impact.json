@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T16:41:43.761730+05:30",
+  "generated_at_ist": "2026-12-28T16:43:16.870368+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 233,
-  "market_snapshots_count": 14,
+  "historical_news_count": 239,
+  "market_snapshots_count": 15,
   "feed_errors": [],
   "news": [
     {
@@ -449,6 +449,54 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "JK Paper Limited",
+      "details": "JK PAPER LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2293_WebXMLFile_20261228_164240985.xml",
+      "date": "28-Dec-2026 16:42:41",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "IOL Chemicals and Pharmaceuticals Limited",
+      "details": "IOL Chemicals and Pharmaceuticals Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3706_WebXMLFile_20261228_164207151.xml",
+      "date": "28-Dec-2026 16:42:07",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Remsons Industries Limited",
+      "details": "REMSONS INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1286_WebXMLFile_20261228_164201754.xml",
+      "date": "28-Dec-2026 16:42:02",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "TCC Concept Limited",
+      "details": "TCC CONCEPT LIMITED has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_26419_WebXMLFile_20261228_164143149.xml",
+      "date": "28-Dec-2026 16:41:43",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Power Mech Projects Limited",
+      "details": "Power Mech Projects Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/POWERMECH_28122026164108_SR.pdf",
+      "date": "28-Dec-2026 16:41:40",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Star Health and Allied Insurance Company Limited",
+      "details": "Star Health And Allied Insurance Company Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/STARHEALTH_28122026163910_Trading_Window_Closure__Q3_FY_27.pdf",
+      "date": "28-Dec-2026 16:41:38",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Ashima Limited",
       "details": "ASHIMA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_414_WebXMLFile_20261228_164125492.xml",
@@ -599,54 +647,6 @@
       "date": "28-Dec-2026 16:37:29",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Laxmi Goldorna House Limited",
-      "details": "LAXMI GOLDORNA HOUSE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17688_WebXMLFile_20261228_163712626.xml",
-      "date": "28-Dec-2026 16:37:13",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "JK Paper Limited",
-      "details": "JK Paper Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/JKPAPER_28122026163641_TW_Closure.pdf",
-      "date": "28-Dec-2026 16:37:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "CG Power and Industrial Solutions Limited",
-      "details": "CG Power and Industrial Solutions Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1241_WebXMLFile_20261228_163651675.xml",
-      "date": "28-Dec-2026 16:36:52",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Lumino Industries Limited",
-      "details": "Lumino Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/LUMINO123_28122026163614_TWCDEC26.pdf",
-      "date": "28-Dec-2026 16:36:46",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Trigyn Technologies Limited",
-      "details": "TRIGYN TECHNOLOGIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1673_WebXMLFile_20261228_163643364.xml",
-      "date": "28-Dec-2026 16:36:44",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Firstsource Solutions Limited",
-      "details": "Firstsource Solutions Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/FSL_28122026163542_Closure_of_Trading_Window_Q3_FY2026-27signed.pdf",
-      "date": "28-Dec-2026 16:36:01",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T16:41:43.761730+05:30",
+    "generated_at_ist": "2026-12-28T16:43:16.870368+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
