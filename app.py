@@ -1786,10 +1786,10 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
     if not chat_key and not openai_key:
         st.warning("AI Chat चालू करने के लिए Streamlit Cloud → Settings → Secrets में OPENAI_API_KEY (Astra) या GEMINI_API_KEY जोड़ें। API key कभी chat में साझा न करें।")
     else:
-        if openai_key:
-            st.success("AI Engine: ChatGPT Astra (OpenAI API)")
+        if chat_key:
+            st.success("AI Engine: Gemini Free API (primary)")
         else:
-            st.info("AI Engine: Gemini (fallback)")
+            st.warning("Gemini API key missing. Add GEMINI_API_KEY in Streamlit Secrets to use the free AI engine.")
         if "nmg_chat_history" not in st.session_state:
             st.session_state.nmg_chat_history = []
         for msg in st.session_state.nmg_chat_history:
@@ -1826,11 +1826,11 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
             with st.chat_message("assistant"):
                 with st.spinner("NMG AI जवाब तैयार कर रहा है…"):
                     try:
-                        if openai_key:
-                            answer_chat = openai_astra_generate(chat_prompt, openai_key, max_output_tokens=1400)
-                        else:
+                        if chat_key:
                             chat_result = gemini_generate(chat_payload, chat_key)
                             answer_chat = chat_result["candidates"][0]["content"]["parts"][0]["text"]
+                        else:
+                            raise RuntimeError("Free Gemini API key missing. Streamlit Secrets में GEMINI_API_KEY जोड़ें।")
                         st.markdown(answer_chat)
                         st.session_state.nmg_chat_history.append({"role":"assistant","content":answer_chat})
                     except Exception as exc:
