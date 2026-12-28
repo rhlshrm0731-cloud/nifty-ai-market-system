@@ -1,5 +1,9 @@
 name: NMG Option Prediction Evaluator
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "reports/**"
   schedule:
     - cron: '*/5 3-10 * * 1-5'
   workflow_dispatch:
