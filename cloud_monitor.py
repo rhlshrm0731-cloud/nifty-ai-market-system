@@ -484,16 +484,28 @@ if news_errors:
 print(f"Updated report at {now.isoformat()}; indices={len(indices)}, stocks_ok={len(valid)}/{len(stocks)}")
 
 
-# Build a chart-backed next-session report after collecting and retaining the latest news.
+# Build a chart-backed next-session report with the latest available option-chain snapshot.
 daily_chart_context = build_nifty_daily_chart_context()
+option_chain_context = {"status": "unavailable", "reason": "No retained FYERS option-chain snapshot yet."}
+option_chain_path = HISTORY / "nifty-option-snapshots.jsonl"
+if option_chain_path.exists():
+    try:
+        chain_lines = [line for line in option_chain_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if chain_lines:
+            option_chain_context = json.loads(chain_lines[-1])
+            option_chain_context.pop("contracts", None)
+            option_chain_context["status"] = "available"
+    except (OSError, ValueError):
+        option_chain_context = {"status": "unavailable", "reason": "Saved option-chain snapshot could not be parsed."}
 outlook_context = {
     "indices": indices,
     "nifty_daily_chart": daily_chart_context,
+    "option_chain": option_chain_context,
     "market_breadth": payload.get("market_breadth", {}),
     "generated_at_ist": now.isoformat(),
     "data_limitations": [
         "No verified live Gift Nifty quote is wired into this workflow; opening gap must remain unavailable.",
-        "The separate 15-minute option-chain module is not altered; its OI/PCR/max-pain data is not yet passed into this outlook.",
+        "Option-chain figures are the latest retained FYERS snapshot; check its timestamp and do not treat it as live if stale.",
         "FII/DII cash flow and expiry calendar are included only if present in dated news/events."
     ]
 }

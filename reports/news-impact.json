@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T18:32:02.744195+05:30",
+  "generated_at_ist": "2026-12-28T18:33:19.373067+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 269,
-  "market_snapshots_count": 20,
+  "historical_news_count": 275,
+  "market_snapshots_count": 21,
   "feed_errors": [],
   "news": [
     {
@@ -449,6 +449,22 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "V.L.Infraprojects Limited",
+      "details": "V.L.Infraprojects Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
+      "link": "https://nsearchives.nseindia.in/corporate/VLINFRA_28122026183141_WorkOrder.pdf",
+      "date": "28-Dec-2026 18:32:42",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Brigade Hotel Ventures Limited",
+      "details": "Brigade Hotel Ventures Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24796_WebXMLFile_20261228_183142675.xml",
+      "date": "28-Dec-2026 18:31:43",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Gateway Distriparks Limited",
       "details": "GATEWAY DISTRIPARKS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20273_WebXMLFile_20261228_182951803.xml",
@@ -631,22 +647,6 @@
       "date": "28-Dec-2026 18:24:44",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Opal Luxury Time Products Limited",
-      "details": "Opal Luxury Time Products Limited has informed the Exchange regarding Proceedings of undefined held on December 28, 2026 |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/OPAL_28122026182140_Outcome_of_AGM_Opal_Final_28122026.pdf",
-      "date": "28-Dec-2026 18:24:40",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Siyaram Silk Mills Limited",
-      "details": "Siyaram Silk Mills Limited has informed the Exchange about Copy of Newspaper Publication dated 28th December 2026 regarding Special Window for re-lodgement of Transfer & Dematerialization of Physical Shares |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/SIYSIL_28122026182407_NewspapAdvpublicationtoSE_SpecialWindow.pdf",
-      "date": "28-Dec-2026 18:24:29",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T18:32:02.744195+05:30",
+    "generated_at_ist": "2026-12-28T18:33:19.373067+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",

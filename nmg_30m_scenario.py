@@ -61,7 +61,7 @@ def read_jsonl(path):
 
 def append_jsonl(path, item):
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(item, ensure_ascii=False) + "\\n")
+        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 
 def private_cipher(service_key):
@@ -71,17 +71,17 @@ def private_cipher(service_key):
 
 def load_private(service_key):
     if not PRIVATE_STORE.exists():
-        return {"forecasts": [], "evaluations": []}
+        return {"forecasts": [], "evaluations": [], "alerts": []}
     try:
         raw = private_cipher(service_key).decrypt(PRIVATE_STORE.read_bytes())
         data = json.loads(raw.decode("utf-8"))
-        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", []), "alerts": data.get("alerts", [])}
     except (InvalidToken, ValueError, OSError) as exc:
         raise RuntimeError("Admin forecast archive decrypt नहीं हुआ; overwrite नहीं किया।") from exc
 
 
-def save_private(service_key, forecasts, evaluations, alerts):
-    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations, "alerts": alerts},
+def save_private(service_key, forecasts, evaluations):
+    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations},
                      ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     PRIVATE_STORE.write_bytes(private_cipher(service_key).encrypt(raw))
 
@@ -165,6 +165,45 @@ def get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, 
     confirmed = len(evidence) >= 2
     direction = "UP" if score >= 2 and confirmed else "DOWN" if score <= -2 and confirmed else "SIDEWAYS"
     return direction, score, evidence
+
+
+def send_telegram_alert(message):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return False, "Telegram credentials not configured"
+    payload = json.dumps({"chat_id": chat_id, "text": message}).encode("utf-8")
+    request = urllib.request.Request(
+        "https://api.telegram.org/bot" + token + "/sendMessage",
+        data=payload, headers={"Content-Type": "application/json"}, method="POST"
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            result = json.loads(response.read().decode("utf-8"))
+        return bool(result.get("ok")), "Telegram delivered" if result.get("ok") else "Telegram rejected"
+    except Exception as exc:
+        return False, "Telegram delivery failed: " + str(exc)[:160]
+
+
+def detect_market_alerts(current, previous):
+    if not previous:
+        return []
+    alerts = []
+    spot_change = pct(float(current.get("spot") or 0), float(previous.get("spot") or 0))
+    if spot_change is not None and abs(spot_change) >= 0.35:
+        side = "तेज़ उछाल" if spot_change > 0 else "तेज़ गिरावट"
+        alerts.append({"type": "spot_shock", "severity": "high", "title": "NIFTY में " + side,
+                       "message": f"NIFTY लगभग 5 मिनट में {spot_change:+.2f}% बदला। Live price और option chain दोबारा जाँचें।"})
+    old_pcr = (float(previous.get("put_oi") or 0) / float(previous.get("call_oi") or 1))
+    new_pcr = (float(current.get("put_oi") or 0) / float(current.get("call_oi") or 1))
+    pcr_change = pct(new_pcr, old_pcr)
+    old_volume = float(previous.get("total_volume") or 0)
+    new_volume = float(current.get("total_volume") or 0)
+    if pcr_change is not None and abs(pcr_change) >= 8 and old_volume > 0 and new_volume >= old_volume * 1.15:
+        alerts.append({"type": "option_chain_shift", "severity": "medium",
+                       "title": "Option Chain में बड़ा बदलाव",
+                       "message": f"PCR लगभग {pcr_change:+.1f}% बदला और कुल traded volume बढ़ा। Call/Put OI तथा strikes की पुष्टि करें।"})
+    return alerts
 
 
 def main():
@@ -332,20 +371,18 @@ def main():
             }
             forecasts.append(new_forecast)
 
-    today_forecasts = [x for x in forecasts
-                       if str(x.get("forecast_time_ist", "")).startswith(now.date().isoformat())]
-    pending = [x for x in today_forecasts if x.get("forecast_id") not in evaluated_ids]
-    latest_forecast = today_forecasts[-1] if today_forecasts else None
+    pending = [x for x in forecasts if x.get("forecast_id") not in evaluated_ids]
+    latest_forecast = forecasts[-1] if forecasts else None
     report = {
-        "status": "forecast_pending" if pending else "evaluated" if latest_forecast and (latest_eval or evaluations) else "warming_up",
+        "status": "forecast_pending" if pending else "evaluated" if latest_eval or evaluations else "warming_up",
         "market_date": now.date().isoformat(), "generated_at_ist": now.isoformat(),
         "latest_spot": spot, "snapshots_today": len(snapshots),
         "forecast": latest_forecast, "latest_evaluation": latest_eval or (evaluations[-1] if evaluations else None),
         "pending_forecasts": len(pending), "evaluated_forecasts": len(evaluations),
-        "message": "आज का पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
-        "data_source": "FYERS"
+        "message": "पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।" if not latest_forecast else "",
+        "data_source": "FYERS", "latest_alerts": alerts[-5:]
     }
-    save_private(service_key, forecasts, evaluations)
+    save_private(service_key, forecasts, evaluations, alerts)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("NMG 30m forecast engine:", report["status"], "spot:", spot,
           "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
