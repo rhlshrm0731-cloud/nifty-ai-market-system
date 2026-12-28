@@ -128,8 +128,9 @@ def run_cycle():
 
         created = 0
         # Anchor to observed candle time because GitHub schedule starts can be delayed.
+        # Create one forecast at each 15-minute boundary; evaluate it on a later monitor cycle.
         slot = latest_time.to_pydatetime().replace(second=0, microsecond=0)
-        if slot.minute % 10 == 0 and not any(x.get("forecast_id") == slot.strftime("%Y%m%d-%H%M") for x in forecasts):
+        if slot.minute % 15 == 0 and not any(x.get("forecast_id") == slot.strftime("%Y%m%d-%H%M") for x in forecasts):
             close = bars["Close"].astype(float)
             last = float(close.iloc[-1])
             ema5 = float(close.ewm(span=5, adjust=False).mean().iloc[-1])
@@ -156,7 +157,7 @@ def run_cycle():
                 "predicted_high": round(max(last, expected) + band, 2),
                 "predicted_direction": direction, "confidence_pct": 55 if direction == "SIDEWAYS" else 58,
                 "sideways_threshold": round(typical_range * 0.7, 2),
-                "method": "EMA 5/13 + 15m momentum + median 5m range; experimental baseline",
+                "method": "15-minute forecast: EMA 5/13 + 15m momentum + median 5m range; experimental baseline",
                 "reasons": {
                     "ema5": round(ema5, 2), "ema13": round(ema13, 2),
                     "momentum_15m_pct": round(mom * 100, 4), "median_5m_range": round(typical_range, 2),
