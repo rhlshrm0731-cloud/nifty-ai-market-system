@@ -1021,6 +1021,7 @@ df = pd.DataFrame([{
 } for item in _snapshot_stocks])
 
 # Never present an old scheduled snapshot as if it were live market data.
+_market_open_now = NOW.weekday() < 5 and datetime.strptime("09:15", "%H:%M").time() <= NOW.time() <= datetime.strptime("15:30", "%H:%M").time()
 _snapshot_stamp = (cloud_snapshot_main or {}).get("generated_at_ist")
 if _snapshot_stamp:
     try:
