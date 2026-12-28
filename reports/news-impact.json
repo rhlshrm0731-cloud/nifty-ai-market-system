@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-28T14:17:15.801473+05:30",
-  "status": "complete",
+  "generated_at_ist": "2026-12-28T15:00:51.657758+05:30",
+  "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 191,
-  "market_snapshots_count": 7,
+  "historical_news_count": 197,
+  "market_snapshots_count": 8,
   "feed_errors": [],
   "news": [
     {
@@ -449,362 +449,210 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Shree Ram Twistex Limited",
-      "details": "SHREE RAM TWISTEX LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26424_WebXMLFile_20261228_141559995.xml",
-      "date": "28-Dec-2026 14:16:00",
+      "title": "HCL Infosystems Limited",
+      "details": "HCL INFOSYSTEMS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1878_WebXMLFile_20261228_145930638.xml",
+      "date": "28-Dec-2026 14:59:31",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shree Ram Twistex Limited",
-      "details": "Shree Ram Twistex Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SRTL_28122026141453_TWC_28-12-2026_Signed.pdf",
-      "date": "28-Dec-2026 14:15:04",
+      "title": "Mukta Arts Limited",
+      "details": "MUKTA ARTS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1889_WebXMLFile_20261228_145920149.xml",
+      "date": "28-Dec-2026 14:59:20",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "NACL Industries Limited",
-      "details": "NACL INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14836_WebXMLFile_20261228_141502832.xml",
-      "date": "28-Dec-2026 14:15:03",
+      "title": "Utkarsh Small Finance Bank Limited",
+      "details": "Utkarsh Small Finance Bank Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/UTKARSHBANK_28122026145830_tradingwindowclosure28122026.pdf",
+      "date": "28-Dec-2026 14:58:42",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Rossell India Limited",
-      "details": "Rossell India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/ROSSELLIND_28122026141313_Notice_Trading_Window_31122026.pdf",
-      "date": "28-Dec-2026 14:14:33",
+      "title": "Mukta Arts Limited",
+      "details": "Mukta Arts Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/MUKTAARTS_28122026145719_Intimation_of_Trading_Window_Closure.pdf",
+      "date": "28-Dec-2026 14:58:14",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Wonder Electricals Limited",
-      "details": "Wonder Electricals Limited has submitted the Exchange a copy Srutinizer's report of Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/WFL_28122026141409_VotingResults_ScrutinizerReport_WEL_28122026.pdf",
-      "date": "28-Dec-2026 14:14:31",
+      "title": "Transrail Lighting Limited",
+      "details": "Transrail Lighting Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TRANSRAIL_28122026145741_IntimationofTradingWindowClosure.pdf",
+      "date": "28-Dec-2026 14:58:10",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Trident Limited",
-      "details": "Trident Limited has informed the Exchange regarding Appointment of Mr Sunil Duggal as Group Chief Executive Officer of the company w.e.f. December 28, 2026. |SUBJECT: Appointment",
-      "link": "https://nsearchives.nseindia.in/corporate/TRIDENT_28122026141309_STX_Intimation_filing.pdf",
-      "date": "28-Dec-2026 14:14:00",
+      "title": "INDO-MIM Limited",
+      "details": "INDO-MIM Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27036_WebXMLFile_20261228_145748960.xml",
+      "date": "28-Dec-2026 14:57:49",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sigachi Industries Limited",
-      "details": "Sigachi Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SIGACHI_28122026141241_IntiamtionTradingwindowDec2026.pdf",
-      "date": "28-Dec-2026 14:12:59",
+      "title": "IIFL Samasta Finance Limited",
+      "details": "Trading Window |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/IIFLSamasta_28122026145649_Trading_Window_Closure_Intimation.pdf",
+      "date": "28-Dec-2026 14:57:38",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Krsnaa Diagnostics Limited",
-      "details": "KRSNAA DIAGNOSTICS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19459_WebXMLFile_20261228_141257349.xml",
-      "date": "28-Dec-2026 14:12:58",
+      "title": "20 Microns Limited",
+      "details": "20 MICRONS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2786_WebXMLFile_20261228_145636995.xml",
+      "date": "28-Dec-2026 14:56:37",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "NACL Industries Limited",
-      "details": "NACL Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/NACLIND_28122026141103_SEINTIMATIONDEC2026.pdf",
-      "date": "28-Dec-2026 14:11:41",
+      "title": "Suven Life Sciences Limited",
+      "details": "SUVEN LIFE SCIENCES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1985_WebXMLFile_20261228_145626184.xml",
+      "date": "28-Dec-2026 14:56:27",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sigachi Industries Limited",
-      "details": "SIGACHI INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_18747_WebXMLFile_20261228_141059227.xml",
-      "date": "28-Dec-2026 14:11:00",
+      "title": "Jindal Supreme (India) Limited",
+      "details": "Jindal Supreme (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/JINDALSUPREME_28122026145540_Trading_window_closure_intimation.pdf",
+      "date": "28-Dec-2026 14:56:02",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Ganges Securities Limited",
-      "details": "GANGES SECURITIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15373_WebXMLFile_20261228_141025731.xml",
-      "date": "28-Dec-2026 14:10:26",
+      "title": "Aegis Vopak Terminals Limited",
+      "details": "Aegis Vopak Terminals Limited has informed the Exchange about letter received from SEBI |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/AVTL_28122026145312_AVTL_SE_Intimation_Signed.pdf",
+      "date": "28-Dec-2026 14:55:47",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Paramount Communications Limited",
-      "details": "Paramount Communications Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PARACABLES_28122026140934_Trading_Window_Closure.pdf",
-      "date": "28-Dec-2026 14:09:54",
+      "title": "Apeejay Surrendra Park Hotels Limited",
+      "details": "Apeejay Surrendra Park Hotels Limited has informed the Exchange regarding 'Intimation under Regulation 7(2)(b) of SEBI (Prohibition of Insider Trading) Regulations, 2015'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/ASPHL_28122026145419_Intimation_PIT.pdf",
+      "date": "28-Dec-2026 14:55:42",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Krsnaa Diagnostics Limited",
-      "details": "Krsnaa Diagnostics Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/KRSNAA_28122026140812_543328.pdf",
-      "date": "28-Dec-2026 14:08:44",
+      "title": "Tips Music Limited",
+      "details": "Tips Music Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TIPSINDLTD_28122026143815_TIPSMUSICp.pdf",
+      "date": "28-Dec-2026 14:55:01",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Rossell India Limited",
-      "details": "ROSSELL INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_6150_WebXMLFile_20261228_140822969.xml",
-      "date": "28-Dec-2026 14:08:23",
+      "title": "Suven Life Sciences Limited",
+      "details": "SUVEN LIFE SCIENCES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1985_WebXMLFile_20261228_145458140.xml",
+      "date": "28-Dec-2026 14:54:59",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tarapur Transformers Limited",
-      "details": "TARAPUR TRANSFORMERS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3272_WebXMLFile_20261228_140810469.xml",
-      "date": "28-Dec-2026 14:08:11",
+      "title": "INDO-MIM Limited",
+      "details": "INDO-MIM Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/INDOMIM_28122026145427_Closure_of_Trading_Window_INDO-MIM.pdf",
+      "date": "28-Dec-2026 14:54:40",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Trident Limited",
-      "details": "Trident Limited has informed the Exchange regarding Outcome of Board Meeting held on December 28, 2026. |SUBJECT: Outcome of Board Meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/TRIDENT_28122026140625_STX_Intimation_filing.pdf",
-      "date": "28-Dec-2026 14:07:45",
+      "title": "20 Microns Limited",
+      "details": "20 Microns Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/20MICRONS_28122026145334_BseNse_Closure_of_Trading_window_Dec_2026_Sign.pdf",
+      "date": "28-Dec-2026 14:54:12",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tarapur Transformers Limited",
-      "details": "Tarapur Transformers Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/TARAPUR_28122026140722_TW_closure_December_2026_SD.pdf",
-      "date": "28-Dec-2026 14:07:35",
+      "title": "TECIL Chemicals and Hydro Power Limited",
+      "details": "TECIL Chemicals and Hydro Power Limited has informed the Exchange about General Updates |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/TECILCHEM_28122026145151_intimationapprovaldpr28122026.pdf",
+      "date": "28-Dec-2026 14:53:09",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tenneco Clean Air India Limited",
-      "details": "TENNECO CLEAN AIR INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26440_WebXMLFile_20261228_140731635.xml",
-      "date": "28-Dec-2026 14:07:32",
+      "title": "Aster DM Quality Care Limited",
+      "details": "Aster DM Quality Care Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15805_WebXMLFile_20261228_145307406.xml",
+      "date": "28-Dec-2026 14:53:08",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sundaram Clayton Limited",
-      "details": "The Exchange has sought clarification from Sundaram Clayton Limited with respect to recent news item captioned SEBI Flags Lapses In Sundaram-Clayton's Company Secretary Appointment, Seeks Removal.  The response from the Company is awaited. |SUBJECT: News Verification",
-      "link": "",
-      "date": "28-Dec-2026 14:07:05",
+      "title": "Max India Limited",
+      "details": "Max India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_18665_WebXMLFile_20261228_145203980.xml",
+      "date": "28-Dec-2026 14:52:04",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Ganges Securities Limited",
-      "details": "Ganges Securities Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/GANGESSECU_28122026140456_GSL_CLOSUREOFTRADINGWINDOW_31122026.pdf",
-      "date": "28-Dec-2026 14:06:56",
+      "title": "Aavas Financiers Limited",
+      "details": "Aavas Financiers Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_16760_WebXMLFile_20261228_145156971.xml",
+      "date": "28-Dec-2026 14:51:57",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "L&T Finance Limited",
+      "title": "Toyota Financial Services India Limited",
       "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ltfinance_28122026140426_LTF_PaymentConf_20261228_INE498L07236_NSE.pdf",
-      "date": "28-Dec-2026 14:06:33",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/TFSIL2_28122026144724_Int_Inti_S56.pdf",
+      "date": "28-Dec-2026 14:51:31",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tenneco Clean Air India Limited",
-      "details": "Tenneco Clean Air India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/TENNECO_28122026140351_Intimation_TW_Closure.pdf",
-      "date": "28-Dec-2026 14:05:44",
+      "title": "Suven Life Sciences Limited",
+      "details": "Suven Life Sciences Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SUVEN_28122026145048_TWN-_Suven_31-12-2026.pdf",
+      "date": "28-Dec-2026 14:51:13",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Intense Technologies Limited",
-      "details": "INTENSE TECHNOLOGIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14717_WebXMLFile_20261228_140434987.xml",
-      "date": "28-Dec-2026 14:04:35",
+      "title": "STL Networks Limited",
+      "details": "STL Networks Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/STLNETWORKS_28122026144934_BSENSE.pdf",
+      "date": "28-Dec-2026 14:49:46",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "MODISON LIMITED",
-      "details": "MODISON LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_19083_WebXMLFile_20261228_140338306.xml",
-      "date": "28-Dec-2026 14:03:39",
+      "title": "Max India Limited",
+      "details": "Max India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/MAXIND_28122026144852_MaxIndiaStockExchangeTradingWindowClosureDec26.pdf",
+      "date": "28-Dec-2026 14:49:29",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Paramount Communications Limited",
-      "details": "PARAMOUNT COMMUNICATIONS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2492_WebXMLFile_20261228_140331345.xml",
-      "date": "28-Dec-2026 14:03:32",
+      "title": "Aegis Logistics Limited",
+      "details": "Aegis Logistics Limited has informed the Exchange about letter received from SEBI |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/AEGISCHEM_28122026144723_ALLWarningletterJNPASigned.pdf",
+      "date": "28-Dec-2026 14:49:28",
       "source": "NSE",
       "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "id": 1,
-      "event_type": "Monetary Policy",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "High",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [
-        "INFY",
-        "TCS",
-        "HDFCBANK",
-        "RELIANCE"
-      ],
-      "affected_sectors": [
-        "Information Technology",
-        "Banking & Financial Services"
-      ],
-      "profit_valuation_channel": "Global interest rates -> USD/INR & FII liquidity -> Valuation multiples (PE discount rate) & IT deal ramp-ups",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Specific FOMC decision (rate hike/cut/pause) and rate guidance numbers not provided in title/text"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "FOMC policy statements significantly affect FII flows and tech valuations, but absent specific directional data (cut vs pause), immediate directional impact on Nifty is neutral.",
-      "facts": "Federal Reserve issued the FOMC monetary policy statement on Dec 9, 2026.",
-      "assumptions": "Assumed market has largely priced in consensus expectations ahead of the announcement.",
-      "missing_data": "Exact policy rate change, stance (hawkish/dovish), and future dot plot path."
-    },
-    {
-      "id": 2,
-      "event_type": "Macroeconomic Projections",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Medium",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [
-        "TCS",
-        "INFY",
-        "WIPRO",
-        "HCLTECH"
-      ],
-      "affected_sectors": [
-        "Information Technology",
-        "Export-oriented manufacturing"
-      ],
-      "profit_valuation_channel": "US GDP and inflation outlook -> US enterprise tech spending -> Revenue growth for Indian IT exporters",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Summary of Economic Projections (SEP) data points (GDP, PCE inflation, dot-plot projections) are missing"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "SEP drives medium-term global liquidity and export earnings expectations, but specific revisions are unknown from the text.",
-      "facts": "Fed Board and FOMC released Summary of Economic Projections from the Dec 8-9, 2026 meeting.",
-      "assumptions": "Market reactions will depend on shifts in median rate expectations for subsequent years.",
-      "missing_data": "Median GDP growth, unemployment rate, core PCE projections, and terminal rate expectations."
-    },
-    {
-      "id": 3,
-      "event_type": "Regulatory Update",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Immediate",
-      "affected_companies": [],
-      "affected_sectors": [
-        "US Banking"
-      ],
-      "profit_valuation_channel": "None for Indian equities; annual CPI-indexed administrative adjustments for US domestic loan appraisal thresholds",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "No direct or indirect financial impact on Indian listed corporate earnings"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Technical, routine annual adjustment of dollar thresholds for US home mortgage appraisals with zero bearing on Indian markets.",
-      "facts": "US agencies announced dollar threshold adjustments for smaller loan exemptions regarding appraisals on higher-priced mortgage loans.",
-      "assumptions": "Standard statutory annual inflation adjustments under Dodd-Frank Act provisions.",
-      "missing_data": "None relevant for Indian equity analysis."
-    },
-    {
-      "id": 4,
-      "event_type": "Regulatory Update",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Immediate",
-      "affected_companies": [],
-      "affected_sectors": [
-        "US Consumer Lending"
-      ],
-      "profit_valuation_channel": "None for Indian equities; routine annual CPI adjustments under US Regulation Z and Regulation M",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "No material transmission mechanism to Indian corporate revenues, EBIT, or valuations"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Routine US domestic consumer credit threshold revision; negligible impact on Indian benchmark indices.",
-      "facts": "Agencies announced dollar thresholds for Truth in Lending (Reg Z) and Consumer Leasing (Reg M) applicability.",
-      "assumptions": "Statutory adjustments based on US CPI-W.",
-      "missing_data": "None relevant for Indian equity analysis."
-    },
-    {
-      "id": 5,
-      "event_type": "Central Bank Communication",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Medium",
-      "horizon": "Immediate",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Historical policy color -> Retrospective assessment of past meeting -> No incremental market shocks",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Past meeting minutes are inherently backward-looking and detailed narrative text is absent"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Release of historical October meeting minutes is backward-looking and superseded by subsequent December data.",
-      "facts": "Minutes of the October 27-28, 2026 FOMC meeting released on Nov 18, 2026.",
-      "assumptions": "Content is largely dated and already priced in by financial markets.",
-      "missing_data": "Specific text details of the minutes."
-    },
-    {
-      "id": 6,
-      "event_type": "Central Bank Speech",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Long",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Banking",
-        "Cybersecurity",
-        "Information Technology"
-      ],
-      "profit_valuation_channel": "Regulatory oversight on cybersecurity & AI -> Incremental IT compliance/security capex over the multi-year cycle",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Speech discusses long-term operational resilience and cryptography risks without immediate regulatory mandates or capex numbers"
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "A general central bank policy speech on operational risks produces no immediate measurable impulse on Nifty 50 constituents.",
-      "facts": "ECB Executive Board member Frank Elderson delivered a speech on bank resilience in the age of AI and cryptographic risks.",
-      "assumptions": "Speeches of this nature signal long-term supervisory focus rather than immediate policy rate or credit changes.",
-      "missing_data": "Full text and specific policy recommendations."
+      "batch_error": "The read operation timed out",
+      "batch_start_id": 1
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -814,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,270–25,329 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,311–25,370 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,124–25,476 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,165–25,517 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25184.38,
-      25068.97,
+      25211.72,
+      25082.63,
       25163.55
     ],
     "resistance_levels": [
-      25394.38,
-      25488.97,
+      25421.72,
+      25502.63,
       26150.55
     ],
-    "chart_reading": "Close 25299.80; SMA20 25727.20; SMA50 24797.88; RSI14 46.6; ATR14 293.8.",
+    "chart_reading": "Close 25340.80; SMA20 25729.25; SMA50 24798.70; RSI14 47.6; ATR14 293.8.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -849,35 +697,35 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-28T14:17:15.801473+05:30",
+    "generated_at_ist": "2026-12-28T15:00:51.657758+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "HTTP Error 429: Too Many Requests",
+    "ai_message": "The read operation timed out",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-28 00:00:00",
       "bars": 184,
-      "last_close": 25299.8,
-      "sma20": 25727.2,
-      "sma50": 24797.88,
-      "rsi14": 46.58,
+      "last_close": 25340.8,
+      "sma20": 25729.25,
+      "sma50": 24798.7,
+      "rsi14": 47.64,
       "atr14_points": 293.77,
-      "five_session_change_pct": -1.67,
+      "five_session_change_pct": -1.51,
       "recent_20_session_high": 26150.55,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25278.97,
-        "support_1": 25184.38,
-        "support_2": 25068.97,
-        "resistance_1": 25394.38,
-        "resistance_2": 25488.97
+        "pivot": 25292.63,
+        "support_1": 25211.72,
+        "support_2": 25082.63,
+        "resistance_1": 25421.72,
+        "resistance_2": 25502.63
       },
       "indicative_atr_close_range": [
-        25123.54,
-        25476.07
+        25164.54,
+        25517.07
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
