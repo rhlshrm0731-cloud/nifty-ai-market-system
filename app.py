@@ -801,6 +801,8 @@ if not st.session_state.nmg_started:
         st.rerun()
     st.stop()
 
+# Refresh the two simple report cards so new cloud snapshots/forecasts appear without user interaction.
+st_autorefresh(interval=60_000, key="nmg_simple_report_refresh")
 st.markdown("## आपकी NIFTY रिपोर्ट")
 _nmg_choice = st.radio("रिपोर्ट चुनें", ["📅 Daily NIFTY", "🕒 30 Minutes"], horizontal=True, label_visibility="collapsed")
 
