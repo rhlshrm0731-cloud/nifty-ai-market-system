@@ -288,7 +288,7 @@ def main():
                 "total_volume": round(ce_volume + pe_volume),
                 "ce_premium_median_change_pct": round(ce_premium_pct, 3) if ce_premium_pct is not None else None,
                 "pe_premium_median_change_pct": round(pe_premium_pct, 3) if pe_premium_pct is not None else None,
-                "evidence": evidence, "simple_reason": simple_reason,
+                "evidence": evidence, "simple_reason": simple_reason + (" Evidence: " + "; ".join(evidence) if evidence else " निर्णायक पुष्टि नहीं मिली।"),
                 "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
             }
             forecasts.append(new_forecast)
