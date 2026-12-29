@@ -100,20 +100,10 @@ def fetch_macro_news(limit=80):
     return items[:limit], errors
 
 
-def openai_responses_text(prompt, max_output_tokens=6500):
-    key = os.environ.get('OPENAI_API_KEY', '').strip()
-    if not key: raise RuntimeError('OPENAI_API_KEY is not configured')
-    model = (os.environ.get('OPENAI_MODEL') or 'gpt-6.3-astra').strip()
-    body = {'model':model,'instructions':'You are NMG market research analyst. Return only requested JSON when asked. Use simple Hindi. Never invent market data or news causation.','input':prompt,'reasoning':{'effort':'high'},'max_output_tokens':max_output_tokens,'store':False}
-    req = urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+key},method='POST')
-    with urllib.request.urlopen(req,timeout=150) as response: data=json.loads(response.read().decode('utf-8'))
-    return '\n'.join(part.get('text','') for item in data.get('output',[]) if item.get('type')=='message' for part in item.get('content',[]) if part.get('type')=='output_text').strip()
-
 def analyze_news_with_gemini(items, market_context):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    openai_key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not api_key and not openai_key:
-        return {"status": "needs_secret", "message": "OPENAI_API_KEY or GEMINI_API_KEY is not configured in GitHub Actions Secrets.", "results": []}
+    if not api_key:
+        return {"status": "needs_secret", "message": "GEMINI_API_KEY is not configured in GitHub Actions Secrets.", "results": []}
     results = []
     for offset in range(0, len(items), 6):
         batch = items[offset:offset + 6]
@@ -129,15 +119,12 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST") if not openai_key else None
+            headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
         last_error = None
         for attempt in range(3):
             try:
-                if openai_key:
-                    raw = openai_responses_text(prompt, 6500)
-                else:
-                    with urllib.request.urlopen(req, timeout=90) as response:
-                        data = json.loads(response.read().decode("utf-8"))
+                with urllib.request.urlopen(req, timeout=90) as response:
+                    data = json.loads(response.read().decode("utf-8"))
                     candidates = data.get("candidates") or []
                     parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
                     raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
@@ -155,7 +142,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                     last_error = RuntimeError(f"AI provider HTTP {exc.code}: {detail}")
                     quota_exhausted = exc.code == 429 and any(term in detail.lower() for term in ("per_day", "per day", "quota exceeded", "daily quota"))
                     if quota_exhausted:
-                        print("AI daily quota exhausted; stopping retries. Configure OPENAI_API_KEY for Astra fallback.")
+                        print("AI daily quota exhausted; stopping retries. Gemini free quota exhausted; no paid fallback is configured.")
                         break
                     if exc.code in (400, 401, 403, 404):
                         print("AI news request rejected; not retrying a non-transient client error:", str(last_error)[:1000])
@@ -176,8 +163,8 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
 
 def build_next_session_outlook(api_key, recent_events, market_context, generated_at):
     """Create a next-trading-session outlook from dated exchange/news events; not a price guarantee."""
-    if not api_key and not os.environ.get("OPENAI_API_KEY", "").strip():
-        return {"status": "needs_secret", "message": "OpenAI/Gemini API key unavailable to this workflow.", "events_used": 0}
+    if not api_key and True:
+        return {"status": "needs_secret", "message": "Gemini API key unavailable to this workflow.", "events_used": 0}
     if not recent_events:
         return {"status": "no_recent_events", "message": "पिछले 36 घंटे में कोई नई/संबंधित खबर नहीं मिली।", "events_used": 0}
     prompt = """आप NMG के अगले कारोबारी सत्र के लिए भारतीय इक्विटी event analyst हैं।
@@ -196,13 +183,10 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST") if not os.environ.get("OPENAI_API_KEY", "").strip() else None
+        headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
     try:
-        if os.environ.get("OPENAI_API_KEY", "").strip():
-            raw = openai_responses_text(prompt, 6500)
-        else:
-            with urllib.request.urlopen(req, timeout=180) as response:
-                data = json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=180) as response:
+            data = json.loads(response.read().decode("utf-8"))
             candidates = data.get("candidates") or []
             parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
             raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
