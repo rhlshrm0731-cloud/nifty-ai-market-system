@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T15:30:15.047455+05:30",
+  "generated_at_ist": "2026-12-29T15:32:56.584956+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 353,
-  "market_snapshots_count": 34,
+  "historical_news_count": 359,
+  "market_snapshots_count": 35,
   "feed_errors": [],
   "news": [
     {
@@ -449,6 +449,38 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Shankara Building Products Limited",
+      "details": "Shankara Building Products Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SHANKARA_29122026153148_Trading_Window_Final.pdf",
+      "date": "29-Dec-2026 15:31:56",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bal Pharma Limited",
+      "details": "Bal Pharma Limited has informed the Exchange about Revamp of Company Website |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/BALPHARMA1_29122026153040_Website_Revamp_.pdf",
+      "date": "29-Dec-2026 15:31:23",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Hindustan Aeronautics Limited",
+      "details": "HINDUSTAN AERONAUTICS LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_15998_WebXMLFile_20261229_152932240.xml",
+      "date": "29-Dec-2026 15:29:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Quality Power Electrical Equipments Limited",
+      "details": "Quality Power Electrical Equipments Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/QPOWER1234_29122026152706_IntimationTWC29122026Sign.pdf",
+      "date": "29-Dec-2026 15:29:27",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Archies Limited",
       "details": "ARCHIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1685_WebXMLFile_20261229_152903142.xml",
@@ -615,43 +647,11 @@
       "date": "29-Dec-2026 15:20:18",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Schaeffler India Limited",
-      "details": "Schaeffler India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1175_WebXMLFile_20261229_152006927.xml",
-      "date": "29-Dec-2026 15:20:07",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "U. Y. Fincorp Limited",
-      "details": "U. Y. Fincorp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21090_WebXMLFile_20261229_151947340.xml",
-      "date": "29-Dec-2026 15:19:48",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Ashapura Minechem Limited",
-      "details": "ASHAPURA MINECHEM LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1262_WebXMLFile_20261229_151937376.xml",
-      "date": "29-Dec-2026 15:19:38",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "RBZ Jewellers Limited",
-      "details": "Rbz Jewellers Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/RBZ_29122026151904_IntimationOfClosureOfTradingWindlow.pdf",
-      "date": "29-Dec-2026 15:19:36",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_",
+      "batch_error": "AI provider HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
       "batch_start_id": 1
     }
   ],
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:30:15.047455+05:30",
+    "generated_at_ist": "2026-12-29T15:32:56.584956+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
