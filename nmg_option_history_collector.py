@@ -61,8 +61,8 @@ def run():
         raise RuntimeError("Option chain unavailable: " + str(chain_resp)[:300])
     data = chain_resp.get("data") or {}
     rows = data.get("optionsChain") or []
-    spot_row = next((x for x in rows if not x.get("option_type")), None)
-    spot = float((spot_row or {}).get("ltp") or 0)
+    spot_row = next((x for x in rows if str(x.get("option_type") or "").upper() in ("", "XX", "INDEX")), None)
+    spot = float(data.get("underlyingValue") or data.get("underlying_value") or (spot_row or {}).get("ltp") or (spot_row or {}).get("last_price") or 0)
     if spot <= 0:
         raise RuntimeError("NIFTY spot missing in option chain.")
     contracts = []
@@ -72,8 +72,12 @@ def run():
         strike = float(row.get("strike_price") or row.get("strike") or 0)
         if side in ("CE","PE") and symbol and strike and abs(strike-spot) <= STRIKE_BAND:
             contracts.append((abs(strike-spot), symbol, side, strike, str(row.get("expiry") or "")))
-    # Keep a balanced, liquid subset close to ATM to stay within Standard API limits.
-    contracts = sorted(contracts, key=lambda x: (x[0], x[1]))[:MAX_CONTRACTS]
+    # Keep the same number of CE and PE contracts nearest to ATM; sorting the
+    # combined list can otherwise select a lopsided side when strikes tie.
+    per_side = MAX_CONTRACTS // 2
+    ce_contracts = sorted((x for x in contracts if x[2] == "CE"), key=lambda x: (x[0], x[1]))[:per_side]
+    pe_contracts = sorted((x for x in contracts if x[2] == "PE"), key=lambda x: (x[0], x[1]))[:per_side]
+    contracts = ce_contracts + pe_contracts
     if not contracts:
         raise RuntimeError("No eligible NIFTY option symbols found.")
     start = (now.date() - timedelta(days=KEEP_DAYS)).isoformat() if backfill else now.date().isoformat()
