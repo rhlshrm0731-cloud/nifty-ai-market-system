@@ -334,22 +334,24 @@ def main():
         except (KeyError, ValueError, TypeError):
             continue
 
-    # Create one prediction near each half-hour boundary after 9:15. GitHub Actions can start late, so allow a wider window.
+    # GitHub scheduled jobs are best-effort and can be delayed or skipped.
+    # Do not require a narrow half-hour clock window: create a forecast whenever
+    # a fresh FYERS snapshot can be compared with a 20–90 minute prior snapshot.
+    # One open forecast at a time prevents overlapping 30-minute evaluations.
     minutes = int((now - now.replace(hour=9, minute=15, second=0, microsecond=0)).total_seconds() / 60)
     slot = minutes // 30
     slot_start = now.replace(hour=9, minute=15, second=0, microsecond=0)
-    slot_time = slot_start.replace(minute=15) if False else slot_start
     boundary = slot_start.timestamp() + slot * 30 * 60
     boundary_dt = datetime.fromtimestamp(boundary, IST)
     slot_key = now.date().strftime("%Y%m%d") + "-" + boundary_dt.strftime("%H%M")
     already = {x.get("forecast_id") for x in forecasts}
     new_forecast = None
     has_open_forecast = any(x.get("forecast_id") not in evaluated_ids for x in forecasts)
-    if now.time() <= time(15, 0) and minutes >= 30 and 0 <= (minutes % 30) <= 20 and slot_key not in already and not has_open_forecast and len(snapshots) >= 4:
+    if now.time() <= time(15, 0) and minutes >= 20 and slot_key not in already and not has_open_forecast and len(snapshots) >= 2:
         prior = None
         for item in reversed(snapshots[:-1]):
             age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds() / 60
-            if 20 <= age <= 60:
+            if 20 <= age <= 90:
                 prior = item
                 break
         if prior:
