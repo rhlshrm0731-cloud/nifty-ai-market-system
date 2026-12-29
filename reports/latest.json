@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T15:56:13.347940+05:30",
+  "generated_at_ist": "2026-12-29T15:58:41.360484+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
@@ -84,8 +84,8 @@
       "name": "FTSE 100",
       "symbol": "^FTSE",
       "status": "ok",
-      "latest": 10935.2,
-      "change_pct": -0.13,
+      "latest": 10937.46,
+      "change_pct": -0.11,
       "open": 10948.71,
       "high": 10949.77,
       "low": 10934.09,
@@ -96,7 +96,7 @@
       "name": "DAX",
       "symbol": "^GDAXI",
       "status": "ok",
-      "latest": 26463.74,
+      "latest": 26464.44,
       "change_pct": -0.07,
       "open": 26482.76,
       "high": 26494.89,

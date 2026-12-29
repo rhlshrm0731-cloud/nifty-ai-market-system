@@ -1,18 +1,55 @@
 {
-  "generated_at_ist": "2026-12-29T15:56:13.347940+05:30",
+  "generated_at_ist": "2026-12-29T15:58:41.360484+05:30",
   "status": "rule_based_fallback",
   "ai_status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 383,
-  "market_snapshots_count": 39,
+  "historical_news_count": 389,
+  "market_snapshots_count": 40,
   "rule_based_fallback_count": 6,
-  "feed_errors": [
-    "PIB: not well-formed (invalid token): line 8, column 766",
-    "US Federal Reserve: HTTP Error 404: Not Found"
-  ],
+  "feed_errors": [],
   "news": [
+    {
+      "title": "Federal Reserve issues FOMC statement",
+      "details": "Federal Reserve issues FOMC statement",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "date": "Wed, 9 Dec 2026 19:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting ",
+      "details": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting ",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "date": "Wed, 9 Dec 2026 19:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+      "details": "Agencies announce dollar thresholds for smaller loan exemption from appraisal requirements for higher-priced mortgage loans",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125a.htm",
+      "date": "Wed, 25 Nov 2026 20:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "details": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "date": "Wed, 25 Nov 2026 20:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "details": "Minutes of the Federal Open Market Committee, October 27-28, 2026",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261118a.htm",
+      "date": "Wed, 18 Nov 2026 19:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
     {
       "title": " Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
       "details": "",
@@ -44,6 +81,14 @@
       "date": "Tue, 29 Dec 2026 09:00:00",
       "source": "RBI Press Releases",
       "category": "India • Monetary policy"
+    },
+    {
+      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "details": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
+      "date": "Tue, 24 Nov 2026 19:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
     },
     {
       "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
@@ -94,6 +139,14 @@
       "category": "India • Banking rules"
     },
     {
+      "title": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow® Service, the Federal Reserve’s instant payments infrastructure",
+      "details": "Federal Reserve Board finalizes rule that will allow U.S. banks and credit unions to use intermediaries to transfer funds through the FedNow&reg; Service, the Federal Reserve’s instant payments infrastructure",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+      "date": "Tue, 1 Dec 2026 21:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
       "title": " Philip R. Lane: Interview with Le Monde",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261208~e1478da05e.en.html",
@@ -134,6 +187,38 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+      "details": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm",
+      "date": "Thu, 19 Nov 2026 16:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "details": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm",
+      "date": "Thu, 17 Dec 2026 20:30:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "details": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
+      "date": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "details": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
+      "date": "Thu, 17 Dec 2026 16:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
       "title": " Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
@@ -148,6 +233,30 @@
       "date": "Thu, 17 Dec 2026 14:15:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+      "details": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm",
+      "date": "Thu, 12 Nov 2026 18:30:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "details": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+      "date": "Thu, 12 Nov 2026 17:45:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "details": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "date": "Thu, 10 Dec 2026 16:45:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
     },
     {
       "title": " Frank Elderson: Interview with Milano Finanza",
@@ -222,6 +331,14 @@
       "category": "India • Monetary policy"
     },
     {
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "details": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "date": "Mon, 21 Dec 2026 21:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
       "title": " ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
@@ -262,6 +379,30 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Federal Reserve Board announces approval of application by First Bancorp",
+      "details": "Federal Reserve Board announces approval of application by First Bancorp",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm",
+      "date": "Fri, 4 Dec 2026 21:30:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve announces College Fed Challenge winners",
+      "details": "Federal Reserve announces College Fed Challenge winners",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+      "date": "Fri, 20 Nov 2026 21:15:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+      "details": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+      "date": "Fri, 20 Nov 2026 15:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
       "title": " Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
@@ -278,6 +419,22 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Agencies extend comment period for proposed third-party risk management guidance ",
+      "details": "Agencies extend comment period for proposed third-party risk management guidance ",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261113a.htm",
+      "date": "Fri, 13 Nov 2026 21:15:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "details": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
+      "date": "Fri, 11 Dec 2026 16:00:00 GMT",
+      "source": "US Federal Reserve",
+      "category": "Global • Rates and economy"
+    },
+    {
       "title": " Philip R. Lane: The next decade of the EU’s economic governance framework: the role of independent fiscal institutions (IFIs)",
       "details": "",
       "link": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261204_1~02a5cfc894.en.pdf",
@@ -292,6 +449,126 @@
       "date": "Fri, 04 Dec 2026 09:15:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Rashi Peripherals Limited",
+      "details": "Rashi Peripherals Limited has informed the Exchange about Notice of Shareholders Meeting for Postal Ballot |SUBJECT: Notice Of Shareholders Meetings-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/NOTICE_OF_SHAREHOLDERS_MEETINGS_21550_WebXMLFile_20261229_155804902.xml",
+      "date": "29-Dec-2026 15:58:05",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Lancer Container Lines Limited",
+      "details": "Lancer Container Lines Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20717_WebXMLFile_20261229_155757876.xml",
+      "date": "29-Dec-2026 15:57:58",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "N R Agarwal Industries Limited",
+      "details": "N R AGARWAL INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14797_WebXMLFile_20261229_155750940.xml",
+      "date": "29-Dec-2026 15:57:51",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SBI Funds Management Limited",
+      "details": "SBI Funds Management Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_28189_WebXMLFile_20261229_155743861.xml",
+      "date": "29-Dec-2026 15:57:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Medico Remedies Limited",
+      "details": "MEDICO REMEDIES LIMITED has informed the Exchange about Notice of Shareholders Meeting for Postal Ballot |SUBJECT: Notice Of Shareholders Meetings-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/NOTICE_OF_SHAREHOLDERS_MEETINGS_20639_WebXMLFile_20261229_155736857.xml",
+      "date": "29-Dec-2026 15:57:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Share India Securities Limited",
+      "details": "SHARE INDIA SECURITIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_18723_WebXMLFile_20261229_155729872.xml",
+      "date": "29-Dec-2026 15:57:30",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Nuvama Wealth Management Limited",
+      "details": "Nuvama Wealth Management Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/NWML_29122026154936_SE_TradingWindow_Dec2026.pdf",
+      "date": "29-Dec-2026 15:57:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Fujiyama Power Systems Limited",
+      "details": "Fujiyama Power Systems Limited has informed the Exchange about Commissioning of 2 GWh Lithium-ion Battery Manufacturing Division of the Company at Ratlam Plant, Madhya Pradesh |SUBJECT: Commencement of commercial production/operations",
+      "link": "https://nsearchives.nseindia.in/corporate/UTLSOLAR2024_29122026155204_BSE_NSE_Ratlam_intimation_Signed.pdf",
+      "date": "29-Dec-2026 15:56:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Crystal Crop Protection Limited",
+      "details": "CRYSTAL CROP PROTECTION LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27746_WebXMLFile_20261229_155611154.xml",
+      "date": "29-Dec-2026 15:56:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Butterfly Gandhimathi Appliances Limited",
+      "details": "BUTTERFLY GANDHIMATHI APPLIANCES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_9592_WebXMLFile_20261229_155604103.xml",
+      "date": "29-Dec-2026 15:56:04",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Atul Limited",
+      "details": "Atul Limited has informed the Exchange regarding Closure of Buy Back with effect from December 29, 2026 |SUBJECT: Closure of Buy Back",
+      "link": "https://nsearchives.nseindia.in/corporate/ATUL1_29122026155452_Intimation.pdf",
+      "date": "29-Dec-2026 15:56:03",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "RBL Bank Limited",
+      "details": "RBL Bank Limited has informed the Exchange about intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/RBLBANK_29122026155532_GSTIntimation29122026Signed.pdf",
+      "date": "29-Dec-2026 15:56:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "U. Y. Fincorp Limited",
+      "details": "U. Y. Fincorp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21090_WebXMLFile_20261229_155557052.xml",
+      "date": "29-Dec-2026 15:55:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Reliable Data Services Limited",
+      "details": "RELIABLE DATA SERVICES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15525_WebXMLFile_20261229_155549999.xml",
+      "date": "29-Dec-2026 15:55:50",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ATN International Limited",
+      "details": "ATN INTERNATIONAL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2422_WebXMLFile_20261229_155543077.xml",
+      "date": "29-Dec-2026 15:55:43",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
       "title": "Indiamart Intermesh Limited",
@@ -372,286 +649,6 @@
       "date": "29-Dec-2026 15:54:56",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "LIC Housing Finance Limited",
-      "details": "LIC Housing Finance Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_946_WebXMLFile_20261229_155441170.xml",
-      "date": "29-Dec-2026 15:54:42",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sundaram Finance Limited",
-      "details": "SUNDARAM FINANCE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_235_WebXMLFile_20261229_155403980.xml",
-      "date": "29-Dec-2026 15:54:04",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Annapurna Swadisht Limited",
-      "details": "Annapurna Swadisht Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/ASL_29122026155305_SE_for_closure_of_trading_window_2026.pdf",
-      "date": "29-Dec-2026 15:53:41",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "One 97 Communications Limited",
-      "details": "One 97 Communications Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PAYTM_29122026155308_SE_Disclosure_-_Trading_Window_Closure_Q3_2026_sd.pdf",
-      "date": "29-Dec-2026 15:53:23",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "LIC Housing Finance Limited",
-      "details": "LIC Housing Finance Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/LICHSGFIN_29122026155250_Intimation_Trading_Window_Closure.pdf",
-      "date": "29-Dec-2026 15:53:03",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Solar Industries India Limited",
-      "details": "SOLAR INDUSTRIES INDIA LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_2384_WebXMLFile_20261229_155236889.xml",
-      "date": "29-Dec-2026 15:52:37",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Gujarat Victory Forgings Limited",
-      "details": "GUJARAT VICTORY FORGINGS LIMITED has informed the Exchange about Board Meeting to be held on 02-Jan-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended September 2026 . |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_28283_WebXMLFile_20261229_155230040.xml",
-      "date": "29-Dec-2026 15:52:30",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Finolex Industries Limited",
-      "details": "Finolex Industries Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1236_WebXMLFile_20261229_155223170.xml",
-      "date": "29-Dec-2026 15:52:24",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "DCM Financial Services Limited",
-      "details": "DCM FINANCIAL SERVICES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1604_WebXMLFile_20261229_155216206.xml",
-      "date": "29-Dec-2026 15:52:17",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Marsons Limited",
-      "details": "MARSONS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27786_WebXMLFile_20261229_155209288.xml",
-      "date": "29-Dec-2026 15:52:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Procter & Gamble Health Limited",
-      "details": "PROCTER & GAMBLE HEALTH LIMITED has informed the Exchange about Board Meeting to be held on 10-Feb-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended December 2026 . |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_294_WebXMLFile_20261229_155202273.xml",
-      "date": "29-Dec-2026 15:52:03",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indiamart Intermesh Limited",
-      "details": "IndiaMART InterMESH Limited has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_17528_WebXMLFile_20261229_155155119.xml",
-      "date": "29-Dec-2026 15:51:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Adani Power Limited",
-      "details": "ADANI POWER LIMITED has informed the Exchange about Board Meeting to be held on 20-Jan-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended December 2027 . |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_2901_WebXMLFile_20261229_155148197.xml",
-      "date": "29-Dec-2026 15:51:49",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "EIH Limited",
-      "details": "EIH Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_939_WebXMLFile_20261229_155136056.xml",
-      "date": "29-Dec-2026 15:51:37",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "JSW Energy Limited",
-      "details": "JSW ENERGY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3013_WebXMLFile_20261229_155129153.xml",
-      "date": "29-Dec-2026 15:51:29",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Kfin Technologies Limited",
-      "details": "KFin Technologies Limited has informed the Exchange about Board Meeting to be held on 28-Jan-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended December 2026 . |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_20641_WebXMLFile_20261229_155122284.xml",
-      "date": "29-Dec-2026 15:51:23",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Prince Pipes And Fittings Limited",
-      "details": "PRINCE PIPES AND FITTINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17667_WebXMLFile_20261229_155115318.xml",
-      "date": "29-Dec-2026 15:51:16",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Housing & Urban Development Corporation Limited",
-      "details": "Housing & Urban Development Corporation Limited has informed the Exchange about Copy of Newspaper Publication- Opening of special window for transfer anddematerialisation requests of physical securities |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/HUDCO_29122026155043_SE_DISCLOSURE.pdf",
-      "date": "29-Dec-2026 15:51:07",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "G-TEC JAINX EDUCATION LIMITED",
-      "details": "G-TEC JAINX EDUCATION LIMITED has informed the Exchange regarding Outcome of Board Meeting held on December 29, 2026. |SUBJECT: Outcome of Board Meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/KEERTI_29122026155034_Outcome_of_BM29122026.pdf",
-      "date": "29-Dec-2026 15:51:07",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Imagicaaworld Entertainment Limited",
-      "details": "IMAGICAAWORLD ENTERTAINMENT LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_11790_WebXMLFile_20261229_155103227.xml",
-      "date": "29-Dec-2026 15:51:04",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "STL Global Limited",
-      "details": "STL GLOBAL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2391_WebXMLFile_20261229_155056224.xml",
-      "date": "29-Dec-2026 15:50:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Prasol Chemicals Limited",
-      "details": "PRASOL CHEMICALS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20690_WebXMLFile_20261229_155049326.xml",
-      "date": "29-Dec-2026 15:50:50",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Hindustan Aeronautics Limited",
-      "details": "HINDUSTAN AERONAUTICS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15998_WebXMLFile_20261229_155047145.xml",
-      "date": "29-Dec-2026 15:50:47",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Bosch Limited",
-      "details": "Bosch Limited has informed the Exchange regarding 'Intimation under Regulation 30 of SEBI LODR- Receipt of  order of High court of Bombay'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/BOSCHLTD2025_29122026155020_L2SENETW29122026.pdf",
-      "date": "29-Dec-2026 15:50:46",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Share India Securities Limited",
-      "details": "Share India Securities Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SISL_29122026154902_TWDec26.pdf",
-      "date": "29-Dec-2026 15:50:04",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Arfin India Limited",
-      "details": "Arfin India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.inARFIND_29122026154936_ArfinClosureofTradingWindowDec265.PDF",
-      "date": "29-Dec-2026 15:49:45",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Samvardhana Motherson International Limited",
-      "details": "Update on acquisition of wholly owned subsidiary. |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/MOTHERSON_29122026154919_Update_on_acquisition.pdf",
-      "date": "29-Dec-2026 15:49:37",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "PNC Infratech Limited",
-      "details": "PNC Infratech Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PNCINFRA_29122026154830_ClosureofTradingWindow29122026.pdf",
-      "date": "29-Dec-2026 15:49:04",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "JSW Energy Limited",
-      "details": "JSW Energy Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/AJAYJSWEL_29122026154818_TradingWindowClosureDecember2026.pdf",
-      "date": "29-Dec-2026 15:48:38",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vikas EcoTech Limited",
-      "details": "Vikas EcoTech Limited has submitted the Exchange a copy Srutinizers report of  Annual General Meeting held on December 28, 2026. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/VIKASECO_29122026154809_COVERINF.pdf",
-      "date": "29-Dec-2026 15:48:32",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Quality Power Electrical Equipments Limited",
-      "details": "Quality Power Electrical Equipments Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24507_WebXMLFile_20261229_154754615.xml",
-      "date": "29-Dec-2026 15:47:55",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Industrial Investment Trust Limited",
-      "details": "Industrial Investment Trust Limited has informed the Exchange regarding Resignation of Mr S. Thiruvenkatachari  as Non- Executive Director (Nominee Director - Representative of LIC) of the company w.e.f. December 29, 2026. |SUBJECT: Resignation",
-      "link": "https://nsearchives.nseindia.in/corporate/IITL1_29122026154702_Reg30.pdf",
-      "date": "29-Dec-2026 15:47:32",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Adani Power Limited",
-      "details": "ADANI POWER LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2901_WebXMLFile_20261229_154727285.xml",
-      "date": "29-Dec-2026 15:47:28",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "SEDEMAC Mechatronics Limited",
-      "details": "SEDEMAC Mechatronics Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27294_WebXMLFile_20261229_154721400.xml",
-      "date": "29-Dec-2026 15:47:22",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vindhya Telelinks Limited",
-      "details": "Vindhya Telelinks Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
-      "link": "https://nsearchives.nseindia.in/corporate/VINDHYATEL_29122026154252_SE-Credit_Ratings_29122026.pdf",
-      "date": "29-Dec-2026 15:47:04",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -659,7 +656,7 @@
       "id": 1,
       "event_type": "Monetary policy",
       "impact": "Negative",
-      "impact_score": -20,
+      "impact_score": -15,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -668,18 +665,21 @@
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
       "nifty_impact": "Negative",
-      "nifty_score": -20,
+      "nifty_score": -15,
       "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026",
+      "facts": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm"
     },
     {
       "id": 2,
       "event_type": "Monetary policy",
       "impact": "Negative",
-      "impact_score": -20,
+      "impact_score": -15,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -688,55 +688,18 @@
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
       "nifty_impact": "Negative",
-      "nifty_score": -20,
+      "nifty_score": -15,
       "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Digital Payments – Customer Protection) Directions, 2026",
+      "facts": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm"
     },
     {
       "id": 3,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -20,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -20,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
-    },
-    {
-      "id": 4,
-      "event_type": "Official update",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": " Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
-    },
-    {
-      "id": 5,
       "event_type": "Regulatory / policy",
       "impact": "Neutral",
       "impact_score": 0,
@@ -753,10 +716,13 @@
       "facts": " Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
+      "analysis_source": "rule_based_fallback",
+      "headline": " Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
+      "source": "ECB",
+      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
     },
     {
-      "id": 6,
+      "id": 4,
       "event_type": "Regulatory / policy",
       "impact": "Neutral",
       "impact_score": 0,
@@ -773,7 +739,56 @@
       "facts": " Monetary policy decisions",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback"
+      "analysis_source": "rule_based_fallback",
+      "headline": " Monetary policy decisions",
+      "source": "ECB",
+      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+    },
+    {
+      "id": 5,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm"
+    },
+    {
+      "id": 6,
+      "event_type": "Monetary policy",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -818,12 +833,12 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:56:13.347940+05:30",
+    "generated_at_ist": "2026-12-29T15:58:41.360484+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "HTTP Error 503: Service Unavailable",
+    "ai_message": "The read operation timed out",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
