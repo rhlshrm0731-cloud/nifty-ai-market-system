@@ -309,36 +309,40 @@ def render_live_chain(access_token,app_id):
                 except Exception as exc: st.error("Depth fetch failed: "+str(exc)[:300])
 
 def render(is_admin=False, shared_token="", shared_token_saved_at="", save_shared_token=None):
+    """Render live option chain and premium predictor for every authenticated user.
+
+    Only the admin can manage the shared FYERS OAuth connection. Signed-in users
+    can read the shared live chain and run the rule-based premium-move analysis.
+    """
     if is_admin:
         st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • ADMIN RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • Research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
-    else:
-        st.subheader("NIFTY Market Analysis")
-
-    if is_admin:
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
         if shared_token_saved_at:
             st.caption("Shared FYERS token last saved: " + str(shared_token_saved_at) + " • Token value is hidden.")
-        live_tab, predictor_tab = st.tabs(["📡 Live Option Chain (Admin)", "🧠 AI Premium Move Predictor"])
-        with live_tab:
-            if shared_token:
-                app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-                render_live_chain(shared_token, app_id)
-            else:
-                st.warning("Shared FYERS token database से नहीं मिला। ऊपर Connect / Reconnect FYERS से दोबारा जोड़ें।")
-        with predictor_tab:
-            if not shared_token:
-                st.info("Predictor शुरू करने से पहले Admin FYERS token connect करें।")
-            else:
-                app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-                try:
-                    _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
-                    opt_types = raw["option_type"].astype(str).str.upper()
-                    spot_rows = raw[opt_types.eq("")]
-                    spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
-                    chain = raw[opt_types.isin(["CE","PE"])].copy()
-                    from nmg_premium_predictor import render_premium_predictor
-                    render_premium_predictor(chain, spot, is_admin=True)
-                except Exception as exc:
+    else:
+        st.subheader("NIFTY Live Option Chain & Analysis")
+
+    if not shared_token:
+        st.warning("अभी shared FYERS connection उपलब्ध नहीं है। Admin को FYERS reconnect करना होगा।")
+        return
+
+    app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
+    live_tab, predictor_tab = st.tabs(["📡 Live Option Chain", "🧠 CE / PE Premium Predictor"])
+    with live_tab:
+        render_live_chain(shared_token, app_id)
+    with predictor_tab:
+        try:
+            _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
+            opt_types = raw["option_type"].astype(str).str.upper()
+            spot_rows = raw[opt_types.eq("")]
+            spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+            chain = raw[opt_types.isin(["CE", "PE"])].copy()
+            from nmg_premium_predictor import render_premium_predictor
+            render_premium_predictor(chain, spot, is_admin=is_admin)
+        except Exception as exc:
+            st.error("Premium Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
+            st.info("Live Option Chain tab में FYERS response जाँचें। Token invalid हो तो Admin को Reconnect करना होगा。")
+
                     st.error("AI Premium Move Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
                     st.info("Live Option Chain tab में FYERS response जाँचें। Token invalid हो तो Reconnect करें।")
     else:
