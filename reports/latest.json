@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T15:43:41.864997+05:30",
+  "generated_at_ist": "2026-12-29T15:46:22.503358+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
@@ -84,25 +84,25 @@
       "name": "FTSE 100",
       "symbol": "^FTSE",
       "status": "ok",
-      "latest": 10948.36,
-      "change_pct": -0.02,
-      "open": 10950.35,
-      "high": 10952.85,
-      "low": 10943.65,
+      "latest": 10949.09,
+      "change_pct": 0.0,
+      "open": 10948.71,
+      "high": 10949.09,
+      "low": 10948.13,
       "volume": 0,
-      "candle_date": "2026-12-29 15:15:00+05:30"
+      "candle_date": "2026-12-29 15:30:00+05:30"
     },
     {
       "name": "DAX",
       "symbol": "^GDAXI",
       "status": "ok",
-      "latest": 26484.25,
-      "change_pct": 0.03,
-      "open": 26476.07,
-      "high": 26486.7,
-      "low": 26464.9,
+      "latest": 26488.84,
+      "change_pct": 0.02,
+      "open": 26482.76,
+      "high": 26489.17,
+      "low": 26482.76,
       "volume": 0,
-      "candle_date": "2026-12-29 15:15:00+05:30"
+      "candle_date": "2026-12-29 15:30:00+05:30"
     },
     {
       "name": "KOSPI",
