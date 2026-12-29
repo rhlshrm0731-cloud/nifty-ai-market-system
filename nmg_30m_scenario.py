@@ -176,11 +176,26 @@ def main():
     base = os.environ["SUPABASE_URL"].rstrip("/")
     service_key = os.environ["SUPABASE_SERVICE_ROLE_KEY"]
     app_id = os.environ["FYERS_APP_ID"]
-    token = shared_token(base, service_key)
-    client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
-    response = client.optionchain(data={"symbol": "NSE:NIFTY50-INDEX", "strikecount": 30, "timestamp": "", "greeks": "1"})
-    if not isinstance(response, dict) or response.get("s") != "ok":
-        raise RuntimeError("FYERS Option Chain response valid नहीं है: " + str(response)[:350])
+    try:
+        token = shared_token(base, service_key)
+        client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
+        response = client.optionchain(data={"symbol": "NSE:NIFTY50-INDEX", "strikecount": 30, "timestamp": "", "greeks": "1"})
+        if not isinstance(response, dict) or response.get("s") != "ok":
+            raise RuntimeError("FYERS Option Chain response valid नहीं है: " + str(response)[:350])
+    except Exception as exc:
+        detail = str(exc)[:350]
+        expired = "valid token" in detail.lower() or "code': -15" in detail.lower() or 'code": -15' in detail.lower()
+        status = "needs_fyers_reconnect" if expired else "fyers_unavailable"
+        report = {
+            "status": status, "market_date": now.date().isoformat(),
+            "generated_at_ist": now.isoformat(), "data_source": "FYERS",
+            "snapshots_today": len([x for x in read_jsonl(SNAPSHOTS) if x.get("market_date") == now.date().isoformat()]),
+            "message": "Admin को NMG ऐप में Connect / Reconnect FYERS करके नया shared token save करना होगा।" if expired else "FYERS से अभी valid Option Chain नहीं मिली; कुछ देर बाद फिर कोशिश होगी।",
+            "provider_detail": detail
+        }
+        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("NMG 30m forecast engine safely skipped:", status, detail)
+        return
     data = response.get("data") or {}
     rows = data.get("optionsChain") or []
     spot = float(data.get("underlyingValue") or 0)
