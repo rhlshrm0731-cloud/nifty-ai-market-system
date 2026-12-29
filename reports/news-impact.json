@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T13:19:21.086236+05:30",
+  "generated_at_ist": "2026-12-29T13:20:41.056688+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
@@ -662,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,160–25,218 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,164–25,222 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,013–25,364 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,018–25,368 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25097.98,
-      25007.17,
+      25100.85,
+      25008.6,
       25163.55
     ],
     "resistance_levels": [
-      25354.28,
-      25519.77,
+      25357.15,
+      25521.2,
       26142.05
     ],
-    "chart_reading": "Close 25188.80; SMA20 25683.65; SMA50 24851.02; RSI14 44.3; ATR14 292.2.",
+    "chart_reading": "Close 25193.10; SMA20 25683.86; SMA50 24851.11; RSI14 44.4; ATR14 292.2.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T13:19:21.086236+05:30",
+    "generated_at_ist": "2026-12-29T13:20:41.056688+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -708,24 +708,24 @@
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25188.8,
-      "sma20": 25683.65,
-      "sma50": 24851.02,
-      "rsi14": 44.32,
+      "last_close": 25193.1,
+      "sma20": 25683.86,
+      "sma50": 24851.11,
+      "rsi14": 44.41,
       "atr14_points": 292.23,
-      "five_session_change_pct": -1.46,
+      "five_session_change_pct": -1.45,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25263.47,
-        "support_1": 25097.98,
-        "support_2": 25007.17,
-        "resistance_1": 25354.28,
-        "resistance_2": 25519.77
+        "pivot": 25264.9,
+        "support_1": 25100.85,
+        "support_2": 25008.6,
+        "resistance_1": 25357.15,
+        "resistance_2": 25521.2
       },
       "indicative_atr_close_range": [
-        25013.46,
-        25364.14
+        25017.76,
+        25368.44
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 29-12-2026 01:19 PM IST
+- रिपोर्ट तैयार: 29-12-2026 01:20 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 15 | Declines: 31 | Unchanged: 4
+- Advances: 17 | Declines: 27 | Unchanged: 6
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,185.70 (-0.04%)
+- Nifty 50: 25,185.75 (-0.04%)
 - Dow Jones: 50,482.25 (+0.00%)
 - NASDAQ: 25,083.94 (+0.07%)
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
-- Hang Seng: 22,547.10 (+0.03%)
+- Hang Seng: 22,542.73 (+0.01%)
 - FTSE 100: 10,946.32 (-0.03%)
 - DAX: 26,442.83 (-0.04%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
-- Max Healthcare: +0.21%
-- Cipla: +0.15%
-- UltraTech Cement: +0.05%
-- Coal India: +0.04%
-- Wipro: +0.04%
+- Max Healthcare: +0.24%
+- Cipla: +0.13%
+- HDFC Life: +0.09%
+- Jio Financial: +0.05%
+- JSW Steel: +0.05%
 
 ## Top Losers
-- TCS: -0.19%
-- Trent: -0.14%
-- Apollo Hospitals: -0.11%
-- HDFC Bank: -0.11%
-- Tata Motors: -0.10%
+- TCS: -0.17%
+- Dr Reddy's: -0.14%
+- HDFC Bank: -0.13%
+- Trent: -0.13%
+- Apollo Hospitals: -0.10%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -53,10 +53,10 @@
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
-- Daily close: 25,188.80
-- SMA20 / SMA50: 25,683.65 / 24,851.02
-- RSI14: 44.32 | ATR14: 292.23 points
+- Daily close: 25,193.10
+- SMA20 / SMA50: 25,683.86 / 24,851.11
+- RSI14: 44.41 | ATR14: 292.23 points
 - 20-session high / low: 26,142.05 / 25,163.55
-- Classic Pivot S2/S1/P/R1/R2: 25,007.17 / 25,097.98 / 25,263.47 / 25,354.28 / 25,519.77
-- ATR volatility envelope (not directional forecast): 25,013.46–25,364.14
+- Classic Pivot S2/S1/P/R1/R2: 25,008.60 / 25,100.85 / 25,264.90 / 25,357.15 / 25,521.20
+- ATR volatility envelope (not directional forecast): 25,017.76–25,368.44
 - Outlook detail: AI report unavailable
