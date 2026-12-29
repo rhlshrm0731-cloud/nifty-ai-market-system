@@ -23,6 +23,7 @@ public class NmgAlertWorker extends Worker {
         "https://raw.githubusercontent.com/rhlshrm0731-cloud/nifty-ai-market-system/main/reports/app-notifications.jsonl";
     private static final String PREFS = "nmg_push_alerts";
     private static final String LAST_ID = "last_seen_alert_id";
+    private static final String INITIALIZED_EMPTY = "__NMG_INITIALIZED_EMPTY__";
 
     public NmgAlertWorker(Context context, WorkerParameters params) {
         super(context, params);
@@ -44,18 +45,27 @@ public class NmgAlertWorker extends Worker {
                     catch (Exception ignored) { }
                 }
             }
-            if (alerts.isEmpty()) return Result.success();
-
             SharedPreferences prefs = getApplicationContext()
                     .getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             String lastId = prefs.getString(LAST_ID, "");
+            if (alerts.isEmpty()) {
+                // Remember an empty first poll so the first future alert is delivered.
+                if (lastId.isEmpty()) prefs.edit().putString(LAST_ID, INITIALIZED_EMPTY).apply();
+                return Result.success();
+            }
             int lastIndex = -1;
             for (int i = 0; i < alerts.size(); i++) {
                 if (lastId.equals(alerts.get(i).optString("id"))) lastIndex = i;
             }
 
-            // First install establishes a baseline; don't flood the phone with old alerts.
-            if (lastId.isEmpty() || lastIndex < 0) {
+            // First install with existing history establishes a baseline; don't flood the phone.
+            // If the first poll was empty, all later records are genuinely new and should notify.
+            if (lastId.isEmpty()) {
+                prefs.edit().putString(LAST_ID, alerts.get(alerts.size() - 1).optString("id")).apply();
+                return Result.success();
+            }
+            boolean initializedEmpty = INITIALIZED_EMPTY.equals(lastId);
+            if (!initializedEmpty && lastIndex < 0) {
                 prefs.edit().putString(LAST_ID, alerts.get(alerts.size() - 1).optString("id")).apply();
                 return Result.success();
             }
@@ -64,7 +74,8 @@ public class NmgAlertWorker extends Worker {
                     getApplicationContext().getSystemService(Context.NOTIFICATION_SERVICE);
             int sent = 0;
             String newestId = lastId;
-            for (int i = lastIndex + 1; i < alerts.size() && sent < 5; i++) {
+            int firstNewIndex = initializedEmpty ? 0 : lastIndex + 1;
+            for (int i = firstNewIndex; i < alerts.size() && sent < 5; i++) {
                 JSONObject alert = alerts.get(i);
                 String id = alert.optString("id");
                 String message = alert.optString("message", "NMG में नया Market Alert आया है।");
