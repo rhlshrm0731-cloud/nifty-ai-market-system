@@ -1905,7 +1905,7 @@ if active_section == "📊 Daily NIFTY Report":
                     st.markdown(message.replace("\\n", "\n"))
         else:
             st.info("अभी नया market alert नहीं है। NIFTY में बड़ा बदलाव, high-impact news या नया option forecast आने पर यहाँ दिखेगा।")
-        st.caption("यह ऐप के अंदर का Alert Center है। ऐप बंद होने पर मोबाइल की lock-screen push notification अभी उपलब्ध नहीं है।")
+        st.caption("मोबाइल अलर्ट: Android ऐप हर लगभग 15 मिनट में नए NMG अलर्ट जाँचता है। इंटरनेट और Notification permission चालू रखें। Android battery optimisation या Force stop से अलर्ट देर से आ सकते हैं; यह instant push नहीं है।")
 
         if forecast_rows:
             st.markdown("**हाल के 15-minute forecasts**")
