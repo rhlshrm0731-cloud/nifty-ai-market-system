@@ -7,7 +7,7 @@ on:
       - ".github/workflows/nmg-option-history-collector.yml"
   schedule:
     # Poll every 5 minutes during the NSE session; each FYERS history request stores 1-minute candles.
-    - cron: '*/5 3-10 * * 1-5'
+    - cron: '2-59/5 3-10 * * 1-5'
   workflow_dispatch:
     inputs:
       backfill:
