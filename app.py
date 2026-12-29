@@ -862,6 +862,15 @@ if _nmg_choice == "📅 Daily NIFTY":
     else:
         st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
 elif _nmg_choice == "🕒 30 Minutes":
+    # Keep FYERS controls inside the simplified two-choice report screen.
+    if st.session_state.get("auth_role") == "admin":
+        _shared_fyers_token, _shared_fyers_saved_at = load_shared_fyers_token()
+        render_option_chain(
+            is_admin=True,
+            shared_token=_shared_fyers_token,
+            shared_token_saved_at=_shared_fyers_saved_at,
+            save_shared_token=save_shared_fyers_token
+        )
     _report = _nmg_read_json("reports/nifty-30m-scenario.json")
     st.markdown("### 🕒 हर 30 मिनट का NIFTY अनुमान")
     st.caption("हर आधे घंटे पहले अनुमान बनेगा, फिर समय पूरा होने पर वास्तविक बाजार से मिलान होगा।")
