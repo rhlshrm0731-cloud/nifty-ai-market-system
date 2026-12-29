@@ -1,14 +1,12 @@
 {
-  "generated_at_ist": "2026-12-29T02:16:07.330900+05:30",
+  "generated_at_ist": "2026-12-29T08:46:47.737646+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 281,
-  "market_snapshots_count": 22,
-  "feed_errors": [
-    "PIB: not well-formed (invalid token): line 8, column 766"
-  ],
+  "historical_news_count": 287,
+  "market_snapshots_count": 23,
+  "feed_errors": [],
   "news": [
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -451,204 +449,204 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Info Edge (India) Limited",
-      "details": "Info Edge (India) Limited has informed the Exchange regarding 'Intimation of Cyber Security Incident'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/NAUKRI2_29122026001107_IEILReg30_Cyber_Attack.pdf",
-      "date": "29-Dec-2026 00:11:49",
+      "title": "Nandani Creation Limited",
+      "details": "Nandani Creation Limited has informed the Exchange regarding a press release dated December 29, 2026, titled \"Nandani Creation Ltd. Accelerates Retail Expansion. Opens 7th Jaipur Kurti Store in Two Months under  Project 50\"\". |SUBJECT: Press Release",
+      "link": "https://nsearchives.nseindia.in/corporate/JAIPURKURT_29122026084404_JAIPURKURT_PRESS_RELEASE_29122026.pdf",
+      "date": "29-Dec-2026 08:45:17",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "SPML Infra Limited",
+      "details": "SPML Infra Limited has informed the Exchange regarding a press release dated December 29, 2026, titled \"SPML Infra Limited secures Rs. 532 Crore order from Power Grid Corporation of India Limited\". |SUBJECT: Press Release",
+      "link": "https://nsearchives.nseindia.in/corporate/SPMLINFRA_29122026081038_Press_Release.pdf",
+      "date": "29-Dec-2026 08:10:54",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
-      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Invesco India Gold Exchange Traded Fund",
+      "details": "IVZINGOLD  : Invesco Asset Management (India) Private Limited has informed the Exchange that the Net Asset Value (per unit) of Invesco India Gold Exchange Traded Fund as on December 28, 2026 is Rs. 107.7391. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Choice Mutual Fund - Choice Gold ETF",
+      "details": "Choice AMC Private Limited has informed the Exchange that the Net Asset Value (per unit) of Choice Mutual Fund - Choice Gold ETF as on December 28, 2026 is Rs. 123.1083. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - R P IDCW - P",
+      "details": "ASIFRD     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - R P IDCW - P as on December 28, 2026 is Rs. 10.4623. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - RPG - Growth",
+      "details": "ASIFRG     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - RPG - Growth as on December 28, 2026 is Rs. 11.071. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Framework for deployment of funds by Clearing Corporations",
-      "details": "Framework for deployment of funds by Clearing Corporations",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - DPG - Growth",
+      "details": "ASIFDG     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - DPG - Growth as on December 28, 2026 is Rs. 11.1933. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Energy ETF",
+      "details": "EENERGY    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Energy ETF as on December 28, 2026 is Rs. 36.2262. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss BSE Top 10 Bank ETF",
+      "details": "EBANK10    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Top 10 Bank ETF as on December 28, 2026 is Rs. 19.0348. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss BSE Capital Markets & Insurance ETF",
+      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Capital Markets & Insurance ETF as on December 28, 2026 is Rs. 24.7315. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss BSE Sensex ETF",
+      "details": "ESENSEX    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Sensex ETF as on December 28, 2026 is Rs. 83.2359. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty 50 ETF",
+      "details": "ENIFTY     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty 50 ETF as on December 28, 2026 is Rs. 25.6796. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund -Edelweiss Gold ETF",
+      "details": "EGOLD      : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund -Edelweiss Gold ETF as on December 28, 2026 is Rs. 123.9906. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss MF - Edelweiss Nifty500 Multicap Momentum Quality 50 ETF",
+      "details": "EMULTIMQ   : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss MF - Edelweiss Nifty500 Multicap Momentum Quality 50 ETF as on December 28, 2026 is Rs. 41.2438. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "details": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Bank ETF",
+      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Bank ETF as on December 28, 2026 is Rs. 63.9516. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty LargeMidcap 250 ETF",
+      "details": "ELM250     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty LargeMidcap 250 ETF as on December 28, 2026 is Rs. 16.6638. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "details": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Metal ETF",
+      "details": "EMETAL     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Metal ETF as on December 28, 2026 is Rs. 11.4165. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15937-and-15938-of-2026-dated-december-21-2026-against-tirumala-lakshmi-venkata-ramesh-pan-admpt9962d-defaulter-in-the-matter-_106453.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Next 50 ETF",
+      "details": "ENEXT50    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Next 50 ETF as on December 28, 2026 is Rs. 71.7059. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "details": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Silver ETF",
+      "details": "ESILVER    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Silver ETF as on December 28, 2026 is Rs. 146.3891. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "details": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss MF - Edelweiss BSE LargeMid (60:40) Stable Dividend 50 ETF",
+      "details": "ELMDIV     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss MF - Edelweiss BSE LargeMid (60:40) Stable Dividend 50 ETF as on December 28, 2026 is Rs. 37.5769. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "details": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - Edelweiss Nifty 1D Rate Liquid ETF",
+      "details": "ELIQUID    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty 1D Rate Liquid ETF as on December 28, 2026 is Rs. 1064.3929. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "details": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - BHARAT Bond ETF-April 2033",
+      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - BHARAT Bond ETF-April 2033 as on December 28, 2026 is Rs. 1306.2233. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "details": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Edelweiss Mutual Fund - BHARAT Bond ETF - April 2032 - Growth",
+      "details": "BBETF0432  : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - BHARAT Bond ETF - April 2032 - Growth as on December 28, 2026 is Rs. 1345.1019. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "details": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Groww Mutual Fund - Groww Nifty Cements ETF",
+      "details": "Groww Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Groww Mutual Fund - Groww Nifty Cements ETF as on December 28, 2026 is Rs. 13.2947. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "details": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
-      "date": "18 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Groww Mutual Fund - Groww Nifty Metal ETF",
+      "details": "Groww Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Groww Mutual Fund - Groww Nifty Metal ETF as on December 28, 2026 is Rs. 10.887. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "29-Dec-2026 07:00:00",
+      "source": "NSE",
+      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -664,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,250–25,310 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,361–25,420 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,100–25,461 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,214–25,568 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25190.18,
-      25099.97,
-      25247.85
+      25239.25,
+      25087.85,
+      25163.55
     ],
     "resistance_levels": [
-      25433.43,
-      25586.47,
+      25466.35,
+      25542.05,
       26150.55
     ],
-    "chart_reading": "Close 25280.40; SMA20 25742.56; SMA50 24746.33; RSI14 46.1; ATR14 300.2.",
+    "chart_reading": "Close 25390.65; SMA20 25731.74; SMA50 24799.70; RSI14 48.9; ATR14 295.0.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -699,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T02:16:07.330900+05:30",
+    "generated_at_ist": "2026-12-29T08:46:47.737646+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -708,26 +706,26 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-24 00:00:00",
-      "bars": 183,
-      "last_close": 25280.4,
-      "sma20": 25742.56,
-      "sma50": 24746.33,
-      "rsi14": 46.07,
-      "atr14_points": 300.22,
-      "five_session_change_pct": -1.48,
+      "last_candle_date": "2026-12-28 00:00:00",
+      "bars": 184,
+      "last_close": 25390.65,
+      "sma20": 25731.74,
+      "sma50": 24799.7,
+      "rsi14": 48.88,
+      "atr14_points": 295.0,
+      "five_session_change_pct": -1.31,
       "recent_20_session_high": 26150.55,
-      "recent_20_session_low": 25247.85,
+      "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25343.22,
-        "support_1": 25190.18,
-        "support_2": 25099.97,
-        "resistance_1": 25433.43,
-        "resistance_2": 25586.47
+        "pivot": 25314.95,
+        "support_1": 25239.25,
+        "support_2": 25087.85,
+        "resistance_1": 25466.35,
+        "resistance_2": 25542.05
       },
       "indicative_atr_close_range": [
-        25100.27,
-        25460.53
+        25213.65,
+        25567.65
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
