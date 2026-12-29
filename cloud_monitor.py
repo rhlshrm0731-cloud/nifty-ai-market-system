@@ -331,6 +331,11 @@ def build_nifty_daily_chart_context():
         if isinstance(frame.columns, pd.MultiIndex):
             frame.columns = frame.columns.get_level_values(0)
         frame = frame.dropna(subset=["Close"]).copy()
+        # During the live NSE session, exclude today's still-forming daily candle.
+        # Historical analogs must compare completed sessions with completed sessions.
+        now_ist = datetime.now(timezone.utc).astimezone(ZoneInfo(IST))
+        if now_ist.weekday() < 5 and now_ist.time() < datetime.strptime("15:30", "%H:%M").time():
+            frame = frame[frame.index.date < now_ist.date()].copy()
         for col in ("Open","High","Low","Close"):
             if col in frame:
                 frame[col] = pd.to_numeric(frame[col], errors="coerce")
