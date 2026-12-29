@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T16:06:21.118441+05:30",
+  "generated_at_ist": "2026-12-29T16:07:08.342083+05:30",
   "status": "rule_based_fallback",
   "ai_status": "cooldown",
   "message": "AI provider cooldown active until 2026-12-30T00:00:00+05:30",
@@ -451,6 +451,46 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Mukka Proteins Limited",
+      "details": "MUKKA PROTEINS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20581_WebXMLFile_20261229_160702850.xml",
+      "date": "29-Dec-2026 16:07:03",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Aditya Vision Limited",
+      "details": "ADITYA VISION LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24301_WebXMLFile_20261229_160655942.xml",
+      "date": "29-Dec-2026 16:06:56",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bajaj Holdings & Investment Limited",
+      "details": "Bajaj Holdings & Investment Ltd has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_227_WebXMLFile_20261229_160649048.xml",
+      "date": "29-Dec-2026 16:06:49",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Oriental Trimex Limited",
+      "details": "Oriental Trimex Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2543_WebXMLFile_20261229_160642041.xml",
+      "date": "29-Dec-2026 16:06:42",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Action Construction Equipment Limited",
+      "details": "ACTION CONSTRUCTION EQUIPMENT LIMITED has informed the Exchange about Schedule of Analysts or Institutional Investors Meet |SUBJECT: Analyst/Investor Meet Para A-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_2433_WebXMLFile_20261229_160633547.xml",
+      "date": "29-Dec-2026 16:06:35",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Godrej Housing Finance Limited",
       "details": "Trading Window |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/content/debt/WDM/GHFL_29122026160208_GHFL_Closure_of_Trading_Window_December_2026.pdf",
@@ -607,46 +647,6 @@
       "details": "Inventure Growth & Securities Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_5096_WebXMLFile_20261229_160356308.xml",
       "date": "29-Dec-2026 16:03:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Kanohar Electricals Limited",
-      "details": "KANOHAR ELECTRICALS LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_27751_WebXMLFile_20261229_160349608.xml",
-      "date": "29-Dec-2026 16:03:50",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Metropolis Healthcare Limited",
-      "details": "Metropolis Healthcare Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17414_WebXMLFile_20261229_160349173.xml",
-      "date": "29-Dec-2026 16:03:50",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Adani Power Limited",
-      "details": "ADANI POWER LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2901_WebXMLFile_20261229_160342160.xml",
-      "date": "29-Dec-2026 16:03:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "GSS Infotech Limited",
-      "details": "GSS INFOTECH LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2731_WebXMLFile_20261229_160335210.xml",
-      "date": "29-Dec-2026 16:03:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indoco Remedies Limited",
-      "details": "Indoco Remedies Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2257_WebXMLFile_20261229_160327927.xml",
-      "date": "29-Dec-2026 16:03:28",
       "source": "NSE",
       "category": "India • Corporate"
     }
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T16:06:21.118441+05:30",
+    "generated_at_ist": "2026-12-29T16:07:08.342083+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
