@@ -1881,6 +1881,32 @@ if active_section == "📊 Daily NIFTY Report":
             )
         else:
             st.caption("15 मिनट पूरे होने और actual candle मिलने के बाद evaluation notification यहाँ आएगा।")
+
+        # Cloud monitor alerts: NIFTY/stock moves, high-impact news,
+        # daily summary and 30-minute option-chain forecast/evaluation.
+        app_alerts = []
+        try:
+            with open("reports/app-notifications.jsonl", "r", encoding="utf-8") as alert_file:
+                for line in alert_file:
+                    try:
+                        app_alerts.append(json.loads(line))
+                    except ValueError:
+                        continue
+        except OSError:
+            pass
+        st.markdown("### 🔔 NMG App Alert Center")
+        if app_alerts:
+            st.caption(f"कुल {len(app_alerts)} अलर्ट • सबसे नए पहले")
+            for alert in app_alerts[-20:][::-1]:
+                message = str(alert.get("message", "NMG alert"))
+                stamp = str(alert.get("created_at_ist", "समय उपलब्ध नहीं"))
+                with st.container(border=True):
+                    st.caption(stamp + " • " + str(alert.get("category", "Market alert")))
+                    st.markdown(message.replace("\\n", "\n"))
+        else:
+            st.info("अभी नया market alert नहीं है। NIFTY में बड़ा बदलाव, high-impact news या नया option forecast आने पर यहाँ दिखेगा।")
+        st.caption("यह ऐप के अंदर का Alert Center है। ऐप बंद होने पर मोबाइल की lock-screen push notification अभी उपलब्ध नहीं है।")
+
         if forecast_rows:
             st.markdown("**हाल के 15-minute forecasts**")
             st.dataframe(pd.DataFrame([{
