@@ -945,7 +945,7 @@ elif _nmg_choice == "🕒 30 Minutes":
             st.caption(str(_actual.get("evaluation_note", "")))
         st.caption("यह market research estimate है; guaranteed result या trade instruction नहीं।")
     elif _report.get("status") == "warming_up":
-        if datetime.now(IST).weekday() >= 5 or datetime.now(IST).time() > time(15, 30):
+        if datetime.now(IST).weekday() >= 5 or datetime.now(IST).time() > datetime.strptime("15:30", "%H:%M").time():
             st.warning("आज पर्याप्त FYERS snapshots नहीं मिले, इसलिए 30-मिनट forecast जारी नहीं किया गया। अगले NSE session में सिस्टम अपने-आप दोबारा data जमा करेगा।")
         else:
             st.info(_report.get("message", "पहला 30 मिनट का data window तैयार हो रहा है।"))
