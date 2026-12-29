@@ -4,20 +4,20 @@
   "overall_bias": "Neutral",
   "confidence": "Low",
   "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-  "expected_open_zone": "25,158–25,216 (previous close के आसपास indicative zone)",
+  "expected_open_zone": "25,166–25,225 (previous close के आसपास indicative zone)",
   "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-  "expected_close_zone": "25,011–25,362 (ATR-based volatility range, directional target नहीं)",
+  "expected_close_zone": "25,020–25,371 (ATR-based volatility range, directional target नहीं)",
   "support_levels": [
-    25096.65,
-    25006.5,
+    25102.42,
+    25009.38,
     25163.55
   ],
   "resistance_levels": [
-    25352.95,
-    25519.1,
+    25358.72,
+    25521.98,
     26142.05
   ],
-  "chart_reading": "Close 25186.80; SMA20 25683.55; SMA50 24850.98; RSI14 44.3; ATR14 292.2.",
+  "chart_reading": "Close 25195.45; SMA20 25683.98; SMA50 24851.16; RSI14 44.5; ATR14 292.2.",
   "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
   "key_drivers": [
     "Daily trend and moving averages",
@@ -39,7 +39,7 @@
   ],
   "events_considered": [],
   "next_2_sessions": [],
-  "generated_at_ist": "2026-12-29T13:43:15.619869+05:30",
+  "generated_at_ist": "2026-12-29T13:46:31.086745+05:30",
   "events_used": 0,
   "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
   "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -50,24 +50,24 @@
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
     "last_candle_date": "2026-12-29 00:00:00",
     "bars": 185,
-    "last_close": 25186.8,
-    "sma20": 25683.55,
-    "sma50": 24850.98,
-    "rsi14": 44.28,
+    "last_close": 25195.45,
+    "sma20": 25683.98,
+    "sma50": 24851.16,
+    "rsi14": 44.46,
     "atr14_points": 292.23,
-    "five_session_change_pct": -1.47,
+    "five_session_change_pct": -1.44,
     "recent_20_session_high": 26142.05,
     "recent_20_session_low": 25163.55,
     "classic_pivot_levels": {
-      "pivot": 25262.8,
-      "support_1": 25096.65,
-      "support_2": 25006.5,
-      "resistance_1": 25352.95,
-      "resistance_2": 25519.1
+      "pivot": 25265.68,
+      "support_1": 25102.42,
+      "support_2": 25009.38,
+      "resistance_1": 25358.72,
+      "resistance_2": 25521.98
     },
     "indicative_atr_close_range": [
-      25011.46,
-      25362.14
+      25020.11,
+      25370.79
     ],
     "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
   }
