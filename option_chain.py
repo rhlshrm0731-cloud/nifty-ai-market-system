@@ -297,14 +297,14 @@ def render_live_chain(access_token,app_id):
                 evidence = {'start_ist':old['time'].isoformat(),'end_ist':now.isoformat(),'spot_start':old.get('spot'),'spot_now':snap.get('spot'),'comparison':{k:v for k,v in report.items() if k != 'premium_changes'},'largest_premium_changes':premium_df.head(8).to_dict('records') if not premium_df.empty else []}
                 prompt = 'Explain this actual NIFTY option-chain 30-minute comparison in simple Hindi. Explain point and percentage move, CE/PE OI, PCR and premiums, evidence-based bias, conditional next-30-minute scenarios, invalidation and data gaps. Never invent news causes or guarantee returns. Data: ' + json.dumps(evidence,ensure_ascii=False,default=str)
                 try:
-                    if gemini_key:
-                        st.session_state['nmg_astra_30m_text'] = ai(prompt, gemini_key)
-                    else:
+                    if openai_key:
                         model = str(st.secrets.get('OPENAI_MODEL', '')).strip() or 'gpt-6.3-astra'
                         body = {'model':model,'instructions':'Cautious Indian derivatives analyst. Only infer from supplied data. Answer in simple Hindi; never fabricate prices, news or certainty.','input':prompt,'reasoning':{'effort':'high'},'max_output_tokens':1200,'store':False}
                         request = urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+openai_key},method='POST')
                         with urllib.request.urlopen(request,timeout=90) as response: result=json.loads(response.read().decode('utf-8'))
                         st.session_state['nmg_astra_30m_text']=' '.join(part.get('text','') for item in result.get('output',[]) if item.get('type')=='message' for part in item.get('content',[]) if part.get('type')=='output_text').strip()
+                    else:
+                        st.session_state['nmg_astra_30m_text'] = ai(prompt, gemini_key)
                 except Exception as exc:
                     st.session_state['nmg_astra_30m_text']='AI विश्लेषण उपलब्ध नहीं: '+str(exc)[:250]
                 st.session_state['nmg_astra_30m_window']=window_key
