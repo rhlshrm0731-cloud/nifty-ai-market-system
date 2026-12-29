@@ -6,7 +6,84 @@
   "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
   "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
   "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-  "expected_close_zone": "25,098–25,452 (ATR-based volatility range, directional target नहीं)",
+  "expected_close_zone": "25,178–25,374 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+  "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.025% था; 46.7% सत्र ऊपर बंद हुए।",
+  "historical_analogs": {
+    "status": "ok",
+    "sample_count": 15,
+    "historical_days": [
+      {
+        "date": "2026-06-05",
+        "next_session_change_pct": -1.043
+      },
+      {
+        "date": "2026-12-22",
+        "next_session_change_pct": 0.239
+      },
+      {
+        "date": "2026-06-10",
+        "next_session_change_pct": -0.23
+      },
+      {
+        "date": "2026-12-21",
+        "next_session_change_pct": -0.381
+      },
+      {
+        "date": "2026-08-27",
+        "next_session_change_pct": 0.352
+      },
+      {
+        "date": "2026-06-30",
+        "next_session_change_pct": 0.587
+      },
+      {
+        "date": "2026-12-24",
+        "next_session_change_pct": 0.436
+      },
+      {
+        "date": "2026-10-14",
+        "next_session_change_pct": 1.656
+      },
+      {
+        "date": "2026-07-22",
+        "next_session_change_pct": -0.528
+      },
+      {
+        "date": "2026-06-03",
+        "next_session_change_pct": 0.047
+      },
+      {
+        "date": "2026-12-16",
+        "next_session_change_pct": -0.025
+      },
+      {
+        "date": "2026-07-23",
+        "next_session_change_pct": -0.428
+      },
+      {
+        "date": "2026-10-28",
+        "next_session_change_pct": 1.048
+      },
+      {
+        "date": "2026-10-22",
+        "next_session_change_pct": -0.386
+      },
+      {
+        "date": "2026-06-29",
+        "next_session_change_pct": -0.336
+      }
+    ],
+    "next_session_return_median_pct": -0.025,
+    "next_session_return_mean_pct": 0.067,
+    "next_session_return_p25_pct": -0.384,
+    "next_session_return_p75_pct": 0.394,
+    "next_session_up_days": 7,
+    "next_session_down_days": 8,
+    "next_session_up_frequency_pct": 46.7,
+    "next_session_high_excursion_median_pct": 0.373,
+    "next_session_low_excursion_median_pct": -0.616,
+    "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
+  },
   "support_levels": [
     25134.78,
     24994.72,
@@ -39,7 +116,7 @@
   ],
   "events_considered": [],
   "next_2_sessions": [],
-  "generated_at_ist": "2026-12-29T16:03:17.546187+05:30",
+  "generated_at_ist": "2026-12-29T16:06:21.118441+05:30",
   "events_used": 0,
   "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
   "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -64,6 +141,82 @@
       "support_2": 24994.72,
       "resistance_1": 25421.93,
       "resistance_2": 25569.01
+    },
+    "historical_analogs": {
+      "status": "ok",
+      "sample_count": 15,
+      "historical_days": [
+        {
+          "date": "2026-06-05",
+          "next_session_change_pct": -1.043
+        },
+        {
+          "date": "2026-12-22",
+          "next_session_change_pct": 0.239
+        },
+        {
+          "date": "2026-06-10",
+          "next_session_change_pct": -0.23
+        },
+        {
+          "date": "2026-12-21",
+          "next_session_change_pct": -0.381
+        },
+        {
+          "date": "2026-08-27",
+          "next_session_change_pct": 0.352
+        },
+        {
+          "date": "2026-06-30",
+          "next_session_change_pct": 0.587
+        },
+        {
+          "date": "2026-12-24",
+          "next_session_change_pct": 0.436
+        },
+        {
+          "date": "2026-10-14",
+          "next_session_change_pct": 1.656
+        },
+        {
+          "date": "2026-07-22",
+          "next_session_change_pct": -0.528
+        },
+        {
+          "date": "2026-06-03",
+          "next_session_change_pct": 0.047
+        },
+        {
+          "date": "2026-12-16",
+          "next_session_change_pct": -0.025
+        },
+        {
+          "date": "2026-07-23",
+          "next_session_change_pct": -0.428
+        },
+        {
+          "date": "2026-10-28",
+          "next_session_change_pct": 1.048
+        },
+        {
+          "date": "2026-10-22",
+          "next_session_change_pct": -0.386
+        },
+        {
+          "date": "2026-06-29",
+          "next_session_change_pct": -0.336
+        }
+      ],
+      "next_session_return_median_pct": -0.025,
+      "next_session_return_mean_pct": 0.067,
+      "next_session_return_p25_pct": -0.384,
+      "next_session_return_p75_pct": 0.394,
+      "next_session_up_days": 7,
+      "next_session_down_days": 8,
+      "next_session_up_frequency_pct": 46.7,
+      "next_session_high_excursion_median_pct": 0.373,
+      "next_session_low_excursion_median_pct": -0.616,
+      "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "indicative_atr_close_range": [
       25098.19,
