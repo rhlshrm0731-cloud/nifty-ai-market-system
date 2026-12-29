@@ -1,6 +1,10 @@
 package com.niftyai.market;
 
 import android.app.Activity;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.os.Build;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -19,6 +23,17 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
+
+import java.util.concurrent.TimeUnit;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -56,10 +71,37 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        setupMarketNotifications();
         // Public NMG requires Supabase email/password authentication.
-        // Start inside the app's authenticated Streamlit experience so the
-        // native cached market screen cannot bypass the login requirement.
+        // Start inside the app's authenticated Streamlit experience.
         openFullAnalysis();
+    }
+
+
+    private void setupMarketNotifications() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel channel = new NotificationChannel(
+                    "nmg_market_alerts", "NMG Market Alerts", NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription("NIFTY major moves, market news and forecast updates");
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) manager.createNotificationChannel(channel);
+        }
+        if (Build.VERSION.SDK_INT >= 33 &&
+                ContextCompat.checkSelfPermission(this, "android.permission.POST_NOTIFICATIONS")
+                        != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this,
+                    new String[]{"android.permission.POST_NOTIFICATIONS"}, 701);
+        }
+        Constraints constraints = new Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED).build();
+        PeriodicWorkRequest periodic = new PeriodicWorkRequest.Builder(
+                NmgAlertWorker.class, 15, TimeUnit.MINUTES)
+                .setConstraints(constraints).build();
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "nmg-market-alert-poll", ExistingPeriodicWorkPolicy.UPDATE, periodic);
+        OneTimeWorkRequest firstCheck = new OneTimeWorkRequest.Builder(NmgAlertWorker.class)
+                .setConstraints(constraints).build();
+        WorkManager.getInstance(this).enqueue(firstCheck);
     }
 
     private void showDashboard() {
