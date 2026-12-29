@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 29-12-2026 01:20 PM IST
+- रिपोर्ट तैयार: 29-12-2026 01:43 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 17 | Declines: 27 | Unchanged: 6
+- Advances: 17 | Declines: 29 | Unchanged: 4
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,185.75 (-0.04%)
+- Nifty 50: 25,191.20 (-0.02%)
 - Dow Jones: 50,482.25 (+0.00%)
 - NASDAQ: 25,083.94 (+0.07%)
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
-- Hang Seng: 22,542.73 (+0.01%)
+- Hang Seng: 22,486.09 (-0.24%)
 - FTSE 100: 10,946.32 (-0.03%)
 - DAX: 26,442.83 (-0.04%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
-- Max Healthcare: +0.24%
-- Cipla: +0.13%
-- HDFC Life: +0.09%
-- Jio Financial: +0.05%
-- JSW Steel: +0.05%
+- Tata Steel: +0.28%
+- Tata Consumer: +0.22%
+- Tech Mahindra: +0.16%
+- HDFC Life: +0.13%
+- Kotak Mahindra Bank: +0.09%
 
 ## Top Losers
-- TCS: -0.17%
-- Dr Reddy's: -0.14%
-- HDFC Bank: -0.13%
-- Trent: -0.13%
-- Apollo Hospitals: -0.10%
+- IndiGo: -0.36%
+- Trent: -0.26%
+- Bajaj Auto: -0.22%
+- Maruti Suzuki: -0.21%
+- Eicher Motors: -0.20%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -51,12 +51,15 @@
   }
 }
 
+### Feed availability
+- NSE: HTTP Error 403: Forbidden
+
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
-- Daily close: 25,193.10
-- SMA20 / SMA50: 25,683.86 / 24,851.11
-- RSI14: 44.41 | ATR14: 292.23 points
+- Daily close: 25,186.80
+- SMA20 / SMA50: 25,683.55 / 24,850.98
+- RSI14: 44.28 | ATR14: 292.23 points
 - 20-session high / low: 26,142.05 / 25,163.55
-- Classic Pivot S2/S1/P/R1/R2: 25,008.60 / 25,100.85 / 25,264.90 / 25,357.15 / 25,521.20
-- ATR volatility envelope (not directional forecast): 25,017.76–25,368.44
+- Classic Pivot S2/S1/P/R1/R2: 25,006.50 / 25,096.65 / 25,262.80 / 25,352.95 / 25,519.10
+- ATR volatility envelope (not directional forecast): 25,011.46–25,362.14
 - Outlook detail: AI report unavailable
