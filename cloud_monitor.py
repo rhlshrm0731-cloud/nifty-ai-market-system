@@ -504,6 +504,10 @@ for i, item in enumerate(new_news, start=1):
     analysis = analysis_by_id.get(i)
     if not analysis:
         analysis = rule_based_news_result(item, i)
+    analysis = dict(analysis)
+    analysis["headline"] = str(item.get("title") or "Official news update")[:350]
+    analysis["source"] = str(item.get("source") or "Official feed")
+    analysis["link"] = str(item.get("link") or "")
     combined_results.append(analysis)
     record = dict(item)
     record["collected_at_ist"] = now.isoformat()
