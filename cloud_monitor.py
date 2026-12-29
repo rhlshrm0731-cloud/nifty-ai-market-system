@@ -161,6 +161,62 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
             "results":results}
 
 
+def rule_based_news_result(item, news_id):
+    """Transparent no-API fallback. It is a headline screen, not an AI/company valuation call."""
+    title = str(item.get("title") or "")
+    details = str(item.get("details") or "")
+    text = (title + " " + details).lower()
+    positive_terms = (
+        "profit rises", "profit up", "earnings beat", "revenue rises", "revenue growth",
+        "order win", "wins order", "contract awarded", "capacity expansion", "production starts",
+        "rate cut", "repo cut", "crr cut", "slr cut", "inflation eases", "exports rise",
+        "upgrade", "dividend", "buyback", "debt reduced"
+    )
+    negative_terms = (
+        "profit falls", "loss widens", "earnings miss", "revenue falls", "revenue decline",
+        "fraud", "default", "penalty", "ban", "downgrade", "rating cut", "plant shutdown",
+        "production halted", "rate hike", "repo hike", "crr hike", "slr hike",
+        "inflation rises", "investigation", "layoffs", "guidance cut"
+    )
+    pos = sum(1 for term in positive_terms if term in text)
+    neg = sum(1 for term in negative_terms if term in text)
+    if pos and neg:
+        impact, score = "Mixed", 0
+    elif pos:
+        impact, score = "Positive", min(30, 10 + pos * 5)
+    elif neg:
+        impact, score = "Negative", -min(30, 10 + neg * 5)
+    else:
+        impact, score = "Neutral", 0
+
+    broad_terms = (
+        "rbi", "repo rate", "crr", "slr", "inflation", "cpi", "wpi", "gdp",
+        "federal reserve", "fed rate", "crude oil", "usd/inr", "rupee",
+        "tariff", "trade war", "fii", "dii", "budget", "fiscal"
+    )
+    broad = any(term in text for term in broad_terms)
+    nifty_impact = impact if broad else "Neutral"
+    nifty_score = score if broad else 0
+    event_type = (
+        "Monetary policy" if any(x in text for x in ("rbi", "repo rate", "crr", "slr", "federal reserve", "fed rate"))
+        else "Inflation / macro" if any(x in text for x in ("inflation", "cpi", "wpi", "gdp", "crude oil", "rupee"))
+        else "Corporate / earnings" if any(x in text for x in ("profit", "loss", "revenue", "earnings", "order", "contract"))
+        else "Regulatory / policy" if any(x in text for x in ("sebi", "regulation", "penalty", "ban", "policy", "tariff"))
+        else "Official update"
+    )
+    return {
+        "id": news_id, "event_type": event_type, "impact": impact,
+        "impact_score": score, "strength": "Low", "confidence": "Low",
+        "horizon": "Short", "affected_companies": [], "affected_sectors": [],
+        "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+        "financial_math": {}, "nifty_impact": nifty_impact, "nifty_score": nifty_score,
+        "nifty_reason": "Broad-index effect is not inferred from a single-company headline." if not broad else "Macro keyword screen only; verify the underlying official release and market reaction.",
+        "facts": title[:350], "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+        "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+        "analysis_source": "rule_based_fallback"
+    }
+
+
 
 def build_next_session_outlook(api_key, recent_events, market_context, generated_at):
     """Create a next-trading-session outlook from dated exchange/news events; not a price guarantee."""
@@ -426,37 +482,47 @@ new_news = [
     if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news
 ][:6]
 ai_news = analyze_news_with_gemini(new_news, indices)
-analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
+analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict) and "batch_error" not in x}
+combined_results = []
 for i, item in enumerate(new_news, start=1):
+    analysis = analysis_by_id.get(i)
+    if not analysis:
+        analysis = rule_based_news_result(item, i)
+    combined_results.append(analysis)
     record = dict(item)
     record["collected_at_ist"] = now.isoformat()
-    record["analysis"] = analysis_by_id.get(i, {"status": ai_news.get("status", "pending")})
+    record["analysis"] = analysis
     old_news.append(record)
 append_jsonl(news_history_path, [
-    dict(item, collected_at_ist=now.isoformat(),
-         analysis=analysis_by_id.get(i, {"status": ai_news.get("status", "pending")}))
-    for i, item in enumerate(new_news, start=1)
+    dict(item, collected_at_ist=now.isoformat(), analysis=analysis)
+    for item, analysis in zip(new_news, combined_results)
 ])
+fallback_count = sum(1 for x in combined_results if x.get("analysis_source") == "rule_based_fallback")
+analysis_mode = "rule_based_fallback" if fallback_count and fallback_count == len(combined_results) else "partial_with_fallback" if fallback_count else ai_news.get("status")
 news_payload = {
     "generated_at_ist": now.isoformat(),
-    "status": ai_news.get("status"),
+    "status": analysis_mode,
+    "ai_status": ai_news.get("status"),
     "message": ai_news.get("message"),
     "news_count": len(news_items),
     "new_news_count": len(new_news),
     "historical_news_count": len(old_news),
     "market_snapshots_count": market_snapshot_count,
+    "rule_based_fallback_count": fallback_count,
     "feed_errors": news_errors,
     "news": news_items,
-    "new_analysis": ai_news.get("results", []),
+    "new_analysis": combined_results,
     "history_file": "reports/history/news-events.jsonl"
 }
 (OUT / "news-impact.json").write_text(json.dumps(news_payload, ensure_ascii=False, indent=2), encoding="utf-8")
 lines += ["", "## Official Macro & Corporate News", f"- News checked: {len(news_items)} | New unique news: {len(new_news)}",
           f"- Historical news retained: {len(old_news)} | Market snapshots retained: {market_snapshot_count}",
-          f"- AI analysis status: {ai_news.get('status')}", f"- AI status: {ai_news.get('message')}"]
-for result in ai_news.get("results", []):
-    if "batch_error" in result:
-        lines.append(f"- AI batch error: {result['batch_error']}")
+          f"- News analysis mode: {analysis_mode} (rule-based fallback count: {fallback_count})", f"- AI provider status: {ai_news.get('status')} — {ai_news.get('message')}"]
+for result in combined_results:
+    if result.get("analysis_source") == "rule_based_fallback":
+        lines.append(f"- {result.get('impact','Neutral')} | {result.get('event_type','Event')} | NIFTY: {result.get('nifty_impact','Neutral')} ({result.get('nifty_score',0)}) — RULE-BASED FALLBACK, LOW CONFIDENCE")
+        lines.append(f"  - {result.get('profit_valuation_channel','')}")
+        lines.append(f"  - Missing data: {result.get('missing_data','')}")
         continue
     lines.append(f"- {result.get('impact','Neutral')} | {result.get('event_type','Event')} | NIFTY: {result.get('nifty_impact','Neutral')} ({result.get('nifty_score',0)})")
     lines.append(f"  - {result.get('profit_valuation_channel','')}")
