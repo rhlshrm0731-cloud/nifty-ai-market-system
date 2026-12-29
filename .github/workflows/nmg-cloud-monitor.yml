@@ -60,8 +60,8 @@ jobs:
           git config user.email "nmg-cloud-bot@users.noreply.github.com"
           mkdir -p "$RUNNER_TEMP/nmg-generated-reports"
           cp -a reports/. "$RUNNER_TEMP/nmg-generated-reports/"
-          # Always publish on the latest main branch. Never soft-reset an old
-          # checkout, because that can stage and revert unrelated source files.
+          # Rebase generated artifacts on the latest main without ever staging
+          # unrelated source changes from an old Actions checkout.
           git fetch origin main
           git checkout -B nmg-report-publish origin/main
           rm -rf reports
