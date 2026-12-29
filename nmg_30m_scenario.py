@@ -262,7 +262,7 @@ def main():
     evaluated_ids = {x.get("forecast_id") for x in evaluations}
     latest_eval = None
 
-    # Evaluate prior forecasts once the full 30-minute horizon has elapsed.
+    # Evaluate prior forecasts once the full 30-minute horizon has elapsed. Use the first verified FYERS snapshot at/after target.
     for forecast in forecasts:
         fid = forecast.get("forecast_id")
         if fid in evaluated_ids:
@@ -310,7 +310,7 @@ def main():
         except (KeyError, ValueError, TypeError):
             continue
 
-    # Create one prediction near each half-hour boundary after 9:15.
+    # Create one prediction near each half-hour boundary after 9:15. GitHub Actions can start late, so allow a wider window.
     minutes = int((now - now.replace(hour=9, minute=15, second=0, microsecond=0)).total_seconds() / 60)
     slot = minutes // 30
     slot_start = now.replace(hour=9, minute=15, second=0, microsecond=0)
@@ -321,11 +321,11 @@ def main():
     already = {x.get("forecast_id") for x in forecasts}
     new_forecast = None
     has_open_forecast = any(x.get("forecast_id") not in evaluated_ids for x in forecasts)
-    if now.time() <= time(15, 0) and minutes >= 30 and 0 <= (minutes % 30) <= 12 and slot_key not in already and not has_open_forecast and len(snapshots) >= 5:
+    if now.time() <= time(15, 0) and minutes >= 30 and 0 <= (minutes % 30) <= 20 and slot_key not in already and not has_open_forecast and len(snapshots) >= 4:
         prior = None
         for item in reversed(snapshots[:-1]):
             age = (now - datetime.fromisoformat(item["timestamp_ist"])).total_seconds() / 60
-            if 25 <= age <= 45:
+            if 20 <= age <= 60:
                 prior = item
                 break
         if prior:
