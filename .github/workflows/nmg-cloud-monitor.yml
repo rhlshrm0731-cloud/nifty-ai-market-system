@@ -58,29 +58,30 @@ jobs:
         run: |
           git config user.name "nmg-cloud-bot"
           git config user.email "nmg-cloud-bot@users.noreply.github.com"
+          mkdir -p "$RUNNER_TEMP/nmg-generated-reports"
+          cp -a reports/. "$RUNNER_TEMP/nmg-generated-reports/"
+          # Always publish on the latest main branch. Never soft-reset an old
+          # checkout, because that can stage and revert unrelated source files.
+          git fetch origin main
+          git checkout -B nmg-report-publish origin/main
+          rm -rf reports
+          mkdir -p reports
+          cp -a "$RUNNER_TEMP/nmg-generated-reports/." reports/
           git add -A -- reports/
           if git diff --cached --quiet; then
             echo "No report changes to commit."
-          else
-            git fetch origin main
-            # Reports are generated artifacts. Prefer this run's fresh outputs over
-            # conflicting older snapshots/history written by another scheduled run.
-            git reset --soft origin/main
-            # The GitHub App token cannot push workflow files; only publish generated report artifacts.
-            git reset -- .github/workflows/nmg-cloud-monitor.yml
-            git add -A -- reports/
-            git diff --cached --quiet && exit 0
-            git commit -m "chore: refresh NMG cloud market snapshot"
-            for attempt in 1 2 3; do
-              if git push origin HEAD:main; then exit 0; fi
-              echo "Push race; refreshing main and retrying ($attempt/3)"
-              git fetch origin main
-              git reset --soft origin/main
-              git reset -- .github/workflows/nmg-cloud-monitor.yml
-              git add -A -- reports/
-              git commit -m "chore: refresh NMG cloud market snapshot" || true
-              sleep 3
-            done
-            echo "Unable to push generated report after three attempts."
-            exit 1
+            exit 0
           fi
+          git commit -m "chore: refresh NMG cloud market snapshot"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push race; rebasing generated reports on latest main ($attempt/3)"
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "Report rebase conflict; refusing to overwrite source or report history."
+              exit 1
+            fi
+          done
+          echo "Unable to push generated report after three attempts."
+          exit 1
