@@ -34,7 +34,6 @@ jobs:
       - name: Collect market data, official news and AI impact reports
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: python cloud_monitor.py
       - name: Install FYERS evaluator dependency
