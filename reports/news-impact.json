@@ -1,12 +1,14 @@
 {
-  "generated_at_ist": "2026-12-29T15:39:54.713109+05:30",
-  "status": "complete",
+  "generated_at_ist": "2026-12-29T15:43:41.864997+05:30",
+  "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 365,
-  "market_snapshots_count": 36,
-  "feed_errors": [],
+  "historical_news_count": 371,
+  "market_snapshots_count": 37,
+  "feed_errors": [
+    "PIB: not well-formed (invalid token): line 8, column 766"
+  ],
   "news": [
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -449,10 +451,74 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Shankara Buildpro Limited",
+      "details": "Shankara Buildpro Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/BUILDPRO_29122026154246_Trading_Window.pdf",
+      "date": "29-Dec-2026 15:42:59",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sundaram Finance Limited",
+      "details": "Sundaram Finance Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SUNDARMFIN_29122026154050_Sd.pdf",
+      "date": "29-Dec-2026 15:42:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Godrej Finance Limited",
+      "details": "Trading Window |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/GFL_29122026154131_GFL_CTW__2_.pdf",
+      "date": "29-Dec-2026 15:42:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Saurashtra Cement Limited",
+      "details": "SAURASHTRA CEMENT LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_355_WebXMLFile_20261229_154124627.xml",
+      "date": "29-Dec-2026 15:41:25",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Dr. Reddy's Laboratories Limited",
+      "details": "Dr. Reddy's Laboratories Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/DRREDDY_29122026154039_Stock_Exchange_Intimation_newspaper_advertisement_-_29122026_sd.pdf",
+      "date": "29-Dec-2026 15:41:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Mallcom (India) Limited",
+      "details": "MALLCOM (INDIA) LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20086_WebXMLFile_20261229_154119484.xml",
+      "date": "29-Dec-2026 15:41:20",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Mallcom (India) Limited",
       "details": "Mallcom (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/MALLCOM_29122026153843_CTWQ3.pdf",
       "date": "29-Dec-2026 15:39:28",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Tata Motors Limited",
+      "details": "Updates |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/TML2_29122026153832_Outcomeofpostalballot.pdf",
+      "date": "29-Dec-2026 15:39:06",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Hdfc Securities Limited",
+      "details": "Record Date Updates |SUBJECT: Record Date Updates",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/HDFC2_29122026153831_INE700G14XI2_NSE.pdf",
+      "date": "29-Dec-2026 15:39:05",
       "source": "NSE",
       "category": "India • Corporate"
     },
@@ -583,277 +649,118 @@
       "date": "29-Dec-2026 15:31:56",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Bal Pharma Limited",
-      "details": "Bal Pharma Limited has informed the Exchange about Revamp of Company Website |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/BALPHARMA1_29122026153040_Website_Revamp_.pdf",
-      "date": "29-Dec-2026 15:31:23",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Hindustan Aeronautics Limited",
-      "details": "HINDUSTAN AERONAUTICS LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_15998_WebXMLFile_20261229_152932240.xml",
-      "date": "29-Dec-2026 15:29:33",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Quality Power Electrical Equipments Limited",
-      "details": "Quality Power Electrical Equipments Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/QPOWER1234_29122026152706_IntimationTWC29122026Sign.pdf",
-      "date": "29-Dec-2026 15:29:27",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Archies Limited",
-      "details": "ARCHIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1685_WebXMLFile_20261229_152903142.xml",
-      "date": "29-Dec-2026 15:29:03",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Hindustan Aeronautics Limited",
-      "details": "HINDUSTAN AERONAUTICS LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_15998_WebXMLFile_20261229_152854721.xml",
-      "date": "29-Dec-2026 15:28:55",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Hindustan Aeronautics Limited",
-      "details": "Hindustan Aeronautics Limited has informed the Exchange about change in Management |SUBJECT: Change in Management",
-      "link": "https://nsearchives.nseindia.in/corporate/HAL_29122026152725_ChangeInMngt_29122026.pdf",
-      "date": "29-Dec-2026 15:27:42",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Inventure Growth & Securities Limited",
-      "details": "Inventure Growth & Securities Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_5096_WebXMLFile_20261229_152642213.xml",
-      "date": "29-Dec-2026 15:26:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "STL Global Limited",
-      "details": "STL GLOBAL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2391_WebXMLFile_20261229_152629376.xml",
-      "date": "29-Dec-2026 15:26:30",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "id": 1,
-      "event_type": "Regulatory Compliance / Governance Directive",
-      "impact": "Mixed",
-      "impact_score": -4,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Long",
-      "affected_companies": [
-        "BAJFINANCE",
-        "BAJAJFINSV",
-        "SHRIRAMFIN",
-        "CHOLAFIN",
-        "MUTHOOTFIN"
-      ],
-      "affected_sectors": [
-        "Financial Services",
-        "NBFC"
-      ],
-      "profit_valuation_channel": "Regulatory tightening -> Increased compliance and internal audit costs (higher OpEx) -> Marginally lower operating margins; however, improved governance reduces credit/tail risk leading to stable long-term valuation multiples.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Detailed guidelines text cut off; specific incremental compliance expenditure figures are not disclosed."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Impact is largely operational/procedural for large NBFCs that already comply with strict controls; effective date is April 1, 2027.",
-      "facts": "RBI issued the Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026, consolidating instructions on risk management, compliance, and internal audit, effective April 1, 2027.",
-      "assumptions": "Large listed NBFCs will incur minor incremental overhead costs to streamline governance structures.",
-      "missing_data": "Full text of the amendments outlining exact staffing, committee structures, and reporting changes."
-    },
-    {
-      "id": 2,
-      "event_type": "Regulatory Compliance / Governance Directive",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Long",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Banking",
-        "Rural Co-operative Banking"
-      ],
-      "profit_valuation_channel": "Governance and control functions consolidated for rural co-operatives; non-listed sector, no direct impact on listed equities or NIFTY.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Entity class consists entirely of unlisted rural co-operative banks."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Rural co-operative banks are unlisted entities not tracked within NIFTY 50.",
-      "facts": "RBI released Second Amendment Directions, 2026 for Rural Co-operative Banks governance (effective July 1, 2027), harmonizing risk, compliance, and internal audit rules.",
-      "assumptions": "None required for listed equity valuation.",
-      "missing_data": "None."
-    },
-    {
-      "id": 3,
-      "event_type": "Regulatory Compliance / Governance Directive",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Long",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Banking",
-        "Urban Co-operative Banking"
-      ],
-      "profit_valuation_channel": "Enhanced governance mandates for Urban Co-operative Banks; these are unlisted mutual/co-operative institutions without equity market presence.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Unlisted institutions only."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "No representation of Urban Co-operative Banks in NIFTY 50.",
-      "facts": "RBI amended governance guidelines for Urban Co-operative Banks covering control functions, taking effect April 1, 2027.",
-      "assumptions": "None.",
-      "missing_data": "None."
-    },
-    {
-      "id": 4,
-      "event_type": "Regulatory Compliance / Governance Directive",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Long",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Financial Services",
-        "Development Financial Institutions"
-      ],
-      "profit_valuation_channel": "Prescribes governance and control roles (risk, compliance, audit) for All India Financial Institutions (NABARD, NHB, EXIM, SIDBI, NaBFID). These are quasi-sovereign or statutory unlisted entities.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "AIFIs are unlisted statutory entities."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "No listed public AIFI shares trade on NIFTY.",
-      "facts": "RBI issued AIFI Miscellaneous Amendment Directions, 2026 regulating control functions, taking effect July 1, 2027.",
-      "assumptions": "No direct secondary spillover to scheduled commercial banks.",
-      "missing_data": "None."
-    },
-    {
-      "id": 5,
-      "event_type": "US Banking Regulation / Payments Infrastructure",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "High",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Financial Technology",
-        "US Banking"
-      ],
-      "profit_valuation_channel": "Rule changes FedNow access for US small banks via intermediaries; negligible financial impact on Indian listed equity landscape.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Domestic US payment operations regulation without quantifiable linkage to Indian corporate earnings."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Domestic US payment rail structural change has zero weight or materiality on Indian indices.",
-      "facts": "US Federal Reserve finalized a rule permitting US banks/credit unions to use intermediaries for FedNow transfers.",
-      "assumptions": "Indian IT exporters have negligible direct revenue dependency on FedNow intermediary rule modifications.",
-      "missing_data": "None."
-    },
-    {
-      "id": 6,
-      "event_type": "Central Bank Communication",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [
-        "Global Macro"
-      ],
-      "profit_valuation_channel": "Without content, macro implications on ECB rate trajectory or EUR/INR are indeterminable.",
-      "financial_math": {
-        "status": "unavailable",
-        "reason": "Interview content and details are missing entirely."
-      },
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "No context or factual data provided to alter market expectations.",
-      "facts": "ECB Chief Economist Philip R. Lane conducted an interview with Le Monde; text is empty in the report.",
-      "assumptions": "None made due to lack of text.",
-      "missing_data": "Full text or summary of Philip R. Lane's statements."
+      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_",
+      "batch_start_id": 1
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
-    "status": "technical_fallback",
     "session_date": "2026-12-30",
     "overall_bias": "Neutral",
-    "confidence": "Low",
-    "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
-    "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,098–25,452 (ATR-based volatility range, directional target नहीं)",
+    "confidence": "Medium",
+    "nifty_view": "NIFTY 50 दैनिक चार्ट पर 50 DMA (24,852.74) के ऊपर और 20 DMA (25,687.95) के नीचे ट्रेड कर रहा है। RSI 46.16 के साथ न्यूट्रल जोन में है और हालिया 5-सत्र का रुझान -1.13% रहा है। जब तक इंडेक्स 25,134 के सपोर्ट को होल्ड करता है, सीमित दायरे में कंसोलिडेशन अपेक्षित है; 25,422 के ऊपर निकलने पर ही नई मजबूती दिखेगी।",
+    "expected_open_zone": "unavailable",
+    "opening_gap_view": "unavailable",
+    "expected_close_zone": "25098 - 25452",
     "support_levels": [
       25134.78,
       24994.72,
-      25141.8
+      24852.74
     ],
     "resistance_levels": [
       25421.93,
       25569.01,
-      26142.05
+      25687.95
     ],
-    "chart_reading": "Close 25274.85; SMA20 25687.95; SMA50 24852.74; RSI14 46.2; ATR14 294.4.",
-    "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
+    "chart_reading": "इंडेक्स का पिछला क्लोज 25,274.85 है, जो पिवट 25,281.87 के बेहद करीब है। 20 DMA (25,687.95) शॉर्ट-टर्म रेजिस्टेंस के रूप में काम कर रहा है, जबकि 50 DMA (24,852.74) मजबूत बेस है। RSI14 46.16 न्यूट्रल मोमेंटम दर्शाता है और ATR14 (294.44 अंक) के आधार पर सांकेतिक क्लोजिंग रेंज 25,098.19 से 25,451.51 के बीच बैठती है।",
+    "expiry_and_options_impact": "ऑप्शन चेन, OI और एक्सपायरी कैलेंडर डेटा इनपुट में अनुपलब्ध है; इसलिए PCR, मैक्स पेन या ऑप्शन लेवल्स का विश्लेषण लागू नहीं है।",
     "key_drivers": [
-      "Daily trend and moving averages",
-      "RSI14 momentum",
-      "ATR14 volatility envelope",
-      "Classic pivot and 20-session swing levels"
+      "आरबीआई द्वारा क्रॉस-बॉर्डर ट्रांजैक्शन फीस और नियमों के खुलासे का निर्देश (पारदर्शिता वृद्धि, कोई नकारात्मक वित्तीय झटका नहीं)",
+      "वैश्विक बाजारों (Dow Jones, S&P 500, Nikkei) में सपाट से मामूली सकारात्मक रुख",
+      "घरेलू मार्केट ब्रेथ मजबूत (40 एडवांसेज बनाम 9 डिक्लाइन्स)"
     ],
-    "stocks_in_focus": [],
-    "sector_view": [],
+    "stocks_in_focus": [
+      {
+        "name": "HDFC Bank",
+        "symbol": "HDFCBANK",
+        "event": "आरबीआई ने अधिकृत व्यक्तियों और बैंकों को 15 जनवरी 2027 तक वेबसाइट पर क्रॉस-बॉर्डर चार्ज और ग्रीवेंस मैट्रिक्स प्रदर्शित करने का निर्देश दिया",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "यह एक सामान्य अनुपालन और पारदर्शिता निर्देश है। इससे विदेशी मुद्रा शुल्क आय पर तात्कालिक कोई भौतिक असर नहीं पड़ेगा।",
+        "what_to_verify_at_open": "फॉरेक्स/रेमिटेंस से जुड़े सेंटीमेंट या किसी ब्रोकरेज कमेंटरी की पुष्टि करें।"
+      },
+      {
+        "name": "ICICI Bank",
+        "symbol": "ICICIBANK",
+        "event": "आरबीआई का क्रॉस-बॉर्डर रेमिटेंस ट्रांजैक्शन पारदर्शिता निर्देश",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "प्रक्रियात्मक अनुपालन आवश्यकता है, अर्निंग्स या मार्जिन पर कोई सीधा नकारात्मक प्रभाव नहीं।",
+        "what_to_verify_at_open": "ओपनिंग टिक पर बैंकिंग इंडेक्स में किसी असामान्य वॉल्यूम की जांच करें।"
+      }
+    ],
+    "sector_view": [
+      {
+        "sector": "Banking & Financial Services",
+        "stance": "Neutral",
+        "catalyst": "आरबीआई के ताजा सर्कुलर (क्रॉस-बॉर्डर चार्जेस प्रकटीकरण एवं पूर्व एआरसी/एनबीएफसी गवर्नेंस संशोधन) शुद्ध रूप से गवर्नेंस और डिस्क्लोजर आधारित हैं, क्रेडिट ग्रोथ या एनआईएम पर असर शून्य है।"
+      }
+    ],
     "risks_and_counterpoints": [
-      "Opening range live pre-open/Gift Nifty से बदल सकती है.",
-      "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
+      "20 DMA (25,687.95) से नीचे लगातार ट्रेडिंग पुलबैक रैली को सीमित कर सकती है।",
+      "यदि 25,134 (S1) टूटता है तो 24,994 तक गिरावट का जोखिम रहेगा।",
+      "मार्केट में किसी बड़े नए ऑर्डर या कॉर्पोरेट अर्निंग्स ट्रिगर का अभाव।"
     ],
     "data_gaps": [
-      "Gift Nifty/overnight futures",
-      "Option-chain OI/PCR/Max Pain",
-      "Verified expiry calendar",
-      "FII/DII flows"
+      "गिफ्ट निफ्टी (Gift Nifty) लाइव डेटा अनुपलब्ध (ओपनिंग गैप अनुमान नहीं दिया जा सकता)",
+      "ऑप्शन चेन / ओपन इंटरेस्ट (OI) डेटा अनुपलब्ध",
+      "FII/DII कैश फ्लो डेटा अनुपलब्ध",
+      "कच्चा तेल (Crude) और USDINR एक्सचेंज रेट डेटा अनुपलब्ध"
     ],
-    "events_considered": [],
-    "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:39:54.713109+05:30",
-    "events_used": 0,
-    "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
-    "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
-    "ai_status": "error",
-    "ai_message": "HTTP Error 429: Too Many Requests",
+    "events_considered": [
+      {
+        "title": "Customer Service by Authorised Persons – Cross-border Transactions",
+        "source": "RBI Notifications",
+        "event_date": "2026-12-29",
+        "classification": "policy/macro",
+        "impact": "Neutral"
+      },
+      {
+        "title": "Result of Yield/Price Based Auction of State Government Securities",
+        "source": "RBI Press Releases",
+        "event_date": "2026-12-29",
+        "classification": "policy/macro",
+        "impact": "Neutral"
+      },
+      {
+        "title": "Money Market Operations as on December 28, 2026",
+        "source": "RBI Press Releases",
+        "event_date": "2026-12-29",
+        "classification": "policy/macro",
+        "impact": "Neutral"
+      }
+    ],
+    "next_2_sessions": [
+      {
+        "session_date": "2026-12-31",
+        "scenario": "यदि निफ्टी 25,280 के पिवट के ऊपर टिकता है, तो 25,420-25,500 की ओर रिकवरी संभव है; नीचे फिसलने पर 25,130 का टेस्ट होगा।",
+        "known_events": "missing"
+      },
+      {
+        "session_date": "2027-01-01",
+        "scenario": "कैलेंडर वर्ष की शुरुआत में नई पोजीशनिंग के बीच इंडेक्स के 25,000-25,600 के व्यापक दायरे में रहने की संभावना है।",
+        "known_events": "missing"
+      }
+    ],
+    "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है। यह किसी भी शेयर या डेरिवेटिव कॉन्ट्रैक्ट की खरीद/बिक्री की सिफारिश या वित्तीय सलाह नहीं है।",
+    "status": "complete",
+    "generated_at_ist": "2026-12-29T15:43:41.864997+05:30",
+    "events_used": 35,
+    "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",

@@ -1,50 +1,106 @@
 {
-  "status": "technical_fallback",
   "session_date": "2026-12-30",
   "overall_bias": "Neutral",
-  "confidence": "Low",
-  "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-  "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
-  "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-  "expected_close_zone": "25,098–25,452 (ATR-based volatility range, directional target नहीं)",
+  "confidence": "Medium",
+  "nifty_view": "NIFTY 50 दैनिक चार्ट पर 50 DMA (24,852.74) के ऊपर और 20 DMA (25,687.95) के नीचे ट्रेड कर रहा है। RSI 46.16 के साथ न्यूट्रल जोन में है और हालिया 5-सत्र का रुझान -1.13% रहा है। जब तक इंडेक्स 25,134 के सपोर्ट को होल्ड करता है, सीमित दायरे में कंसोलिडेशन अपेक्षित है; 25,422 के ऊपर निकलने पर ही नई मजबूती दिखेगी।",
+  "expected_open_zone": "unavailable",
+  "opening_gap_view": "unavailable",
+  "expected_close_zone": "25098 - 25452",
   "support_levels": [
     25134.78,
     24994.72,
-    25141.8
+    24852.74
   ],
   "resistance_levels": [
     25421.93,
     25569.01,
-    26142.05
+    25687.95
   ],
-  "chart_reading": "Close 25274.85; SMA20 25687.95; SMA50 24852.74; RSI14 46.2; ATR14 294.4.",
-  "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
+  "chart_reading": "इंडेक्स का पिछला क्लोज 25,274.85 है, जो पिवट 25,281.87 के बेहद करीब है। 20 DMA (25,687.95) शॉर्ट-टर्म रेजिस्टेंस के रूप में काम कर रहा है, जबकि 50 DMA (24,852.74) मजबूत बेस है। RSI14 46.16 न्यूट्रल मोमेंटम दर्शाता है और ATR14 (294.44 अंक) के आधार पर सांकेतिक क्लोजिंग रेंज 25,098.19 से 25,451.51 के बीच बैठती है।",
+  "expiry_and_options_impact": "ऑप्शन चेन, OI और एक्सपायरी कैलेंडर डेटा इनपुट में अनुपलब्ध है; इसलिए PCR, मैक्स पेन या ऑप्शन लेवल्स का विश्लेषण लागू नहीं है।",
   "key_drivers": [
-    "Daily trend and moving averages",
-    "RSI14 momentum",
-    "ATR14 volatility envelope",
-    "Classic pivot and 20-session swing levels"
+    "आरबीआई द्वारा क्रॉस-बॉर्डर ट्रांजैक्शन फीस और नियमों के खुलासे का निर्देश (पारदर्शिता वृद्धि, कोई नकारात्मक वित्तीय झटका नहीं)",
+    "वैश्विक बाजारों (Dow Jones, S&P 500, Nikkei) में सपाट से मामूली सकारात्मक रुख",
+    "घरेलू मार्केट ब्रेथ मजबूत (40 एडवांसेज बनाम 9 डिक्लाइन्स)"
   ],
-  "stocks_in_focus": [],
-  "sector_view": [],
+  "stocks_in_focus": [
+    {
+      "name": "HDFC Bank",
+      "symbol": "HDFCBANK",
+      "event": "आरबीआई ने अधिकृत व्यक्तियों और बैंकों को 15 जनवरी 2027 तक वेबसाइट पर क्रॉस-बॉर्डर चार्ज और ग्रीवेंस मैट्रिक्स प्रदर्शित करने का निर्देश दिया",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "यह एक सामान्य अनुपालन और पारदर्शिता निर्देश है। इससे विदेशी मुद्रा शुल्क आय पर तात्कालिक कोई भौतिक असर नहीं पड़ेगा।",
+      "what_to_verify_at_open": "फॉरेक्स/रेमिटेंस से जुड़े सेंटीमेंट या किसी ब्रोकरेज कमेंटरी की पुष्टि करें।"
+    },
+    {
+      "name": "ICICI Bank",
+      "symbol": "ICICIBANK",
+      "event": "आरबीआई का क्रॉस-बॉर्डर रेमिटेंस ट्रांजैक्शन पारदर्शिता निर्देश",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "प्रक्रियात्मक अनुपालन आवश्यकता है, अर्निंग्स या मार्जिन पर कोई सीधा नकारात्मक प्रभाव नहीं।",
+      "what_to_verify_at_open": "ओपनिंग टिक पर बैंकिंग इंडेक्स में किसी असामान्य वॉल्यूम की जांच करें।"
+    }
+  ],
+  "sector_view": [
+    {
+      "sector": "Banking & Financial Services",
+      "stance": "Neutral",
+      "catalyst": "आरबीआई के ताजा सर्कुलर (क्रॉस-बॉर्डर चार्जेस प्रकटीकरण एवं पूर्व एआरसी/एनबीएफसी गवर्नेंस संशोधन) शुद्ध रूप से गवर्नेंस और डिस्क्लोजर आधारित हैं, क्रेडिट ग्रोथ या एनआईएम पर असर शून्य है।"
+    }
+  ],
   "risks_and_counterpoints": [
-    "Opening range live pre-open/Gift Nifty से बदल सकती है.",
-    "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
+    "20 DMA (25,687.95) से नीचे लगातार ट्रेडिंग पुलबैक रैली को सीमित कर सकती है।",
+    "यदि 25,134 (S1) टूटता है तो 24,994 तक गिरावट का जोखिम रहेगा।",
+    "मार्केट में किसी बड़े नए ऑर्डर या कॉर्पोरेट अर्निंग्स ट्रिगर का अभाव।"
   ],
   "data_gaps": [
-    "Gift Nifty/overnight futures",
-    "Option-chain OI/PCR/Max Pain",
-    "Verified expiry calendar",
-    "FII/DII flows"
+    "गिफ्ट निफ्टी (Gift Nifty) लाइव डेटा अनुपलब्ध (ओपनिंग गैप अनुमान नहीं दिया जा सकता)",
+    "ऑप्शन चेन / ओपन इंटरेस्ट (OI) डेटा अनुपलब्ध",
+    "FII/DII कैश फ्लो डेटा अनुपलब्ध",
+    "कच्चा तेल (Crude) और USDINR एक्सचेंज रेट डेटा अनुपलब्ध"
   ],
-  "events_considered": [],
-  "next_2_sessions": [],
-  "generated_at_ist": "2026-12-29T15:39:54.713109+05:30",
-  "events_used": 0,
-  "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
-  "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
-  "ai_status": "error",
-  "ai_message": "HTTP Error 429: Too Many Requests",
+  "events_considered": [
+    {
+      "title": "Customer Service by Authorised Persons – Cross-border Transactions",
+      "source": "RBI Notifications",
+      "event_date": "2026-12-29",
+      "classification": "policy/macro",
+      "impact": "Neutral"
+    },
+    {
+      "title": "Result of Yield/Price Based Auction of State Government Securities",
+      "source": "RBI Press Releases",
+      "event_date": "2026-12-29",
+      "classification": "policy/macro",
+      "impact": "Neutral"
+    },
+    {
+      "title": "Money Market Operations as on December 28, 2026",
+      "source": "RBI Press Releases",
+      "event_date": "2026-12-29",
+      "classification": "policy/macro",
+      "impact": "Neutral"
+    }
+  ],
+  "next_2_sessions": [
+    {
+      "session_date": "2026-12-31",
+      "scenario": "यदि निफ्टी 25,280 के पिवट के ऊपर टिकता है, तो 25,420-25,500 की ओर रिकवरी संभव है; नीचे फिसलने पर 25,130 का टेस्ट होगा।",
+      "known_events": "missing"
+    },
+    {
+      "session_date": "2027-01-01",
+      "scenario": "कैलेंडर वर्ष की शुरुआत में नई पोजीशनिंग के बीच इंडेक्स के 25,000-25,600 के व्यापक दायरे में रहने की संभावना है।",
+      "known_events": "missing"
+    }
+  ],
+  "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है। यह किसी भी शेयर या डेरिवेटिव कॉन्ट्रैक्ट की खरीद/बिक्री की सिफारिश या वित्तीय सलाह नहीं है।",
+  "status": "complete",
+  "generated_at_ist": "2026-12-29T15:43:41.864997+05:30",
+  "events_used": 35,
+  "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
   "nifty_daily_chart": {
     "status": "ok",
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
