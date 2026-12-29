@@ -61,7 +61,7 @@ def read_jsonl(path):
 
 def append_jsonl(path, item):
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(item, ensure_ascii=False) + "\\n")
+        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
 
 
 def private_cipher(service_key):
