@@ -1,8 +1,9 @@
 {
-  "status": "warming_up",
-  "market_date": "2026-12-28",
-  "generated_at_ist": "2026-12-28T17:00:00+05:30",
-  "message": "अगले NSE कारोबारी सत्र में FYERS से snapshots अपने-आप इकट्ठे होंगे। कम से कम 30 मिनट का वास्तविक डेटा मिलने पर पहला scenario बनेगा।",
+  "status": "needs_fyers_reconnect",
+  "market_date": "2026-12-29",
+  "generated_at_ist": "2026-12-29T11:17:10.186294+05:30",
+  "data_source": "FYERS",
   "snapshots_today": 0,
-  "data_source": "FYERS"
+  "message": "Admin को NMG ऐप में Connect / Reconnect FYERS करके नया shared token save करना होगा।",
+  "provider_detail": "FYERS Option Chain response valid नहीं है: {'message': 'Please provide valid token', 'code': -15, 's': 'error'}"
 }

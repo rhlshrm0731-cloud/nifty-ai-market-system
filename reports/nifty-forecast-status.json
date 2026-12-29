@@ -1,6 +1,9 @@
 {
-  "generated_at_ist": "2026-12-29T08:46:47.737646+05:30",
-  "status": "market_closed",
-  "created": 0,
-  "evaluated": 0
+  "generated_at_ist": "2026-12-29T11:16:49.127674+05:30",
+  "status": "ok",
+  "created": 1,
+  "evaluated": 0,
+  "forecast_count": 6,
+  "evaluation_count": 5,
+  "latest_bar_time": "2026-12-29T11:15:00+05:30"
 }

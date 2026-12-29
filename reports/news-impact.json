@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T08:46:47.737646+05:30",
+  "generated_at_ist": "2026-12-29T11:16:49.127674+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 287,
-  "market_snapshots_count": 23,
+  "historical_news_count": 293,
+  "market_snapshots_count": 24,
   "feed_errors": [],
   "news": [
     {
@@ -55,6 +55,14 @@
       "date": "Wed, 09 Dec 2026 18:30:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Money Market Operations as on December 28, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64272",
+      "date": "Tue, 29 Dec 2026 09:00:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
     },
     {
       "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
@@ -321,14 +329,6 @@
       "category": "India • Monetary policy"
     },
     {
-      "title": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 - Innovative Co-operative Urban Bank Limited, New Delhi - Extension of Period",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>The Reserve Bank of India issued Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 to Innovative Co-operative Urban Bank Limited, New Delhi vide Directive No. DEL.DOS.EXG_SSM.No.S143/12-10-005/2025-2026 dated July 03, 2025 for a period of 06 months from close of business on July 04, 2025 up to close of business on January 04, 2026, which was last extended vide Directive No. DOR.MON.D-40/12.28.123/2026-27 dated September 28, 2026. The Reserve Bank of India is satisfied that in the public interest, it is necessary to further extend the period of operation of the Directive beyond close of business on January 04, 2027.</p>    <p>2. Accordingly, the Reserve Bank of India, in the exercise of powers vested in it under sub-section (1) of Section 35A read with Section 56 of the Banking Regulation Act, 1949, hereby extends the Directive for a further period of 03 months from close of business on January 04, 2027, to close of business on April 04, 2027, subject to review.</p>    <p>3. The aforesaid extension by the Reserve Bank of India should not per-se be construed to imply that the Reserve Bank of India is satisfied with the financial position of the bank.</p>    <p>4. Other terms and conditions of the Directive under reference, shall remain unchanged.</p>    <p align=\"right\"><span class=\"head\">(Brij Raj)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>      Chief General Manager</p>    <p class=\"head\">Press Release: 2026-2027/1784</p></td>  </tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64262",
-      "date": "Mon, 28 Dec 2026 15:55:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "details": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -449,233 +449,233 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Nandani Creation Limited",
-      "details": "Nandani Creation Limited has informed the Exchange regarding a press release dated December 29, 2026, titled \"Nandani Creation Ltd. Accelerates Retail Expansion. Opens 7th Jaipur Kurti Store in Two Months under  Project 50\"\". |SUBJECT: Press Release",
-      "link": "https://nsearchives.nseindia.in/corporate/JAIPURKURT_29122026084404_JAIPURKURT_PRESS_RELEASE_29122026.pdf",
-      "date": "29-Dec-2026 08:45:17",
+      "title": "Patel Integrated Logistics Limited",
+      "details": "PATEL INTEGRATED LOGISTICS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2705_WebXMLFile_20261229_111630741.xml",
+      "date": "29-Dec-2026 11:16:31",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Tube Investments of India Limited",
+      "details": "Tube Investments of India Limited has informed the Exchange about ESG Ratings |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/TIINDIA_29122026111559_TIINSEBSEESGRatings.pdf",
+      "date": "29-Dec-2026 11:16:07",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Patel Integrated Logistics Limited",
+      "details": "Patel Integrated Logistics Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PATELINT_29122026111433_TW_Closure_dec_26_sd.pdf",
+      "date": "29-Dec-2026 11:14:59",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ZF Commercial Vehicle Control Systems India Limited",
+      "details": "ZF Commercial Vehicle Control Systems India Limited has informed the Exchange about newspaper publication on reopening of special window for re-lodgement of the transfer requests of physical shares. |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/WABCOINDIA_29122026111404_sdSEIntimationPublication.pdf",
+      "date": "29-Dec-2026 11:14:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "The Federal Bank  Limited",
+      "details": "The Federal Bank  Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/FEDERALBNK_29122026111046_SE_Intimation_TWC_311226_S.pdf",
+      "date": "29-Dec-2026 11:14:16",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ICICI Life Insurance Limited",
+      "details": "ICICI Life Insurance Limited has informed the Exchange about a Copy of Newspaper Publication confirming the despatch of Postal Ballot Notice. |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/ICICIPRULI_29122026111327_SE_Intimation_Post_dispatch_Dec_2026_signed.pdf",
+      "date": "29-Dec-2026 11:14:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "DCB Bank Limited",
+      "details": "DCB BANK LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2453_WebXMLFile_20261229_111404405.xml",
+      "date": "29-Dec-2026 11:14:05",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Alps Industries Limited",
+      "details": "Alps Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ALPSINDUS_29122026111154_ClosureTW.pdf",
+      "date": "29-Dec-2026 11:13:58",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "GVK Power & Infrastructure Limited",
+      "details": "GVK Power & Infrastructure Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/GVKPIL_29122026111057_ClosureoftradingwindowIntimationtoexchangesGVKPIL.pdf",
+      "date": "29-Dec-2026 11:11:36",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Styrenix Performance Materials Limited",
+      "details": "Styrenix Performance Materials Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/INEOSSTYRO_29122026111031_SE_Intimation.pdf",
+      "date": "29-Dec-2026 11:11:26",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "All E Technologies Limited",
+      "details": "ALL E TECHNOLOGIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20831_WebXMLFile_20261229_111111680.xml",
+      "date": "29-Dec-2026 11:11:12",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Welspun Enterprises Limited",
+      "details": "Welspun Enterprises Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/WELENT_29122026110927_TradingWindow_Closure.pdf",
+      "date": "29-Dec-2026 11:10:48",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Kanohar Electricals Limited",
+      "details": "KANOHAR ELECTRICALS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27751_WebXMLFile_20261229_110901698.xml",
+      "date": "29-Dec-2026 11:09:02",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "All E Technologies Limited",
+      "details": "All E Technologies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ALLETECH_29122026110637_Alletec_Trading_Window_Closure.pdf",
+      "date": "29-Dec-2026 11:08:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Tata Communications Limited",
+      "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/TATACOMM_29122026110708_18574.pdf",
+      "date": "29-Dec-2026 11:08:21",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Subex Limited",
+      "details": "SUBEX LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_18875_WebXMLFile_20261229_110816380.xml",
+      "date": "29-Dec-2026 11:08:17",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Dredging Corporation of India Limited",
+      "details": "DREDGING CORPORATION OF INDIA LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_2165_WebXMLFile_20261229_110509902.xml",
+      "date": "29-Dec-2026 11:05:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "JSW Steel Limited",
+      "details": "JSW Steel Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/jessydenny_29122026110253_Board_Meeting_Notice.pdf",
+      "date": "29-Dec-2026 11:04:05",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
       "title": "SPML Infra Limited",
-      "details": "SPML Infra Limited has informed the Exchange regarding a press release dated December 29, 2026, titled \"SPML Infra Limited secures Rs. 532 Crore order from Power Grid Corporation of India Limited\". |SUBJECT: Press Release",
-      "link": "https://nsearchives.nseindia.in/corporate/SPMLINFRA_29122026081038_Press_Release.pdf",
-      "date": "29-Dec-2026 08:10:54",
+      "details": "SPML INFRA LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_609_WebXMLFile_20261229_110327175.xml",
+      "date": "29-Dec-2026 11:03:28",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Invesco India Gold Exchange Traded Fund",
-      "details": "IVZINGOLD  : Invesco Asset Management (India) Private Limited has informed the Exchange that the Net Asset Value (per unit) of Invesco India Gold Exchange Traded Fund as on December 28, 2026 is Rs. 107.7391. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "title": "Ester Industries Limited",
+      "details": "ESTER INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_4930_WebXMLFile_20261229_110319707.xml",
+      "date": "29-Dec-2026 11:03:20",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Choice Mutual Fund - Choice Gold ETF",
-      "details": "Choice AMC Private Limited has informed the Exchange that the Net Asset Value (per unit) of Choice Mutual Fund - Choice Gold ETF as on December 28, 2026 is Rs. 123.1083. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "title": "Dolat Algotech Limited",
+      "details": "DOLAT ALGOTECH LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_17575_WebXMLFile_20261229_110310998.xml",
+      "date": "29-Dec-2026 11:03:12",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - R P IDCW - P",
-      "details": "ASIFRD     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - R P IDCW - P as on December 28, 2026 is Rs. 10.4623. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "title": "Subex Limited",
+      "details": "Subex Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SUBEX123_29122026110203_Trading_Window_Closure_Q3.pdf",
+      "date": "29-Dec-2026 11:02:48",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - RPG - Growth",
-      "details": "ASIFRG     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - RPG - Growth as on December 28, 2026 is Rs. 11.071. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "title": "Dolat Algotech Limited",
+      "details": "Dolat Algotech Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
+      "link": "https://nsearchives.nseindia.in/corporate/DOLATALGO_29122026110201_29-12-26-DISC_30-SIGNED.pdf",
+      "date": "29-Dec-2026 11:02:09",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - DPG - Growth",
-      "details": "ASIFDG     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Altiva Hybrid Long-Short Fund - DPG - Growth as on December 28, 2026 is Rs. 11.1933. |SUBJECT: Declaration of NAV",
+      "title": "Jio BlackRock Mutual Fund - JioBlackRock Nifty 50 ETF",
+      "details": "NIFTYJBLK  : Jio BlackRock Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Jio BlackRock Mutual Fund - JioBlackRock Nifty 50 ETF as on December 28, 2026 is Rs. 13.0279. |SUBJECT: Declaration of NAV",
       "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "date": "29-Dec-2026 11:02:00",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Energy ETF",
-      "details": "EENERGY    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Energy ETF as on December 28, 2026 is Rs. 36.2262. |SUBJECT: Declaration of NAV",
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 1D Rate Liquid ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 1D Rate Liquid ETF as on December 28, 2026 is Rs. 117.6748. |SUBJECT: Declaration of NAV",
       "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss BSE Top 10 Bank ETF",
-      "details": "EBANK10    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Top 10 Bank ETF as on December 28, 2026 is Rs. 19.0348. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss BSE Capital Markets & Insurance ETF",
-      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Capital Markets & Insurance ETF as on December 28, 2026 is Rs. 24.7315. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss BSE Sensex ETF",
-      "details": "ESENSEX    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss BSE Sensex ETF as on December 28, 2026 is Rs. 83.2359. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty 50 ETF",
-      "details": "ENIFTY     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty 50 ETF as on December 28, 2026 is Rs. 25.6796. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund -Edelweiss Gold ETF",
-      "details": "EGOLD      : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund -Edelweiss Gold ETF as on December 28, 2026 is Rs. 123.9906. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss MF - Edelweiss Nifty500 Multicap Momentum Quality 50 ETF",
-      "details": "EMULTIMQ   : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss MF - Edelweiss Nifty500 Multicap Momentum Quality 50 ETF as on December 28, 2026 is Rs. 41.2438. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Bank ETF",
-      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Bank ETF as on December 28, 2026 is Rs. 63.9516. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty LargeMidcap 250 ETF",
-      "details": "ELM250     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty LargeMidcap 250 ETF as on December 28, 2026 is Rs. 16.6638. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Metal ETF",
-      "details": "EMETAL     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Metal ETF as on December 28, 2026 is Rs. 11.4165. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty Next 50 ETF",
-      "details": "ENEXT50    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty Next 50 ETF as on December 28, 2026 is Rs. 71.7059. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Silver ETF",
-      "details": "ESILVER    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Silver ETF as on December 28, 2026 is Rs. 146.3891. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss MF - Edelweiss BSE LargeMid (60:40) Stable Dividend 50 ETF",
-      "details": "ELMDIV     : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss MF - Edelweiss BSE LargeMid (60:40) Stable Dividend 50 ETF as on December 28, 2026 is Rs. 37.5769. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - Edelweiss Nifty 1D Rate Liquid ETF",
-      "details": "ELIQUID    : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - Edelweiss Nifty 1D Rate Liquid ETF as on December 28, 2026 is Rs. 1064.3929. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - BHARAT Bond ETF-April 2033",
-      "details": "Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - BHARAT Bond ETF-April 2033 as on December 28, 2026 is Rs. 1306.2233. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Edelweiss Mutual Fund - BHARAT Bond ETF - April 2032 - Growth",
-      "details": "BBETF0432  : Edelweiss Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Edelweiss Mutual Fund - BHARAT Bond ETF - April 2032 - Growth as on December 28, 2026 is Rs. 1345.1019. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Groww Mutual Fund - Groww Nifty Cements ETF",
-      "details": "Groww Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Groww Mutual Fund - Groww Nifty Cements ETF as on December 28, 2026 is Rs. 13.2947. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Groww Mutual Fund - Groww Nifty Metal ETF",
-      "details": "Groww Asset Management Limited has informed the Exchange that the Net Asset Value (per unit) of Groww Mutual Fund - Groww Nifty Metal ETF as on December 28, 2026 is Rs. 10.887. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 07:00:00",
+      "date": "29-Dec-2026 11:02:00",
       "source": "NSE",
       "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "HTTP Error 400: Bad Request",
+      "batch_error": "AI provider HTTP 400: {\n  \"error\": {\n    \"message\": \"Invalid model ID.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"model\",\n    \"code\": \"invalid_value\"\n  }\n}",
       "batch_start_id": 1
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
     "status": "technical_fallback",
-    "session_date": "2026-12-29",
+    "session_date": "2026-12-30",
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,361–25,420 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,279–25,336 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,214–25,568 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,137–25,477 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25239.25,
-      25087.85,
+      25257.32,
+      25207.38,
       25163.55
     ],
     "resistance_levels": [
-      25466.35,
-      25542.05,
-      26150.55
+      25393.07,
+      25478.88,
+      26142.05
     ],
-    "chart_reading": "Close 25390.65; SMA20 25731.74; SMA50 24799.70; RSI14 48.9; ATR14 295.0.",
+    "chart_reading": "Close 25307.25; SMA20 25689.57; SMA50 24853.39; RSI14 46.9; ATR14 283.6.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T08:46:47.737646+05:30",
+    "generated_at_ist": "2026-12-29T11:16:49.127674+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -706,26 +706,26 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-28 00:00:00",
-      "bars": 184,
-      "last_close": 25390.65,
-      "sma20": 25731.74,
-      "sma50": 24799.7,
-      "rsi14": 48.88,
-      "atr14_points": 295.0,
-      "five_session_change_pct": -1.31,
-      "recent_20_session_high": 26150.55,
+      "last_candle_date": "2026-12-29 00:00:00",
+      "bars": 185,
+      "last_close": 25307.25,
+      "sma20": 25689.57,
+      "sma50": 24853.39,
+      "rsi14": 46.89,
+      "atr14_points": 283.62,
+      "five_session_change_pct": -1.0,
+      "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25314.95,
-        "support_1": 25239.25,
-        "support_2": 25087.85,
-        "resistance_1": 25466.35,
-        "resistance_2": 25542.05
+        "pivot": 25343.13,
+        "support_1": 25257.32,
+        "support_2": 25207.38,
+        "resistance_1": 25393.07,
+        "resistance_2": 25478.88
       },
       "indicative_atr_close_range": [
-        25213.65,
-        25567.65
+        25137.08,
+        25477.42
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
