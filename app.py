@@ -32,41 +32,15 @@ def gemini_generate(payload, api_key, retries=3):
             detail = exc.read().decode("utf-8", errors="replace")
             # A daily free-tier quota exhaustion cannot be fixed by retrying.
             if exc.code == 429 and ("per_day" in detail.lower() or "per day" in detail.lower() or "quota" in detail.lower()):
-                raise RuntimeError("Gemini की आज की Free API सीमा पूरी हो गई है। बार-बार retry करने से लाभ नहीं होगा। अगर OPENAI_API_KEY configured है तो Astra fallback इस्तेमाल करें; नहीं तो Gemini quota reset होने तक प्रतीक्षा करें।") from exc
+                raise RuntimeError("Gemini की आज की Free API सीमा पूरी हो गई है। बार-बार retry करने से लाभ नहीं होगा। अगर Gemini quota समाप्त है; quota reset होने तक प्रतीक्षा करें।") from exc
             if exc.code not in (429, 500, 502, 503, 504) or attempt >= retries:
                 raise RuntimeError(f"Gemini API error {exc.code}: {detail[:700]}") from exc
             time.sleep(2 ** (attempt + 1))
     raise RuntimeError("Gemini API retry limit समाप्त हो गई।")
 
-def openai_astra_generate(prompt, api_key, model=None, max_output_tokens=3000):
-    """Generate analysis with OpenAI Responses API; never expose the API key."""
-    model = model or str(st.secrets.get("OPENAI_MODEL", "gpt-6.3-astra")).strip()
-    url = "https://api.openai.com/v1/responses"
-    payload = {
-        "model": model,
-        "instructions": "You are NMG's careful Indian-market research analyst. Use simple Hindi, separate observed facts from inference, state timestamps/data gaps, never invent live prices or news causation, and never promise returns or certainty.",
-        "input": prompt,
-        "reasoning": {"effort": "high"},
-        "max_output_tokens": max_output_tokens,
-        "store": False
-    }
-    request = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json", "Authorization": "Bearer " + api_key}, method="POST")
-    try:
-        with urllib.request.urlopen(request, timeout=90) as response:
-            result = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"OpenAI API error {exc.code}: {detail[:600]}") from exc
-    texts = []
-    for item in result.get("output", []):
-        if item.get("type") == "message":
-            for part in item.get("content", []):
-                if part.get("type") == "output_text" and part.get("text"):
-                    texts.append(part["text"])
-    answer = "\n".join(texts).strip()
-    if not answer:
-        raise RuntimeError("OpenAI Astra से text response नहीं मिला।")
-    return answer
+def openai_astra_generate(*args, **kwargs):
+    """Paid AI provider deliberately disabled; no outbound OpenAI requests are made."""
+    raise RuntimeError("Paid AI API बंद है। Free data dashboard चलता रहेगा; Gemini quota उपलब्ध होने पर AI analysis चलेगा。")
 
 st.set_page_config(page_title="NIFTY AI Market System", page_icon="📈", layout="wide")
 st.logo("assets/nifty_ai_logo.svg", size="large")
@@ -1243,7 +1217,7 @@ def analyze_news_batch_with_ai(items, api_key):
                 "thinkingConfig": {"thinkingLevel":"low"}
             }
         }
-        openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+        openai_key = ""
         if openai_key:
             raw = openai_astra_generate(prompt, openai_key, max_output_tokens=5000)
         else:
@@ -1709,9 +1683,9 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
         st.caption("AI विश्लेषण खबर के business impact, affected companies/sectors और profit/valuation channel को समझेगा।")
         if st.button("🧠 सभी खबरों का AI Impact Analysis", key="nse_batch_impact"):
             key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
-            openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+            openai_key = ""
             if not key and not openai_key:
-                st.error("Streamlit Secrets में OPENAI_API_KEY या GEMINI_API_KEY उपलब्ध नहीं है।")
+                st.error("Streamlit Secrets में GEMINI_API_KEY उपलब्ध नहीं है।")
             else:
                 try:
                     with st.spinner("सभी खबरों के sector, company और NIFTY impact का विश्लेषण हो रहा है..."):
@@ -1840,8 +1814,8 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
         chosen=st.selectbox("खबर चुनें",items[:40],format_func=lambda x:x.get("Company","NSE News")[:120])
         if st.button("AI से विश्लेषण करें"):
             key=str(st.secrets.get("GEMINI_API_KEY","")).strip()
-            openai_key=str(st.secrets.get("OPENAI_API_KEY","")).strip()
-            if not key and not openai_key: st.error("Streamlit Secrets में OPENAI_API_KEY या GEMINI_API_KEY सेट नहीं है। API key chat में साझा न करें।")
+            openai_key = ""
+            if not key and not openai_key: st.error("Streamlit Secrets में GEMINI_API_KEY सेट नहीं है। API key chat में साझा न करें।")
             else:
                 prompt=f"""इस NSE घोषणा का हिंदी में तथ्य-आधारित विश्लेषण करें।
 शीर्षक: {chosen.get('Company','')}
@@ -2105,12 +2079,12 @@ if active_section == "📊 Daily NIFTY Report":
     else:
         st.caption("पहली सफल Cloud Monitor run के बाद automatic report यहाँ दिखाई देगी।")
     st.divider()
-    st.caption("OPENAI_API_KEY configured होने पर यह रिपोर्ट ChatGPT Astra से बनेगी; अन्यथा Gemini fallback उपयोग होगा।")
+    st.caption("AI रिपोर्ट के लिए उपलब्ध Gemini free quota का उपयोग होगा; मुख्य बाजार डेटा paid AI पर निर्भर नहीं है।")
     if st.button("🤖 AI से आज की Market Report बनाओ"):
         key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
-        openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+        openai_key = ""
         if not key and not openai_key:
-            st.error("Streamlit Secrets में OPENAI_API_KEY या GEMINI_API_KEY जोड़ें।")
+            st.error("Streamlit Secrets में GEMINI_API_KEY जोड़ें।")
         elif nd.empty:
             st.warning("पहले Nifty data उपलब्ध होना जरूरी है।")
         else:
@@ -2143,7 +2117,7 @@ if active_section == "📊 Daily NIFTY Report":
                        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 1000}}
             try:
                 with st.spinner("AI Market Report तैयार हो रही है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
-                    openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+                    openai_key = ""
                     if key:
                         ai_result = gemini_generate(payload, key)
                         ai_text = ai_result["candidates"][0]["content"]["parts"][0]["text"]
@@ -2173,14 +2147,14 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
     st.subheader("💬 NMG AI Market Assistant")
     st.caption("हिंदी या English में बाजार, Nifty, indicators और dashboard data के बारे में पूछें।")
     chat_key = str(st.secrets.get("GEMINI_API_KEY", "")).strip()
-    openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+    openai_key = ""
     if not chat_key and not openai_key:
-        st.warning("AI Chat चालू करने के लिए Streamlit Cloud → Settings → Secrets में OPENAI_API_KEY (Astra) या GEMINI_API_KEY जोड़ें। API key कभी chat में साझा न करें।")
+        st.warning("AI Chat चालू करने के लिए Streamlit Cloud → Settings → Secrets में GEMINI_API_KEY जोड़ें। API key कभी chat में साझा न करें।")
     else:
         if chat_key:
             st.success("AI Engine: Gemini Free API (daily quota लागू)")
         elif openai_key:
-            st.success("AI Engine: Astra API (paid usage; Gemini key उपलब्ध नहीं)")
+            st.success("AI Engine: Paid AI disabled")
             if st.button("🔎 Gemini API कनेक्शन टेस्ट करें", key="nmg_gemini_connection_test"):
                 try:
                     with st.spinner("Gemini API से छोटा test भेज रहे हैं..."):
@@ -2237,7 +2211,7 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
                                 chat_result = gemini_generate(chat_payload, chat_key)
                                 answer_chat = chat_result["candidates"][0]["content"]["parts"][0]["text"]
                             except Exception as gemini_exc:
-                                raise RuntimeError(str(gemini_exc) + " इस समय Astra fallback उपलब्ध नहीं है क्योंकि OPENAI_API_KEY configured नहीं है।") from gemini_exc
+                                raise RuntimeError(str(gemini_exc) + " इस समय कोई paid AI fallback सक्रिय नहीं है।") from gemini_exc
                         elif openai_key:
                             answer_chat = openai_astra_generate(chat_prompt, openai_key, max_output_tokens=1800)
                         else:
