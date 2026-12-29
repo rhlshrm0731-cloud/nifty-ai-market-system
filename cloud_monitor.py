@@ -265,8 +265,17 @@ def rule_based_news_result(item, news_id):
 
 def build_next_session_outlook(api_key, recent_events, market_context, generated_at):
     """Create a next-trading-session outlook from dated exchange/news events; not a price guarantee."""
-    if not api_key and True:
+    if not api_key:
         return {"status": "needs_secret", "message": "Gemini API key unavailable to this workflow.", "events_used": 0}
+    cooldown_file = OUT / "ai-provider-cooldown.json"
+    current = datetime.now(timezone.utc).astimezone(ZoneInfo(IST))
+    try:
+        cooldown = json.loads(cooldown_file.read_text(encoding="utf-8"))
+        retry_after = datetime.fromisoformat(cooldown.get("retry_after_ist", ""))
+        if current < retry_after:
+            return {"status": "cooldown", "message": "AI provider cooldown active until " + retry_after.isoformat(), "events_used": 0}
+    except (OSError, ValueError, TypeError):
+        pass
     if not recent_events:
         return {"status": "no_recent_events", "message": "पिछले 36 घंटे में कोई नई/संबंधित खबर नहीं मिली।", "events_used": 0}
     prompt = """आप NMG के अगले कारोबारी सत्र के लिए भारतीय इक्विटी event analyst हैं।
@@ -299,6 +308,15 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
                        "events_used":len(recent_events),"basis":"timestamped news/exchange events; conditional, not a guaranteed forecast"})
         return result
     except Exception as exc:
+        if isinstance(exc, urllib.error.HTTPError) and exc.code in (429, 503):
+            detail = exc.read().decode("utf-8", errors="replace")[:500]
+            quota_exhausted = exc.code == 429
+            retry_after = (current.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if quota_exhausted else (current + timedelta(minutes=15))
+            cooldown_file.write_text(json.dumps({
+                "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
+                "retry_after_ist": retry_after.isoformat(),
+                "last_error": detail
+            }, ensure_ascii=False, indent=2), encoding="utf-8")
         return {"status":"error","message":str(exc)[:400],"generated_at_ist":generated_at,
                 "events_used":len(recent_events)}
 
