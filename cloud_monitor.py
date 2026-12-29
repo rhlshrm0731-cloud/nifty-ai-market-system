@@ -3,7 +3,8 @@ import os
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -105,6 +106,15 @@ def analyze_news_with_gemini(items, market_context):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         return {"status": "needs_secret", "message": "GEMINI_API_KEY is not configured in GitHub Actions Secrets.", "results": []}
+    cooldown_file = OUT / "ai-provider-cooldown.json"
+    current = datetime.now(timezone.utc).astimezone(ZoneInfo(IST))
+    try:
+        cooldown = json.loads(cooldown_file.read_text(encoding="utf-8"))
+        retry_after = datetime.fromisoformat(cooldown.get("retry_after_ist", ""))
+        if current < retry_after:
+            return {"status": "cooldown", "message": "AI provider cooldown active until " + retry_after.isoformat(), "results": []}
+    except (OSError, ValueError, TypeError):
+        pass
     results = []
     for offset in range(0, len(items), 6):
         batch = items[offset:offset + 6]
@@ -142,8 +152,14 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                     detail = exc.read().decode("utf-8", errors="replace")[:900]
                     last_error = RuntimeError(f"AI provider HTTP {exc.code}: {detail}")
                     quota_exhausted = exc.code == 429 and any(term in detail.lower() for term in ("per_day", "per day", "quota exceeded", "daily quota"))
-                    if quota_exhausted:
-                        print("AI daily quota exhausted; stopping retries. Gemini free quota exhausted; no paid fallback is configured.")
+                    if quota_exhausted or exc.code == 503:
+                        retry_after = (current.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if quota_exhausted else (current + timedelta(minutes=15))
+                        cooldown_file.write_text(json.dumps({
+                            "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
+                            "retry_after_ist": retry_after.isoformat(),
+                            "last_error": str(last_error)[:500]
+                        }, ensure_ascii=False, indent=2), encoding="utf-8")
+                        print("AI provider cooldown saved until", retry_after.isoformat())
                         break
                     if exc.code in (400, 401, 403, 404):
                         print("AI news request rejected; not retrying a non-transient client error:", str(last_error)[:1000])
