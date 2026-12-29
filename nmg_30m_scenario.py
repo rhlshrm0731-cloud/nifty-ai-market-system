@@ -171,7 +171,31 @@ def get_direction(spot_change, put_change_pct, call_change_pct, ce_premium_pct, 
 def main():
     now = datetime.now(timezone.utc).astimezone(IST)
     if now.weekday() >= 5 or not (OPEN <= now.time() <= CLOSE):
-        print("NSE session बंद है; कोई नया snapshot नहीं:", now.isoformat())
+        # Do not leave a stale warming_up label after the exchange closes.
+        # Preserve any real forecast/evaluation already published for today.
+        try:
+            previous = json.loads(REPORT.read_text(encoding="utf-8")) if REPORT.exists() else {}
+        except (OSError, ValueError):
+            previous = {}
+        if previous.get("market_date") != now.date().isoformat():
+            previous = {}
+        if not previous.get("forecast"):
+            previous.update({
+                "status": "market_closed",
+                "market_date": now.date().isoformat(),
+                "generated_at_ist": now.isoformat(),
+                "message": "आज 30-मिनट forecast नहीं बन पाया; अगले NSE सत्र में FYERS snapshots फिर से जमा होंगे।",
+                "data_source": "FYERS",
+                "forecast": None,
+                "latest_evaluation": previous.get("latest_evaluation"),
+                "pending_forecasts": 0,
+                "evaluated_forecasts": previous.get("evaluated_forecasts", 0)
+            })
+        else:
+            previous["session_status"] = "market_closed"
+            previous["generated_at_ist"] = now.isoformat()
+        REPORT.write_text(json.dumps(previous, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("NSE session बंद है; report status refreshed:", now.isoformat())
         return
 
     base = os.environ["SUPABASE_URL"].rstrip("/")
