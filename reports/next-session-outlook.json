@@ -1,119 +1,50 @@
 {
+  "status": "technical_fallback",
   "session_date": "2026-12-30",
   "overall_bias": "Neutral",
-  "confidence": "Medium",
-  "nifty_view": "NIFTY के लिए दृष्टिकोण कंडीशनल रहेगा। यदि इंडेक्स 25,280 (डेली पिवट) के ऊपर टिकता है, तो यह 25,420 की ओर रीबाउंड करने का प्रयास कर सकता है। इसके विपरीत, 25,135 के नीचे ब्रेकडाउन होने पर 24,995 - 24,850 (50 DMA ज़ोन) तक कंसॉलिडेशन गहरा सकता है।",
-  "expected_open_zone": "unavailable",
-  "opening_gap_view": "unavailable",
-  "expected_close_zone": "25098.19 - 25451.51",
+  "confidence": "Low",
+  "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
+  "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
+  "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
+  "expected_close_zone": "25,098–25,452 (ATR-based volatility range, directional target नहीं)",
   "support_levels": [
-    25141.8,
     25134.78,
     24994.72,
-    24852.74
+    25141.8
   ],
   "resistance_levels": [
-    25281.87,
     25421.93,
     25569.01,
-    25687.95
+    26142.05
   ],
-  "chart_reading": "Nifty डेली चार्ट पर 25,274.85 पर बंद हुआ है, जो 20 DMA (25,687.95) से नीचे लेकिन 50 DMA (24,852.74) से ऊपर है। RSI 46.16 पर न्यूट्रल-टू-वीक मोमेंटम दर्शा रहा है। 5-सत्र में -1.13% की गिरावट के बाद मार्केट ब्रेड्थ में सुधार (40 एडवांसेज बनाम 9 डिक्लाइन्स) हुआ है। हालिया 20-सत्र लो 25,141.80 एक मुख्य सपोर्ट बेस बना हुआ है।",
-  "expiry_and_options_impact": "ऑप्शन चेन, ओपन इंटरेस्ट (OI), PCR, मैक्स पेन और एक्सपायरी कैलेंडर डेटा इनपुट में उपलब्ध नहीं है, अतः डेरिवेटिव-आधारित वॉल या रिस्क का आकलन अनुपलब्ध है।",
+  "chart_reading": "Close 25274.85; SMA20 25687.95; SMA50 24852.74; RSI14 46.2; ATR14 294.4.",
+  "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
   "key_drivers": [
-    "आरबीआई द्वारा जारी पेमेंट्स सिस्टम और एनबीएफसी गवर्नेंस से जुड़े संशोधित दिशा-निर्देश (दीर्घकालिक अनुपालन प्रभाव)",
-    "ग्लोबल इक्विटी मार्केट्स में सीमित दायरे का कारोबार (Dow Jones 0.0%, S&P 500 +0.06%, Nikkei +0.10%)",
-    "मार्केट ब्रेड्थ में सुधार (40 बढ़त, 9 गिरावट) जो शॉर्ट-टर्म स्टेबिलाइज़ेशन का संकेत देता है"
+    "Daily trend and moving averages",
+    "RSI14 momentum",
+    "ATR14 volatility envelope",
+    "Classic pivot and 20-session swing levels"
   ],
-  "stocks_in_focus": [
-    {
-      "name": "One97 Communications Ltd",
-      "symbol": "PAYTM",
-      "event": "RBI (Payment Systems - Miscellaneous, Customer Protection, and Operational Governance) Directions, 2026",
-      "classification": "policy/macro",
-      "possible_impact": "Mixed",
-      "why": "डिजिटल भुगतान विफलताओं के लिए टीएटी और मुआवज़ा मानकीकरण तथा सख्त ऑपरेशनल गवर्नेंस से परिचालन लागत/दायित्व में मामूली वृद्धि हो सकती है, हालांकि बेहतर फ्रॉड रजिस्ट्री और डेटा गवर्नेंस से दीर्घकालिक विश्वसनीयता बढ़ेगी।",
-      "what_to_verify_at_open": "ओपनिंग पर फिनटेक स्टॉक्स में वॉल्यूम और आरबीआई दिशा-निर्देशों पर ब्रोकरेज की प्रतिक्रिया की पुष्टि करें।"
-    },
-    {
-      "name": "Bajaj Finance Ltd",
-      "symbol": "BAJFINANCE",
-      "event": "RBI (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
-      "classification": "policy/macro",
-      "possible_impact": "Mixed",
-      "why": "जोखिम प्रबंधन, अनुपालन और आंतरिक ऑडिट पर कड़े गवर्नेंस मानक लागू होने से मध्यम अवधि में अनुपालन लागत (OpEx) बढ़ सकती है, हालांकि यह 1 अप्रैल 2027 से प्रभावी होगा।",
-      "what_to_verify_at_open": "एनबीएफसी लेंडर्स में शुरुआती टिक और स्प्रेड्स में स्थिरता।"
-    },
-    {
-      "name": "State Bank of India",
-      "symbol": "SBIN",
-      "event": "RBI (Digital Payments – Customer Protection) Directions, 2026",
-      "classification": "policy/macro",
-      "possible_impact": "Neutral",
-      "why": "विफल डिजिटल ट्रांजैक्शन मुआवजा और ओडीआर का प्रभाव बैंक के कुल परिचालन आय के मुकाबले नगण्य है।",
-      "what_to_verify_at_open": "बैंकिंग इंडेक्स में सामान्य वॉल्यूम व्यवहार।"
-    }
-  ],
-  "sector_view": [
-    {
-      "sector": "Fintech & Payments",
-      "bias": "Mixed",
-      "rationale": "आरबीआई द्वारा भुगतान प्रणालियों, ग्राहक सुरक्षा और क्यूआर कोड अवसंरचना पर जारी दिशा-निर्देश अनुपालन मानकों को बढ़ाते हैं, जिससे शॉर्ट-टर्म लागत और लॉन्ग-टर्म पारदर्शिता दोनों संभव हैं।"
-    },
-    {
-      "sector": "NBFC & Financial Services",
-      "bias": "Neutral",
-      "rationale": "आरबीआई गवर्नेंस संशोधनों की प्रभावी तिथि अप्रैल 2027 है; बड़ी सूचीबद्ध एनबीएफसी के पास अनुपालन के लिए पर्याप्त समय है, इसलिए तत्काल अर्निंग्स पर प्रभाव नगण्य है।"
-    }
-  ],
+  "stocks_in_focus": [],
+  "sector_view": [],
   "risks_and_counterpoints": [
-    "NIFTY 20 DMA (25,687.95) के नीचे ट्रेड कर रहा है, जो ऊपर की तरफ किसी भी पुलबैक पर बिकवाली का दबाव ला सकता है।",
-    "नवीनतम कंपनी-विशिष्ट कन्फर्म्ड ऑर्डर्स या बड़े ट्रिगर्स की कमी के कारण बाजार केवल रेंज-बाउंड कंसॉलिडेशन में रह सकता है।",
-    "यदि 25,134 - 25,141 का सपोर्ट ज़ोन टूटता है, तो 25,000 के नीचे स्लिपेज का जोखिम बना रहेगा।"
+    "Opening range live pre-open/Gift Nifty से बदल सकती है.",
+    "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
   ],
   "data_gaps": [
-    "Gift Nifty और ओवरनाइट फ्यूचर्स इंडेक्स डेटा अनुपलब्ध (ओपनिंग गैप का अनुमान नहीं लगाया जा सकता)।",
-    "FII और DII का आधिकारिक कैश फ्लो डेटा इनपुट में शामिल नहीं है।",
-    "क्रूड ऑयल और USD/INR डेटा उपलब्ध नहीं है।",
-    "F&O ऑप्शन चेन, ओपन इंटरेस्ट (OI) और एक्सपायरी कैलेंडर उपलब्ध नहीं है।"
+    "Gift Nifty/overnight futures",
+    "Option-chain OI/PCR/Max Pain",
+    "Verified expiry calendar",
+    "FII/DII flows"
   ],
-  "events_considered": [
-    {
-      "event": "Reserve Bank of India (Payment Systems - Miscellaneous, Customer Protection, Operational Governance) Directions, 2026",
-      "event_date": "2026-12-24",
-      "collection_time": "2026-12-29T15:54:33.273087+05:30",
-      "classification": "policy/macro"
-    },
-    {
-      "event": "Reserve Bank of India (NBFCs - Governance) Second Amendment Directions, 2026",
-      "event_date": "2026-12-22",
-      "collection_time": "2026-12-29T15:39:54.713109+05:30",
-      "classification": "policy/macro"
-    },
-    {
-      "event": "US Fed proposal to update fixed-dollar thresholds across banking regulations",
-      "event_date": "2026-12-17",
-      "collection_time": "2026-12-29T15:54:33.273087+05:30",
-      "classification": "policy/macro"
-    }
-  ],
-  "next_2_sessions": [
-    {
-      "session_date": "2026-12-31",
-      "scenario": "यदि इंडेक्स 25,280 के पिवट को बनाए रखता है, तो 25,420 - 25,500 की ओर कंसॉलिडेशन-कम-पुलबैक का परिदृश्य रहेगा; अन्यथा 25,140 के सपोर्ट की री-टेस्टिंग संभव है।",
-      "known_events": "missing"
-    },
-    {
-      "session_date": "2027-01-01",
-      "scenario": "कैलेंडर वर्ष के अंत/शुरुआत में कम वॉल्यूम के साथ इंडेक्स 25,000 - 25,500 के व्यापक ATR दायरे में स्थिर रहने की संभावना।",
-      "known_events": "missing"
-    }
-  ],
-  "disclaimer": "यह विश्लेषण केवल सूचनात्मक और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है और इसे निवेश या ट्रेडिंग सलाह के रूप में नहीं माना जाना चाहिए। वित्तीय निर्णय लेने से पहले सेबी-पंजीकृत वित्तीय सलाहकार से परामर्श करें।",
-  "status": "complete",
-  "generated_at_ist": "2026-12-29T15:54:33.273087+05:30",
-  "events_used": 35,
-  "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
+  "events_considered": [],
+  "next_2_sessions": [],
+  "generated_at_ist": "2026-12-29T15:56:13.347940+05:30",
+  "events_used": 0,
+  "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
+  "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
+  "ai_status": "error",
+  "ai_message": "HTTP Error 503: Service Unavailable",
   "nifty_daily_chart": {
     "status": "ok",
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
