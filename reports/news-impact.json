@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T15:58:41.360484+05:30",
+  "generated_at_ist": "2026-12-29T16:02:25.991675+05:30",
   "status": "rule_based_fallback",
   "ai_status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
@@ -57,6 +57,22 @@
       "date": "Wed, 09 Dec 2026 18:30:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>Under Section O.3, Chapter IV of the <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13162#C4\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Directions, 2025</a>, Nominated banks are authorized to function as Special Category Clients (SCC) at the India International Bullion Exchange (IIBX).</p>      <p>2. In light of the International Financial Services Centre Authority&rsquo;s (IFSCA) recent directive dated October 26, 2026, reviewing the SCC framework, the Reserve Bank has issued the following Amendment.</p>      <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Fourth Amendment Directions, 2026</a>.</p>      <p align=\"right\"><span class=\"head\">(Brij Raj)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Chief General Manager</p>      <p class=\"head\">Press Release: 2026-2027/1796</p></td></tr></table>",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274",
+      "date": "Tue, 29 Dec 2026 16:00:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/351<br>    DOR.RAUG.AUT.REC.No.294/24.01.041/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) <br>    Fourth Amendment Directions, 2026</p>    <p>Reserve Bank has issued <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13162\" target=\"new\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Directions, 2025</a> (hereinafter referred to as the &lsquo;Directions&rsquo; which allows banks to operate as Special Category Clients (SCC) at the India International Bullion Exchange (IIBX). Pursuant to circular IFSCA-PMTS/10/2023-Precious Metals/2026/7 dated October 27, 2026, issued by International Financial Services Centres Authority (IFSCA) reviewing the SCC framework for trading on IIBX, the extant Directions have been reviewed.</p>    <p>2. Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby, issues the Amendment Directions hereinafter specified.</p>    <p>3. These revised instructions shall be called the Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Fourth Amendment Directions, 2026.</p>    <p>4. The amended provisions shall come into force with immediate effect. </p>    <p>5. These Amendment Directions shall modify the Directions as under:</p>    <p><span class=\"head\">i) In Chapter IV, paragraph 72</span> stands deleted. </p>    <p><span class=\"head\">ii) In paragraph 74,</span> the words &ldquo;/SCC&rdquo; shall",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0",
+      "date": "Tue, 29 Dec 2026 16:00:00",
+      "source": "RBI Notifications",
+      "category": "India • Banking rules"
     },
     {
       "title": "Result of Yield/Price Based Auction of State Government Securities",
@@ -126,14 +142,6 @@
       "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026",
       "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr><td><p>RBI/DOR/2026-27/345<br>  DOR.GOV.REC.No.289/18.10.014/2026-27</p>  <p align=\"right\">December 22, 2026</p>  <p align=\"center\" class=\"head\">Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026</p>  <p>The Reserve Bank had issued the <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13032\" target=\"_blank\" class=\"links\">Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025 on November 28, 2025</a>.</p>  <p>2. At present, the regulatory instructions with respect to control functions, viz. risk management, compliance and internal audit, are contained in various Directions. With a view to strengthening the governance framework and ensuring greater clarity, consistency and harmonisation in the instructions pertaining to these functions, it has been decided to review and consolidate them under these Directions.</p>  <p>3. Accordingly, in exercise of the powers conferred by Section 35A read with Section 56 of the Banking Regulation Act, 1949, and all other provisions / laws enabling Reserve Bank of India in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Directions hereinafter specified.</p>  <p>(1) These Directions shall be called the Reserve Bank of India (Urban Co-operative Banks - Governance) Second Amendment Directions, 2026.</p>  <p>(2) These Directions shall come into effect on April 1, 2027.</p>  <p>(3) These Directions shall modify the <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13032\" target=\"_blank\" class=\"links\">Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025</a> (hereinafter re",
       "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13801&Mode=0",
-      "date": "Tue, 22 Dec 2026 15:35:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr><td><p>RBI/DOR/2026-27/344<br> DOR.SOG(SPE).REC.No.288/13-04-001/2026-27</p> <p align=\"right\">December 22, 2026 </p> <p align=\"center\" class=\"head\">Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026</p> <p>The Reserve Bank had issued the <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12966\" target=\"_blank\" class=\"links\">Reserve Bank of India (All India Financial Institutions &ndash; Miscellaneous) Directions, 2025 on November 28, 2025</a>.</p> <p>2. At present, certain governance requirements applicable to All India Financial Institutions (AIFIs) are part of the respective statutes. Given their unique mandates, AIFIs are exposed to a broad range of risks emanating from their operations and the sectors served by them. With a view to strengthening the governance framework across AIFIs and ensuring greater clarity and consistency, it has been decided to prescribe certain provisions relating to the three control functions, viz., risk management, compliance and internal audit, including the roles and responsibilities of the heads of these functions.</p> <p>3. Accordingly, in exercise of the powers conferred by Section 45 L of the Reserve Bank of India Act, 1934, and all other provisions / laws enabling the Reserve Bank of India in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Directions hereinafter specified.</p> <p>(1) These Directions shall be called the Reserve Bank of India (All India Financial Institutions &ndash; Miscellaneous) Amendment Directions, 2026.</p> <p>(2) These Directions shall come into effect from July 1, 2027.</p> <p>(3) These Directions sha",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0",
       "date": "Tue, 22 Dec 2026 15:35:00",
       "source": "RBI Notifications",
       "category": "India • Banking rules"
@@ -323,14 +331,6 @@
       "category": "India • Monetary policy"
     },
     {
-      "title": "RBI releases ‘Statistical Tables Relating to Banks in India: 2025-26’",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>Today, the Reserve Bank of India released its annual web publication entitled &lsquo;<a href=\"https://www.rbi.org.in/scripts/AnnualPublications.aspx?head=Statistical%20Tables%20Relating%20to%20Banks%20in%20India\" target=\"_blank\" class=\"links\">Statistical Tables Relating to Banks in India: 2025-26</a>&rsquo; covering the activities of the Indian banking sector.</p>    <p>2. The publication presents entity-wise information on major items of liabilities and assets along with their maturity profile; income and expenses; select financial ratios; capital to risk weighted asset ratios (CRARs); number of employees; movement of non-performing assets (NPAs); exposure to sensitive sectors and contingent liabilities of scheduled commercial banks (excluding regional rural banks). In addition, details of priority sector advances, unclaimed deposits of scheduled commercial banks, and state wise distribution of consolidated balance sheet of rural co-operative banks are also presented<sup data-toggle=\"tooltip\" title=\"The main points of these data are covered in the ‘Report on Trend and Progress of Banking in India 2025-26’ which is being released simultaneously\"><a href=\"#F1\" class=\"links\">1</a></sup>.</p>    <p>3. The publication can be accessed on the RBI&rsquo;s Database on Indian Economy (DBIE) (<a href=\"https://data.rbi.org.in\" target=\"_blank\" class=\"links\">https://data.rbi.org.in</a>) portal under the &lsquo;<a href=\"https://data.rbi.org.in/#/dbie/reports/Publication/Time-Series%20Publications/Statistical%20Tables%20Relating%20to%20Banks%20in%20India\" target=\"_blank\" class=\"links\">Publications</a>&rsquo; tab, where updated time series data are available.</p>    <p align=\"right\"><span class=\"head\">(Brij Raj)<",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64264",
-      "date": "Mon, 28 Dec 2026 17:15:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "details": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -451,6 +451,126 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Silkflex Polymers (India) Limited",
+      "details": "Silkflex Polymers (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SILKFLEX_29122026160103_Letter.pdf",
+      "date": "29-Dec-2026 16:01:36",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Medico Remedies Limited",
+      "details": "Medico Remedies Limited has informed the Exchange regarding Notice of Postal Ballot |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/MEDICO_29122026155844_Postal_Ballot_Intimation.pdf",
+      "date": "29-Dec-2026 16:00:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Lancer Container Lines Limited",
+      "details": "Lancer Container Lines Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/LANCER_29122026155907_TWCIntimation.pdf",
+      "date": "29-Dec-2026 16:00:16",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "N R Agarwal Industries Limited",
+      "details": "N R Agarwal Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/NRAIL_29122026155953_ClosureofTradingWindow31122026.pdf",
+      "date": "29-Dec-2026 16:00:09",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Lumax Auto Technologies Limited",
+      "details": "Lumax Auto Technologies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/LUMAXTECH_29122026155938_LATLTWCDecember2026.pdf",
+      "date": "29-Dec-2026 15:59:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Fujiyama Power Systems Limited",
+      "details": "Fujiyama Power Systems Limited has informed the Exchange about Commencement or postponement (Sub-para 1-Para B) |SUBJECT: Commencement or postponement (Sub-para 1-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_25131_WebXMLFile_20261229_155955436.xml",
+      "date": "29-Dec-2026 15:59:56",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Cerebra Integrated Technologies Limited",
+      "details": "CEREBRA INTEGRATED TECHNOLOGIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_6992_WebXMLFile_20261229_155932998.xml",
+      "date": "29-Dec-2026 15:59:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SBI Funds Management Limited",
+      "details": "SBI Funds Management Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SBIMF2026_29122026155909_signed_twc.pdf",
+      "date": "29-Dec-2026 15:59:32",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "UTI Asset Management Company Limited",
+      "details": "UTI Asset Management Company Limited has informed the Exchange about Schedule of Analysts or Institutional Investors Meet |SUBJECT: Analyst/Investor Meet Para A-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_18779_WebXMLFile_20261229_155924513.xml",
+      "date": "29-Dec-2026 15:59:26",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "UTI Asset Management Company Limited",
+      "details": "UTI Asset Management Company Limited has informed the Exchange about an earnings conference call on financial performance of the Company for the quarter and nine months ended 31st December, 2026 has been scheduled on Friday, the 22nd January, 2027 at 1600 hrs IST |SUBJECT: Analysts/Institutional Investor Meet/Con. Call Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/CSUTIAMC_29122026155808_Intimation_Earnings_Call.pdf",
+      "date": "29-Dec-2026 15:59:23",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Nuvama Wealth Management Limited",
+      "details": "Nuvama Wealth Management Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21997_WebXMLFile_20261229_155917396.xml",
+      "date": "29-Dec-2026 15:59:18",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sterlite Technologies Limited",
+      "details": "Sterlite Technologies Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1950_WebXMLFile_20261229_155837797.xml",
+      "date": "29-Dec-2026 15:58:38",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "PNC Infratech Limited",
+      "details": "PNC INFRATECH LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_12451_WebXMLFile_20261229_155830787.xml",
+      "date": "29-Dec-2026 15:58:31",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "One 97 Communications Limited",
+      "details": "One 97 Communications Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19784_WebXMLFile_20261229_155823855.xml",
+      "date": "29-Dec-2026 15:58:24",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "LIC Housing Finance Limited",
+      "details": "LIC Housing Finance Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_946_WebXMLFile_20261229_155811905.xml",
+      "date": "29-Dec-2026 15:58:12",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Rashi Peripherals Limited",
       "details": "Rashi Peripherals Limited has informed the Exchange about Notice of Shareholders Meeting for Postal Ballot |SUBJECT: Notice Of Shareholders Meetings-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/NOTICE_OF_SHAREHOLDERS_MEETINGS_21550_WebXMLFile_20261229_155804902.xml",
@@ -529,131 +649,103 @@
       "date": "29-Dec-2026 15:56:04",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Atul Limited",
-      "details": "Atul Limited has informed the Exchange regarding Closure of Buy Back with effect from December 29, 2026 |SUBJECT: Closure of Buy Back",
-      "link": "https://nsearchives.nseindia.in/corporate/ATUL1_29122026155452_Intimation.pdf",
-      "date": "29-Dec-2026 15:56:03",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "RBL Bank Limited",
-      "details": "RBL Bank Limited has informed the Exchange about intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015.'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/RBLBANK_29122026155532_GSTIntimation29122026Signed.pdf",
-      "date": "29-Dec-2026 15:56:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "U. Y. Fincorp Limited",
-      "details": "U. Y. Fincorp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21090_WebXMLFile_20261229_155557052.xml",
-      "date": "29-Dec-2026 15:55:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Reliable Data Services Limited",
-      "details": "RELIABLE DATA SERVICES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15525_WebXMLFile_20261229_155549999.xml",
-      "date": "29-Dec-2026 15:55:50",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ATN International Limited",
-      "details": "ATN INTERNATIONAL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2422_WebXMLFile_20261229_155543077.xml",
-      "date": "29-Dec-2026 15:55:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indiamart Intermesh Limited",
-      "details": "IndiaMART InterMESH Limited has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_17528_WebXMLFile_20261229_155535912.xml",
-      "date": "29-Dec-2026 15:55:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sterlite Technologies Limited",
-      "details": "Sterlite Technologies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/STLTECH_29122026155522_SESigned.pdf",
-      "date": "29-Dec-2026 15:55:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Marsons Limited",
-      "details": "Marsons Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/MARSONS_29122026155448_Closure_of_Trading_Window.pdf",
-      "date": "29-Dec-2026 15:55:32",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Suvidhaa Infoserve Limited",
-      "details": "Suvidhaa Infoserve Ltd has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19313_WebXMLFile_20261229_155523944.xml",
-      "date": "29-Dec-2026 15:55:24",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Turtlemint Fintech Solutions Limited",
-      "details": "Turtlemint Fintech Solutions Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26874_WebXMLFile_20261229_155516934.xml",
-      "date": "29-Dec-2026 15:55:17",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "EIH Limited",
-      "details": "EIH Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_29122026155405_EIHSTXTradingWindow29122026.pdf",
-      "date": "29-Dec-2026 15:55:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indiamart Intermesh Limited",
-      "details": "IndiaMART InterMESH Limited has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_17528_WebXMLFile_20261229_155509696.xml",
-      "date": "29-Dec-2026 15:55:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "LIC Housing Finance Limited",
-      "details": "LIC Housing Finance Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_946_WebXMLFile_20261229_155506314.xml",
-      "date": "29-Dec-2026 15:55:07",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "RBZ Jewellers Limited",
-      "details": "RBZ JEWELLERS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22186_WebXMLFile_20261229_155502295.xml",
-      "date": "29-Dec-2026 15:55:03",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Bliss GVS Pharma Limited",
-      "details": "BLISS GVS PHARMA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3369_WebXMLFile_20261229_155455404.xml",
-      "date": "29-Dec-2026 15:54:56",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
       "id": 1,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
+      "source": "RBI Press Releases",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274"
+    },
+    {
+      "id": 2,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026",
+      "source": "RBI Notifications",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0"
+    },
+    {
+      "id": 3,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve Board issues enforcement action with former employee of First Security Bancorp",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261119a.htm"
+    },
+    {
+      "id": 4,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261217a.htm"
+    },
+    {
+      "id": 5,
       "event_type": "Monetary policy",
       "impact": "Negative",
       "impact_score": -15,
@@ -676,7 +768,7 @@
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm"
     },
     {
-      "id": 2,
+      "id": 6,
       "event_type": "Monetary policy",
       "impact": "Negative",
       "impact_score": -15,
@@ -697,98 +789,6 @@
       "headline": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
       "source": "US Federal Reserve",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm"
-    },
-    {
-      "id": 3,
-      "event_type": "Regulatory / policy",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": " Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": " Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "source": "ECB",
-      "link": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html"
-    },
-    {
-      "id": 4,
-      "event_type": "Regulatory / policy",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": " Monetary policy decisions",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": " Monetary policy decisions",
-      "source": "ECB",
-      "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
-    },
-    {
-      "id": 5,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -15,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": "Federal Reserve Board announces pricing, effective January 1, 2027, for payment services the Federal Reserve Banks provide to banks and credit unions, and changes to streamline and adjust their check services",
-      "source": "US Federal Reserve",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261112a.htm"
-    },
-    {
-      "id": 6,
-      "event_type": "Monetary policy",
-      "impact": "Neutral",
-      "impact_score": 0,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": "Federal Reserve announces revised tentative schedule of Federal Open Market Committee meetings in 2027",
-      "source": "US Federal Reserve",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -833,12 +833,12 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:58:41.360484+05:30",
+    "generated_at_ist": "2026-12-29T16:02:25.991675+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "The read operation timed out",
+    "ai_message": "HTTP Error 429: Too Many Requests",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
