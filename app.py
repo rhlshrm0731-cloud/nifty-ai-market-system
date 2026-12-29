@@ -576,9 +576,7 @@ if not st.session_state.auth_access_token:
                 if verified_email != ADMIN_EMAIL and not verified_supabase_user(auth.get("user")):
                     st.warning("पहले अपने ईमेल पर आए verification link से Email verify करें, फिर Login करें।")
                     st.stop()
-                if verified_email != ADMIN_EMAIL and not approved_by_admin(verified_email):
-                    st.warning("आपका अकाउंट बन गया है। Admin की मंजूरी मिलने के बाद Login कर पाएँगे।")
-                    st.stop()
+                # Any email-verified Supabase account gets free user access.
                 st.session_state.auth_email = verified_email
                 st.session_state.auth_role = "admin" if verified_email == ADMIN_EMAIL else "user"
                 st.session_state.auth_access_token = auth.get("access_token", "")
@@ -613,7 +611,7 @@ if not st.session_state.auth_access_token:
             else:
                 try:
                     supabase_signup(email_value, signup_password)
-                    st.success("अकाउंट बन गया! पहले Email verification link खोलें। उसके बाद Admin की मंजूरी मिलते ही Login कर पाएँगे।")
+                    st.success("अकाउंट बन गया! Email verification link खोलें। Verify होने के बाद सीधे Login करके Free NMG reports और analysis इस्तेमाल करें।")
                 except urllib.error.HTTPError as exc:
                     try:
                         error_body = json.loads(exc.read().decode("utf-8"))
@@ -636,16 +634,12 @@ if not st.session_state.auth_access_token:
                 except Exception as exc:
                     st.error(f"Recovery email नहीं भेजा जा सका: {exc}")
 
-    st.caption("Email verification and Admin approval are required before access." if is_en else "पहले Email verify करें। Admin की मंजूरी के बाद ही दोनों रिपोर्ट खुलेंगी। Password किसी से साझा न करें।")
+    st.caption("Verify your email before signing in." if is_en else "पहले Email verify करें, फिर Login करके दोनों Free रिपोर्ट इस्तेमाल करें। Password किसी से साझा न करें।")
     st.stop()
 
 # Enforce the role from the canonical email on every rerun; never trust stale session role state.
 st.session_state.auth_role = "admin" if str(st.session_state.auth_email).strip().lower() == ADMIN_EMAIL else "user"
-if st.session_state.auth_role != "admin" and not approved_by_admin(st.session_state.auth_email):
-    for key in ("auth_email", "auth_role", "auth_access_token"):
-        st.session_state.pop(key, None)
-    st.warning("आपका access Admin ने मंजूर नहीं किया है या वापस ले लिया है।")
-    st.stop()
+# Public mode: every email-verified account can access the free reports.
 
 # NMG SIMPLE REPORT APP — only two user-facing reports.
 def _nmg_read_json(path):
@@ -836,15 +830,15 @@ if _nmg_choice == "📅 Daily NIFTY":
     else:
         st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
 elif _nmg_choice == "🕒 30 Minutes":
-    # Keep FYERS controls inside the simplified two-choice report screen.
-    if st.session_state.get("auth_role") == "admin":
-        _shared_fyers_token, _shared_fyers_saved_at = load_shared_fyers_token()
-        render_option_chain(
-            is_admin=True,
-            shared_token=_shared_fyers_token,
-            shared_token_saved_at=_shared_fyers_saved_at,
-            save_shared_token=save_shared_fyers_token
-        )
+    # Live option-chain analysis is available to every signed-in user.
+    # Only the admin can save/replace the shared FYERS OAuth token.
+    _shared_fyers_token, _shared_fyers_saved_at = load_shared_fyers_token()
+    render_option_chain(
+        is_admin=(st.session_state.get("auth_role") == "admin"),
+        shared_token=_shared_fyers_token,
+        shared_token_saved_at=_shared_fyers_saved_at,
+        save_shared_token=save_shared_fyers_token if st.session_state.get("auth_role") == "admin" else None
+    )
     _report = _nmg_read_json("reports/nifty-30m-scenario.json")
     st.markdown("### 🕒 हर 30 मिनट का NIFTY अनुमान")
     st.caption("हर आधे घंटे पहले अनुमान बनेगा, फिर समय पूरा होने पर वास्तविक बाजार से मिलान होगा।")
@@ -2241,7 +2235,7 @@ if st.session_state.auth_role != "admin":
         st.markdown("""
         - **Login नहीं हो रहा:** Registered Email और सही password डालें। Password भूलने पर “Password भूल गए?” से reset करें।
         - **Email verification नहीं मिला:** Inbox और Spam/Junk folder देखें। Link खोलकर फिर Login करें।
-        - **Access pending दिख रहा है:** Admin approval मिलने के बाद दोबारा Login करें।
+        - **Login access:** Email verification पूरा होने के बाद सभी Free reports खुलती हैं।
         - **NIFTY / कंपनी डेटा नहीं दिख रहा:** Market hours जाँचें और Refresh करें। Yahoo Finance data delayed या अस्थायी रूप से unavailable हो सकता है।
         - **Advance / Decline समझ नहीं आ रहा:** Advance = ऊपर चलने वाले शेयर; Decline = नीचे चलने वाले शेयर; Unchanged = जिनमें बदलाव नहीं।
         - **Option Chain खाली है:** FYERS shared connection या token expire हो सकता है। Admin को सूचित करें।
