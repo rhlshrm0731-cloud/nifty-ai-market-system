@@ -1,12 +1,12 @@
 {
-  "generated_at_ist": "2026-12-29T16:40:58.332955+05:30",
+  "generated_at_ist": "2026-12-29T16:43:20.474920+05:30",
   "status": "rule_based_fallback",
   "ai_status": "cooldown",
   "message": "AI provider cooldown active until 2026-12-30T00:00:00+05:30",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 413,
-  "market_snapshots_count": 44,
+  "historical_news_count": 419,
+  "market_snapshots_count": 45,
   "rule_based_fallback_count": 6,
   "feed_errors": [],
   "news": [
@@ -451,6 +451,126 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Capri Global Capital Limited",
+      "details": "Capri Global Capital Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/CGCL_29122026164207_IntimationClosureoftradingWindow.pdf",
+      "date": "29-Dec-2026 16:42:43",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Bajaj Finance Limited",
+      "details": "Bajaj Finance Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1257_WebXMLFile_20261229_164228309.xml",
+      "date": "29-Dec-2026 16:42:29",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sathlokhar Synergys E&C Global Limited",
+      "details": "SATHLOKHAR SYNERGYS E&C GLOBAL LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_23797_WebXMLFile_20261229_164221521.xml",
+      "date": "29-Dec-2026 16:42:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Esab India Limited",
+      "details": "ESAB INDIA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1151_WebXMLFile_20261229_164210467.xml",
+      "date": "29-Dec-2026 16:42:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Jaiprakash Power Ventures Limited",
+      "details": "Jaiprakash Power Ventures Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/JPPOWER_29122026164145_TradingWindow.pdf",
+      "date": "29-Dec-2026 16:42:05",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Nitco Limited",
+      "details": "Nitco Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/NITCO_29122026164145_ClosureofTradingWindow_CoverLetter.pdf",
+      "date": "29-Dec-2026 16:42:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "D-Link (India) Limited",
+      "details": "D-Link (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/DLINKLEGAL_29122026164113_Closure_of_Trading_Window_2026-27_Q3.pdf",
+      "date": "29-Dec-2026 16:41:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "JM Financial Limited",
+      "details": "JM Financial Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/JMFINANCIL_29122026163914_JMFLIntimationofTradingWindowClosure_January2027upload.pdf",
+      "date": "29-Dec-2026 16:41:31",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "IDFC First Bank Limited",
+      "details": "IDFC FIRST Bank Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_13160_WebXMLFile_20261229_164121690.xml",
+      "date": "29-Dec-2026 16:41:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "TVS Motor Company Limited",
+      "details": "TVS Motor Company Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TVSMOTOR_29122026164102_TVSM_NSEBSE_TWC_sgd.pdf",
+      "date": "29-Dec-2026 16:41:20",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Esab India Limited",
+      "details": "ESAB INDIA LIMITED has informed the Exchange about Board Meeting to be held on 10-Feb-2027 to consider and approve the Quarterly Unaudited Financial results of the Company for the period ended December 2026 and Dividend. |SUBJECT: Board Meeting Intimation",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1151_WebXMLFile_20261229_164103105.xml",
+      "date": "29-Dec-2026 16:41:04",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sameera Agro And Infra Limited",
+      "details": "Sameera Agro And Infra Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SAMEERAAGROANDINFRA_29122026164010_SML_TRADING_WINDOW_DEC_2026.pdf",
+      "date": "29-Dec-2026 16:40:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Syrma SGS Technology Limited",
+      "details": "SYRMA SGS TECHNOLOGY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20274_WebXMLFile_20261229_164038864.xml",
+      "date": "29-Dec-2026 16:40:39",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "IRB INFRASTRUCTURE TRUST",
+      "details": "IRB INFRASTRUCTURE TRUST has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/IRBIT_29122026163911_Intimation_-_IRBIT_-_Trading_Window_Closure_sd.pdf",
+      "date": "29-Dec-2026 16:40:35",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sudarshan Chemical Industries Limited",
+      "details": "SUDARSHAN CHEMICAL INDUSTRIES LIMITED has informed the Exchange about Issue Summary Document (ISD) for Buy-back of Pre Issue Stage through Open Market |SUBJECT: ISD for Buyback-Open Market",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/BUYBACK_OPEN_MARKET_1219_WebXMLFile_20261229_164009919.xml",
+      "date": "29-Dec-2026 16:40:10",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Indigo Paints Limited",
       "details": "INDIGO PAINTS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_18919_WebXMLFile_20261229_163948524.xml",
@@ -529,126 +649,6 @@
       "date": "29-Dec-2026 16:36:44",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Windsor Machines Limited",
-      "details": "WINDSOR MACHINES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_5134_WebXMLFile_20261229_163619152.xml",
-      "date": "29-Dec-2026 16:36:19",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Premier Energies Limited",
-      "details": "Premier Energies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PEL2024_29122026163307_SE_Intimation_-_Closure_of_Trading_Window.pdf",
-      "date": "29-Dec-2026 16:35:20",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Interarch Building Solutions Limited",
-      "details": "Intimation under Regulation 30 of SEBI(LODR) Regulations, 2015-regarding bagging of an order |SUBJECT: Bagging/Receiving of orders/contracts",
-      "link": "https://nsearchives.nseindia.in/corporate/INTERARCH1983_29122026163452_IntimationunderRegulation30BaggingAward29122026.pdf",
-      "date": "29-Dec-2026 16:34:58",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Windsor Machines Limited",
-      "details": "Windsor Machines Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/WINDMACHIN_29122026163349_Covering_Letter_for_CTW_Q3FY2027.pdf",
-      "date": "29-Dec-2026 16:34:44",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Linc Limited",
-      "details": "Linc Limited has informed the Exchange regarding 'Intimation of Demand order'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/DIPANKARDE_29122026163339_Demand_Order_S.pdf",
-      "date": "29-Dec-2026 16:34:28",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Elevate Campuses Limited",
-      "details": "Elevate Campuses Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_27034_WebXMLFile_20261229_163426557.xml",
-      "date": "29-Dec-2026 16:34:27",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Premier Energies Limited",
-      "details": "Premier Energies Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23657_WebXMLFile_20261229_163419572.xml",
-      "date": "29-Dec-2026 16:34:20",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Industrial Investment Trust Limited",
-      "details": "Industrial Investment Trust Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
-      "link": "https://nsearchives.nseindia.in/corporate/IITL_ROID_106442_KMP_Doc.zip",
-      "date": "29-Dec-2026 16:34:17",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Apex Ecotech Limited",
-      "details": "APEX ECOTECH LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_24166_WebXMLFile_20261229_163414715.xml",
-      "date": "29-Dec-2026 16:34:15",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Industrial Investment Trust Limited",
-      "details": "INDUSTRIAL INVESTMENT TRUST LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_3433_WebXMLFile_20261229_163413772.xml",
-      "date": "29-Dec-2026 16:34:14",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "IRM Energy Limited",
-      "details": "IRM ENERGY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21509_WebXMLFile_20261229_163352867.xml",
-      "date": "29-Dec-2026 16:33:53",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "C2C Advanced Systems Limited",
-      "details": "C2C Advanced Systems Limited has informed the Exchange regarding Monthly Business Updates for the month of December 2026 |SUBJECT: Monthly Business Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/C2CAS_29122026163248_C2C_Project_Neel_Drishti_NSE_Announcement_.pdf",
-      "date": "29-Dec-2026 16:33:32",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "New Delhi Television Limited",
-      "details": "NEW DELHI TELEVISION LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2191_WebXMLFile_20261229_163326091.xml",
-      "date": "29-Dec-2026 16:33:26",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Melstar Information Technologies Limited",
-      "details": "Melstar Information Technologies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/MELSTAR_29122026163307_ClosureofTradingWindowQ3.pdf",
-      "date": "29-Dec-2026 16:33:18",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Poonawalla Fincorp Limited",
-      "details": "Poonawalla Fincorp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2184_WebXMLFile_20261229_163259701.xml",
-      "date": "29-Dec-2026 16:33:00",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -667,17 +667,17 @@
       "nifty_impact": "Negative",
       "nifty_score": -15,
       "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "RBI issues Amendment Directions for entity-wise Digital Banking Channels Authorisation, Directions, 2025",
+      "facts": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "RBI issues Amendment Directions for entity-wise Digital Banking Channels Authorisation, Directions, 2025",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64276"
+      "headline": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "source": "RBI Notifications",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13813&Mode=0"
     },
     {
       "id": 2,
-      "event_type": "Regulatory / policy",
+      "event_type": "Monetary policy",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -687,20 +687,20 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Reserve Bank of India (Commercial Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "headline": "Reserve Bank of India (Commercial Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
       "source": "RBI Notifications",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13818&Mode=0"
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13812&Mode=0"
     },
     {
       "id": 3,
-      "event_type": "Regulatory / policy",
+      "event_type": "Monetary policy",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -710,22 +710,22 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve Board announces approval of application by First Bancorp",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13817&Mode=0"
+      "headline": "Federal Reserve Board announces approval of application by First Bancorp",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm"
     },
     {
       "id": 4,
-      "event_type": "Regulatory / policy",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Monetary policy",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -735,18 +735,18 @@
       "financial_math": {},
       "nifty_impact": "Neutral",
       "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve announces College Fed Challenge winners",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13816&Mode=0"
+      "headline": "Federal Reserve announces College Fed Challenge winners",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm"
     },
     {
       "id": 5,
-      "event_type": "Regulatory / policy",
+      "event_type": "Monetary policy",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -756,22 +756,22 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13815&Mode=0"
+      "headline": "Federal Reserve Board releases results from survey of senior financial officers at banks about their strategies and practices for managing reserve balances",
+      "source": "US Federal Reserve",
+      "link": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm"
     },
     {
       "id": 6,
-      "event_type": "Regulatory / policy",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -782,13 +782,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "facts": " Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13814&Mode=0"
+      "headline": " Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+      "source": "ECB",
+      "link": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T16:40:58.332955+05:30",
+    "generated_at_ist": "2026-12-29T16:43:20.474920+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
