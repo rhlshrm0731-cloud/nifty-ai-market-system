@@ -745,6 +745,19 @@ if daily_chart_context.get("status") == "ok":
     ]
 else:
     outlook_lines.append(f"- Daily chart data: {daily_chart_context.get('reason', daily_chart_context.get('status'))}")
+_historical = daily_chart_context.get("historical_analogs", {}) or {}
+if _historical.get("status") == "ok":
+    outlook_lines += [
+        f"- Historical analog sample: {_historical.get('sample_count')} similar sessions",
+        f"- Their next-session median return: {_historical.get('next_session_return_median_pct')}%",
+        f"- Next-session up frequency: {_historical.get('next_session_up_frequency_pct')}%",
+        "- Similar past dates: " + ", ".join(
+            f"{x.get('date')} ({x.get('next_session_change_pct')}%)"
+            for x in _historical.get("historical_days", [])[:10]
+        )
+    ]
+else:
+    outlook_lines.append("- Historical analogs: insufficient comparable sessions")
 if outlook.get("status") == "complete":
     for key, label in [("overall_bias","Bias"),("expected_open_zone","Expected open zone"),
                        ("opening_gap_view","Opening gap view"),("expected_close_zone","Expected close zone"),
@@ -822,6 +835,13 @@ if now.weekday() < 5 and now.hour == 15 and now.minute >= 30 and nifty_row:
     outlook_bias = str(outlook.get("overall_bias") or outlook.get("status") or "डेटा अपर्याप्त")
     supports = ", ".join(map(str, outlook.get("support_levels", [])[:3])) or "उपलब्ध नहीं"
     resistances = ", ".join(map(str, outlook.get("resistance_levels", [])[:3])) or "उपलब्ध नहीं"
+    historical = daily_chart_context.get("historical_analogs", {}) or {}
+    historical_text = (
+        f"मिलते-जुलते पुराने दिन: {historical.get('sample_count')} | "
+        f"उनके अगले दिन का median: {historical.get('next_session_return_median_pct')}% | "
+        f"ऊपर बंद frequency: {historical.get('next_session_up_frequency_pct')}%"
+        if historical.get("status") == "ok" else "पुराने दिनों की तुलना: पर्याप्त sample नहीं"
+    )
     send_once(
         report_key,
         "📊 NMG DAILY NIFTY REPORT\n"
@@ -831,6 +851,8 @@ if now.weekday() < 5 and now.hour == 15 and now.minute >= 30 and nifty_row:
         f"Top gainers (latest candle): {gainers_text}\n"
         f"Top losers (latest candle): {losers_text}\n"
         f"Next-session view: {outlook_bias}\nSupport: {supports}\nResistance: {resistances}\n"
+        f"Historical pattern: {historical_text}\n"
+        f"Expected close zone: {outlook.get('expected_close_zone', 'उपलब्ध नहीं')}\n"
         f"News analysed: {len(ai_news.get('results', []))} | Data coverage: {len(valid)}/{len(stocks)} shares\n"
         "पूरा report: https://github.com/rhlshrm0731-cloud/nifty-ai-market-system/blob/main/reports/daily-report.md\n"
         "नोट: Yahoo candles delayed हो सकती हैं; यह research report है, guaranteed signal नहीं।"
