@@ -1,128 +1,87 @@
-# NMG NIFTY Option Research — Operations Runbook
+# NMG NIFTY AI Market System — Operations Runbook
 
-This document describes the current implementation and the checks required before relying on it. It is a research/monitoring system only; it does not place orders and does not provide guaranteed predictions.
+यह दस्तावेज़ वर्तमान implementation, आवश्यक setup और वास्तविक सीमाएँ बताता है। NMG research/monitoring app है; यह broker में अपने-आप order place नहीं करता और किसी prediction की guarantee नहीं देता।
 
-## 1. Current architecture
+## 1. क्या अपने-आप चलता है
 
-- **Streamlit app**: public user interface with self-service Supabase email/password signup, verified-email login, and FYERS OAuth connection; live option-chain display refreshes approximately every 60 seconds while the page is open.
-- **Access model**: every public user must sign in; any email-verified account receives all standard market signals and analysis free. Manual admin approval is not required. Admin-only diagnostics and shared FYERS token management remain restricted.
-- **FYERS**: source for live NIFTY option-chain quotes and historical option candles.
-- **Supabase**: stores the shared FYERS access token in the admin user's `app_metadata.nmg_fyers_access_token`, rolling option candles in `nmg_option_candles`, and prediction/evaluation records in their respective tables.
-- **GitHub Actions — history collector**: scheduled every 5 minutes during the configured weekday UTC window; it checks the NSE session before collecting.
-- **GitHub Actions — prediction evaluator**: scheduled every 5 minutes during the configured weekday UTC window; it evaluates due 10- and 15-minute prediction checkpoints.
+- **Daily NIFTY report:** GitHub Actions cloud monitor लगभग हर 5 मिनट best-effort पर market/50 constituents/global indices/news डेटा refresh करता है और report files publish करता है। Yahoo Finance data indicative/delayed हो सकता है।
+- **30-minute NIFTY scenario:** NSE session के दौरान FYERS option-chain snapshot लेता है, पर्याप्त snapshots मिलने पर forecast बनाता है और अगली eligible snapshot से evaluation करता है।
+- **Option history:** history collector लगभग हर 5 मिनट NSE hours में selected NIFTY contracts की 1-minute candles Supabase में upsert करता है। वर्तमान सीमा 24 contracts है: ATM के पास 12 CE + 12 PE। यह full-chain archive नहीं है।
+- **Mobile alerts:** Android worker नए GitHub alert-feed records लगभग हर 15 मिनट में poll करता है। यह instant Firebase push नहीं है; Android battery policy, force-stop या network से delay हो सकता है।
+- **App:** Android APK एक WebView shell है जो Streamlit web app खोलता है। Daily और 30-minute report screens app में उपलब्ध हैं। Live Option Chain screen खुली रहने पर लगभग 60 सेकंड में refresh होती है।
 
-## 2. Required secrets
+GitHub scheduled jobs best-effort हैं; exact 5-minute execution guarantee नहीं है। Market-specific FYERS tasks NSE session के बाहर intentionally skip होते हैं।
+
+## 2. Secrets / credentials
 
 ### Streamlit Cloud → App → Settings → Secrets
 
-Required by the current app authentication/session code:
+Required:
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY (server-only; Android/app client में कभी न रखें)
+- ADMIN_EMAIL
+- NMG_COOKIE_PASSWORD (कम-से-कम 32 random characters)
+- FYERS_APP_ID
+- FYERS_SECRET_ID
+- FYERS_REDIRECT_URI (FYERS developer app में registered redirect URI से exact match)
 
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY` (Supabase publishable/anon key; used for login, signup, refresh and logout)
-- `SUPABASE_SERVICE_ROLE_KEY` (server-side admin operations and shared FYERS token storage; never expose it)
-- `NMG_COOKIE_PASSWORD` (at least 32 random characters; encrypts the persistent browser refresh-token cookie)
-
-Required for FYERS connection:
-
-- `FYERS_APP_ID`
-- `FYERS_SECRET_ID`
-- `FYERS_REDIRECT_URI` — must exactly match the redirect URI registered in the FYERS developer app.
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
-
-Optional app features:
-
-- `free Gemini API (optional)` (optional; preferred AI engine. When present, AI Chat, on-demand daily report, and news-impact analysis use ChatGPT free Gemini API (optional) through the free Gemini API (optional).)
-- `free Gemini API (optional)` (optional; defaults to `gpt-6.3-astra`)
-- `GEMINI_API_KEY` (optional fallback for AI Chat/news/report if OpenAI key is not configured; dashboard and option-chain features can still run without either AI key)
-
-**Important billing note:** ChatGPT Plus/Pro subscription does not include API usage. Create an API key in the OpenAI API platform and enable billing/credits separately, then add it only in Streamlit Cloud Secrets as `free Gemini API (optional)`. Never paste the key into chat or commit it. The app uses free Gemini API (optional) for on-demand AI actions and, when a completed 30-minute option-chain comparison exists, requests one free Gemini API (optional) explanation per half-hour window while the Live Option Chain page is open. The scheduled cloud monitor uses free Gemini API (optional) for news impact and next-session analysis when the Actions secret is present. Gemini remains a fallback for cloud news analysis when OpenAI is not configured.
+Optional:
+- GEMINI_API_KEY — AI news explanation / next-session analysis के लिए। Free quota या provider 503 होने पर technical fallback चलता है; AI-generated report उपलब्ध होने की guarantee नहीं।
 
 ### GitHub repository → Settings → Secrets and variables → Actions
 
-- `FYERS_APP_ID`
-- `SUPABASE_URL`
-- `SUPABASE_SERVICE_ROLE_KEY`
+Required:
+- SUPABASE_URL
+- SUPABASE_SERVICE_ROLE_KEY
+- FYERS_APP_ID
 
-For optional scheduled Gemini news-impact analysis, add `GEMINI_API_KEY` under GitHub Actions Secrets. The Streamlit secret store and GitHub Actions secret store are separate. No OpenAI/free Gemini API (optional) key or paid AI subscription is required. Never commit secrets, paste them into issues, or include them in screenshots.
+Optional:
+- GEMINI_API_KEY
 
-### Supabase Auth public signup settings
+Streamlit secrets और GitHub Actions secrets अलग-अलग stores हैं। Secret values को chat, screenshots, issue या repository में कभी न डालें।
 
-- Enable email confirmations before allowing public registration.
-- Configure the Site URL and allowed redirect URLs for the Streamlit app and Android WebView login flow.
-- Keep password minimum length and rate limits enabled; configure a trusted SMTP sender before inviting a large public audience.
-- All verified users receive free signals and analysis; never expose the Supabase service-role key in the client or Android package.
+## 3. Supabase one-time setup
 
-## 3. FYERS connection
+Supabase Dashboard → SQL Editor में repository की ये दोनों files उसी Supabase project पर एक बार run करें:
+1. supabase/nmg_option_history_schema.sql
+2. supabase/nmg_option_prediction_schema.sql
 
-1. Confirm the Streamlit secrets above are present and valid.
-2. Confirm `FYERS_REDIRECT_URI` exactly matches the registered FYERS redirect URL, including scheme, hostname, path, and trailing slash if configured.
-3. Open the admin NIFTY Option Chain Intelligence page.
-4. Complete FYERS OAuth/PIN/2FA when the app requests it.
-5. Confirm the app reports that the shared connection is saved and that the live option chain displays current quotes during market hours.
+ये server-side tables बनाती हैं और RLS enabled रखती हैं। Public/anon users के लिए service-role access policy नहीं बनानी है।
 
-FYERS access tokens may expire. If live requests begin failing with authentication errors, the admin must reconnect. A previously saved-token success message alone does not prove that the token is still valid.
+## 4. FYERS one-time / reconnect setup
 
-## 4. Supabase tables
+1. Streamlit app में administrator account से login करें।
+2. 30 Minutes → FYERS Live Connection खोलें।
+3. Connect / Reconnect FYERS दबाकर FYERS login और PIN/2FA पूरा करें।
+4. वापस app में आने पर “shared connection saved” दिखना चाहिए।
+5. Market hours में Live Option Chain में current NIFTY spot और CE/PE quotes देखें।
 
-Apply the SQL files in the Supabase SQL Editor:
+Token expire हो सकता है। “saved” banner alone live connection का proof नहीं है; actual quotes / collector logs से verify करें। अगर collector कहे कि shared token missing या invalid है, administrator को reconnect करना होगा।
 
-- `supabase/nmg_option_history_schema.sql` creates `public.nmg_option_candles`.
-- `supabase/nmg_option_prediction_schema.sql` creates `public.nmg_option_predictions` and `public.nmg_option_prediction_evaluations`.
+## 5. Verification checklist
 
-The tables use Row Level Security with no public/client policies. Server-side service-role access is required; keep the service-role key private.
+- GitHub Actions → NMG 1-minute Option History Collector: latest run के log में contracts और rows_upserted positive होने चाहिए।
+- Supabase Table Editor → nmg_option_candles: current trading date की rows और recent candle_at मौजूद हों।
+- GitHub Actions → NMG 24x7 Cloud Market Monitor: run successful हो और logs में 30-minute scenario engine का output देखें।
+- Market hours में reports/nifty-30m-scenario.json में snapshots बढ़ने चाहिए; forecast तभी बनेगा जब पर्याप्त recent FYERS snapshots मिलें।
+- Android app में notifications permission allow करें और battery settings में app को restricted न रखें।
 
-## 5. Collector behavior and limits
+## 6. Known limitations
 
-Current collector settings in `nmg_option_history_collector.py`:
+- Yahoo Finance is not an exchange-grade real-time feed; prices may be delayed or unavailable.
+- Option history is limited to the selected 24 contracts, not every strike/expiry.
+- 30-minute forecast is experimental research, not a guaranteed signal. If FYERS data is unavailable or snapshots are insufficient, the system must show waiting/unavailable rather than invent data.
+- Free Gemini quota can be exhausted or return HTTP 503. The technical fallback remains available but is not AI news analysis.
+- Android background polling is approximately 15 minutes, not instant push. Actual delivery must be checked on a physical Android device.
+- The APK is a WebView wrapper; the web app and GitHub workflows are the main compute services.
 
-- NSE weekdays, 09:15–15:30 IST only. Outside this session the script exits without collecting.
-- Runs on a 5-minute best-effort schedule (GitHub Actions schedule is UTC).
-- Selects up to 24 option contracts within approximately ±300 NIFTY points of spot from the returned chain.
-- Requests 1-minute historical candles and retains approximately 45 calendar days.
-- Uses upsert on `(symbol, candle_at)` to avoid duplicate candle rows.
-- The manual backfill input requests a 45-calendar-day range and is now allowed to run outside NSE hours. It still needs the FYERS token and a successful option-chain response to discover the symbols to backfill; if FYERS does not return an option chain outside market hours, run the manual backfill during market hours. The normal scheduled incremental collector remains restricted to NSE hours.
+## 7. Troubleshooting
 
-This is **not** a full-chain archive, not a 24×7 feed, and not a guaranteed every-minute collector. The 5-minute schedule is best-effort and GitHub Actions can start late. Historical collection is limited to the contracts selected from the current option-chain response and to FYERS API availability/limits.
+- **Shared FYERS token missing/invalid:** administrator reconnects FYERS in the app; verify app ID and exact redirect URI.
+- **No option candle rows:** inspect collector logs for contracts, rows_upserted, FYERS history errors and Supabase REST errors. Confirm the two SQL files were applied to the correct project.
+- **No 30-minute forecast:** check that snapshots are accumulating during NSE hours and that there are at least five recent snapshots spanning approximately 30 minutes.
+- **AI HTTP 429/503:** free AI provider quota/service issue; use the labelled technical fallback. Do not treat fallback as AI output.
+- **No Android alert:** allow notification permission, keep internet enabled, avoid Force stop, and remove restrictive battery optimisation for NMG.
 
-## 6. Prediction and evaluation behavior
-
-- The in-app rule-based premium predictor uses the currently returned chain and a near-ATM subset. It may output WAIT when liquidity or signal confirmation is insufficient.
-- A prediction record is saved only when the admin/user invokes the analysis action and the Supabase insert succeeds.
-- The evaluator checks pending predictions during the NSE session.
-- It records 10- and 15-minute checkpoint outcomes when available. The 5-minute scheduler is best-effort; a missed checkpoint is marked rather than silently substituted with a later or next-session quote.
-- A checkpoint quote is not proof that a target was touched at any point during the interval. The current implementation does not calculate intrainterval maximum favorable/adverse excursion.
-- These are research measurements, not a statistically validated model or a claim of 90%/guaranteed accuracy.
-
-## 7. Monday live-verification checklist
-
-Perform these checks during NSE market hours:
-
-1. Open the Streamlit app and confirm the admin shared FYERS connection is present.
-2. Confirm NIFTY spot and CE/PE rows have current timestamps/values; check OI, volume, bid/ask and PCR are populated.
-3. Leave the Live Option Chain page open for at least 30 minutes to allow the in-memory comparison window to form. A lost Streamlit session/reload resets this in-session UI history. The report compares NIFTY spot, returned-strike CE/PE OI and PCR, plus median premium percentage changes for contracts present in both snapshots.
-4. Open GitHub Actions → **NMG 1-minute Option History Collector**. Open the latest scheduled run and inspect the `Collect active NIFTY option candles` step. A green workflow alone is insufficient; inspect its log for `contracts` and `rows_upserted`.
-5. Refresh Supabase Table Editor → `nmg_option_candles`. Confirm rows exist and `candle_at` values correspond to the current trading date.
-6. Open the **NMG Option Prediction Evaluator** workflow and inspect its run logs. It may have no work until a prediction has been saved and its horizons become due.
-7. From the live app, run one research analysis only if desired. Confirm a row appears in `nmg_option_predictions`; after the 10- and 15-minute windows, check `nmg_option_prediction_evaluations`.
-8. Check Streamlit logs and GitHub job logs for authentication, rate-limit, schema, or API errors.
-
-## 8. Known items not yet proven
-
-- No successful end-to-end evidence has yet been established that the collector wrote candle rows to Supabase.
-- The empty `nmg_option_candles` table means historical storage is not yet verified.
-- The saved FYERS connection banner does not by itself prove the token is currently valid; live quotes are the stronger check.
-- The current collector's 24-contract/5-minute-schedule scope is narrower than a complete option-chain history product. The live 30-minute report is session-memory based and does not survive a lost session.
-- The app's live chain refresh depends on an open Streamlit session; it is not a standalone 24×7 quote stream.
-
-## 9. Troubleshooting
-
-- **No candle rows**: inspect the collector job log. For scheduled runs, an outside-session skip is expected. For manual backfill, confirm the run was dispatched with `backfill=true`, then check whether FYERS returned option-chain symbols and historical candles. Check GitHub secrets and whether the FYERS token is still valid.
-- **FYERS auth error**: admin reconnects via the Streamlit app; verify App ID, Secret ID, and exact registered redirect URI.
-- **Supabase 401/403**: verify the GitHub Actions `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; do not expose the key.
-- **Schema/table error**: re-check the relevant SQL file was applied to the same Supabase project.
-- **No evaluator rows**: a prediction must first be saved; evaluator only runs during NSE session and may mark late/missed checkpoints explicitly.
-
-## 10. Security
-
-Keep the Supabase service-role key and FYERS Secret ID private. Use separate secret stores for Streamlit and GitHub Actions. Rotate exposed keys immediately. Do not commit tokens or credentials to the repository.
+Never expose Supabase service-role key, FYERS secret, access token, PIN or OTP.
