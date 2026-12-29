@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 29-12-2026 03:46 PM IST
+- रिपोर्ट तैयार: 29-12-2026 03:51 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
@@ -14,8 +14,8 @@
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
 - Hang Seng: 22,496.09 (+0.05%)
-- FTSE 100: 10,949.09 (+0.00%)
-- DAX: 26,488.84 (+0.02%)
+- FTSE 100: 10,944.49 (-0.04%)
+- DAX: 26,483.71 (+0.00%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
@@ -39,7 +39,7 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 371 | Market snapshots retained: 37
+- Historical news retained: 377 | Market snapshots retained: 38
 - AI analysis status: partial
 - AI status: Analysis is directional; unavailable financial inputs are not fabricated.
 - AI batch error: AI provider HTTP 429: {
@@ -48,7 +48,7 @@
     "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_
 
 ### Feed availability
-- PIB: not well-formed (invalid token): line 8, column 766
+- NSE: unclosed token: line 1, column 421245
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
