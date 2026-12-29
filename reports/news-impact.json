@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T13:46:31.086745+05:30",
+  "generated_at_ist": "2026-12-29T13:47:59.283554+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
@@ -625,24 +625,24 @@
       "category": "India • Corporate"
     },
     {
-      "title": "Axis BSE SENSEX ETF",
-      "details": "Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - AXIS S&P BSE SENSEX ETF as on December 28, 2026 is Rs. 85.7711. |SUBJECT: Declaration of NAV",
+      "title": "AXIS MUTUAL FUND - Axis NIFTY Bank ETF",
+      "details": "Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Banking ETF as on December 28, 2026 is Rs. 654.1006. |SUBJECT: Declaration of NAV",
       "link": "",
       "date": "29-Dec-2026 13:32:00",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "AXIS MUTUAL FUND - AXIS NIFTY IT ETF",
-      "details": "ITAXIS     : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Technology ETF as on December 28, 2026 is Rs. 352.3053. |SUBJECT: Declaration of NAV",
+      "title": "AXIS MUTUAL FUND - Axis NIFTY 50 ETF",
+      "details": "NIFTYAXIS  : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - AXIS NIFTY ETF as on December 28, 2026 is Rs. 281.5307. |SUBJECT: Declaration of NAV",
       "link": "",
       "date": "29-Dec-2026 13:32:00",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Axis Mutual Fund - Axis Silver ETF",
-      "details": "Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Silver ETF as on December 28, 2026 is Rs. 145.7157. |SUBJECT: Declaration of NAV",
+      "title": "Axis Mutual Fund - Axis Nifty500 Value 50 ETF",
+      "details": "VALUEAXIS  : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Nifty500 Value 50 ETF as on December 28, 2026 is Rs. 31.3103. |SUBJECT: Declaration of NAV",
       "link": "",
       "date": "29-Dec-2026 13:32:00",
       "source": "NSE",
@@ -651,81 +651,125 @@
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}",
+      "batch_error": "AI provider HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
       "batch_start_id": 1
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
-    "status": "technical_fallback",
     "session_date": "2026-12-30",
     "overall_bias": "Neutral",
-    "confidence": "Low",
-    "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,166–25,225 (previous close के आसपास indicative zone)",
-    "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,020–25,371 (ATR-based volatility range, directional target नहीं)",
+    "confidence": "Medium",
+    "nifty_view": "यदि Nifty 25,270 (Classic Pivot) के ऊपर टिकता है, तो 25,365 से 25,380 की रेंज तक शॉर्ट कवरिंग संभव है; यदि 25,160 - 25,180 के सपोर्ट जोन को तोड़ता है, तो इंडेक्स 25,109 और 25,013 (S2) के स्तरों तक फिसल सकता है।",
+    "expected_open_zone": "25,180 - 25,230",
+    "opening_gap_view": "unavailable",
+    "expected_close_zone": "25,030 - 25,381",
     "support_levels": [
-      25102.42,
-      25009.38,
-      25163.55
+      25163.55,
+      25109.25,
+      25012.8,
+      24851.36
     ],
     "resistance_levels": [
-      25358.72,
-      25521.98,
-      26142.05
+      25269.1,
+      25365.55,
+      25525.4,
+      25684.49
     ],
-    "chart_reading": "Close 25195.45; SMA20 25683.98; SMA50 24851.16; RSI14 44.5; ATR14 292.2.",
-    "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
+    "chart_reading": "Nifty का पिछला क्लोज 25,205.70 पर रहा, जो 20 DMA (25,684.49) के नीचे लेकिन 50 DMA (24,851.36) के ऊपर बना हुआ है। RSI 14 का स्तर 44.67 न्यूट्रल-टू-वीक मोमेंटम दर्शाता है। 14-डे ATR 292.23 अंक है, जिससे इंडेक्स के लिए ATR-आधारित संभावित ट्रेडिंग दायरा 25,030.36 से 25,381.04 बैठता है। हालिया 20-सत्र का निचला स्तर 25,163.55 मुख्य सपोर्ट का काम करेगा।",
+    "expiry_and_options_impact": "ऑप्शन चेन, ओपन इंटरेस्ट (OI), PCR और मैक्स पेन का डेटा इनपुट में उपलब्ध नहीं है; इसलिए डेरिवेटिव आधारित सपोर्ट/रेजिस्टेंस वॉल निर्धारित नहीं किए गए हैं।",
     "key_drivers": [
-      "Daily trend and moving averages",
-      "RSI14 momentum",
-      "ATR14 volatility envelope",
-      "Classic pivot and 20-session swing levels"
+      "वैश्विक बाजारों (Dow Jones +0.0%, NASDAQ +0.07%, Nikkei +0.1%) से मिले-जुले से सपाट संकेत।",
+      "मार्केट ब्रेथ सकारात्मक रही (41 एडवांसेज बनाम 4 डिक्लाइंस)।",
+      "आरबीआई द्वारा एनबीएफसी और एआरसी के लिए जारी रेगुलेटरी कंप्लायंस दिशानिर्देश लंबी अवधि के गवर्नेंस सुधार हैं।",
+      "इंडेक्स 20 DMA के नीचे कंसोलिडेशन मोड में है।"
     ],
     "stocks_in_focus": [],
-    "sector_view": [],
+    "sector_view": [
+      {
+        "sector": "Banking & Financial Services (NBFCs / ARCs)",
+        "bias": "Neutral",
+        "rationale": "RBI ने 22 दिसंबर को NBFC, ARC और CIC के गवर्नेंस और इंटरनल ऑडिट से जुड़े संशोधित निर्देश जारी किए हैं। ये नियम 2027 से प्रभावी होंगे, अतः तत्काल कारोबारी सत्र पर इनका वित्तीय प्रभाव नगण्य रहेगा।"
+      }
+    ],
     "risks_and_counterpoints": [
-      "Opening range live pre-open/Gift Nifty से बदल सकती है.",
-      "Support/resistance टूट सकते हैं; candle confirmation जरूरी है."
+      "20-सत्र के निचले स्तर 25,163.55 के नीचे ब्रेकडाउन होने पर बिकवाली तेज हो सकती है।",
+      "20 DMA (25,684.49) काफी ऊपर होने के कारण प्रत्येक उछाल पर ऊपरी स्तरों पर रेजिस्टेंस का सामना करना पड़ सकता है।"
     ],
     "data_gaps": [
-      "Gift Nifty/overnight futures",
-      "Option-chain OI/PCR/Max Pain",
-      "Verified expiry calendar",
-      "FII/DII flows"
+      "Gift Nifty लाइव कोट्स अनुपलब्ध हैं, जिससे ओपनिंग गैप का सटीक आकलन नहीं किया जा सकता।",
+      "FII और DII कैश फ्लो आंकड़े उपलब्ध नहीं हैं।",
+      "NSE/कंपनी विशिष्ट ताजा ऑर्डर जीत, कॉर्पोरेट फाइलिंग या एल-1 बिड डेटा अनुपलब्ध है।",
+      "क्रूड ऑयल (Crude), यूएसडी-आईएनआर (USDINR) और F&O ऑप्शन चेन डेटा इनपुट में उपलब्ध नहीं है।"
     ],
-    "events_considered": [],
-    "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T13:46:31.086745+05:30",
-    "events_used": 0,
-    "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
-    "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
-    "ai_status": "error",
-    "ai_message": "HTTP Error 429: Too Many Requests",
+    "events_considered": [
+      {
+        "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+        "source": "RBI Notifications",
+        "date": "2026-12-22",
+        "collected_at": "2026-12-29T13:47:59.283554+05:30",
+        "classification": "policy/macro"
+      },
+      {
+        "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+        "source": "RBI Notifications",
+        "date": "2026-12-22",
+        "collected_at": "2026-12-29T13:47:59.283554+05:30",
+        "classification": "policy/macro"
+      },
+      {
+        "title": "Money Market Operations as on December 28, 2026",
+        "source": "RBI Press Releases",
+        "date": "2026-12-29",
+        "collected_at": "2026-12-29T13:47:59.283554+05:30",
+        "classification": "policy/macro"
+      },
+      {
+        "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+        "source": "US Federal Reserve",
+        "date": "2026-11-24",
+        "collected_at": "2026-12-29T13:47:59.283554+05:30",
+        "classification": "policy/macro"
+      }
+    ],
+    "next_2_sessions": [
+      {
+        "session": "Session T+2",
+        "scenario": "कंसोलिडेशन या रेंज-बाउंड ट्रेडिंग: यदि निफ्टी 25,160 का स्तर बनाए रखता है, तो 25,160 से 25,400 के सीमित दायरे में उतार-चढ़ाव जारी रह सकता है। किसी बड़े घरेलू कैटलिस्ट के अभाव में रेंज-बाउंड मूव रहने की संभावना है।"
+      },
+      {
+        "session": "Session T+3",
+        "scenario": "दिशात्मक ब्रेकआउट या ब्रेकडाउन: 25,000 मनोवैज्ञानिक स्तर (समीपवर्ती 50 DMA 24,851) की ओर गिरावट या 25,400 के पार सस्टेन होने पर शॉर्ट-कवरिंग रैली का परीक्षण हो सकता है। कोई विशिष्ट शेड्यूल्ड इवेंट ज्ञात नहीं है (missing)।"
+      }
+    ],
+    "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है। यह किसी भी प्रतिभूति को खरीदने या बेचने की सलाह या वित्तीय सिफारिश नहीं है।",
+    "status": "complete",
+    "generated_at_ist": "2026-12-29T13:47:59.283554+05:30",
+    "events_used": 35,
+    "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25195.45,
-      "sma20": 25683.98,
-      "sma50": 24851.16,
-      "rsi14": 44.46,
+      "last_close": 25205.7,
+      "sma20": 25684.49,
+      "sma50": 24851.36,
+      "rsi14": 44.67,
       "atr14_points": 292.23,
-      "five_session_change_pct": -1.44,
+      "five_session_change_pct": -1.4,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25265.68,
-        "support_1": 25102.42,
-        "support_2": 25009.38,
-        "resistance_1": 25358.72,
-        "resistance_2": 25521.98
+        "pivot": 25269.1,
+        "support_1": 25109.25,
+        "support_2": 25012.8,
+        "resistance_1": 25365.55,
+        "resistance_2": 25525.4
       },
       "indicative_atr_close_range": [
-        25020.11,
-        25370.79
+        25030.36,
+        25381.04
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
