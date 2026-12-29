@@ -342,21 +342,3 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
         except Exception as exc:
             st.error("Premium Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
             st.info("Live Option Chain tab में FYERS response जाँचें। Token invalid हो तो Admin को Reconnect करना होगा。")
-
-                    st.error("AI Premium Move Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
-                    st.info("Live Option Chain tab में FYERS response जाँचें। Token invalid हो तो Reconnect करें।")
-    else:
-        if not shared_token:
-            st.info("अभी live विश्लेषण उपलब्ध नहीं है। Admin connection ठीक होने के बाद Refresh करें।")
-            return
-        app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-        try:
-            _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
-            opt_types = raw["option_type"].astype(str).str.upper()
-            spot_rows = raw[opt_types.eq("")]
-            spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
-            chain = raw[opt_types.isin(["CE","PE"])].copy()
-            from nmg_premium_predictor import render_premium_predictor
-            render_premium_predictor(chain, spot, is_admin=False)
-        except Exception as exc:
-            st.warning("अभी live market data उपलब्ध नहीं है: " + str(exc)[:250])
