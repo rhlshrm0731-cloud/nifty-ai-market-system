@@ -775,6 +775,20 @@ st.markdown("## आपकी NIFTY रिपोर्ट")
 _nmg_choice = st.radio("रिपोर्ट चुनें", ["📅 Daily NIFTY", "🕒 30 Minutes"], horizontal=True, label_visibility="collapsed")
 
 if _nmg_choice == "📅 Daily NIFTY":
+    _market_snapshot = _nmg_read_json("reports/latest.json")
+    _nifty_snapshot = next((x for x in _market_snapshot.get("indices", []) if x.get("name") == "Nifty 50" and x.get("status") == "ok"), {})
+    st.markdown("### 📍 आखिरी उपलब्ध NIFTY डेटा")
+    if _nifty_snapshot:
+        _m1, _m2, _m3 = st.columns(3)
+        _m1.metric("NIFTY", _nmg_num(_nifty_snapshot.get("latest")), f'{float(_nifty_snapshot.get("change_pct") or 0):+.2f}%')
+        _breadth = _market_snapshot.get("market_breadth", {})
+        _m2.metric("बढ़े शेयर", str(_breadth.get("advances", "—")))
+        _m3.metric("गिरे शेयर", str(_breadth.get("declines", "—")))
+        st.caption("अंतिम candle: " + str(_nifty_snapshot.get("candle_date", "समय उपलब्ध नहीं")) +
+                   " • रिपोर्ट अपडेट: " + str(_market_snapshot.get("generated_at_ist", "—")) +
+                   " • Yahoo Finance डेटा delayed हो सकता है; इसे guaranteed live quote न मानें।")
+    else:
+        st.info("NIFTY का latest snapshot अभी उपलब्ध नहीं है।")
     _daily = _nmg_read_json("reports/next-session-outlook.json")
     _chart = _daily.get("nifty_daily_chart", {})
     st.markdown("### 📅 अगले कारोबारी दिन का NIFTY राशिफल")
@@ -842,6 +856,8 @@ elif _nmg_choice == "🕒 30 Minutes":
     _report = _nmg_read_json("reports/nifty-30m-scenario.json")
     st.markdown("### 🕒 हर 30 मिनट का NIFTY अनुमान")
     st.caption("हर आधे घंटे पहले अनुमान बनेगा, फिर समय पूरा होने पर वास्तविक बाजार से मिलान होगा।")
+    st.caption("FYERS snapshots आज: " + str(_report.get("snapshots_today", 0)) +
+               " • आखिरी जाँच: " + str(_report.get("generated_at_ist", "—")))
     if _report.get("status") in ("forecast_pending", "evaluated", "complete"):
         _pred = _report.get("forecast", _report)
         _actual = _report.get("latest_evaluation", {})
