@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T13:47:59.283554+05:30",
-  "status": "partial",
+  "generated_at_ist": "2026-12-29T14:36:30.298806+05:30",
+  "status": "complete",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 335,
-  "market_snapshots_count": 31,
+  "historical_news_count": 341,
+  "market_snapshots_count": 32,
   "feed_errors": [],
   "news": [
     {
@@ -449,210 +449,343 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "GSPL Transmission Limited",
-      "details": "GSPL Transmission Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/GSPLTRANS_29122026134351_TradingWindowClosure.pdf",
-      "date": "29-Dec-2026 13:44:28",
+      "title": "Unimech Aerospace and Manufacturing Limited",
+      "details": "UNIMECH AEROSPACE AND MANUFACTURING LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24294_WebXMLFile_20261229_143550775.xml",
+      "date": "29-Dec-2026 14:35:51",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "India Tourism Development Corporation Limited",
-      "details": "India Tourism Development Corporation Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14437_WebXMLFile_20261229_134246098.xml",
-      "date": "29-Dec-2026 13:42:47",
+      "title": "Kirloskar Electric Company Limited",
+      "details": "KIRLOSKAR ELECTRIC COMPANY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_172_WebXMLFile_20261229_143426726.xml",
+      "date": "29-Dec-2026 14:34:27",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Asian Paints Limited",
-      "details": "An order has been passed under section 73 of the Central Goods and Services Act 2017 and Integrated Goods and Services Act, 2017, imposing penalty |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/ASIANPAINT_29122026134034_Reg30IntimationPenaltyOrderHaryana_Signed.pdf",
-      "date": "29-Dec-2026 13:41:11",
+      "title": "Sudarshan Colorants India Limited",
+      "details": "Sudarshan Colorants India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1243_WebXMLFile_20261229_143419785.xml",
+      "date": "29-Dec-2026 14:34:20",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "India Tourism Development Corporation Limited",
-      "details": "India Tourism Development Corporation Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/ITDC1_29122026134029_TW31122026.pdf",
-      "date": "29-Dec-2026 13:41:08",
+      "title": "Varmora Granito Limited",
+      "details": "VARMORA GRANITO LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_26719_WebXMLFile_20261229_143412774.xml",
+      "date": "29-Dec-2026 14:34:13",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shree Vasu Logistics Limited",
-      "details": "Shree Vasu Logistics Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_16229_WebXMLFile_20261229_133920675.xml",
-      "date": "29-Dec-2026 13:39:21",
+      "title": "Sudarshan Chemical Industries Limited",
+      "details": "Sudarshan Chemical Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SUDARSCHEM_29122026143352_TWCIntimation29122026Signed.pdf",
+      "date": "29-Dec-2026 14:34:08",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shree Vasu Logistics Limited",
-      "details": "Shree Vasu Logistics Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SVLL_29122026133752_TWC_Quarter_III.pdf",
-      "date": "29-Dec-2026 13:38:05",
+      "title": "R M Drip and Sprinklers Systems Limited",
+      "details": "R M Drip and Sprinklers Systems Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/RMDRIP_29122026143344_Intimation.pdf",
+      "date": "29-Dec-2026 14:34:03",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Bafna Pharmaceuticals Limited",
-      "details": "BAFNA PHARMACEUTICALS LIMITED has informed the Exchange regarding Acquisition of to be incorporated companies |SUBJECT: Acquisition of 'to be incorporated companies'-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_17773_WebXMLFile_20261229_133756335.xml",
-      "date": "29-Dec-2026 13:37:57",
+      "title": "Universus Photo Imagings Limited",
+      "details": "Universus Photo Imagings Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17762_WebXMLFile_20261229_143322766.xml",
+      "date": "29-Dec-2026 14:33:23",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tagore Society For Rural Development",
-      "details": "Form 2.1 |SUBJECT: Annual Disclosure",
-      "link": "https://nsearchives.nseindia.in500004237_29122026133748_TSRD_Form_2_1.pdf",
-      "date": "29-Dec-2026 13:37:00",
+      "title": "Varmora Granito Limited",
+      "details": "Varmora Granito Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VARMORA_29122026143303_Intimation_of_Closure_of_Trading_Window_-_Dec26.pdf",
+      "date": "29-Dec-2026 14:33:20",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Bafna Pharmaceuticals Limited",
-      "details": "Bafna Pharmaceuticals Limited has informed the Exchange about the incorporation of a Wholly Owned Subsidiary in India under the name ''Bafna Formutech Research Private Limited''. |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/BAFNAPH_29122026133608_Disclosure_Under_Reg_30_Incorporation_of_WOS.pdf",
-      "date": "29-Dec-2026 13:36:39",
+      "title": "Sudarshan Chemical Industries Limited",
+      "details": "Sudarshan Chemical Industries Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1219_WebXMLFile_20261229_143315871.xml",
+      "date": "29-Dec-2026 14:33:16",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shree Vasu Logistics Limited",
-      "details": "Shree Vasu Logistics Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_16229_WebXMLFile_20261229_133436268.xml",
-      "date": "29-Dec-2026 13:34:37",
+      "title": "Nureca Limited",
+      "details": "Nureca Limited has informed the Exchange regarding ''Disclosure under Regulation 7(2) of Securities and Exchange Board of India (Prohibition of Insider Trading) Regulations, 2015 ( PIT Regulations )'.'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/NURECA_29122026142917_StockExchangeIntimationSMG29122026Signed.pdf",
+      "date": "29-Dec-2026 14:29:55",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shreyas Fabtech Limited",
-      "details": "Shreyas Fabtech Limited has informed the Exchange about Board Meeting to be held on 02-Jan-2027 to consider and approve the Half Yearly Unaudited Financial results of the Company for the period ended September 2026 and Other business. |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_27060_WebXMLFile_20261229_133426570.xml",
-      "date": "29-Dec-2026 13:34:27",
+      "title": "Sathlokhar Synergys E&C Global Limited",
+      "details": "Sathlokhar Synergys E&C Global Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
+      "link": "https://nsearchives.nseindia.in/corporate/SATHLOKHAR_29122026142940_IntimationunderRegulation30.pdf",
+      "date": "29-Dec-2026 14:29:54",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Jindal Worldwide Limited",
-      "details": "JINDAL WORLDWIDE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3766_WebXMLFile_20261229_133412532.xml",
-      "date": "29-Dec-2026 13:34:13",
+      "title": "Aditya Birla Money Limited",
+      "details": "ADITYA BIRLA MONEY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2713_WebXMLFile_20261229_142916446.xml",
+      "date": "29-Dec-2026 14:29:17",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Kotak Securities Limited",
-      "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/08081_29122026133331_Certificate_-_CP_redemption_-_YR2.pdf",
-      "date": "29-Dec-2026 13:34:00",
+      "title": "Unimech Aerospace and Manufacturing Limited",
+      "details": "Unimech Aerospace and Manufacturing Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/UNIMECH_29122026142840_SE_Trading_Window_Closure.pdf",
+      "date": "29-Dec-2026 14:28:56",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tagore Society For Rural Development",
-      "details": "Annual Impact Report |SUBJECT: Annual Impact Report",
-      "link": "https://nsearchives.nseindia.in500004217_29122026133439_TSRD_Annual_Impact_Report_FY_2024_25_Signed.pdf",
-      "date": "29-Dec-2026 13:34:00",
+      "title": "Everest Kanto Cylinder Limited",
+      "details": "Everest Kanto Cylinder Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/EKC_29122026142820_EKCLIntimationofClosureofTradingWindowQ3.pdf",
+      "date": "29-Dec-2026 14:28:41",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Akme Fintrade (India) Limited",
-      "details": "Akme Fintrade (India) Limited has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_21637_WebXMLFile_20261229_133336646.xml",
-      "date": "29-Dec-2026 13:33:37",
+      "title": "Nureca Limited",
+      "details": "Nureca Limited has informed the Exchange regarding ''Disclosure under Regulation 7(2) of Securities and Exchange Board of India (Prohibition of Insider Trading) Regulations, 2015 ( PIT Regulations )'.'. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/NURECA_29122026142749_StockExchangeIntimationSG29122026Signed.pdf",
+      "date": "29-Dec-2026 14:28:27",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Astron Paper & Board Mill Limited",
-      "details": "Notice of Ninth Meeting of Committee of Creditors scheduled on 29 December 2026 |SUBJECT: Corporate Insolvency Resolution Process",
-      "link": "https://nsearchives.nseindia.in/corporate/ASTRON_29122026133002_Intimation.pdf",
-      "date": "29-Dec-2026 13:33:31",
+      "title": "Kirloskar Electric Company Limited",
+      "details": "Kirloskar Electric Company Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/KECL_29122026142611_Tradingclosure.pdf",
+      "date": "29-Dec-2026 14:28:20",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "B.A.G. Convergence Limited",
-      "details": "B.A.G. Convergence Limited has informed the Exchange regarding Proceedings of Postal Ballot. Further, the company has submitted the Exchange a copy of Srutinizers report along with voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/BAGCONVERGENCE_29122026133243_BCLEVOTINGPOSTALBALLOT29122026.pdf",
-      "date": "29-Dec-2026 13:33:28",
+      "title": "TBO Tek Limited",
+      "details": "TBO Tek Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20299_WebXMLFile_20261229_142756597.xml",
+      "date": "29-Dec-2026 14:27:57",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Akme Fintrade (India) Limited",
-      "details": "Akme Fintrade (India) Limited has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_21637_WebXMLFile_20261229_133302382.xml",
-      "date": "29-Dec-2026 13:33:03",
+      "title": "Beardsell Limited",
+      "details": "Beardsell Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/BEARDSELL_29122026142545_TradingWindowClosure_Dec2026.pdf",
+      "date": "29-Dec-2026 14:26:07",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "EIH Limited",
-      "details": "EIH Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_29122026133141_EIHSTXorder29122026.pdf",
-      "date": "29-Dec-2026 13:32:34",
+      "title": "E To E Transportation Infrastructure Limited",
+      "details": "E To E Transportation Infrastructure Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
+      "link": "https://nsearchives.nseindia.in/corporate/ETOETRANS_29122026142434_Reg_30_-_Bagging_of_Reliance_Order_.pdf",
+      "date": "29-Dec-2026 14:26:02",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Amit Spinning Industries Limited",
-      "details": "Amit Spinning Industries Limited has informed the Exchange regarding Proceedings of Annual General Meeting held on December 28, 2025 |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/ASIL_29122026133154_Girnar_OutcomeAGM_28122026.pdf",
-      "date": "29-Dec-2026 13:32:24",
+      "title": "MODISON LIMITED",
+      "details": "MODISON LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_19083_WebXMLFile_20261229_142542116.xml",
+      "date": "29-Dec-2026 14:25:43",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Banaras Beads Limited",
-      "details": "Banaras Beads Limited has informed the Exchange regarding 'Filling of new Company Application (CA No. 47/2026 in CP No. 14/1999 by Ex-director Raj Kumar Gupta on 31.10.2026 but no notice/order received from NCLT or Applicant as on date, company found order over search at NCLT website.'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/BANARBEADS_29122026133152_NCLT.pdf",
-      "date": "29-Dec-2026 13:32:18",
+      "title": "Superhouse Limited",
+      "details": "SUPERHOUSE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_10712_WebXMLFile_20261229_142535121.xml",
+      "date": "29-Dec-2026 14:25:36",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Axis Mutual Fund - Axis Gold ETF",
-      "details": "GOLDAXIS   : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Gold ETF as on December 28, 2026 is Rs. 103.2127. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 13:32:00",
+      "title": "ATLANTAA LIMITED",
+      "details": "Atlantaa Limited has informed the Exchange about Notice of Shareholders Meeting for Postal Ballot |SUBJECT: Notice Of Shareholders Meetings-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/NOTICE_OF_SHAREHOLDERS_MEETINGS_2428_WebXMLFile_20261229_142425572.xml",
+      "date": "29-Dec-2026 14:24:26",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "AXIS MUTUAL FUND - Axis NIFTY Bank ETF",
-      "details": "Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Banking ETF as on December 28, 2026 is Rs. 654.1006. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 13:32:00",
+      "title": "Karamtara Engineering Limited",
+      "details": "Karamtara Engineering Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_25302_WebXMLFile_20261229_142357581.xml",
+      "date": "29-Dec-2026 14:23:58",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "AXIS MUTUAL FUND - Axis NIFTY 50 ETF",
-      "details": "NIFTYAXIS  : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - AXIS NIFTY ETF as on December 28, 2026 is Rs. 281.5307. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 13:32:00",
+      "title": "Everest Kanto Cylinder Limited",
+      "details": "Everest Kanto Cylinder Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2343_WebXMLFile_20261229_142351281.xml",
+      "date": "29-Dec-2026 14:23:52",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Axis Mutual Fund - Axis Nifty500 Value 50 ETF",
-      "details": "VALUEAXIS  : Axis Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of Axis Mutual Fund - Axis Nifty500 Value 50 ETF as on December 28, 2026 is Rs. 31.3103. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 13:32:00",
+      "title": "ICICI Securities Limited",
+      "details": "Intimation under Regulation 50(1) |SUBJECT: Intimation under Regulation 50(1)",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ISEC_DEBT_29122026142148_IntimationofBoardMeeting13012027.pdf",
+      "date": "29-Dec-2026 14:23:33",
       "source": "NSE",
       "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-      "batch_start_id": 1
+      "id": 1,
+      "event_type": "Liquidity Operations",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Immediate",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Banking",
+        "Financial Services"
+      ],
+      "profit_valuation_channel": "Routine money market operation managing frictional liquidity. No structural shift in credit rates or net interest margins.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Standard daily liquidity operational reporting; negligible broader equity index impact.",
+      "facts": "RBI published routine Money Market Operations data for December 28, 2026.",
+      "assumptions": "Liquidity conditions remain within target corridor without emergency intervention.",
+      "missing_data": "Exact cut-off rates and net systemic surplus/deficit figures from table truncation."
+    },
+    {
+      "id": 2,
+      "event_type": "Global Central Bank Policy",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [
+        "IT Services",
+        "Financial Services"
+      ],
+      "profit_valuation_channel": "Historical discount rate meeting minutes from late October 2026; backward-looking and already discounted by global markets.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Lagged Fed minutes carry minimal fresh information for NIFTY 50 trading at 25,168.",
+      "facts": "Federal Reserve released minutes for Board discount rate meetings held on October 19 and 28, 2026.",
+      "assumptions": "US macro conditions have already priced in these meetings.",
+      "missing_data": "Specific vote details and discount rate recommendation numbers."
+    },
+    {
+      "id": 3,
+      "event_type": "Regulatory Framework Update",
+      "impact": "Neutral",
+      "impact_score": 2,
+      "strength": "Low",
+      "confidence": "Medium",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Asset Reconstruction",
+        "Banking"
+      ],
+      "profit_valuation_channel": "Strengthened compliance and internal audit framework slightly elevates opex for ARCs, but improves asset recovery integrity and institutional risk profile over the long term.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Direct listed ARC play is immaterial in Nifty 50; minimal spillover to headline banking index.",
+      "facts": "RBI issued Second Amendment Directions, 2026 for ARCs regarding compliance and internal audit functions, effective July 1, 2027.",
+      "assumptions": "ARCs will incur minor operational cost increases to build dedicated internal audit architectures.",
+      "missing_data": "Full text of operational audit guidelines."
+    },
+    {
+      "id": 4,
+      "event_type": "Regulatory Compliance",
+      "impact": "Neutral",
+      "impact_score": 1,
+      "strength": "Low",
+      "confidence": "Medium",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Financial Infrastructure",
+        "Credit Bureaus"
+      ],
+      "profit_valuation_channel": "Mandatory compliance and internal audit structure enhancements increase overheads marginally, but bolster data credibility and reduce regulatory penalty risks.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Credit bureaus are either unlisted subsidiaries or low index weights.",
+      "facts": "RBI issued Amendment Directions, 2026 for Credit Information Companies to strengthen compliance and internal audit, effective July 1, 2027.",
+      "assumptions": "Entities possess sufficient runway until July 2027 to comply without material business disruption.",
+      "missing_data": "Specific penalty clauses and detailed reporting formats."
+    },
+    {
+      "id": 5,
+      "event_type": "NBFC Governance Regulation",
+      "impact": "Mixed",
+      "impact_score": 5,
+      "strength": "Medium",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [
+        "BAJFINANCE.NS",
+        "BAJAJFINSV.NS",
+        "CHOLAFIN.NS",
+        "SHRIRAMFIN.NS",
+        "MUTHOOTFIN.NS"
+      ],
+      "affected_sectors": [
+        "NBFCs",
+        "Housing Finance"
+      ],
+      "profit_valuation_channel": "Harmonisation of risk management, compliance, and internal audit functions increases operational compliance costs (minor drag on operating margin), while lowering governance discount and credit-loss tail risk over the long cycle, aiding valuation multiples (P/B).",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 1,
+      "nifty_reason": "Structural governance positive for large NBFCs (Bajaj Finance, Shriram Finance), balanced by minor short-term compliance opex.",
+      "facts": "RBI notified Second Amendment Directions, 2026 for NBFCs consolidating control functions (risk management, compliance, internal audit), effective April 1, 2027.",
+      "assumptions": "Larger top-tier NBFCs already have robust mechanisms, minimizing incremental cost burden compared to mid-sized NBFCs.",
+      "missing_data": "Full compliance standards text and specific capital adequacy cross-references."
+    },
+    {
+      "id": 6,
+      "event_type": "Co-operative Bank Governance",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Rural Co-operative Banking"
+      ],
+      "profit_valuation_channel": "Improves risk controls in unlisted co-operative rural lenders, having virtually zero financial flow-through to listed equity earnings.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Rural co-operative banks are unlisted; zero representation in NIFTY 50.",
+      "facts": "RBI notified governance guidelines on risk management, compliance, and audit for Rural Co-operative Banks, effective July 1, 2027.",
+      "assumptions": "Reforms will not spill over into systemic commercial bank liquidity or credit markets.",
+      "missing_data": "Quantitative capital thresholds specified in sub-clauses."
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -660,91 +793,109 @@
     "session_date": "2026-12-30",
     "overall_bias": "Neutral",
     "confidence": "Medium",
-    "nifty_view": "यदि Nifty 25,270 (Classic Pivot) के ऊपर टिकता है, तो 25,365 से 25,380 की रेंज तक शॉर्ट कवरिंग संभव है; यदि 25,160 - 25,180 के सपोर्ट जोन को तोड़ता है, तो इंडेक्स 25,109 और 25,013 (S2) के स्तरों तक फिसल सकता है।",
-    "expected_open_zone": "25,180 - 25,230",
+    "nifty_view": "NIFTY 50 का पूर्वाग्रह सशर्त (conditional) है: यदि सूचकांक 25,150 - 25,160 के हालिया स्विंग सपोर्ट को बनाए रखता है, तो 25,250 - 25,350 की पिवट/रेजिस्टेंस ज़ोन की ओर कंसोलिडेशन या मामूली पुलबैक संभव है। यदि 25,157 (20-सेशन लो) टूटता है, तो सूचकांक 25,076 और 24,980 के सपोर्ट लेवल्स की ओर फिसल सकता है।",
+    "expected_open_zone": "25,140 - 25,200",
     "opening_gap_view": "unavailable",
-    "expected_close_zone": "25,030 - 25,381",
+    "expected_close_zone": "24,995 - 25,347",
     "support_levels": [
-      25163.55,
-      25109.25,
-      25012.8,
-      24851.36
+      25157.65,
+      25076.22,
+      24981.28
     ],
     "resistance_levels": [
-      25269.1,
-      25365.55,
-      25525.4,
-      25684.49
+      25252.58,
+      25347.52,
+      25523.88
     ],
-    "chart_reading": "Nifty का पिछला क्लोज 25,205.70 पर रहा, जो 20 DMA (25,684.49) के नीचे लेकिन 50 DMA (24,851.36) के ऊपर बना हुआ है। RSI 14 का स्तर 44.67 न्यूट्रल-टू-वीक मोमेंटम दर्शाता है। 14-डे ATR 292.23 अंक है, जिससे इंडेक्स के लिए ATR-आधारित संभावित ट्रेडिंग दायरा 25,030.36 से 25,381.04 बैठता है। हालिया 20-सत्र का निचला स्तर 25,163.55 मुख्य सपोर्ट का काम करेगा।",
-    "expiry_and_options_impact": "ऑप्शन चेन, ओपन इंटरेस्ट (OI), PCR और मैक्स पेन का डेटा इनपुट में उपलब्ध नहीं है; इसलिए डेरिवेटिव आधारित सपोर्ट/रेजिस्टेंस वॉल निर्धारित नहीं किए गए हैं।",
+    "chart_reading": "Nifty 50 का अंतिम क्लोज़ 25,171.15 है, जो 20 DMA (25,682.77) से नीचे लेकिन 50 DMA (24,850.67) से ऊपर ट्रेड कर रहा है। RSI14 43.96 पर हल्का मंदी/कमज़ोर मोमेंटम दिखा रहा है। ATR14 293.3 अंक है, जिससे संकेतित वोलेटिलिटी रेंज 24,995.17 से 25,347.13 बनती है। मार्केट ब्रेड्थ कमज़ोर रही (14 एडवांसेस बनाम 33 डिक्लाइन्स)।",
+    "expiry_and_options_impact": "ऑप्शन चेन, ओपन इंटरेस्ट (OI), PCR और मैक्स पेन का डेटा इनपुट में उपलब्ध नहीं है; इसलिए ऑप्शन-आधारित वॉल या एक्सपायरी प्रभाव का मूल्यांकन अनुपलब्ध है।",
     "key_drivers": [
-      "वैश्विक बाजारों (Dow Jones +0.0%, NASDAQ +0.07%, Nikkei +0.1%) से मिले-जुले से सपाट संकेत।",
-      "मार्केट ब्रेथ सकारात्मक रही (41 एडवांसेज बनाम 4 डिक्लाइंस)।",
-      "आरबीआई द्वारा एनबीएफसी और एआरसी के लिए जारी रेगुलेटरी कंप्लायंस दिशानिर्देश लंबी अवधि के गवर्नेंस सुधार हैं।",
-      "इंडेक्स 20 DMA के नीचे कंसोलिडेशन मोड में है।"
+      "वैश्विक बाज़ारों में सीमित हलचल (Dow flat, NASDAQ +0.07%, Nikkei +0.10%)",
+      "आरबीआई द्वारा एनबीएफसी, एआरसी और सीआईसी के लिए कंट्रोल फंक्शंस/गवर्नेंस से जुड़े संशोधन (लागू होने की तिथि 2027)",
+      "घरेलू स्तर पर हालिया 5-सत्रों में 1.53% की गिरावट के बाद 25,157 के स्विंग लो पर कंसोलिडेशन"
     ],
-    "stocks_in_focus": [],
+    "stocks_in_focus": [
+      {
+        "name": "Bajaj Finance",
+        "symbol": "BAJFINANCE",
+        "event": "RBI द्वारा NBFCs के लिए रिस्क मैनेजमेंट, कंप्लायंस और इंटरनल ऑडिट से जुड़े गवर्नेंस संशोधन जारी किए गए (प्रभावी तिथि: 1 अप्रैल 2027)।",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "मध्यम/दीर्घकालिक दृष्टि से गवर्नेंस सुधार सकारात्मक है, लेकिन प्रभावी तिथि 2027 होने और लार्ज-कैप एनबीएफसी में पहले से मज़बूत सिस्टम होने के कारण तत्काल वित्तीय प्रभाव नगण्य है।",
+        "what_to_verify_at_open": "शुरुआती वॉल्यूम और 20-DMA के सापेक्ष ट्रेंड; कोई असामान्य ब्रोकरेज या रेगुलेटरी कमेंटरी।"
+      },
+      {
+        "name": "Shriram Finance",
+        "symbol": "SHRIRAMFIN",
+        "event": "आरबीआई एनबीएफसी गवर्नेंस संशोधन दिशानिर्देश जारी।",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "नियम अप्रैल 2027 से लागू होंगे; लार्ज-कैप एनबीएफसी के लिए तात्कालिक आय पर कोई प्रभाव नहीं पड़ेगा।",
+        "what_to_verify_at_open": "फाइनेंशियल सेक्टर में ओपनिंग टिक और सपोर्ट लेवल के आसपास वॉल्यूम।"
+      }
+    ],
     "sector_view": [
       {
-        "sector": "Banking & Financial Services (NBFCs / ARCs)",
+        "sector": "NBFC & Financial Services",
         "bias": "Neutral",
-        "rationale": "RBI ने 22 दिसंबर को NBFC, ARC और CIC के गवर्नेंस और इंटरनल ऑडिट से जुड़े संशोधित निर्देश जारी किए हैं। ये नियम 2027 से प्रभावी होंगे, अतः तत्काल कारोबारी सत्र पर इनका वित्तीय प्रभाव नगण्य रहेगा।"
+        "commentary": "आरबीआई द्वारा एआरसी, सीआईसी और एनबीएफसी के कंप्लायंस/ऑडिट नियमों को सुदृढ़ किया गया है। चूंकि यह वित्त वर्ष 2027-28 से लागू होना है, इसलिए सेक्टर पर तत्काल आय या मार्जिन दबाव नहीं है।"
+      },
+      {
+        "sector": "Banking",
+        "bias": "Neutral",
+        "commentary": "आरबीआई के रूटीन मनी मार्केट लिक्विडिटी ऑपरेशंस से सिस्टम में नकदी सामान्य बनी हुई है; कोई बड़ा नीतिगत बदलाव नहीं।"
       }
     ],
     "risks_and_counterpoints": [
-      "20-सत्र के निचले स्तर 25,163.55 के नीचे ब्रेकडाउन होने पर बिकवाली तेज हो सकती है।",
-      "20 DMA (25,684.49) काफी ऊपर होने के कारण प्रत्येक उछाल पर ऊपरी स्तरों पर रेजिस्टेंस का सामना करना पड़ सकता है।"
+      "निफ्टी का 25,157.65 (20-सेशन लो) के बेहद करीब होना; यदि यह लेवल टूटता है तो 25,000 की ओर ताज़ा बिकवाली आ सकती है।",
+      "मार्केट ब्रेड्थ नकारात्मक है (14 एडवांसेस / 33 डिक्लाइन्स), जो व्यापक बाज़ार में कमजोरी का संकेत देती है।"
     ],
     "data_gaps": [
-      "Gift Nifty लाइव कोट्स अनुपलब्ध हैं, जिससे ओपनिंग गैप का सटीक आकलन नहीं किया जा सकता।",
-      "FII और DII कैश फ्लो आंकड़े उपलब्ध नहीं हैं।",
-      "NSE/कंपनी विशिष्ट ताजा ऑर्डर जीत, कॉर्पोरेट फाइलिंग या एल-1 बिड डेटा अनुपलब्ध है।",
-      "क्रूड ऑयल (Crude), यूएसडी-आईएनआर (USDINR) और F&O ऑप्शन चेन डेटा इनपुट में उपलब्ध नहीं है।"
+      "Gift Nifty लाइव कोट्स अनुपलब्ध होने के कारण ओपनिंग गैप का सटीक आकलन नहीं किया जा सकता।",
+      "FII/DII कैश फ्लो और डेरिवेटिव्स पोजीशनिंग डेटा अनुपलब्ध है।",
+      "NSE/BSE की कंपनी-विशिष्ट ऑर्डर/विन या कॉर्पोरेट फाइलिंग्स डेटासेट में शामिल नहीं हैं।"
     ],
     "events_considered": [
       {
         "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+        "date": "2026-12-22 15:35:00",
         "source": "RBI Notifications",
-        "date": "2026-12-22",
-        "collected_at": "2026-12-29T13:47:59.283554+05:30",
         "classification": "policy/macro"
       },
       {
         "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+        "date": "2026-12-22 15:35:00",
         "source": "RBI Notifications",
-        "date": "2026-12-22",
-        "collected_at": "2026-12-29T13:47:59.283554+05:30",
         "classification": "policy/macro"
       },
       {
         "title": "Money Market Operations as on December 28, 2026",
+        "date": "2026-12-29 09:00:00",
         "source": "RBI Press Releases",
-        "date": "2026-12-29",
-        "collected_at": "2026-12-29T13:47:59.283554+05:30",
         "classification": "policy/macro"
       },
       {
         "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+        "date": "2026-11-24 19:00:00 GMT",
         "source": "US Federal Reserve",
-        "date": "2026-11-24",
-        "collected_at": "2026-12-29T13:47:59.283554+05:30",
         "classification": "policy/macro"
       }
     ],
     "next_2_sessions": [
       {
-        "session": "Session T+2",
-        "scenario": "कंसोलिडेशन या रेंज-बाउंड ट्रेडिंग: यदि निफ्टी 25,160 का स्तर बनाए रखता है, तो 25,160 से 25,400 के सीमित दायरे में उतार-चढ़ाव जारी रह सकता है। किसी बड़े घरेलू कैटलिस्ट के अभाव में रेंज-बाउंड मूव रहने की संभावना है।"
+        "session": "Session +1 (2026-12-31)",
+        "scenario": "यदि 25,150 का सपोर्ट कायम रहता है, तो वर्ष के अंत में शॉर्ट-कवरिंग के चलते 25,250 - 25,350 की रेंज टेस्ट हो सकती है; यदि 25,150 ब्रेक होता है, तो 25,000 का स्तर टेस्ट होगा।",
+        "catalysts": "missing"
       },
       {
-        "session": "Session T+3",
-        "scenario": "दिशात्मक ब्रेकआउट या ब्रेकडाउन: 25,000 मनोवैज्ञानिक स्तर (समीपवर्ती 50 DMA 24,851) की ओर गिरावट या 25,400 के पार सस्टेन होने पर शॉर्ट-कवरिंग रैली का परीक्षण हो सकता है। कोई विशिष्ट शेड्यूल्ड इवेंट ज्ञात नहीं है (missing)।"
+        "session": "Session +2 (2027-01-01)",
+        "scenario": "कैलेंडर वर्ष की शुरुआत में नए आवंटन के आधार पर दिशा तय होगी; 24,980 - 25,400 के व्यापक दायरे में कारोबार की संभावना।",
+        "catalysts": "missing"
       }
     ],
-    "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है। यह किसी भी प्रतिभूति को खरीदने या बेचने की सलाह या वित्तीय सिफारिश नहीं है।",
+    "disclaimer": "यह विश्लेषण केवल सूचना और शैक्षणिक उद्देश्यों के लिए प्रदान किया गया है। यह किसी भी प्रतिभूति को खरीदने या बेचने की सलाह नहीं है।",
     "status": "complete",
-    "generated_at_ist": "2026-12-29T13:47:59.283554+05:30",
+    "generated_at_ist": "2026-12-29T14:36:30.298806+05:30",
     "events_used": 35,
     "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
     "nifty_daily_chart": {
@@ -752,24 +903,24 @@
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25205.7,
-      "sma20": 25684.49,
-      "sma50": 24851.36,
-      "rsi14": 44.67,
-      "atr14_points": 292.23,
-      "five_session_change_pct": -1.4,
+      "last_close": 25171.15,
+      "sma20": 25682.77,
+      "sma50": 24850.67,
+      "rsi14": 43.96,
+      "atr14_points": 293.3,
+      "five_session_change_pct": -1.53,
       "recent_20_session_high": 26142.05,
-      "recent_20_session_low": 25163.55,
+      "recent_20_session_low": 25157.65,
       "classic_pivot_levels": {
-        "pivot": 25269.1,
-        "support_1": 25109.25,
-        "support_2": 25012.8,
-        "resistance_1": 25365.55,
-        "resistance_2": 25525.4
+        "pivot": 25252.58,
+        "support_1": 25076.22,
+        "support_2": 24981.28,
+        "resistance_1": 25347.52,
+        "resistance_2": 25523.88
       },
       "indicative_atr_close_range": [
-        25030.36,
-        25381.04
+        24995.17,
+        25347.13
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

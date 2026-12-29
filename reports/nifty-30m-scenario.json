@@ -1,9 +1,9 @@
 {
   "status": "warming_up",
   "market_date": "2026-12-29",
-  "generated_at_ist": "2026-12-29T13:51:46.079540+05:30",
-  "latest_spot": 25204.75,
-  "snapshots_today": 4,
+  "generated_at_ist": "2026-12-29T14:38:54.873782+05:30",
+  "latest_spot": 25174.8,
+  "snapshots_today": 5,
   "forecast": null,
   "latest_evaluation": null,
   "pending_forecasts": 0,
