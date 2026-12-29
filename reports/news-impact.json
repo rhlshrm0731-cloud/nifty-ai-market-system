@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-29T15:32:56.584956+05:30",
+  "generated_at_ist": "2026-12-29T15:34:34.238019+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
@@ -449,6 +449,38 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Metropolis Healthcare Limited",
+      "details": "Metropolis Healthcare Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/METROPOLIS_29122026152817_Signed_Closure_of_Trading_Window.pdf",
+      "date": "29-Dec-2026 15:33:59",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "IFB Agro Industries Limited",
+      "details": "IFB Agro Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/IFBAGRO_29122026153326_SE_TR_Window_letter.pdf",
+      "date": "29-Dec-2026 15:33:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ICICI Securities Limited",
+      "details": "Record Date Updates |SUBJECT: Record Date Updates",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ISEC_DEBT_29122026153207_RECORD_DATE_FEB2027_NSE_A.pdf",
+      "date": "29-Dec-2026 15:33:53",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SEDEMAC Mechatronics Limited",
+      "details": "SEDEMAC Mechatronics Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SEDEMAC2007_29122026153316_20261229-IntimationforCOTW.pdf",
+      "date": "29-Dec-2026 15:33:30",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Shankara Building Products Limited",
       "details": "Shankara Building Products Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/SHANKARA_29122026153148_Trading_Window_Final.pdf",
@@ -615,43 +647,11 @@
       "date": "29-Dec-2026 15:22:06",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Archies Limited",
-      "details": "Archies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/pankaj_29122026152142_Trading_window_Closure_Dec_26.pdf",
-      "date": "29-Dec-2026 15:21:59",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "IDBI Bank Limited",
-      "details": "IDBI Bank Limited has informed the Exchange about intimation under Regulation 30 of SEBI (LODR) Regulations, 2015 |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/MANESHJ_29122026151908_SE_GSTOrder_29122026.pdf",
-      "date": "29-Dec-2026 15:21:34",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "State Bank of India",
-      "details": "STATE BANK OF INDIA has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_238_WebXMLFile_20261229_152120978.xml",
-      "date": "29-Dec-2026 15:21:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "State Bank of India",
-      "details": "State Bank Of India has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SBIN_29122026151939_BSE_NSE_TradingWindowClosure_29122026.pdf",
-      "date": "29-Dec-2026 15:20:18",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_",
       "batch_start_id": 1
     }
   ],
@@ -697,12 +697,12 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:32:56.584956+05:30",
+    "generated_at_ist": "2026-12-29T15:34:34.238019+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "HTTP Error 429: Too Many Requests",
+    "ai_message": "HTTP Error 503: Service Unavailable",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
