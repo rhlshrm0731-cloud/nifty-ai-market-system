@@ -1,9 +1,13 @@
 {
-  "status": "needs_fyers_reconnect",
+  "status": "warming_up",
   "market_date": "2026-12-29",
-  "generated_at_ist": "2026-12-29T12:29:19.870752+05:30",
-  "data_source": "FYERS",
-  "snapshots_today": 0,
-  "message": "Admin को NMG ऐप में Connect / Reconnect FYERS करके नया shared token save करना होगा।",
-  "provider_detail": "FYERS Option Chain response valid नहीं है: {'message': 'Please provide valid token', 'code': -15, 's': 'error'}"
+  "generated_at_ist": "2026-12-29T12:57:41.165178+05:30",
+  "latest_spot": 25213.95,
+  "snapshots_today": 1,
+  "forecast": null,
+  "latest_evaluation": null,
+  "pending_forecasts": 0,
+  "evaluated_forecasts": 0,
+  "message": "आज का पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।",
+  "data_source": "FYERS"
 }
