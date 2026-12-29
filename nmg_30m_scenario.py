@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 
 from cryptography.fernet import Fernet, InvalidToken
 from fyers_apiv3 import fyersModel
+from nmg_telegram import send_once
 
 IST = ZoneInfo("Asia/Kolkata")
 OUT = Path("reports")
@@ -394,6 +395,45 @@ def main():
     print("NMG 30m forecast engine:", report["status"], "spot:", spot,
           "forecast:", (latest_forecast or {}).get("predicted_direction", "warming_up"),
           "evaluated:", len(evaluations))
+
+    if new_forecast:
+        direction_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(
+            new_forecast.get("predicted_direction"), "अनिश्चित"
+        )
+        send_once(
+            "forecast:" + str(new_forecast["forecast_id"]),
+            "⏱️ NMG 30-मिनट NIFTY रिपोर्ट\n"
+            f"समय: {new_forecast.get('forecast_time_ist')}\n"
+            f"NIFTY: {float(new_forecast.get('entry_spot') or 0):,.2f}\n"
+            f"दिशा: {direction_hi} | CE weight: {new_forecast.get('ce_bias_pct', 'N/A')}% | "
+            f"PE weight: {new_forecast.get('pe_bias_pct', 'N/A')}%\n"
+            f"Indicative range: {float(new_forecast.get('predicted_low') or 0):,.2f}–"
+            f"{float(new_forecast.get('predicted_high') or 0):,.2f}\n"
+            f"PCR: {new_forecast.get('pcr', 'N/A')} | Call OI: {new_forecast.get('call_oi', 'N/A')} | "
+            f"Put OI: {new_forecast.get('put_oi', 'N/A')}\n"
+            f"कारण: {new_forecast.get('simple_reason', '')}\n"
+            "यह experimental research model है; CE/PE weight जीतने की probability नहीं।"
+        )
+
+    if latest_eval:
+        eval_id = str(latest_eval.get("forecast_id") or "unknown")
+        if latest_eval.get("status") == "scored":
+            result_text = "सही" if latest_eval.get("direction_hit") else "गलत"
+            send_once(
+                "forecast-evaluation:" + eval_id,
+                "📌 NMG 30-मिनट forecast का परिणाम\n"
+                f"अनुमान: {latest_eval.get('predicted_direction')} | वास्तविक: {latest_eval.get('actual_direction')}\n"
+                f"NIFTY बदलाव: {float(latest_eval.get('actual_change_points') or 0):+.2f} अंक\n"
+                f"Direction check: {result_text} | Range check: "
+                f"{'PASS' if latest_eval.get('range_hit') else 'MISS'}\n"
+                "यह परिणाम केवल इस एक forecast का है; इसे model की कुल accuracy न समझें।"
+            )
+        else:
+            send_once(
+                "forecast-evaluation:" + eval_id,
+                "⚠️ NMG forecast evaluation: इस अवधि के लिए सत्यापित FYERS spot data नहीं मिला। "
+                "इस forecast को accuracy score में शामिल नहीं किया गया।"
+            )
 
 
 if __name__ == "__main__":
