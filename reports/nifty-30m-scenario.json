@@ -1,7 +1,7 @@
 {
   "status": "needs_fyers_reconnect",
   "market_date": "2026-12-29",
-  "generated_at_ist": "2026-12-29T11:22:34.349454+05:30",
+  "generated_at_ist": "2026-12-29T12:29:19.870752+05:30",
   "data_source": "FYERS",
   "snapshots_today": 0,
   "message": "Admin को NMG ऐप में Connect / Reconnect FYERS करके नया shared token save करना होगा।",
