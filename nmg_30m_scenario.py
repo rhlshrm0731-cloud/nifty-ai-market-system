@@ -202,18 +202,26 @@ def main():
     call_oi = float(data.get("callOi") or 0)
     put_oi = float(data.get("putOi") or 0)
     contracts = {}
-    for row in rows:
-        kind = str(row.get("option_type") or "").upper()
-        symbol = str(row.get("symbol") or "")
-        if kind in ("CE", "PE") and symbol and row.get("ltp") is not None:
-            contracts[symbol] = {"type": kind, "strike": row.get("strike_price"),
-                                 "ltp": float(row["ltp"]), "oi": float(row.get("oi") or 0),
+    for index, row in enumerate(rows):
+        # Some FYERS option-chain responses omit a trading symbol. Do not drop
+        # otherwise valid CE/PE contracts solely for that optional field.
+        kind = str(row.get("option_type") or row.get("optionType") or row.get("type") or "").upper().strip()
+        strike_value = row.get("strike_price", row.get("strikePrice", row.get("strike")))
+        ltp_value = row.get("ltp", row.get("last_price"))
+        symbol = str(row.get("symbol") or row.get("tradingsymbol") or row.get("fyToken") or "").strip()
+        if kind in ("CE", "PE") and strike_value is not None and ltp_value is not None:
+            if not symbol:
+                symbol = f"{float(strike_value):g}-{kind}-{index}"
+            contracts[symbol] = {"type": kind, "strike": float(strike_value),
+                                 "ltp": float(ltp_value), "oi": float(row.get("oi") or 0),
                                  "volume": float(row.get("volume") or 0),
-                                 "change_oi": float(row.get("change_oi") or 0),
-                                 "bid": float(row.get("bid") or 0), "ask": float(row.get("ask") or 0),
+                                 "change_oi": float(row.get("oich", row.get("change_oi")) or 0),
+                                 "bid": float(row.get("bid", row.get("bid_price")) or 0),
+                                 "ask": float(row.get("ask", row.get("ask_price")) or 0),
                                  "iv": float(row.get("iv") or 0)}
     if spot <= 0 or not contracts:
-        raise RuntimeError("FYERS से NIFTY spot या option contracts नहीं मिले।")
+        sample_keys = sorted({str(k) for row in rows[:3] for k in row.keys()}) if rows else []
+        raise RuntimeError("FYERS से NIFTY spot या option contracts नहीं मिले। rows=" + str(len(rows)) + ", sample_fields=" + ",".join(sample_keys))
 
     ce_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "CE")
     pe_volume = sum(x["volume"] for x in contracts.values() if x["type"] == "PE")
