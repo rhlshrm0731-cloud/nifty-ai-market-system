@@ -64,6 +64,35 @@ now = datetime.now(timezone.utc).astimezone(__import__("zoneinfo").ZoneInfo(IST)
 nifty_forecast_status = run_nifty_forecast_cycle()
 (OUT / "nifty-forecast-status.json").write_text(json.dumps({"generated_at_ist": now.isoformat(), **nifty_forecast_status}, ensure_ascii=False, indent=2), encoding="utf-8")
 
+# Publish new 15-minute forecast and evaluation records to the Android alert feed.
+if nifty_forecast_status.get("created", 0):
+    _rows = read_jsonl(HISTORY / "nifty-forecasts.jsonl")
+    _forecast = _rows[-1] if _rows else {}
+    if _forecast:
+        _direction_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(
+            str(_forecast.get("predicted_direction", "")).upper(), "अनिश्चित")
+        send_once(
+            "nifty-15m-forecast:" + str(_forecast.get("forecast_id", "")),
+            "⏱️ NMG 15-मिनट NIFTY अनुमान\\n"
+            f"दिशा: {_direction_hi} | NIFTY: {_forecast.get('entry_level', '—')}\\n"
+            f"अनुमानित स्तर: {_forecast.get('expected_level', '—')} | Range: "
+            f"{_forecast.get('predicted_low', '—')}–{_forecast.get('predicted_high', '—')}\\n"
+            f"कारण: {_forecast.get('reasons', {}).get('decision_explanation', 'Technical संकेत')}\\n"
+            "यह experimental technical research है, guaranteed signal नहीं।"
+        )
+if nifty_forecast_status.get("evaluated", 0):
+    _eval_rows = read_jsonl(HISTORY / "nifty-evaluations.jsonl")
+    _new_evals = _eval_rows[-int(nifty_forecast_status.get("evaluated", 0)):]
+    for _evaluation in _new_evals:
+        _verdict = "सही" if _evaluation.get("direction_hit") else "गलत"
+        send_once(
+            "nifty-15m-evaluation:" + str(_evaluation.get("forecast_id", "")),
+            "📌 NMG 15-मिनट forecast का परिणाम\\n"
+            f"अनुमान: {_evaluation.get('predicted_direction', '—')} | वास्तविक: {_evaluation.get('actual_direction', '—')}\\n"
+            f"परिणाम: {_verdict} | NIFTY बदलाव: {_evaluation.get('actual_change_points', '—')} अंक\\n"
+            f"{_evaluation.get('result_explanation', '')}"
+        )
+
 
 def fetch_macro_news(limit=80):
     feeds = [
