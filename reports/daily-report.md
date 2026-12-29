@@ -14,8 +14,8 @@
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
 - Hang Seng: 22,496.09 (+0.05%)
-- FTSE 100: 10,942.74 (+0.03%)
-- DAX: 26,458.05 (+0.03%)
+- FTSE 100: 10,942.19 (+0.00%)
+- DAX: 26,455.89 (-0.00%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
@@ -39,25 +39,25 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 419 | Market snapshots retained: 45
+- Historical news retained: 425 | Market snapshots retained: 46
 - News analysis mode: rule_based_fallback (rule-based fallback count: 6)
 - AI provider status: cooldown — AI provider cooldown active until 2026-12-30T00:00:00+05:30
-- Negative | Monetary policy | NIFTY: Negative (-15) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-15) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-15) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Monetary policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Negative | Monetary policy | NIFTY: Negative (-15) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 
