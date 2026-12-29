@@ -558,9 +558,9 @@ if nifty_row and nifty_row.get("change_pct") is not None:
         direction = "तेजी" if nifty_move > 0 else "गिरावट"
         send_once(
             "nifty-15m:" + candle_label + ":" + direction,
-            "🚨 NMG बड़ा बदलाव अलर्ट\\n"
-            f"NIFTY 50 में latest available 15-minute candle में {nifty_move:+.2f}% बदलाव ({direction})।\\n"
-            f"भाव: {nifty_row.get('latest', 'N/A')}\\n"
+            "🚨 NMG बड़ा बदलाव अलर्ट\n"
+            f"NIFTY 50 में latest available 15-minute candle में {nifty_move:+.2f}% बदलाव ({direction})।\n"
+            f"भाव: {nifty_row.get('latest', 'N/A')}\n"
             "यह Yahoo Finance का indicative data है; live exchange quote नहीं। पुष्टि के बिना trade न लें।"
         )
 
@@ -570,10 +570,10 @@ if nifty_row and nifty_row.get("change_pct") is not None:
         labels = [f"{x['name']}: {float(x['change_pct']):+.2f}%" for x in movers[:5]]
         send_once(
             "stock-movers-15m:" + candle_label + ":" + ",".join(x["symbol"] for x in movers[:5]),
-            "⚡ NMG NIFTY 50 शेयर मूव अलर्ट\\n"
-            "Latest available 15-minute candle में असामान्य बदलाव:\\n"
-            + "\\n".join(labels)
-            + "\\nडेटा Yahoo Finance से है; हर शेयर का move अलग से verify करें।"
+            "⚡ NMG NIFTY 50 शेयर मूव अलर्ट\n"
+            "Latest available 15-minute candle में असामान्य बदलाव:\n"
+            + "\n".join(labels)
+            + "\nडेटा Yahoo Finance से है; हर शेयर का move अलग से verify करें।"
         )
 
 # Notify only on newly analysed, high-impact news; the same headline is sent once.
@@ -591,9 +591,9 @@ for news_result in ai_news.get("results", []):
     impact = str(news_result.get("nifty_impact") or news_result.get("impact") or "Mixed")
     send_once(
         "high-impact-news:" + link,
-        "📰 NMG HIGH IMPACT NEWS\\n"
-        f"{headline}\\nNIFTY प्रभाव: {impact} | Score: {score} | Strength: {news_result.get('strength', 'High')}\\n"
-        f"Source: {source_item.get('source', 'Official feed')}\\n{link}\\n"
+        "📰 NMG HIGH IMPACT NEWS\n"
+        f"{headline}\nNIFTY प्रभाव: {impact} | Score: {score} | Strength: {news_result.get('strength', 'High')}\n"
+        f"Source: {source_item.get('source', 'Official feed')}\n{link}\n"
         "यह event-impact analysis है, buy/sell order नहीं।"
     )
 
@@ -607,14 +607,14 @@ if now.weekday() < 5 and now.hour == 15 and now.minute >= 30 and nifty_row:
     resistances = ", ".join(map(str, outlook.get("resistance_levels", [])[:3])) or "उपलब्ध नहीं"
     send_once(
         report_key,
-        "📊 NMG DAILY NIFTY REPORT\\n"
-        f"तारीख: {now.strftime('%d-%m-%Y')} | NIFTY: {float(nifty_row['latest']):,.2f}\\n"
-        f"Latest 15m candle बदलाव: {float(nifty_row.get('change_pct') or 0):+.2f}%\\n"
-        f"Market breadth: Advances {adv} | Declines {dec} | Unchanged {flat}\\n"
-        f"Top gainers (latest candle): {gainers_text}\\n"
-        f"Top losers (latest candle): {losers_text}\\n"
-        f"Next-session view: {outlook_bias}\\nSupport: {supports}\\nResistance: {resistances}\\n"
-        f"News analysed: {len(ai_news.get('results', []))} | Data coverage: {len(valid)}/{len(stocks)} shares\\n"
-        "पूरा report: https://github.com/rhlshrm0731-cloud/nifty-ai-market-system/blob/main/reports/daily-report.md\\n"
+        "📊 NMG DAILY NIFTY REPORT\n"
+        f"तारीख: {now.strftime('%d-%m-%Y')} | NIFTY: {float(nifty_row['latest']):,.2f}\n"
+        f"Latest 15m candle बदलाव: {float(nifty_row.get('change_pct') or 0):+.2f}%\n"
+        f"Market breadth: Advances {adv} | Declines {dec} | Unchanged {flat}\n"
+        f"Top gainers (latest candle): {gainers_text}\n"
+        f"Top losers (latest candle): {losers_text}\n"
+        f"Next-session view: {outlook_bias}\nSupport: {supports}\nResistance: {resistances}\n"
+        f"News analysed: {len(ai_news.get('results', []))} | Data coverage: {len(valid)}/{len(stocks)} shares\n"
+        "पूरा report: https://github.com/rhlshrm0731-cloud/nifty-ai-market-system/blob/main/reports/daily-report.md\n"
         "नोट: Yahoo candles delayed हो सकती हैं; यह research report है, guaranteed signal नहीं।"
     )
