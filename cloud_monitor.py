@@ -150,10 +150,17 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                 last_error = None
                 break
             except Exception as exc:
-                last_error = exc
+                if isinstance(exc, urllib.error.HTTPError):
+                    detail = exc.read().decode("utf-8", errors="replace")[:900]
+                    last_error = RuntimeError(f"AI provider HTTP {exc.code}: {detail}")
+                    if exc.code in (400, 401, 403, 404):
+                        print("AI news request rejected; not retrying a non-transient client error:", str(last_error)[:1000])
+                        break
+                else:
+                    last_error = exc
                 if attempt < 2:
                     wait_seconds = 10 * (attempt + 1)
-                    print(f"Gemini news batch retry {attempt + 1}/2 after {str(exc)[:180]}; waiting {wait_seconds}s")
+                    print(f"AI news batch retry {attempt + 1}/2 after {str(last_error)[:180]}; waiting {wait_seconds}s")
                     time.sleep(wait_seconds)
         if last_error is not None:
             results.append({"batch_error": str(last_error)[:400], "batch_start_id": offset+1})
