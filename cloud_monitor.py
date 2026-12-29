@@ -103,7 +103,7 @@ def fetch_macro_news(limit=80):
 def openai_responses_text(prompt, max_output_tokens=6500):
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     if not key: raise RuntimeError('OPENAI_API_KEY is not configured')
-    model = os.environ.get('OPENAI_MODEL', 'gpt-6.3-astra').strip()
+    model = (os.environ.get('OPENAI_MODEL') or 'gpt-6.3-astra').strip()
     body = {'model':model,'instructions':'You are NMG market research analyst. Return only requested JSON when asked. Use simple Hindi. Never invent market data or news causation.','input':prompt,'reasoning':{'effort':'high'},'max_output_tokens':max_output_tokens,'store':False}
     req = urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+key},method='POST')
     with urllib.request.urlopen(req,timeout=150) as response: data=json.loads(response.read().decode('utf-8'))
