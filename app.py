@@ -2135,11 +2135,11 @@ if active_section == "📊 Daily NIFTY Report":
             try:
                 with st.spinner("AI Market Report तैयार हो रही है... (जरूरत पड़ने पर अपने-आप retry होगा)"):
                     openai_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
-                    if openai_key:
-                        ai_text = openai_astra_generate(prompt, openai_key, max_output_tokens=1400)
-                    else:
+                    if key:
                         ai_result = gemini_generate(payload, key)
                         ai_text = ai_result["candidates"][0]["content"]["parts"][0]["text"]
+                    else:
+                        ai_text = openai_astra_generate(prompt, openai_key, max_output_tokens=1400)
                 st.markdown(ai_text)
                 st.download_button("AI Report डाउनलोड करें", ai_text, "nifty_ai_daily_report.txt", "text/plain")
             except Exception as e:
@@ -2168,10 +2168,10 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
     if not chat_key and not openai_key:
         st.warning("AI Chat चालू करने के लिए Streamlit Cloud → Settings → Secrets में OPENAI_API_KEY (Astra) या GEMINI_API_KEY जोड़ें। API key कभी chat में साझा न करें।")
     else:
-        if openai_key:
-            st.success("AI Engine: Astra (primary) — Gemini quota सुरक्षित रहेगा")
-        elif chat_key:
+        if chat_key:
             st.success("AI Engine: Gemini Free API (daily quota लागू)")
+        elif openai_key:
+            st.success("AI Engine: Astra API (paid usage; Gemini key उपलब्ध नहीं)")
             if st.button("🔎 Gemini API कनेक्शन टेस्ट करें", key="nmg_gemini_connection_test"):
                 try:
                     with st.spinner("Gemini API से छोटा test भेज रहे हैं..."):
@@ -2223,15 +2223,14 @@ if active_section == "🧰 बाकी सभी सुविधाएँ" and 
             with st.chat_message("assistant"):
                 with st.spinner("NMG AI जवाब तैयार कर रहा है…"):
                     try:
-                        if openai_key:
-                            # Use Astra when configured; this avoids exhausting the small Gemini free-tier daily quota.
-                            answer_chat = openai_astra_generate(chat_prompt, openai_key, max_output_tokens=1800)
-                        elif chat_key:
+                        if chat_key:
                             try:
                                 chat_result = gemini_generate(chat_payload, chat_key)
                                 answer_chat = chat_result["candidates"][0]["content"]["parts"][0]["text"]
                             except Exception as gemini_exc:
                                 raise RuntimeError(str(gemini_exc) + " इस समय Astra fallback उपलब्ध नहीं है क्योंकि OPENAI_API_KEY configured नहीं है।") from gemini_exc
+                        elif openai_key:
+                            answer_chat = openai_astra_generate(chat_prompt, openai_key, max_output_tokens=1800)
                         else:
                             raise RuntimeError("AI API key missing. Streamlit Secrets में GEMINI_API_KEY जोड़ें।")
                         st.markdown(answer_chat)
