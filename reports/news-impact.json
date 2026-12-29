@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T12:56:43.758009+05:30",
+  "generated_at_ist": "2026-12-29T13:07:37.335235+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 317,
-  "market_snapshots_count": 28,
+  "historical_news_count": 323,
+  "market_snapshots_count": 29,
   "feed_errors": [],
   "news": [
     {
@@ -449,209 +449,209 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Arihant Superstructures Limited",
+      "details": "Arihant Superstructures Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14752_WebXMLFile_20261229_130645652.xml",
+      "date": "29-Dec-2026 13:06:46",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Hindustan Zinc Limited",
+      "details": "HINDUSTAN ZINC LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1231_WebXMLFile_20261229_130626651.xml",
+      "date": "29-Dec-2026 13:06:27",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "JHS Svendgaard Laboratories Limited",
+      "details": "JHS Svendgaard Laboratories Limited has informed the Exchange regarding Notice of Postal Ballot |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/JHS_29122026130513_Notice_Postal_Ballot.pdf",
+      "date": "29-Dec-2026 13:06:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "VA Tech Wabag Limited",
+      "details": "VA Tech Wabag Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VATECH_29122026130437_SI_TWC_Dec_2026.pdf",
+      "date": "29-Dec-2026 13:05:21",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "SpectraA Technology Solutions Limited",
+      "details": "SpectraA Technology Solutions Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/SPECTRAA_29122026130422_Newspaper_advertisement.pdf",
+      "date": "29-Dec-2026 13:04:38",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Hindustan Zinc Limited",
+      "details": "Hindustan Zinc Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/HINDZINCNSE_29122026130408_SEIntimationtradingwindowclosure.pdf",
+      "date": "29-Dec-2026 13:04:20",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Libas Consumer Products Limited",
+      "details": "Libas Consumer Products Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/LIBAS_29122026130406_TradingWindow31122026.pdf",
+      "date": "29-Dec-2026 13:04:17",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sandur Manganese & Iron Ores Limited",
+      "details": "SANDUR MANGANESE & IRON ORES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22157_WebXMLFile_20261229_130330169.xml",
+      "date": "29-Dec-2026 13:03:30",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "VA Tech Wabag Limited",
+      "details": "VA TECH WABAG LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_3630_WebXMLFile_20261229_130323275.xml",
+      "date": "29-Dec-2026 13:03:24",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Urban Company Limited",
+      "details": "URBAN COMPANY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_25944_WebXMLFile_20261229_130316140.xml",
+      "date": "29-Dec-2026 13:03:16",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Arihant Superstructures Limited",
+      "details": "Arihant Superstructures Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ARIHANTSUP_29122026130303_ASL_Trading_Window_Closure_December_2026.pdf",
+      "date": "29-Dec-2026 13:03:16",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vardhman Holdings Limited",
+      "details": "Vardhman Holdings Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2300_WebXMLFile_20261229_130309186.xml",
+      "date": "29-Dec-2026 13:03:10",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "FCS Software Solutions Limited",
+      "details": "FCS SOFTWARE SOLUTIONS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2323_WebXMLFile_20261229_130236609.xml",
+      "date": "29-Dec-2026 13:02:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Tempsens Instruments (India) Limited",
+      "details": "Tempsens Instruments (India) Limited has informed the Exchange regarding Change in Auditors of the company. |SUBJECT: Change in Auditors",
+      "link": "https://nsearchives.nseindia.in/corporate/TEMPSENS_29122026130100_Outcome.pdf",
+      "date": "29-Dec-2026 13:01:11",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "FCS Software Solutions Limited",
+      "details": "FCS SOFTWARE SOLUTIONS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2323_WebXMLFile_20261229_130049993.xml",
+      "date": "29-Dec-2026 13:00:50",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "BALAXI PHARMACEUTICALS LIMITED",
+      "details": "BALAXI PHARMACEUTICALS LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/BALAXI_29122026130004_NSE_Announcement_29122026.pdf",
+      "date": "29-Dec-2026 13:00:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Indian Hume Pipe Company Limited",
+      "details": "Indian Hume Pipe Company Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SHARES_29122026125951_IHPCLOSUREOFTRADINGWINDOW31122026.pdf",
+      "date": "29-Dec-2026 13:00:25",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Stanley Lifestyles Limited",
+      "details": "STANLEY LIFESTYLES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22482_WebXMLFile_20261229_125953552.xml",
+      "date": "29-Dec-2026 12:59:54",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Shalimar Paints Limited",
+      "details": "Shalimar Paints Limited has informed the Exchange about receipt of request from Jindal Group for reclassification from Promoter/Promoter Group to Public Category |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_29122026125921_BSENSEReclassificationJindal.pdf",
+      "date": "29-Dec-2026 12:59:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "TCPL Packaging Limited",
+      "details": "TCPL Packaging Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15535_WebXMLFile_20261229_125936486.xml",
+      "date": "29-Dec-2026 12:59:37",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Urban Company Limited",
+      "details": "Urban Company Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/URBANCO_29122026125838_Tradingwindowclosure29122026.pdf",
+      "date": "29-Dec-2026 12:59:03",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "TCPL Packaging Limited",
+      "details": "TCPL Packaging Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TCPLPACK_29122026125749_Trading_Window.pdf",
+      "date": "29-Dec-2026 12:58:06",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Vardhman Holdings Limited",
+      "details": "Vardhman Holdings Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/VHL_29122026125545_VHL_Trading_Window_sd.pdf",
+      "date": "29-Dec-2026 12:58:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "V.L.Infraprojects Limited",
+      "details": "V.L.Infraprojects Limited has informed the Exchange regarding a press release dated December 29, 2026, titled \"V.L. Infraprojects Secures &#8377;18.35 Crore Work Order for 15 MW Waste-to-Energy Plant in Kurnool\". |SUBJECT: Press Release",
+      "link": "https://nsearchives.nseindia.in/corporate/VLINFRA_29122026125635_Final_VL.pdf",
+      "date": "29-Dec-2026 12:56:48",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Sandur Manganese & Iron Ores Limited",
       "details": "Sandur Manganese & Iron Ores Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/SANDUR_29122026125334_TradingWindowClosureSigned.pdf",
       "date": "29-Dec-2026 12:55:47",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Madhucon Projects Limited",
-      "details": "Madhucon Projects Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/MADHUCON_29122026125517_TWCMR.pdf",
-      "date": "29-Dec-2026 12:55:45",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "PTC India Financial Services Limited",
-      "details": "PTC India Financial Services Limited has informed the Exchange regarding 'NSE vide their email dated 28th December 2026 had requested for machine readable Financial results for the period ended 31-Dec-2021. Thus, Machine readable financial results for the quarter ended 31-Dec-2021 are enclosed herewith'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/PFS_29122026125209_4thfeb2021.pdf",
-      "date": "29-Dec-2026 12:55:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Kross Limited",
-      "details": "Kross Limited has informed the Exchange regarding Press Release for - 'Strategic Business Association with a Leading Truck OEM for Trailer Aggregates Supply' |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/8910457293_29122026125400_PressRelease_krossLimited.pdf",
-      "date": "29-Dec-2026 12:55:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Libas Consumer Products Limited",
-      "details": "Libas Consumer Products Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14456_WebXMLFile_20261229_125456397.xml",
-      "date": "29-Dec-2026 12:54:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Tata Power Company Limited",
-      "details": "Tata Power Company Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/KSTPCL_29122026125343_Newspaper.pdf",
-      "date": "29-Dec-2026 12:54:54",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indian Hume Pipe Company Limited",
-      "details": "THE INDIAN HUME PIPE COMPANY LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_826_WebXMLFile_20261229_125353341.xml",
-      "date": "29-Dec-2026 12:53:54",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Waaree Renewable Technologies Limited",
-      "details": "Waaree Renewable Technologies Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
-      "link": "https://nsearchives.nseindia.in/corporate/WAAREERTL_29122026125337_Disclosure-s.pdf",
-      "date": "29-Dec-2026 12:53:45",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Gyftr Limited",
-      "details": "Gyftr Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/GYFTR_29122026125234_Voting_Results_and_scrutinizer_report.pdf",
-      "date": "29-Dec-2026 12:52:57",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Lombard General Insurance Company Limited",
-      "details": "ICICI Lombard General Insurance Company Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_15479_WebXMLFile_20261229_125219436.xml",
-      "date": "29-Dec-2026 12:52:20",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "PVP Ventures Limited",
-      "details": "PVP Ventures Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1263_WebXMLFile_20261229_125142979.xml",
-      "date": "29-Dec-2026 12:51:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Womancart Limited",
-      "details": "WOMANCART LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22332_WebXMLFile_20261229_124942378.xml",
-      "date": "29-Dec-2026 12:49:43",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Anuh Pharma Limited",
-      "details": "ANUH PHARMA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20224_WebXMLFile_20261229_124929872.xml",
-      "date": "29-Dec-2026 12:49:30",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Travelstack Tech Limited",
-      "details": "TRAVELSTACK TECH LIMITED has informed the Exchange about Transcripts - earnings or quarterly calls |SUBJECT: Analyst/Investor Meet Para A-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_27537_WebXMLFile_20261229_124920359.xml",
-      "date": "29-Dec-2026 12:49:22",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Womancart Limited",
-      "details": "Womancart Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/WOMANCART_29122026124721_Closure.pdf",
-      "date": "29-Dec-2026 12:48:30",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "eClerx Services Limited",
-      "details": "ECLERX SERVICES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2698_WebXMLFile_20261229_124820809.xml",
-      "date": "29-Dec-2026 12:48:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Lumax Industries Limited",
-      "details": "Lumax Industries Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/LUMAXIND_29122026124606_LILTWCQ3FY2627.pdf",
-      "date": "29-Dec-2026 12:47:26",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Prudential Mutual Fund - iSIF Hybrid Long-Short Fund Plan - DP-G",
-      "details": "ISIFHLSDG  : ICICI Prudential Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of ICICI Prudential Mutual Fund - iSIF Hybrid Long-Short Fund Plan - DP-G as on December 28, 2026 is Rs. 11.0225. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 12:47:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Prudential Mutual Fund - iSIF Hybrid Long-Short Fund Plan - G",
-      "details": "ISIFHLSG   : ICICI Prudential Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of ICICI Prudential Mutual Fund - iSIF Hybrid Long-Short Fund Plan - G as on December 28, 2026 is Rs. 10.8875. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 12:47:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Prudential MF - iSIF Active Asset Allocator Long-Short Fund-G",
-      "details": "ISIFAAFG   : ICICI Prudential Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of ICICI Prudential MF - iSIF Active Asset Allocator Long-Short Fund-G as on December 28, 2026 is Rs. 10.4905. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 12:47:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Prudential MF- iSIF Active Asset Allocator Long-Short Fund-DP-G",
-      "details": "ISIFAAFDG  : ICICI Prudential Asset Management Company Limited has informed the Exchange that the Net Asset Value (per unit) of ICICI Prudential MF- iSIF Active Asset Allocator Long-Short Fund-DP-G as on December 28, 2026 is Rs. 10.5701. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 12:47:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Anuh Pharma Limited",
-      "details": "Anuh Pharma Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/ANUHNSE_29122026124639_Trading_Window_Closure.pdf",
-      "date": "29-Dec-2026 12:46:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indo Amines Limited",
-      "details": "INDO AMINES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20464_WebXMLFile_20261229_124626635.xml",
-      "date": "29-Dec-2026 12:46:27",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "IBL Finance Limited",
-      "details": "IBL Finance Limited has informed the Exchange regarding Outcome of Finance Committee Meeting held on December 29, 2026. |SUBJECT: Committee Meeting Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/IBLFL_29122026124438_OutcomeFC291226.pdf",
-      "date": "29-Dec-2026 12:46:15",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Vardhman Acrylics Limited",
-      "details": "Vardhman Acrylics Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2151_WebXMLFile_20261229_124534442.xml",
-      "date": "29-Dec-2026 12:45:35",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_",
+      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}",
       "batch_start_id": 1
     }
   ],
@@ -662,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,183–25,241 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,170–25,228 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,037–25,386 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,024–25,374 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25126.55,
-      25041.25,
+      25104.88,
+      25010.62,
       25163.55
     ],
     "resistance_levels": [
-      25363.05,
-      25514.25,
+      25361.18,
+      25523.22,
       26142.05
     ],
-    "chart_reading": "Close 25211.85; SMA20 25684.80; SMA50 24851.48; RSI14 44.8; ATR14 290.8.",
+    "chart_reading": "Close 25199.15; SMA20 25684.17; SMA50 24851.23; RSI14 44.5; ATR14 292.2.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,7 +697,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T12:56:43.758009+05:30",
+    "generated_at_ist": "2026-12-29T13:07:37.335235+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -708,24 +708,24 @@
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25211.85,
-      "sma20": 25684.8,
-      "sma50": 24851.48,
-      "rsi14": 44.8,
-      "atr14_points": 290.82,
-      "five_session_change_pct": -1.37,
+      "last_close": 25199.15,
+      "sma20": 25684.17,
+      "sma50": 24851.23,
+      "rsi14": 44.54,
+      "atr14_points": 292.23,
+      "five_session_change_pct": -1.42,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25277.75,
-        "support_1": 25126.55,
-        "support_2": 25041.25,
-        "resistance_1": 25363.05,
-        "resistance_2": 25514.25
+        "pivot": 25266.92,
+        "support_1": 25104.88,
+        "support_2": 25010.62,
+        "resistance_1": 25361.18,
+        "resistance_2": 25523.22
       },
       "indicative_atr_close_range": [
-        25037.36,
-        25386.34
+        25023.81,
+        25374.49
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
