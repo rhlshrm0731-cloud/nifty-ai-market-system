@@ -966,6 +966,9 @@ elif _nmg_choice == "🕒 30 Minutes":
             st.warning("आज पर्याप्त FYERS snapshots नहीं मिले, इसलिए 30-मिनट forecast जारी नहीं किया गया। अगले NSE session में सिस्टम अपने-आप दोबारा data जमा करेगा।")
         else:
             st.info(_report.get("message", "पहला 30 मिनट का data window तैयार हो रहा है।"))
+    elif _report.get("status") == "market_closed":
+        st.warning(_report.get("message", "बाजार बंद है; अगला forecast अगले NSE सत्र में बनेगा।"))
+        st.caption("आज का 30-मिनट forecast उपलब्ध नहीं हुआ। ऐप कोई अनुमान या CE/PE signal गढ़कर नहीं दिखाएगा।")
     elif _report.get("status") == "needs_fyers_reconnect":
         st.warning(_report.get("message", "Admin को FYERS दोबारा connect करना होगा।"))
     elif _report.get("status") == "fyers_unavailable":
