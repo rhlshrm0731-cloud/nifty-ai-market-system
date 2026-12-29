@@ -289,29 +289,23 @@ def render_live_chain(access_token,app_id):
         st.markdown("### अगले 30 मिनट का संभावित परिदृश्य")
         st.write("यदि अगली snapshots में यही price और OI confirmation बनी रहती है, तो "+("ऊपर की तरफ दबाव बने रहने की संभावना है।" if report["signal"]=="तेजी का झुकाव" else "नीचे की तरफ दबाव बने रहने की संभावना है।" if report["signal"]=="मंदी का झुकाव" else "दिशा स्पष्ट होने तक sideways/mixed चाल संभव है।"))
         st.caption("यह conditional scenario है, निश्चित भविष्यवाणी नहीं। अगले 30 मिनट के वास्तविक कारण केवल इस डेटा से सिद्ध नहीं होते; समाचार/घोषणा अलग से verify करनी होगी।")
-        gemini_key = str(st.secrets.get('GEMINI_API_KEY', '')).strip()
-        openai_key = str(st.secrets.get('OPENAI_API_KEY', '')).strip()
-        if gemini_key or openai_key:
+        if str(st.secrets.get('OPENAI_API_KEY', '')).strip():
             window_key = int(now.timestamp() // 1800)
             if st.session_state.get('nmg_astra_30m_window') != window_key:
                 evidence = {'start_ist':old['time'].isoformat(),'end_ist':now.isoformat(),'spot_start':old.get('spot'),'spot_now':snap.get('spot'),'comparison':{k:v for k,v in report.items() if k != 'premium_changes'},'largest_premium_changes':premium_df.head(8).to_dict('records') if not premium_df.empty else []}
                 prompt = 'Explain this actual NIFTY option-chain 30-minute comparison in simple Hindi. Explain point and percentage move, CE/PE OI, PCR and premiums, evidence-based bias, conditional next-30-minute scenarios, invalidation and data gaps. Never invent news causes or guarantee returns. Data: ' + json.dumps(evidence,ensure_ascii=False,default=str)
+                body = {'model':(str(st.secrets.get('OPENAI_MODEL','')).strip() or 'gpt-6.3-astra'),'instructions':'Cautious Indian derivatives analyst. Only infer from supplied data. Answer in simple Hindi; never fabricate prices, news or certainty.','input':prompt,'reasoning':{'effort':'high'},'max_output_tokens':1200,'store':False}
+                request = urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+str(st.secrets.get('OPENAI_API_KEY')).strip()},method='POST')
                 try:
-                    if gemini_key:
-                        st.session_state['nmg_astra_30m_text'] = ai(prompt, gemini_key)
-                    else:
-                        model = str(st.secrets.get('OPENAI_MODEL', '')).strip() or 'gpt-6.3-astra'
-                        body = {'model':model,'instructions':'Cautious Indian derivatives analyst. Only infer from supplied data. Answer in simple Hindi; never fabricate prices, news or certainty.','input':prompt,'reasoning':{'effort':'high'},'max_output_tokens':1200,'store':False}
-                        request = urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode('utf-8'),headers={'Content-Type':'application/json','Authorization':'Bearer '+openai_key},method='POST')
-                        with urllib.request.urlopen(request,timeout=90) as response: result=json.loads(response.read().decode('utf-8'))
-                        st.session_state['nmg_astra_30m_text']=' '.join(part.get('text','') for item in result.get('output',[]) if item.get('type')=='message' for part in item.get('content',[]) if part.get('type')=='output_text').strip()
-                except Exception as exc:
-                    st.session_state['nmg_astra_30m_text']='AI विश्लेषण उपलब्ध नहीं: '+str(exc)[:250]
+                    with urllib.request.urlopen(request,timeout=90) as response: result=json.loads(response.read().decode('utf-8'))
+                    st.session_state['nmg_astra_30m_text']=' '.join(part.get('text','') for item in result.get('output',[]) if item.get('type')=='message' for part in item.get('content',[]) if part.get('type')=='output_text').strip()
+                except Exception as exc: st.session_state['nmg_astra_30m_text']='Astra विश्लेषण उपलब्ध नहीं: '+str(exc)[:250]
                 st.session_state['nmg_astra_30m_window']=window_key
-            st.markdown('### AI की व्याख्या')
-            st.markdown(st.session_state.get('nmg_astra_30m_text') or 'AI report अभी उपलब्ध नहीं है।')
+            st.markdown('### ChatGPT Astra की व्याख्या')
+            st.markdown(st.session_state.get('nmg_astra_30m_text') or 'Astra report अभी उपलब्ध नहीं है।')
         else:
-            st.caption('AI auto-report के लिए Streamlit Secrets में GEMINI_API_KEY जोड़ें।')
+            st.caption('Astra auto-report के लिए Streamlit Secrets में OPENAI_API_KEY जोड़ें।')
+        st.info("OI totals केवल API से लौटे strikes के हैं; premium median केवल समान returned contracts का है। Strike set बदलने पर तुलना प्रभावित हो सकती है।")
 
     cols=[x for x in ["strike","option_type","symbol","ltp","ltp_change_pct","oi","change_oi","volume","bid_price","ask_price","previous_oi"] if x in chain.columns]
     st.dataframe(chain[cols].sort_values(["strike","option_type"]),use_container_width=True,hide_index=True)
