@@ -100,14 +100,9 @@ def fetch_macro_news(limit=80):
     return items[:limit], errors
 
 
-def openai_responses_text(*args, **kwargs):
-    """Paid AI provider deliberately disabled; no outbound OpenAI requests are made."""
-    raise RuntimeError("Paid AI API disabled; use free market-data and deterministic analysis.")
-
 def analyze_news_with_gemini(items, market_context):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    openai_key = ""
-    if not api_key and not openai_key:
+    if not api_key:
         return {"status": "needs_secret", "message": "GEMINI_API_KEY is not configured in GitHub Actions Secrets.", "results": []}
     results = []
     for offset in range(0, len(items), 6):
@@ -124,15 +119,12 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
         req = urllib.request.Request(
             "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST") if not openai_key else None
+            headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
         last_error = None
         for attempt in range(3):
             try:
-                if openai_key:
-                    raw = openai_responses_text(prompt, 6500)
-                else:
-                    with urllib.request.urlopen(req, timeout=90) as response:
-                        data = json.loads(response.read().decode("utf-8"))
+                with urllib.request.urlopen(req, timeout=90) as response:
+                    data = json.loads(response.read().decode("utf-8"))
                     candidates = data.get("candidates") or []
                     parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
                     raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
@@ -191,13 +183,10 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST") if True else None
+        headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
     try:
-        if "":
-            raw = openai_responses_text(prompt, 6500)
-        else:
-            with urllib.request.urlopen(req, timeout=180) as response:
-                data = json.loads(response.read().decode("utf-8"))
+        with urllib.request.urlopen(req, timeout=180) as response:
+            data = json.loads(response.read().decode("utf-8"))
             candidates = data.get("candidates") or []
             parts = candidates[0].get("content",{}).get("parts",[]) if candidates else []
             raw = "".join(p.get("text","") for p in parts if p.get("text")).strip()
