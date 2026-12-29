@@ -34,20 +34,23 @@ def evaluate():
     # Find the shared token by metadata, not by a hard-coded admin email.
     # This survives account email changes and paginates beyond the first 100 users.
     token = None
-    for page in range(1, 51):
-        users_page = req(base + f"/auth/v1/admin/users?page={page}&per_page=100", key)
-        page_users = users_page.get("users", []) if isinstance(users_page, dict) else []
-        for user in page_users:
-            candidate = ((user.get("app_metadata") or {}).get("nmg_fyers_access_token"))
-            if candidate:
-                token = candidate
+    try:
+        for page in range(1, 51):
+            users_page = req(base + f"/auth/v1/admin/users?page={page}&per_page=100", key)
+            page_users = users_page.get("users", []) if isinstance(users_page, dict) else []
+            for user in page_users:
+                candidate = ((user.get("app_metadata") or {}).get("nmg_fyers_access_token"))
+                if candidate:
+                    token = candidate
+                    break
+            if token or len(page_users) < 100:
                 break
-        if token or len(page_users) < 100:
-            break
-    if not token:
-        raise RuntimeError("Shared FYERS token unavailable; Admin must connect/reconnect FYERS in NMG.")
-
-    client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
+        if not token:
+            raise RuntimeError("Shared FYERS token unavailable; Admin must connect/reconnect FYERS in NMG.")
+        client = fyersModel.FyersModel(client_id=app_id, token=token, is_async=False, log_path="")
+    except Exception as exc:
+        print("FYERS connection unavailable; evaluator skipped safely without inventing outcomes:", str(exc)[:250])
+        return
     query = urllib.parse.urlencode({
         "select": "id,created_at,market_date,symbol,option_type,start_premium,status",
         "status": "eq.pending", "order": "created_at.asc", "limit": "200"
