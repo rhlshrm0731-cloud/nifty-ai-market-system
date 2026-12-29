@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T15:34:34.238019+05:30",
+  "generated_at_ist": "2026-12-29T15:39:08.099272+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 359,
-  "market_snapshots_count": 35,
+  "historical_news_count": 365,
+  "market_snapshots_count": 36,
   "feed_errors": [],
   "news": [
     {
@@ -449,6 +449,86 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Procter & Gamble Health Limited",
+      "details": "Procter & Gamble Health Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PGHL_29122026153722_PGHLTradingWindowclosureLetter.pdf",
+      "date": "29-Dec-2026 15:38:01",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ORIENT CERATECH LIMITED",
+      "details": "ORIENT CERATECH LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ORIENTABRA_29122026153749_SE_Closure_of_Trading_Window_December_2026.pdf",
+      "date": "29-Dec-2026 15:37:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Fine Organic Industries Limited",
+      "details": "Fine Organic Industries Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
+      "link": "https://nsearchives.nseindia.in/corporate/FINEORG_29122026153719_FOILCreditintimation.pdf",
+      "date": "29-Dec-2026 15:37:50",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Gujarat Victory Forgings Limited",
+      "details": "GUJARAT VICTORY FORGINGS LIMITED has informed the Exchange about Board Meeting to be held on 02-Jan-2027 to inter-alia consider and approve the Unaudited Financial results of the Company for the Quarterly ended September 2026 . |SUBJECT: Board Meeting Intimation",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_28283_WebXMLFile_20261229_153745259.xml",
+      "date": "29-Dec-2026 15:37:46",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Trust Investment Advisors Private Limited",
+      "details": "Beacon Trusteeship Limited has informed the exchange for Trust Investment Advisors Private Limited regarding NOC/No dues certificate/consent/permission of ISIN INE723X07299  for the FY 2026-2027  |SUBJECT: NOC/No dues certificate/consent/permission",
+      "link": "https://nsearchives.nseindia.in/obj/latest/corporates/announcements/DT_DISCLOSURE/BTL_29122026153743_PariPassuNOC.pdf",
+      "date": "29-Dec-2026 15:37:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Indoco Remedies Limited",
+      "details": "Indoco Remedies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/INDOCO_29122026153700_TW.pdf",
+      "date": "29-Dec-2026 15:37:22",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sonata Software Limited",
+      "details": "Sonata Software Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SONATSOFTW_29122026153527_seintimationtradingwindowclosure.pdf",
+      "date": "29-Dec-2026 15:36:13",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Seamec Limited",
+      "details": "Seamec Limited has informed the Exchange regarding \"Offhire of vessel Seamec Diamond''. |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/SEAMECLTD_29122026153357_NSEBSEIntimationoffhire29122026.pdf",
+      "date": "29-Dec-2026 15:35:24",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Kfin Technologies Limited",
+      "details": "Kfin Technologies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/KFINTECHNSE_29122026153410_Intimation.pdf",
+      "date": "29-Dec-2026 15:34:38",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "ORIENT CERATECH LIMITED",
+      "details": "Orient Ceratech Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2342_WebXMLFile_20261229_153421124.xml",
+      "date": "29-Dec-2026 15:34:21",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Metropolis Healthcare Limited",
       "details": "Metropolis Healthcare Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/METROPOLIS_29122026152817_Signed_Closure_of_Trading_Window.pdf",
@@ -468,7 +548,7 @@
       "title": "ICICI Securities Limited",
       "details": "Record Date Updates |SUBJECT: Record Date Updates",
       "link": "https://nsearchives.nseindia.in/content/debt/WDM/ISEC_DEBT_29122026153207_RECORD_DATE_FEB2027_NSE_A.pdf",
-      "date": "29-Dec-2026 15:33:53",
+      "date": "29-Dec-2026 15:33:55",
       "source": "NSE",
       "category": "India • Corporate"
     },
@@ -567,86 +647,6 @@
       "date": "29-Dec-2026 15:25:22",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "STL Global Limited",
-      "details": "STL Global Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SGL_29122026152441_Closure_Trading_Window.pdf",
-      "date": "29-Dec-2026 15:24:51",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Cholamandalam Financial Holdings Limited",
-      "details": "Cholamandalam Financial Holdings Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/9500179438_29122026152356_SEIntimation.pdf",
-      "date": "29-Dec-2026 15:24:20",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Tata Motors Limited",
-      "details": "Tata Motors Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/TML2_29122026152258_Outcomeofpostalballot.pdf",
-      "date": "29-Dec-2026 15:24:19",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Akshar Spintex Limited",
-      "details": "Akshar Spintex Limited has informed the Exchange regarding Proceedings of Adjourned Annual General Meeting held on Tuesday, December 29, 2026 |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/AKSHAR_29122026152216_Summary_or_Outcome_of_Adjourned_AGM_SIGNED.pdf",
-      "date": "29-Dec-2026 15:23:41",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Prince Pipes And Fittings Limited",
-      "details": "PRINCE PIPES AND FITTINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17667_WebXMLFile_20261229_152245272.xml",
-      "date": "29-Dec-2026 15:22:46",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Patel Engineering Limited",
-      "details": "Patel Engineering Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/PATELENG_29122026152224_SEIntimationtradingwindowclosureDecember2026.pdf",
-      "date": "29-Dec-2026 15:22:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Tieramet Limited",
-      "details": "Pursuant to Regulation 7(2)(b) of the SEBI PIT Regulations, we are enclosing herewith the disclosure received by the Company in form B from Shri Devendra Surana, Promoter of the Company, with respect to the purchase of equity shares of the Company through Stock Exchange |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/TIERAMET_29122026152220_PITDisclosureReg7_2_.pdf",
-      "date": "29-Dec-2026 15:22:31",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "The Peria Karamalai Tea & Produce Company Limited",
-      "details": "The Peria Karamalai Tea & Produce Company Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/PKTEA_29122026152144_NewspaperIntimation.pdf",
-      "date": "29-Dec-2026 15:22:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Cholamandalam Financial Holdings Limited",
-      "details": "CHOLAMANDALAM FINANCIAL HOLDINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15476_WebXMLFile_20261229_152218154.xml",
-      "date": "29-Dec-2026 15:22:18",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Nilkamal Limited",
-      "details": "NILKAMAL LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_914_WebXMLFile_20261229_152204261.xml",
-      "date": "29-Dec-2026 15:22:06",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
@@ -662,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,194–25,253 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,047–25,400 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,098–25,452 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25100.52,
-      24977.58,
+      25134.78,
+      24994.72,
       25141.8
     ],
     "resistance_levels": [
-      25387.67,
-      25551.88,
+      25421.93,
+      25569.01,
       26142.05
     ],
-    "chart_reading": "Close 25223.45; SMA20 25685.38; SMA50 24851.72; RSI14 45.0; ATR14 294.4.",
+    "chart_reading": "Close 25274.85; SMA20 25687.95; SMA50 24852.74; RSI14 46.2; ATR14 294.4.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,35 +697,35 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:34:34.238019+05:30",
+    "generated_at_ist": "2026-12-29T15:39:08.099272+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "HTTP Error 503: Service Unavailable",
+    "ai_message": "HTTP Error 429: Too Many Requests",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25223.45,
-      "sma20": 25685.38,
-      "sma50": 24851.72,
-      "rsi14": 45.04,
+      "last_close": 25274.85,
+      "sma20": 25687.95,
+      "sma50": 24852.74,
+      "rsi14": 46.16,
       "atr14_points": 294.44,
-      "five_session_change_pct": -1.33,
+      "five_session_change_pct": -1.13,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25141.8,
       "classic_pivot_levels": {
-        "pivot": 25264.73,
-        "support_1": 25100.52,
-        "support_2": 24977.58,
-        "resistance_1": 25387.67,
-        "resistance_2": 25551.88
+        "pivot": 25281.87,
+        "support_1": 25134.78,
+        "support_2": 24994.72,
+        "resistance_1": 25421.93,
+        "resistance_2": 25569.01
       },
       "indicative_atr_close_range": [
-        25046.79,
-        25400.11
+        25098.19,
+        25451.51
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

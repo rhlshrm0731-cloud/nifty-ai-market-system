@@ -1,10 +1,10 @@
 {
-  "generated_at_ist": "2026-12-29T15:34:34.238019+05:30",
+  "generated_at_ist": "2026-12-29T15:39:08.099272+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
-    "advances": 41,
-    "declines": 8,
+    "advances": 40,
+    "declines": 9,
     "unchanged": 1
   },
   "indices": [
@@ -84,11 +84,11 @@
       "name": "FTSE 100",
       "symbol": "^FTSE",
       "status": "ok",
-      "latest": 10946.97,
-      "change_pct": -0.03,
+      "latest": 10944.07,
+      "change_pct": -0.06,
       "open": 10950.35,
       "high": 10952.85,
-      "low": 10946.97,
+      "low": 10943.65,
       "volume": 0,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
@@ -96,11 +96,11 @@
       "name": "DAX",
       "symbol": "^GDAXI",
       "status": "ok",
-      "latest": 26471.7,
-      "change_pct": -0.02,
+      "latest": 26473.62,
+      "change_pct": -0.01,
       "open": 26476.07,
       "high": 26482.38,
-      "low": 26471.7,
+      "low": 26464.9,
       "volume": 0,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
@@ -146,12 +146,12 @@
       "name": "Apollo Hospitals",
       "symbol": "APOLLOHOSP.NS",
       "status": "ok",
-      "latest": 9451.0,
-      "change_pct": 0.25,
+      "latest": 9460.0,
+      "change_pct": 0.35,
       "open": 9421.5,
       "high": 9460.0,
       "low": 9421.0,
-      "volume": 21671,
+      "volume": 24924,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -182,12 +182,12 @@
       "name": "Bajaj Auto",
       "symbol": "BAJAJ-AUTO.NS",
       "status": "ok",
-      "latest": 10393.0,
-      "change_pct": 0.07,
+      "latest": 10375.0,
+      "change_pct": -0.11,
       "open": 10386.0,
-      "high": 10400.0,
-      "low": 10384.0,
-      "volume": 12201,
+      "high": 10401.0,
+      "low": 10375.0,
+      "volume": 12969,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -242,12 +242,12 @@
       "name": "Cipla",
       "symbol": "CIPLA.NS",
       "status": "ok",
-      "latest": 1512.1,
-      "change_pct": 0.04,
+      "latest": 1512.9,
+      "change_pct": 0.09,
       "open": 1511.4,
-      "high": 1512.1,
+      "high": 1513.0,
       "low": 1507.0,
-      "volume": 125494,
+      "volume": 131377,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -278,12 +278,12 @@
       "name": "Eicher Motors",
       "symbol": "EICHERMOT.NS",
       "status": "ok",
-      "latest": 8394.0,
-      "change_pct": 0.01,
+      "latest": 8400.0,
+      "change_pct": 0.08,
       "open": 8381.5,
-      "high": 8399.0,
+      "high": 8400.0,
       "low": 8381.0,
-      "volume": 14769,
+      "volume": 16081,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -319,7 +319,7 @@
       "open": 1390.0,
       "high": 1392.4,
       "low": 1389.8,
-      "volume": 104302,
+      "volume": 108769,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -398,12 +398,12 @@
       "name": "Infosys",
       "symbol": "INFY.NS",
       "status": "ok",
-      "latest": 1084.5,
-      "change_pct": 0.18,
+      "latest": 1084.2,
+      "change_pct": 0.16,
       "open": 1082.6,
       "high": 1084.9,
       "low": 1081.5,
-      "volume": 232588,
+      "volume": 247373,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -614,12 +614,12 @@
       "name": "Tata Motors",
       "symbol": "TMPV.NS",
       "status": "ok",
-      "latest": 245.65,
-      "change_pct": -0.1,
+      "latest": 245.4,
+      "change_pct": -0.2,
       "open": 245.85,
       "high": 245.95,
       "low": 245.4,
-      "volume": 769123,
+      "volume": 791478,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -650,12 +650,12 @@
       "name": "Tech Mahindra",
       "symbol": "TECHM.NS",
       "status": "ok",
-      "latest": 898.8,
-      "change_pct": 0.45,
+      "latest": 899.9,
+      "change_pct": 0.58,
       "open": 894.8,
-      "high": 899.5,
+      "high": 899.9,
       "low": 894.75,
-      "volume": 190413,
+      "volume": 198159,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -674,12 +674,12 @@
       "name": "Titan",
       "symbol": "TITAN.NS",
       "status": "ok",
-      "latest": 4757.7,
-      "change_pct": 0.21,
+      "latest": 4759.0,
+      "change_pct": 0.23,
       "open": 4747.9,
-      "high": 4758.7,
+      "high": 4759.9,
       "low": 4746.1,
-      "volume": 30456,
+      "volume": 32729,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -721,6 +721,18 @@
   ],
   "top_gainers": [
     {
+      "name": "Tech Mahindra",
+      "symbol": "TECHM.NS",
+      "status": "ok",
+      "latest": 899.9,
+      "change_pct": 0.58,
+      "open": 894.8,
+      "high": 899.9,
+      "low": 894.75,
+      "volume": 198159,
+      "candle_date": "2026-12-29 15:15:00+05:30"
+    },
+    {
       "name": "Sun Pharma",
       "symbol": "SUNPHARMA.NS",
       "status": "ok",
@@ -730,18 +742,6 @@
       "high": 2168.6,
       "low": 2153.0,
       "volume": 149018,
-      "candle_date": "2026-12-29 15:15:00+05:30"
-    },
-    {
-      "name": "Tech Mahindra",
-      "symbol": "TECHM.NS",
-      "status": "ok",
-      "latest": 898.8,
-      "change_pct": 0.45,
-      "open": 894.8,
-      "high": 899.5,
-      "low": 894.75,
-      "volume": 190413,
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
@@ -783,6 +783,18 @@
   ],
   "top_losers": [
     {
+      "name": "Tata Motors",
+      "symbol": "TMPV.NS",
+      "status": "ok",
+      "latest": 245.4,
+      "change_pct": -0.2,
+      "open": 245.85,
+      "high": 245.95,
+      "low": 245.4,
+      "volume": 791478,
+      "candle_date": "2026-12-29 15:15:00+05:30"
+    },
+    {
       "name": "Bajaj Finserv",
       "symbol": "BAJAJFINSV.NS",
       "status": "ok",
@@ -819,27 +831,15 @@
       "candle_date": "2026-12-29 15:15:00+05:30"
     },
     {
-      "name": "Hindalco",
-      "symbol": "HINDALCO.NS",
+      "name": "Bajaj Auto",
+      "symbol": "BAJAJ-AUTO.NS",
       "status": "ok",
-      "latest": 903.55,
+      "latest": 10375.0,
       "change_pct": -0.11,
-      "open": 904.5,
-      "high": 906.1,
-      "low": 901.3,
-      "volume": 343449,
-      "candle_date": "2026-12-29 15:15:00+05:30"
-    },
-    {
-      "name": "Mahindra & Mahindra",
-      "symbol": "M&M.NS",
-      "status": "ok",
-      "latest": 3434.0,
-      "change_pct": -0.1,
-      "open": 3436.2,
-      "high": 3442.0,
-      "low": 3427.5,
-      "volume": 95241,
+      "open": 10386.0,
+      "high": 10401.0,
+      "low": 10375.0,
+      "volume": 12969,
       "candle_date": "2026-12-29 15:15:00+05:30"
     }
   ]
