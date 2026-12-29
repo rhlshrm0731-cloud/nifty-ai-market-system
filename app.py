@@ -921,6 +921,10 @@ elif _nmg_choice == "🕒 30 Minutes":
         st.caption("यह market research estimate है; guaranteed result या trade instruction नहीं।")
     elif _report.get("status") == "warming_up":
         st.info(_report.get("message", "पहला 30 मिनट का data window तैयार हो रहा है।"))
+    elif _report.get("status") == "needs_fyers_reconnect":
+        st.warning(_report.get("message", "Admin को FYERS दोबारा connect करना होगा।"))
+    elif _report.get("status") == "fyers_unavailable":
+        st.warning(_report.get("message", "FYERS data अभी उपलब्ध नहीं है; दोबारा कोशिश होगी।"))
     else:
         st.info("पहला 30-minute forecast अगले NSE सत्र में अपने-आप बनेगा।")
 st.stop()
