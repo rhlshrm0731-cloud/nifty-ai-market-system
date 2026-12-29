@@ -334,35 +334,46 @@ def render(is_admin=False, shared_token="", shared_token_saved_at="", save_share
         st.markdown('<div class="nmg-hero"><div class="nmg-kicker">NMG • ADMIN RESEARCH</div><div class="nmg-hero-title">NIFTY OPTION CHAIN INTELLIGENCE</div><div class="nmg-hero-sub">OI • PCR • Volume • Bid/ask depth • Strike pressure • Research</div><div class="nmg-live-line">DATA-FIRST ANALYSIS • NO ORDER EXECUTION</div></div>',unsafe_allow_html=True)
     else:
         st.subheader("NIFTY Market Analysis")
+
     if is_admin:
         fyers_connection_panel(save_shared_token=save_shared_token, shared_token=shared_token)
-    if shared_token:
-        app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
-        # Raw feed and provider diagnostics are Admin-only. Regular users see
-        # only the finished NMG predictor interface, never FYERS internals.
-        if is_admin:
-            live_tab, predictor_tab = st.tabs(["📡 Live Option Chain (Admin)", "🧠 AI Premium Move Predictor"])
-            with live_tab:
+        if shared_token_saved_at:
+            st.caption("Shared FYERS token last saved: " + str(shared_token_saved_at) + " • Token value is hidden.")
+        live_tab, predictor_tab = st.tabs(["📡 Live Option Chain (Admin)", "🧠 AI Premium Move Predictor"])
+        with live_tab:
+            if shared_token:
+                app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
                 render_live_chain(shared_token, app_id)
-        else:
-            predictor_tab = st.container()
+            else:
+                st.warning("Shared FYERS token database से नहीं मिला। ऊपर Connect / Reconnect FYERS से दोबारा जोड़ें।")
         with predictor_tab:
-            try:
-                _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
-                opt_types = raw["option_type"].astype(str).str.upper()
-                spot_rows = raw[opt_types.eq("")]
-                spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
-                chain = raw[opt_types.isin(["CE","PE"])].copy()
-                from nmg_premium_predictor import render_premium_predictor
-                render_premium_predictor(chain, spot, is_admin=is_admin)
-            except Exception as exc:
-                if is_admin:
+            if not shared_token:
+                st.info("Predictor शुरू करने से पहले Admin FYERS token connect करें।")
+            else:
+                app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
+                try:
+                    _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
+                    opt_types = raw["option_type"].astype(str).str.upper()
+                    spot_rows = raw[opt_types.eq("")]
+                    spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+                    chain = raw[opt_types.isin(["CE","PE"])].copy()
+                    from nmg_premium_predictor import render_premium_predictor
+                    render_premium_predictor(chain, spot, is_admin=True)
+                except Exception as exc:
                     st.error("AI Premium Move Predictor को live FYERS snapshot नहीं मिला: " + str(exc)[:350])
-                    st.info("पहले Live Option Chain (Admin) में FYERS Reconnect पूरा करें। Valid token आने के बाद Predictor में ‘इस समय का नया analysis चलाएँ’ दबाएँ।")
-                else:
-                    st.warning("अभी live market data उपलब्ध नहीं है। Admin connection ठीक होने के बाद Refresh करें।")
+                    st.info("Live Option Chain tab में FYERS response जाँचें। Token invalid हो तो Reconnect करें।")
     else:
-        if is_admin:
-            st.warning("Live data feed connected नहीं है। Admin को connection पूरा करना होगा।")
-        else:
-            st.info("अभी विश्लेषण उपलब्ध नहीं है। कृपया बाद में कोशिश करें।")
+        if not shared_token:
+            st.info("अभी live विश्लेषण उपलब्ध नहीं है। Admin connection ठीक होने के बाद Refresh करें।")
+            return
+        app_id = str(st.secrets.get("FYERS_APP_ID", "")).strip()
+        try:
+            _, raw = fetch_live_fyers_chain(shared_token, app_id, 20)
+            opt_types = raw["option_type"].astype(str).str.upper()
+            spot_rows = raw[opt_types.eq("")]
+            spot = float(spot_rows.iloc[0]["ltp"]) if not spot_rows.empty and pd.notna(spot_rows.iloc[0].get("ltp")) else None
+            chain = raw[opt_types.isin(["CE","PE"])].copy()
+            from nmg_premium_predictor import render_premium_predictor
+            render_premium_predictor(chain, spot, is_admin=False)
+        except Exception as exc:
+            st.warning("अभी live market data उपलब्ध नहीं है: " + str(exc)[:250])
