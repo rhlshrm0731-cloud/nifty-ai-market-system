@@ -717,29 +717,8 @@ with st.container():
     if top_b.button("Logout", key="nmg_simple_logout"):
         _nmg_logout()
 
-# Admin-only approval and private model scorecard. Never render these to users.
+# Admin-only private model scorecard. Public users do not require manual approval.
 if st.session_state.auth_role == "admin":
-    with st.expander("👑 Admin: नए अकाउंट मंजूर करें", expanded=False):
-        if not SUPABASE_SERVICE_ROLE_KEY:
-            st.warning("Admin approval के लिए SUPABASE_SERVICE_ROLE_KEY आवश्यक है।")
-        else:
-            try:
-                _people = supabase_admin_users()
-                _pending = [u for u in _people if u.get("email") and u.get("email_confirmed_at")
-                            and not (u.get("app_metadata") or {}).get("nmg_approved")
-                            and str(u.get("email","")).lower() != ADMIN_EMAIL]
-                if not _pending:
-                    st.caption("कोई verified pending account नहीं है।")
-                for _person in _pending:
-                    _email = str(_person.get("email"))
-                    _left, _right = st.columns([3, 1])
-                    _left.write(_email)
-                    if _right.button("Approve", key="nmg_approve_" + str(_person.get("id"))):
-                        set_user_approval(_email, True)
-                        st.success(_email + " को मंजूरी मिल गई।")
-                        st.rerun()
-            except Exception as _admin_error:
-                st.error("Approval list नहीं खुली: " + str(_admin_error)[:220])
     with st.expander("🔒 Admin only: Prediction का मूल्यांकन", expanded=False):
         _private_30m = _nmg_read_private_30m()
         _forecasts = _private_30m["forecasts"]
