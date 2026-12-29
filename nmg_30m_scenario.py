@@ -71,17 +71,17 @@ def private_cipher(service_key):
 
 def load_private(service_key):
     if not PRIVATE_STORE.exists():
-        return {"forecasts": [], "evaluations": []}
+        return {"forecasts": [], "evaluations": [], "alerts": []}
     try:
         raw = private_cipher(service_key).decrypt(PRIVATE_STORE.read_bytes())
         data = json.loads(raw.decode("utf-8"))
-        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", [])}
+        return {"forecasts": data.get("forecasts", []), "evaluations": data.get("evaluations", []), "alerts": data.get("alerts", [])}
     except (InvalidToken, ValueError, OSError) as exc:
         raise RuntimeError("Admin forecast archive decrypt नहीं हुआ; overwrite नहीं किया।") from exc
 
 
-def save_private(service_key, forecasts, evaluations, alerts):
-    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations, "alerts": alerts},
+def save_private(service_key, forecasts, evaluations, alerts=None):
+    raw = json.dumps({"forecasts": forecasts, "evaluations": evaluations, "alerts": alerts or []},
                      ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     PRIVATE_STORE.write_bytes(private_cipher(service_key).encrypt(raw))
 
