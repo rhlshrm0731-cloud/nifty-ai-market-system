@@ -198,14 +198,35 @@ def main():
         return
     data = response.get("data") or {}
     rows = data.get("optionsChain") or []
-    spot = float(data.get("underlyingValue") or 0)
-    call_oi = float(data.get("callOi") or 0)
-    put_oi = float(data.get("putOi") or 0)
+    spot = float(data.get("underlyingValue") or data.get("underlying_value") or 0)
+    call_oi = float(data.get("callOi") or data.get("call_oi") or 0)
+    put_oi = float(data.get("putOi") or data.get("put_oi") or 0)
+    # Some FYERS responses carry the underlying quote as a separate chain row.
+    if spot <= 0:
+        for quote in rows:
+            quote_kind = str(quote.get("option_type") or quote.get("optionType") or "").upper().strip()
+            quote_ltp = quote.get("ltp", quote.get("last_price"))
+            if quote_kind in ("", "XX", "INDEX") and quote_ltp is not None:
+                try:
+                    spot = float(quote_ltp)
+                    break
+                except (TypeError, ValueError):
+                    pass
     contracts = {}
     for index, row in enumerate(rows):
         # Some FYERS option-chain responses omit a trading symbol. Do not drop
         # otherwise valid CE/PE contracts solely for that optional field.
         kind = str(row.get("option_type") or row.get("optionType") or row.get("type") or "").upper().strip()
+        if kind in ("CALL", "C"):
+            kind = "CE"
+        elif kind in ("PUT", "P"):
+            kind = "PE"
+        if kind not in ("CE", "PE"):
+            descriptor = " ".join(str(row.get(k) or "") for k in ("symbol", "tradingsymbol", "ex_symbol", "description")).upper()
+            if descriptor.endswith("CE") or " CALL " in f" {descriptor} ":
+                kind = "CE"
+            elif descriptor.endswith("PE") or " PUT " in f" {descriptor} ":
+                kind = "PE"
         strike_value = row.get("strike_price", row.get("strikePrice", row.get("strike")))
         ltp_value = row.get("ltp", row.get("last_price"))
         symbol = str(row.get("symbol") or row.get("tradingsymbol") or row.get("fyToken") or "").strip()
