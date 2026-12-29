@@ -153,6 +153,10 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                 if isinstance(exc, urllib.error.HTTPError):
                     detail = exc.read().decode("utf-8", errors="replace")[:900]
                     last_error = RuntimeError(f"AI provider HTTP {exc.code}: {detail}")
+                    quota_exhausted = exc.code == 429 and any(term in detail.lower() for term in ("per_day", "per day", "quota exceeded", "daily quota"))
+                    if quota_exhausted:
+                        print("AI daily quota exhausted; stopping retries. Configure OPENAI_API_KEY for Astra fallback.")
+                        break
                     if exc.code in (400, 401, 403, 404):
                         print("AI news request rejected; not retrying a non-transient client error:", str(last_error)[:1000])
                         break
