@@ -1,6 +1,6 @@
 {
-  "generated_at_ist": "2026-12-29T15:39:08.099272+05:30",
-  "status": "partial",
+  "generated_at_ist": "2026-12-29T15:39:54.713109+05:30",
+  "status": "complete",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
@@ -449,6 +449,22 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Mallcom (India) Limited",
+      "details": "Mallcom (India) Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/MALLCOM_29122026153843_CTWQ3.pdf",
+      "date": "29-Dec-2026 15:39:28",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Reliance Industrial Infrastructure Limited",
+      "details": "Newspaper clippings  - Special Window for transfer and dematerialisation (demat) of physical shares: The newspaper clippings of the advertisement on the captioned subject published today i.e., December 29, 2026 in the newspapers viz., Financial Express (English) and Navshakti (Marathi) are enclosed for information and records. |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/mrunalvaidya_29122026153814_RIILADVTFINAL.pdf",
+      "date": "29-Dec-2026 15:38:46",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Procter & Gamble Health Limited",
       "details": "Procter & Gamble Health Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
       "link": "https://nsearchives.nseindia.in/corporate/PGHL_29122026153722_PGHLTradingWindowclosureLetter.pdf",
@@ -631,28 +647,163 @@
       "date": "29-Dec-2026 15:26:30",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "RBZ Jewellers Limited",
-      "details": "RBZ JEWELLERS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_22186_WebXMLFile_20261229_152546190.xml",
-      "date": "29-Dec-2026 15:25:47",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Inventure Growth & Securities Limited",
-      "details": "Inventure Growth & Securities Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/INVENTURE_29122026152452_IGSL_Trading_window_closure_Intimation_KL.pdf",
-      "date": "29-Dec-2026 15:25:22",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_",
-      "batch_start_id": 1
+      "id": 1,
+      "event_type": "Regulatory Compliance / Governance Directive",
+      "impact": "Mixed",
+      "impact_score": -4,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [
+        "BAJFINANCE",
+        "BAJAJFINSV",
+        "SHRIRAMFIN",
+        "CHOLAFIN",
+        "MUTHOOTFIN"
+      ],
+      "affected_sectors": [
+        "Financial Services",
+        "NBFC"
+      ],
+      "profit_valuation_channel": "Regulatory tightening -> Increased compliance and internal audit costs (higher OpEx) -> Marginally lower operating margins; however, improved governance reduces credit/tail risk leading to stable long-term valuation multiples.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "Detailed guidelines text cut off; specific incremental compliance expenditure figures are not disclosed."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Impact is largely operational/procedural for large NBFCs that already comply with strict controls; effective date is April 1, 2027.",
+      "facts": "RBI issued the Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026, consolidating instructions on risk management, compliance, and internal audit, effective April 1, 2027.",
+      "assumptions": "Large listed NBFCs will incur minor incremental overhead costs to streamline governance structures.",
+      "missing_data": "Full text of the amendments outlining exact staffing, committee structures, and reporting changes."
+    },
+    {
+      "id": 2,
+      "event_type": "Regulatory Compliance / Governance Directive",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Banking",
+        "Rural Co-operative Banking"
+      ],
+      "profit_valuation_channel": "Governance and control functions consolidated for rural co-operatives; non-listed sector, no direct impact on listed equities or NIFTY.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "Entity class consists entirely of unlisted rural co-operative banks."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Rural co-operative banks are unlisted entities not tracked within NIFTY 50.",
+      "facts": "RBI released Second Amendment Directions, 2026 for Rural Co-operative Banks governance (effective July 1, 2027), harmonizing risk, compliance, and internal audit rules.",
+      "assumptions": "None required for listed equity valuation.",
+      "missing_data": "None."
+    },
+    {
+      "id": 3,
+      "event_type": "Regulatory Compliance / Governance Directive",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Banking",
+        "Urban Co-operative Banking"
+      ],
+      "profit_valuation_channel": "Enhanced governance mandates for Urban Co-operative Banks; these are unlisted mutual/co-operative institutions without equity market presence.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "Unlisted institutions only."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "No representation of Urban Co-operative Banks in NIFTY 50.",
+      "facts": "RBI amended governance guidelines for Urban Co-operative Banks covering control functions, taking effect April 1, 2027.",
+      "assumptions": "None.",
+      "missing_data": "None."
+    },
+    {
+      "id": 4,
+      "event_type": "Regulatory Compliance / Governance Directive",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Financial Services",
+        "Development Financial Institutions"
+      ],
+      "profit_valuation_channel": "Prescribes governance and control roles (risk, compliance, audit) for All India Financial Institutions (NABARD, NHB, EXIM, SIDBI, NaBFID). These are quasi-sovereign or statutory unlisted entities.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "AIFIs are unlisted statutory entities."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "No listed public AIFI shares trade on NIFTY.",
+      "facts": "RBI issued AIFI Miscellaneous Amendment Directions, 2026 regulating control functions, taking effect July 1, 2027.",
+      "assumptions": "No direct secondary spillover to scheduled commercial banks.",
+      "missing_data": "None."
+    },
+    {
+      "id": 5,
+      "event_type": "US Banking Regulation / Payments Infrastructure",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Financial Technology",
+        "US Banking"
+      ],
+      "profit_valuation_channel": "Rule changes FedNow access for US small banks via intermediaries; negligible financial impact on Indian listed equity landscape.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "Domestic US payment operations regulation without quantifiable linkage to Indian corporate earnings."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Domestic US payment rail structural change has zero weight or materiality on Indian indices.",
+      "facts": "US Federal Reserve finalized a rule permitting US banks/credit unions to use intermediaries for FedNow transfers.",
+      "assumptions": "Indian IT exporters have negligible direct revenue dependency on FedNow intermediary rule modifications.",
+      "missing_data": "None."
+    },
+    {
+      "id": 6,
+      "event_type": "Central Bank Communication",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Global Macro"
+      ],
+      "profit_valuation_channel": "Without content, macro implications on ECB rate trajectory or EUR/INR are indeterminable.",
+      "financial_math": {
+        "status": "unavailable",
+        "reason": "Interview content and details are missing entirely."
+      },
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "No context or factual data provided to alter market expectations.",
+      "facts": "ECB Chief Economist Philip R. Lane conducted an interview with Le Monde; text is empty in the report.",
+      "assumptions": "None made due to lack of text.",
+      "missing_data": "Full text or summary of Philip R. Lane's statements."
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -697,7 +848,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T15:39:08.099272+05:30",
+    "generated_at_ist": "2026-12-29T15:39:54.713109+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",

@@ -14,8 +14,8 @@
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
 - Hang Seng: 22,496.09 (+0.05%)
-- FTSE 100: 10,944.07 (-0.06%)
-- DAX: 26,473.62 (-0.01%)
+- FTSE 100: 10,945.44 (-0.04%)
+- DAX: 26,475.40 (-0.00%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
@@ -40,12 +40,32 @@
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
 - Historical news retained: 365 | Market snapshots retained: 36
-- AI analysis status: partial
+- AI analysis status: complete
 - AI status: Analysis is directional; unavailable financial inputs are not fabricated.
-- AI batch error: AI provider HTTP 429: {
-  "error": {
-    "code": 429,
-    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_
+- Mixed | Regulatory Compliance / Governance Directive | NIFTY: Neutral (0)
+  - Regulatory tightening -> Increased compliance and internal audit costs (higher OpEx) -> Marginally lower operating margins; however, improved governance reduces credit/tail risk leading to stable long-term valuation multiples.
+  - Companies: BAJFINANCE, BAJAJFINSV, SHRIRAMFIN, CHOLAFIN, MUTHOOTFIN
+  - Missing data: Full text of the amendments outlining exact staffing, committee structures, and reporting changes.
+- Neutral | Regulatory Compliance / Governance Directive | NIFTY: Neutral (0)
+  - Governance and control functions consolidated for rural co-operatives; non-listed sector, no direct impact on listed equities or NIFTY.
+  - Companies: No company-level detail returned
+  - Missing data: None.
+- Neutral | Regulatory Compliance / Governance Directive | NIFTY: Neutral (0)
+  - Enhanced governance mandates for Urban Co-operative Banks; these are unlisted mutual/co-operative institutions without equity market presence.
+  - Companies: No company-level detail returned
+  - Missing data: None.
+- Neutral | Regulatory Compliance / Governance Directive | NIFTY: Neutral (0)
+  - Prescribes governance and control roles (risk, compliance, audit) for All India Financial Institutions (NABARD, NHB, EXIM, SIDBI, NaBFID). These are quasi-sovereign or statutory unlisted entities.
+  - Companies: No company-level detail returned
+  - Missing data: None.
+- Neutral | US Banking Regulation / Payments Infrastructure | NIFTY: Neutral (0)
+  - Rule changes FedNow access for US small banks via intermediaries; negligible financial impact on Indian listed equity landscape.
+  - Companies: No company-level detail returned
+  - Missing data: None.
+- Neutral | Central Bank Communication | NIFTY: Neutral (0)
+  - Without content, macro implications on ECB rate trajectory or EUR/INR are indeterminable.
+  - Companies: No company-level detail returned
+  - Missing data: Full text or summary of Philip R. Lane's statements.
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
