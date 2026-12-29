@@ -63,6 +63,8 @@ jobs:
           # Rebase generated artifacts on the latest main without ever staging
           # unrelated source changes from an old Actions checkout.
           git fetch origin main
+          # Discard generated working-tree changes only after preserving the report copy.
+          git reset --hard origin/main
           git checkout -B nmg-report-publish origin/main
           rm -rf reports
           mkdir -p reports
