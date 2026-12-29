@@ -843,6 +843,38 @@ if _nmg_choice == "📅 Daily NIFTY":
         st.caption("Opening और Closing अनुमान range हैं, निश्चित भाव नहीं। Market open पर live data से दोबारा जाँचें।")
     else:
         st.info("अगले कारोबारी दिन की रिपोर्ट अभी तैयार हो रही है।")
+    _news_report = _nmg_read_json("reports/news-impact.json")
+    st.markdown("### 📰 ताज़ा खबरों का बाजार पर असर")
+    _news_items = _news_report.get("new_analysis", []) if isinstance(_news_report, dict) else []
+    if _news_items:
+        st.caption("जाँच का तरीका: " + str(_news_report.get("status", "—")) +
+                   " • AI provider: " + str(_news_report.get("ai_status", "—")) +
+                   " • यह headline screening है; खबर का पूरा असर verify करना जरूरी है।")
+        for _news_item in _news_items[:6]:
+            _impact = str(_news_item.get("impact", "Neutral")).lower()
+            _impact_label = str(_news_item.get("impact", "Neutral"))
+            _headline = str(_news_item.get("headline", "Official news update"))
+            _nifty_impact = str(_news_item.get("nifty_impact", "Neutral"))
+            _source = str(_news_item.get("source", "Official feed"))
+            with st.container(border=True):
+                st.markdown("**" + _headline + "**")
+                st.caption(_source + " • NIFTY असर: " + _nifty_impact)
+                if _impact == "positive":
+                    st.success("असर: Positive • Score " + str(_news_item.get("impact_score", 0)))
+                elif _impact == "negative":
+                    st.error("असर: Negative • Score " + str(_news_item.get("impact_score", 0)))
+                elif _impact == "mixed":
+                    st.warning("असर: Mixed")
+                else:
+                    st.info("असर: Neutral")
+                if _news_item.get("analysis_source") == "rule_based_fallback":
+                    st.caption("Rule-based fallback • Low confidence • AI उपलब्ध नहीं था")
+                elif _news_item.get("profit_valuation_channel"):
+                    st.caption(str(_news_item.get("profit_valuation_channel"))[:500])
+                if _news_item.get("link"):
+                    st.markdown("[मूल खबर खोलें](" + str(_news_item.get("link")) + ")")
+    else:
+        st.info("अभी नई analysed खबर उपलब्ध नहीं है। अगले cloud refresh पर official feeds जाँची जाएँगी।")
 elif _nmg_choice == "🕒 30 Minutes":
     # Live option-chain analysis is available to every signed-in user.
     # Only the admin can save/replace the shared FYERS OAuth token.
