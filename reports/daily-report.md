@@ -1,6 +1,6 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 29-12-2026 04:07 PM IST
+- रिपोर्ट तैयार: 29-12-2026 04:08 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
@@ -14,8 +14,8 @@
 - S&P 500: 7,419.22 (+0.06%)
 - Nikkei 225: 60,707.72 (+0.10%)
 - Hang Seng: 22,496.09 (+0.05%)
-- FTSE 100: 10,939.29 (+0.01%)
-- DAX: 26,449.74 (-0.04%)
+- FTSE 100: 10,938.40 (+0.00%)
+- DAX: 26,449.38 (-0.04%)
 - KOSPI: 5,225.25 (-0.00%)
 
 ## Top Gainers
@@ -39,25 +39,25 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 401 | Market snapshots retained: 42
+- Historical news retained: 407 | Market snapshots retained: 43
 - News analysis mode: rule_based_fallback (rule-based fallback count: 6)
 - AI provider status: cooldown — AI provider cooldown active until 2026-12-30T00:00:00+05:30
 - Negative | Monetary policy | NIFTY: Negative (-15) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Negative | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-20) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-20) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Negative | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-20) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Negative | Monetary policy | NIFTY: Negative (-20) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 
@@ -69,4 +69,8 @@
 - 20-session high / low: 26,142.05 / 25,141.80
 - Classic Pivot S2/S1/P/R1/R2: 24,994.72 / 25,134.78 / 25,281.87 / 25,421.93 / 25,569.01
 - ATR volatility envelope (not directional forecast): 25,098.19–25,451.51
+- Historical analog sample: 15 similar sessions
+- Their next-session median return: -0.025%
+- Next-session up frequency: 46.7%
+- Similar past dates: 2026-06-05 (-1.043%), 2026-12-22 (0.239%), 2026-06-10 (-0.23%), 2026-12-21 (-0.381%), 2026-08-27 (0.352%), 2026-06-30 (0.587%), 2026-12-24 (0.436%), 2026-10-14 (1.656%), 2026-07-22 (-0.528%), 2026-06-03 (0.047%)
 - Outlook detail: AI report unavailable
