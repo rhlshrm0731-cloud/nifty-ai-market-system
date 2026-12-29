@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 from nifty_forecast import run_cycle as run_nifty_forecast_cycle
+from nmg_telegram import send_once
 
 IST = "Asia/Kolkata"
 OUT = Path("reports")
@@ -546,3 +547,74 @@ else:
 with (OUT / "daily-report.md").open("a", encoding="utf-8") as handle:
     handle.write("\n".join(outlook_lines) + "\n")
 print("NMG next-session chart/news outlook:", outlook.get("status"), "daily chart:", daily_chart_context.get("status"))
+
+# Telegram delivery: one after-close report plus deduplicated material-change alerts.
+# Yahoo candles are 15-minute candles; do not describe this field as a full-day move.
+nifty_row = next((x for x in indices if x.get("name") == "Nifty 50" and x.get("status") == "ok"), None)
+if nifty_row and nifty_row.get("change_pct") is not None:
+    nifty_move = float(nifty_row["change_pct"])
+    candle_label = str(nifty_row.get("candle_date") or now.strftime("%Y-%m-%d %H:%M"))
+    if abs(nifty_move) >= 0.45:
+        direction = "तेजी" if nifty_move > 0 else "गिरावट"
+        send_once(
+            "nifty-15m:" + candle_label + ":" + direction,
+            "🚨 NMG बड़ा बदलाव अलर्ट\\n"
+            f"NIFTY 50 में latest available 15-minute candle में {nifty_move:+.2f}% बदलाव ({direction})।\\n"
+            f"भाव: {nifty_row.get('latest', 'N/A')}\\n"
+            "यह Yahoo Finance का indicative data है; live exchange quote नहीं। पुष्टि के बिना trade न लें।"
+        )
+
+    movers = [x for x in valid if abs(float(x.get("change_pct") or 0)) >= 2.5]
+    if movers:
+        movers.sort(key=lambda x: abs(float(x.get("change_pct") or 0)), reverse=True)
+        labels = [f"{x['name']}: {float(x['change_pct']):+.2f}%" for x in movers[:5]]
+        send_once(
+            "stock-movers-15m:" + candle_label + ":" + ",".join(x["symbol"] for x in movers[:5]),
+            "⚡ NMG NIFTY 50 शेयर मूव अलर्ट\\n"
+            "Latest available 15-minute candle में असामान्य बदलाव:\\n"
+            + "\\n".join(labels)
+            + "\\nडेटा Yahoo Finance से है; हर शेयर का move अलग से verify करें।"
+        )
+
+# Notify only on newly analysed, high-impact news; the same headline is sent once.
+for news_result in ai_news.get("results", []):
+    if not isinstance(news_result, dict) or "batch_error" in news_result:
+        continue
+    score = news_result.get("nifty_score")
+    strength = str(news_result.get("strength", "")).lower()
+    if not isinstance(score, (int, float)) or abs(float(score)) < 55 or strength != "high":
+        continue
+    news_id = news_result.get("id")
+    source_item = new_news[int(news_id) - 1] if isinstance(news_id, int) and 1 <= news_id <= len(new_news) else {}
+    headline = str(source_item.get("title") or "नई high-impact market news")
+    link = str(source_item.get("link") or headline)
+    impact = str(news_result.get("nifty_impact") or news_result.get("impact") or "Mixed")
+    send_once(
+        "high-impact-news:" + link,
+        "📰 NMG HIGH IMPACT NEWS\\n"
+        f"{headline}\\nNIFTY प्रभाव: {impact} | Score: {score} | Strength: {news_result.get('strength', 'High')}\\n"
+        f"Source: {source_item.get('source', 'Official feed')}\\n{link}\\n"
+        "यह event-impact analysis है, buy/sell order नहीं।"
+    )
+
+# One consolidated after-close report per trading date (best-effort scheduler).
+if now.weekday() < 5 and now.hour == 15 and now.minute >= 30 and nifty_row:
+    report_key = "daily-report:" + now.date().isoformat()
+    gainers_text = ", ".join(f"{x['name']} {float(x['change_pct']):+.2f}%" for x in gainers[:3]) or "डेटा उपलब्ध नहीं"
+    losers_text = ", ".join(f"{x['name']} {float(x['change_pct']):+.2f}%" for x in losers[:3]) or "डेटा उपलब्ध नहीं"
+    outlook_bias = str(outlook.get("overall_bias") or outlook.get("status") or "डेटा अपर्याप्त")
+    supports = ", ".join(map(str, outlook.get("support_levels", [])[:3])) or "उपलब्ध नहीं"
+    resistances = ", ".join(map(str, outlook.get("resistance_levels", [])[:3])) or "उपलब्ध नहीं"
+    send_once(
+        report_key,
+        "📊 NMG DAILY NIFTY REPORT\\n"
+        f"तारीख: {now.strftime('%d-%m-%Y')} | NIFTY: {float(nifty_row['latest']):,.2f}\\n"
+        f"Latest 15m candle बदलाव: {float(nifty_row.get('change_pct') or 0):+.2f}%\\n"
+        f"Market breadth: Advances {adv} | Declines {dec} | Unchanged {flat}\\n"
+        f"Top gainers (latest candle): {gainers_text}\\n"
+        f"Top losers (latest candle): {losers_text}\\n"
+        f"Next-session view: {outlook_bias}\\nSupport: {supports}\\nResistance: {resistances}\\n"
+        f"News analysed: {len(ai_news.get('results', []))} | Data coverage: {len(valid)}/{len(stocks)} shares\\n"
+        "पूरा report: https://github.com/rhlshrm0731-cloud/nifty-ai-market-system/blob/main/reports/daily-report.md\\n"
+        "नोट: Yahoo candles delayed हो सकती हैं; यह research report है, guaranteed signal नहीं।"
+    )
