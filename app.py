@@ -807,6 +807,23 @@ if _nmg_choice == "📅 Daily NIFTY":
         _x1, _x2 = st.columns(2)
         _x1.metric("संभावित Opening", str(_daily.get("expected_open_zone", "उपलब्ध नहीं")))
         _x2.metric("संभावित Closing / दिन की Range", str(_daily.get("expected_close_zone", "उपलब्ध नहीं")))
+        _analogs = _daily.get("historical_analogs", {}) or {}
+        st.markdown("### 🧠 पुराने दिनों से आज की तुलना")
+        if _analogs.get("status") == "ok":
+            _ha, _hb, _hc = st.columns(3)
+            _ha.metric("मिलते-जुलते पुराने दिन", str(_analogs.get("sample_count", "—")))
+            _hb.metric("उनका अगले दिन का Median", f'{float(_analogs.get("next_session_return_median_pct", 0)):+.3f}%')
+            _hc.metric("अगले दिन ऊपर बंद हुए", f'{float(_analogs.get("next_session_up_frequency_pct", 0)):.1f}%')
+            st.write(_daily.get("historical_pattern_reading", ""))
+            _history_rows = _analogs.get("historical_days", [])
+            if _history_rows:
+                st.caption("सबसे मिलते-जुलते पुराने sessions और उनके अगले दिन का वास्तविक बदलाव:")
+                st.dataframe(pd.DataFrame(_history_rows).rename(columns={
+                    "date":"पुरानी तारीख","next_session_change_pct":"अगले दिन बदलाव %"
+                }), use_container_width=True, hide_index=True)
+            st.caption("यह historical sample comparison है, जीतने की probability नहीं; पुराने नतीजे भविष्य की गारंटी नहीं।")
+        else:
+            st.info(_daily.get("historical_pattern_reading", "पुराने दिनों से तुलना के लिए पर्याप्त data अभी नहीं।"))
         _x3, _x4 = st.columns(2)
         _sup = _daily.get("support_levels", [])
         _res = _daily.get("resistance_levels", [])
