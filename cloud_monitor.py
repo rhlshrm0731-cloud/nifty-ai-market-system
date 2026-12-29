@@ -352,6 +352,55 @@ def build_nifty_daily_chart_context():
         sma20 = float(close.rolling(20).mean().iloc[-1])
         sma50 = float(close.rolling(50).mean().iloc[-1])
         rsi14 = float(rsi.dropna().iloc[-1])
+        # Historical analog engine: compare the latest completed session with
+        # earlier sessions using only information available at each session close.
+        previous_close = close.shift(1)
+        daily_return = close.pct_change() * 100
+        range_pct = (high - low) / previous_close * 100
+        body_pct = (frame["Close"].astype(float) - frame["Open"].astype(float)) / previous_close * 100
+        five_day_return = close.pct_change(5) * 100
+        features = pd.DataFrame({
+            "daily_return_pct": daily_return,
+            "range_pct": range_pct,
+            "body_pct": body_pct,
+            "five_day_return_pct": five_day_return,
+            "rsi14": rsi
+        }, index=frame.index)
+        outcomes = pd.DataFrame({
+            "next_return_pct": (close.shift(-1) / close - 1) * 100,
+            "next_high_pct": (high.shift(-1) / close - 1) * 100,
+            "next_low_pct": (low.shift(-1) / close - 1) * 100
+        }, index=frame.index)
+        analogs = {"status":"insufficient_history","sample_count":0}
+        if len(features) >= 60:
+            current_features = features.iloc[-1]
+            candidates = features.iloc[:-1].join(outcomes.iloc[:-1]).dropna()
+            valid_current = current_features.dropna().index
+            if len(candidates) >= 40 and len(valid_current) >= 4:
+                cols = list(valid_current)
+                scale = candidates[cols].std().replace(0, 1).fillna(1)
+                distances = (((candidates[cols] - current_features[cols]) / scale) ** 2).mean(axis=1) ** 0.5
+                nearest = candidates.assign(_distance=distances).nsmallest(min(15, len(candidates)), "_distance")
+                next_returns = nearest["next_return_pct"].astype(float)
+                next_highs = nearest["next_high_pct"].astype(float)
+                next_lows = nearest["next_low_pct"].astype(float)
+                analogs = {
+                    "status":"ok","sample_count":int(len(nearest)),
+                    "historical_days":[
+                        {"date":str(idx.date()),"next_session_change_pct":round(float(row["next_return_pct"]),3)}
+                        for idx,row in nearest.iterrows()
+                    ],
+                    "next_session_return_median_pct":round(float(next_returns.median()),3),
+                    "next_session_return_mean_pct":round(float(next_returns.mean()),3),
+                    "next_session_return_p25_pct":round(float(next_returns.quantile(.25)),3),
+                    "next_session_return_p75_pct":round(float(next_returns.quantile(.75)),3),
+                    "next_session_up_days":int((next_returns > 0).sum()),
+                    "next_session_down_days":int((next_returns < 0).sum()),
+                    "next_session_up_frequency_pct":round(float((next_returns > 0).mean()*100),1),
+                    "next_session_high_excursion_median_pct":round(float(next_highs.median()),3),
+                    "next_session_low_excursion_median_pct":round(float(next_lows.median()),3),
+                    "method":"15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
+                }
         recent_high = float(high.tail(20).max())
         recent_low = float(low.tail(20).min())
         prior_close = float(close.iloc[-6]) if len(close) >= 6 else last
@@ -367,6 +416,7 @@ def build_nifty_daily_chart_context():
             "atr14_points":round(atr14,2),"five_session_change_pct":round(five_day_change,2),
             "recent_20_session_high":round(recent_high,2),"recent_20_session_low":round(recent_low,2),
             "classic_pivot_levels":pivot_levels,
+            "historical_analogs":analogs,
             "indicative_atr_close_range":[round(last-0.6*atr14,2),round(last+0.6*atr14,2)],
             "method_note":"ATR range is a volatility envelope, not a directional or guaranteed close forecast."
         }
@@ -396,15 +446,31 @@ def build_technical_fallback(chart, generated_at):
     pivot = chart.get("classic_pivot_levels", {})
     sma20, sma50, rsi = float(chart["sma20"]), float(chart["sma50"]), float(chart["rsi14"])
     trend = "Positive" if close > sma20 and sma20 > sma50 else (
-        "Negative" if close < sma20 and sma20 < sma50 else "Neutral")
+        "Negative" if close < sma20 and sma50 > sma20 else "Neutral")
+    analogs = chart.get("historical_analogs", {}) or {}
+    analog_median = analogs.get("next_session_return_median_pct")
+    analog_up_frequency = analogs.get("next_session_up_frequency_pct")
     if trend == "Positive" and rsi >= 55:
         bias = "Positive"
     elif trend == "Negative" and rsi <= 45:
         bias = "Negative"
     else:
         bias = "Mixed" if trend != "Neutral" else "Neutral"
+    if analogs.get("status") == "ok" and analog_median is not None:
+        if analog_median >= 0.12 and (analog_up_frequency or 0) >= 60 and bias != "Negative":
+            bias = "Positive"
+        elif analog_median <= -0.12 and (analog_up_frequency or 0) <= 40 and bias != "Positive":
+            bias = "Negative"
+        elif abs(analog_median) < 0.12:
+            bias = "Mixed" if bias != "Neutral" else "Neutral"
     open_band = max(0.1 * atr, 15.0)
     close_band = max(0.6 * atr, 40.0)
+    if analogs.get("status") == "ok" and analogs.get("sample_count", 0) >= 10:
+        close_low = close * (1 + float(analogs["next_session_return_p25_pct"]) / 100)
+        close_high = close * (1 + float(analogs["next_session_return_p75_pct"]) / 100)
+        close_zone = f"{min(close_low, close_high):,.0f}–{max(close_low, close_high):,.0f} (मिलते-जुलते पुराने दिनों का 25–75% outcome band)"
+    else:
+        close_zone = f"{close-close_band:,.0f}–{close+close_band:,.0f} (ATR-based volatility range, directional target नहीं)"
     supports = [pivot.get("support_1"), pivot.get("support_2"), chart.get("recent_20_session_low")]
     resistances = [pivot.get("resistance_1"), pivot.get("resistance_2"), chart.get("recent_20_session_high")]
     return {
@@ -413,7 +479,15 @@ def build_technical_fallback(chart, generated_at):
         "nifty_view":f"केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: {trend}.",
         "expected_open_zone":f"{close-open_band:,.0f}–{close+open_band:,.0f} (previous close के आसपास indicative zone)",
         "opening_gap_view":"Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-        "expected_close_zone":f"{close-close_band:,.0f}–{close+close_band:,.0f} (ATR-based volatility range, directional target नहीं)",
+        "expected_close_zone":close_zone,
+        "historical_pattern_reading":(
+            f"ऐसे {analogs.get('sample_count')} पुराने मिलते-जुलते दिन मिले। "
+            f"उनके अगले सत्र का median बदलाव {analog_median:+.3f}% था; "
+            f"{analog_up_frequency:.1f}% सत्र ऊपर बंद हुए।"
+            if analogs.get("status") == "ok" else
+            "अभी पर्याप्त तुलनीय पुराने सत्र नहीं मिले; इसलिए historical analog अनुमान नहीं जोड़ा गया।"
+        ),
+        "historical_analogs":analogs,
         "support_levels":[round(float(x),2) for x in supports if x is not None],
         "resistance_levels":[round(float(x),2) for x in resistances if x is not None],
         "chart_reading":f"Close {close:.2f}; SMA20 {sma20:.2f}; SMA50 {sma50:.2f}; RSI14 {rsi:.1f}; ATR14 {atr:.1f}.",
