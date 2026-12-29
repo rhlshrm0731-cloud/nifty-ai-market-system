@@ -1,11 +1,11 @@
 {
-  "generated_at_ist": "2026-12-29T11:16:49.127674+05:30",
+  "generated_at_ist": "2026-12-29T11:18:02.641379+05:30",
   "status": "partial",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 293,
-  "market_snapshots_count": 24,
+  "historical_news_count": 299,
+  "market_snapshots_count": 25,
   "feed_errors": [],
   "news": [
     {
@@ -457,6 +457,14 @@
       "category": "India • Corporate"
     },
     {
+      "title": "ICICI Life Insurance Limited",
+      "details": "Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ICICIPRULI_29122026111548_SE_Intimation_Post_dispatch_Dec_2026_signed.pdf",
+      "date": "29-Dec-2026 11:16:26",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Tube Investments of India Limited",
       "details": "Tube Investments of India Limited has informed the Exchange about ESG Ratings |SUBJECT: General Updates",
       "link": "https://nsearchives.nseindia.in/corporate/TIINDIA_29122026111559_TIINSEBSEESGRatings.pdf",
@@ -639,19 +647,11 @@
       "date": "29-Dec-2026 11:02:00",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 1D Rate Liquid ETF",
-      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 1D Rate Liquid ETF as on December 28, 2026 is Rs. 117.6748. |SUBJECT: Declaration of NAV",
-      "link": "",
-      "date": "29-Dec-2026 11:02:00",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "AI provider HTTP 400: {\n  \"error\": {\n    \"message\": \"Invalid model ID.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"model\",\n    \"code\": \"invalid_value\"\n  }\n}",
+      "batch_error": "AI provider HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}",
       "batch_start_id": 1
     }
   ],
@@ -662,20 +662,20 @@
     "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,279–25,336 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,281–25,337 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,137–25,477 (ATR-based volatility range, directional target नहीं)",
+    "expected_close_zone": "25,139–25,479 (ATR-based volatility range, directional target नहीं)",
     "support_levels": [
-      25257.32,
-      25207.38,
+      25258.42,
+      25207.93,
       25163.55
     ],
     "resistance_levels": [
-      25393.07,
-      25478.88,
+      25394.17,
+      25479.43,
       26142.05
     ],
-    "chart_reading": "Close 25307.25; SMA20 25689.57; SMA50 24853.39; RSI14 46.9; ATR14 283.6.",
+    "chart_reading": "Close 25308.90; SMA20 25689.65; SMA50 24853.42; RSI14 46.9; ATR14 283.6.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -697,35 +697,35 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-29T11:16:49.127674+05:30",
+    "generated_at_ist": "2026-12-29T11:18:02.641379+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
     "ai_status": "error",
-    "ai_message": "HTTP Error 400: Bad Request",
+    "ai_message": "HTTP Error 429: Too Many Requests",
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25307.25,
-      "sma20": 25689.57,
-      "sma50": 24853.39,
-      "rsi14": 46.89,
+      "last_close": 25308.9,
+      "sma20": 25689.65,
+      "sma50": 24853.42,
+      "rsi14": 46.92,
       "atr14_points": 283.62,
-      "five_session_change_pct": -1.0,
+      "five_session_change_pct": -0.99,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25163.55,
       "classic_pivot_levels": {
-        "pivot": 25343.13,
-        "support_1": 25257.32,
-        "support_2": 25207.38,
-        "resistance_1": 25393.07,
-        "resistance_2": 25478.88
+        "pivot": 25343.68,
+        "support_1": 25258.42,
+        "support_2": 25207.93,
+        "resistance_1": 25394.17,
+        "resistance_2": 25479.43
       },
       "indicative_atr_close_range": [
-        25137.08,
-        25477.42
+        25138.73,
+        25479.07
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

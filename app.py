@@ -40,7 +40,7 @@ def gemini_generate(payload, api_key, retries=3):
 
 def openai_astra_generate(prompt, api_key, model=None, max_output_tokens=3000):
     """Generate analysis with OpenAI Responses API; never expose the API key."""
-    model = (model or str(st.secrets.get("OPENAI_MODEL", "")).strip() or "gpt-6.3-astra")
+    model = model or str(st.secrets.get("OPENAI_MODEL", "gpt-6.3-astra")).strip()
     url = "https://api.openai.com/v1/responses"
     payload = {
         "model": model,
