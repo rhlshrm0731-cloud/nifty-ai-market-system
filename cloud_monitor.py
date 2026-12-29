@@ -193,7 +193,7 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST") if True else None
     try:
-        if os.environ.get("OPENAI_API_KEY", "").strip():
+        if "":
             raw = openai_responses_text(prompt, 6500)
         else:
             with urllib.request.urlopen(req, timeout=180) as response:
