@@ -1,36 +1,25 @@
-# NMG — NIFTY AI Market System
+# NIFTY AI Market System
 
-A login-protected, free NIFTY market research app with two simple report views:
-**Daily NIFTY** and **30 Minutes**.
-
-## Open the app
-
-https://nifty-ai-market-system-ahuxqxmjgfqynoc5mjj9aa.streamlit.app/
-
-## Access
-
-- Create an account with email and password.
-- Verify the email using the Supabase verification link.
-- Sign in. Every email-verified account receives the free reports and market analysis; manual admin approval is not required.
-- The admin alone manages the shared FYERS OAuth connection and can inspect private forecast evaluation history.
-
-## What is included
-
-- Daily NIFTY overview, next-session directional context, support/resistance levels, market breadth, gainers/losers, and global-index context.
-- A 30-minute NIFTY forecast based on available FYERS spot and option-chain snapshots, with later evaluation against observed spot.
-- Shared FYERS live option chain for signed-in users when the admin's token is valid, including CE/PE contracts, OI, PCR, volume and available quote fields.
-- CE/PE premium-move research predictor using the current FYERS chain.
-- Scheduled market/news collection and report refresh through GitHub Actions.
-
-## Data and operating limitations
-
-- Yahoo Finance is used for the broad NIFTY constituent/global-market snapshot. It can be delayed, stale, rate-limited or unavailable; timestamps are shown in the app/reports.
-- FYERS is used for live option-chain and the scheduled 30-minute scenario. The shared OAuth token expires and must be reconnected by the admin when FYERS rejects it.
-- GitHub Actions schedules are best-effort, not guaranteed real-time streaming. The app refreshes visible data periodically; it does not run a guaranteed 24×7 exchange feed.
-- The 30-minute model needs enough snapshots before publishing its first forecast. If it says “warming up”, it is collecting the initial comparison window.
-- CE/PE percentages are directional model weights, not calibrated win probabilities. A signal can be WAIT/SIDEWAYS when evidence is insufficient.
-- The app does not place trades or guarantee accuracy or profit. Treat all outputs as research, not an order instruction.
+Private-access Streamlit NIFTY report application with email/password login and Admin-approved accounts.
 
 ## Documentation
 
-See [NMG Operations Runbook](docs/NMG_OPERATIONS_RUNBOOK.md) for configuration, secrets, Supabase schemas, FYERS setup, scheduled jobs and troubleshooting.
+- [NMG Operations Runbook](docs/NMG_OPERATIONS_RUNBOOK.md) — architecture, required secrets, FYERS connection, Supabase tables, collector/evaluator behavior, Monday live-verification checklist, troubleshooting, and security.
+
+## Public access
+
+- Supabase email/password sign-up is enabled. Users must verify their email and then wait for explicit Admin approval before accessing reports.
+- The Admin approves verified accounts from the in-app Admin panel. Approval is stored in Supabase app metadata; the service-role key remains server-side.
+- Users see only Daily NIFTY and 30-minute reports. Forecast evaluation history, accuracy, and system diagnostics are Admin-only.
+- The Android app opens the in-app authenticated NMG experience; it no longer exposes the old unauthenticated cached dashboard.
+
+## Important operating notes
+
+- Live FYERS option-chain data is displayed only when the shared FYERS token is valid and the market/API is available.
+- The historical collector is currently configured for up to 24 near-ATM contracts, 1-minute candles, and a 5-minute best-effort GitHub Actions schedule during NSE hours. It is not a full-chain or 24×7 archive.
+- The **30-minute report** is forecast-first: the engine uses NIFTY spot and returned-strike Call/Put OI snapshots, publishes a directional/range estimate, then evaluates it against the actual spot after 30 minutes. Detailed forecast/evaluation history is encrypted with a key derived from the server-only Supabase service-role secret; only the latest simple result is shown to users and decrypted history is Admin-only. GitHub Actions polls approximately every five minutes during NSE hours. A valid shared FYERS token and Supabase service-role secrets are required.
+- CE/PE percentages are directional model weights, not statistically calibrated win probabilities or actual exchange order counts. Actual Call/Put OI is reported separately where available. The 30-minute engine is experimental and its accuracy must be measured over a meaningful sample.
+- A green GitHub Actions run does not prove that rows were written. Inspect job logs and verify the Supabase tables.
+- This application is for market research/monitoring and does not execute orders or guarantee returns.
+
+See the runbook for the full operational checklist and known limitations.

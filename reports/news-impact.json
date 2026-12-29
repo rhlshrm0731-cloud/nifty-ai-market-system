@@ -1,14 +1,12 @@
 {
-  "generated_at_ist": "2026-12-29T14:39:24.477519+05:30",
-  "status": "partial",
+  "generated_at_ist": "2026-12-29T15:25:34.424445+05:30",
+  "status": "complete",
   "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 341,
-  "market_snapshots_count": 32,
-  "feed_errors": [
-    "NSE: no element found: line 1, column 343763"
-  ],
+  "historical_news_count": 347,
+  "market_snapshots_count": 33,
+  "feed_errors": [],
   "news": [
     {
       "title": "Federal Reserve issues FOMC statement",
@@ -57,6 +55,22 @@
       "date": "Wed, 09 Dec 2026 18:30:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Result of Yield/Price Based Auction of State Government Securities",
+      "details": "",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64273",
+      "date": "Tue, 29 Dec 2026 15:05:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Customer Service by Authorised Persons – Cross-border Transactions",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>RBI/2026-27/350<br>A.P. (DIR Series) Circular No. 32</p>      <p align=\"right\">December 29, 2026</p>      <p>To</p>      <p>All Authorised Persons</p>      <p>Madam / Sir,</p>      <p align=\"center\" class=\"head\">Customer Service by Authorised Persons &ndash; Cross-border Transactions</p>      <p>Attention of Authorised Persons (APs) is invited to Regulation 19 of <a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13277&Mode=0\" target=\"_blank\" class=\"links\">Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026</a> read with <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025</a>.</p>      <p>2. In order to promote transparency in Cross-border transactions, the Reserve Bank had issued a <a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64111\" target=\"_blank\" class=\"links\">Press Release dated December 3, 2026</a>, stating that it had advised all Authorised Dealer (AD) Category I banks to display on their websites information on charges, documentation requirements, the timelines for processing remittances and an escalation matrix for grievances. This information is also displayed in a consolidated manner on the Foreign Exchange Dealers Association of India website (<a href=\"http://www.fedai.org.in\" target=\"_blank\" class=\"links\">www.fedai.org.in</a>) under the link \"FX Policies &amp; Charges of Banks\".</p>      <p>3. On the same lines as above, it has now been decided that all APs shall ensure similar disclosures on their websites by January 15, 2027. It may also be ensured that this informatio",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13809&Mode=0",
+      "date": "Tue, 29 Dec 2026 14:40:00",
+      "source": "RBI Notifications",
+      "category": "India • Banking rules"
     },
     {
       "title": "Money Market Operations as on December 28, 2026",
@@ -118,14 +132,6 @@
       "title": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
       "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr><td><p>RBI/DOR/2026-27/344<br> DOR.SOG(SPE).REC.No.288/13-04-001/2026-27</p> <p align=\"right\">December 22, 2026 </p> <p align=\"center\" class=\"head\">Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026</p> <p>The Reserve Bank had issued the <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12966\" target=\"_blank\" class=\"links\">Reserve Bank of India (All India Financial Institutions &ndash; Miscellaneous) Directions, 2025 on November 28, 2025</a>.</p> <p>2. At present, certain governance requirements applicable to All India Financial Institutions (AIFIs) are part of the respective statutes. Given their unique mandates, AIFIs are exposed to a broad range of risks emanating from their operations and the sectors served by them. With a view to strengthening the governance framework across AIFIs and ensuring greater clarity and consistency, it has been decided to prescribe certain provisions relating to the three control functions, viz., risk management, compliance and internal audit, including the roles and responsibilities of the heads of these functions.</p> <p>3. Accordingly, in exercise of the powers conferred by Section 45 L of the Reserve Bank of India Act, 1934, and all other provisions / laws enabling the Reserve Bank of India in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Directions hereinafter specified.</p> <p>(1) These Directions shall be called the Reserve Bank of India (All India Financial Institutions &ndash; Miscellaneous) Amendment Directions, 2026.</p> <p>(2) These Directions shall come into effect from July 1, 2027.</p> <p>(3) These Directions sha",
       "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0",
-      "date": "Tue, 22 Dec 2026 15:35:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/343<br>      DOR.HGG.GOV.No.287/29.67.001/2026-27</p>      <p align=\"right\">December 22, 2026</p>      <p align=\"center\" class=\"head\">Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026</p>      <p>The Reserve Bank had issued <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13057\" target=\"_blank\" class=\"links\">Reserve Bank of India (Regional Rural Banks - Governance) Directions, 2025 on November 28, 2025</a>.</p>      <p>2. At present, the regulatory instructions with respect to control functions viz. risk management, compliance and internal audit are contained in various directions. With a view to strengthening the governance framework for these functions and ensuring greater clarity, consistency and harmonisation in the instructions pertaining to these functions, it has been decided to review and consolidate them under these Directions.</p>      <p>3. Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, and all other provisions / laws enabling the Reserve Bank of India in this regard, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Directions hereinafter specified.</p>      <p>(1) These Directions shall be called the Reserve Bank of India (Regional Rural Banks - Governance) Amendment Directions, 2026.</p>      <p>(2) These Directions shall come into effect from April 1, 2027.</p>      <p>(3) These Directions shall modify the <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13057\" target=\"_blank\" class=\"links\">Reserve Bank of India (Regional Rural Banks - Governance) Directions, 2025</a> (her",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13799&Mode=0",
       "date": "Tue, 22 Dec 2026 15:35:00",
       "source": "RBI Notifications",
       "category": "India • Banking rules"
@@ -323,14 +329,6 @@
       "category": "India • Monetary policy"
     },
     {
-      "title": "Report on Trend and Progress of Banking in India 2025-26",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>Today, in compliance with Section 36 (2) of the Banking Regulation Act, 1949, the Reserve Bank of India released the <a href=\"https://www.rbi.org.in/scripts/AnnualPublications.aspx?head=Trend and Progress of Banking in India\" target=\"_blank\" class=\"links\">Report on Trend and Progress of Banking in India 2025-26</a>. This Report presents the performance of the banking sector, including commercial banks, co-operative banks and non-banking financial institutions, during 2025-26 and 2026-27 so far.</p>    <p class=\"head\">Highlights</p>    <ul>      <li>        <p>The commercial banking sector in India remained resilient during 2025-26, supported by double-digit balance sheet growth along with sound asset quality and strong capital buffers. Deposit and credit growth of scheduled commercial banks (SCBs) accelerated during the year.</p>      </li>      <li>        <p>The capital to risk-weighted assets ratio (CRAR) of SCBs was 17.7 per cent as on March 31, 2026 and 17.6 per cent as on September 30, 2026.</p>      </li>      <li>        <p>Asset quality of the SCBs strengthened further, with gross non-performing assets (GNPA) ratio declining to a multi-decadal low of 1.7 per cent at end-March 2026 and 1.5 per cent at end-September 2026.</p>      </li>      <li>        <p>Profitability of the SCBs remained robust with return on assets (RoA) at 1.4 per cent and return on equity (RoE) at 13.2 per cent in 2025-26. During H1: 2026-27, their annualised RoA and RoE stood at 1.4 per cent and 13.6 per cent, respectively.</p>      </li>      <li>        <p>Deposit and credit growth of urban co-operative banks accelerated during 2025-26, accompanied by sound asset quality and comfortable capital buffers. Their annua",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64263",
-      "date": "Mon, 28 Dec 2026 17:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "details": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
@@ -451,210 +449,344 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "STL Global Limited",
+      "details": "STL Global Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SGL_29122026152441_Closure_Trading_Window.pdf",
+      "date": "29-Dec-2026 15:24:51",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
-      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Cholamandalam Financial Holdings Limited",
+      "details": "Cholamandalam Financial Holdings Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/9500179438_29122026152356_SEIntimation.pdf",
+      "date": "29-Dec-2026 15:24:20",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Tata Motors Limited",
+      "details": "Tata Motors Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/TML2_29122026152258_Outcomeofpostalballot.pdf",
+      "date": "29-Dec-2026 15:24:19",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Akshar Spintex Limited",
+      "details": "Akshar Spintex Limited has informed the Exchange regarding Proceedings of Adjourned Annual General Meeting held on Tuesday, December 29, 2026 |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/AKSHAR_29122026152216_Summary_or_Outcome_of_Adjourned_AGM_SIGNED.pdf",
+      "date": "29-Dec-2026 15:23:41",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Prince Pipes And Fittings Limited",
+      "details": "PRINCE PIPES AND FITTINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17667_WebXMLFile_20261229_152245272.xml",
+      "date": "29-Dec-2026 15:22:46",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Framework for deployment of funds by Clearing Corporations",
-      "details": "Framework for deployment of funds by Clearing Corporations",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Patel Engineering Limited",
+      "details": "Patel Engineering Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PATELENG_29122026152224_SEIntimationtradingwindowclosureDecember2026.pdf",
+      "date": "29-Dec-2026 15:22:36",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Tieramet Limited",
+      "details": "Pursuant to Regulation 7(2)(b) of the SEBI PIT Regulations, we are enclosing herewith the disclosure received by the Company in form B from Shri Devendra Surana, Promoter of the Company, with respect to the purchase of equity shares of the Company through Stock Exchange |SUBJECT: Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/TIERAMET_29122026152220_PITDisclosureReg7_2_.pdf",
+      "date": "29-Dec-2026 15:22:31",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "The Peria Karamalai Tea & Produce Company Limited",
+      "details": "The Peria Karamalai Tea & Produce Company Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/PKTEA_29122026152144_NewspaperIntimation.pdf",
+      "date": "29-Dec-2026 15:22:21",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Cholamandalam Financial Holdings Limited",
+      "details": "CHOLAMANDALAM FINANCIAL HOLDINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_15476_WebXMLFile_20261229_152218154.xml",
+      "date": "29-Dec-2026 15:22:18",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Nilkamal Limited",
+      "details": "NILKAMAL LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_914_WebXMLFile_20261229_152204261.xml",
+      "date": "29-Dec-2026 15:22:06",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 4048 of 2021 drawn against Shankeshwar Metals Private Limited in the matter of Presha Metallurgical Limited",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-4048-of-2021-drawn-against-shankeshwar-metals-private-limited-in-the-matter-of-presha-metallurgical-limited_106427.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Archies Limited",
+      "details": "Archies Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/pankaj_29122026152142_Trading_window_Closure_Dec_26.pdf",
+      "date": "29-Dec-2026 15:21:59",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7752 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7752-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106425.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "IDBI Bank Limited",
+      "details": "IDBI Bank Limited has informed the Exchange about intimation under Regulation 30 of SEBI (LODR) Regulations, 2015 |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/MANESHJ_29122026151908_SE_GSTOrder_29122026.pdf",
+      "date": "29-Dec-2026 15:21:34",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No. 4048 of 2021 against Shankeshwar Metals Pvt. Ltd.in the matter of Presha Metallurgical Limited.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-4048-of-2021-against-shankeshwar-metals-pvt-ltd-in-the-matter-of-presha-metallurgical-limited-_106423.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "State Bank of India",
+      "details": "STATE BANK OF INDIA has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_238_WebXMLFile_20261229_152120978.xml",
+      "date": "29-Dec-2026 15:21:21",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "details": "Key decisions taken in the SEBI Board Meeting dated 22nd December, 2026",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/key-decisions-taken-in-the-sebi-board-meeting-dated-22nd-december-2026_106422.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "State Bank of India",
+      "details": "State Bank Of India has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SBIN_29122026151939_BSE_NSE_TradingWindowClosure_29122026.pdf",
+      "date": "29-Dec-2026 15:20:18",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "details": "SEBI order for compliance - Release Order dated December 22, 2026 issued under RC No. 7752 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-22-2026-issued-under-rc-no-7752-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106420.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Schaeffler India Limited",
+      "details": "Schaeffler India Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1175_WebXMLFile_20261229_152006927.xml",
+      "date": "29-Dec-2026 15:20:07",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "details": "Adjudication Order in the matter of inspection of SMC Global Securities Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-inspection-of-smc-global-securities-limited_106417.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "U. Y. Fincorp Limited",
+      "details": "U. Y. Fincorp Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21090_WebXMLFile_20261229_151947340.xml",
+      "date": "29-Dec-2026 15:19:48",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15937 & 15938 of 2026 dated December 21, 2026 against Tirumala Lakshmi Venkata Ramesh  (PAN: ADMPT9962D) [Defaulter] In the matter of Shares Bazaar Pvt Ltd.- Research Analyst. under Recovery Certificate No. 9330 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15937-and-15938-of-2026-dated-december-21-2026-against-tirumala-lakshmi-venkata-ramesh-pan-admpt9962d-defaulter-in-the-matter-_106453.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Ashapura Minechem Limited",
+      "details": "ASHAPURA MINECHEM LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1262_WebXMLFile_20261229_151937376.xml",
+      "date": "29-Dec-2026 15:19:38",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "details": "Appeal No. 7205 of 2026 filed by Nitin Goel",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7205-of-2026-filed-by-nitin-goel_106401.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "RBZ Jewellers Limited",
+      "details": "Rbz Jewellers Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/RBZ_29122026151904_IntimationOfClosureOfTradingWindlow.pdf",
+      "date": "29-Dec-2026 15:19:36",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "details": "Appeal No. 7204 of 2026 filed by Dharmesh Mukesh Sarwan",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7204-of-2026-filed-by-dharmesh-mukesh-sarwan_106399.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Schaeffler India Limited",
+      "details": "Schaeffler India Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SCHAEFFLERUSER1_29122026151906_Schaeffler_Intimationoftradingwindowclosure_Dec2026.pdf",
+      "date": "29-Dec-2026 15:19:15",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "details": "Appeal No. 7203 of 2026 filed by Utkarsh Chheda",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7203-of-2026-filed-by-utkarsh-chheda_106397.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Ashapura Minechem Limited",
+      "details": "Ashapura Minechem Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/ASHAPURMIN_29122026151757_Intimation_of_Closure_of_Trading_Window.pdf",
+      "date": "29-Dec-2026 15:18:33",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "details": "General Remittance dated 21.12.2026 against Rajesh Nath (PAN: EDRPR4810K) and Shubham Rai (PAN: DXSPR9776L) [“Defaulters”] in the matter of Unregistered Investment Advisory under Recovery Certificate No. 7544 of 2024",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-rajesh-nath-pan-edrpr4810k-and-shubham-rai-pan-dxspr9776l-defaulters-in-the-matter-of-unregistered-investment-advisory-under-recovery-certificate-_106395.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Rama Phosphates Limited",
+      "details": "Rama Phosphates Limited has informed the Exchange about Credit Rating- Revision |SUBJECT: Credit Rating- Revision",
+      "link": "https://nsearchives.nseindia.in/corporate/TDRAMA_29122026151646_RplICRARating29122026Upload.pdf",
+      "date": "29-Dec-2026 15:18:27",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "details": "General Remittance dated 21.12.2026 against Niranjan D Agarwal (PAN: ADFPA1858G) [“Defaulter”] in the matter of Kalahridhaan Trendz Limited under Recovery Certificate No. 9308 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-21-12-2026-against-niranjan-d-agarwal-pan-adfpa1858g-defaulter-in-the-matter-of-kalahridhaan-trendz-limited-under-recovery-certificate-no-9308-of-2026_106393.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Imagicaaworld Entertainment Limited",
+      "details": "Imagicaaworld Entertainment Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/IMAGICAA_29122026151807_Closure_of_Trading_Window.pdf",
+      "date": "29-Dec-2026 15:18:26",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "details": "Cautionary Notice to Public regarding unregulated platforms offering fractional ownerships in real estate",
-      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/cautionary-notice-to-public-regarding-unregulated-platforms-offering-fractional-ownerships-in-real-estate_106391.html",
-      "date": "21 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Mindspace Business Parks REIT",
+      "details": "Mindspace Business Parks REIT has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/obj/latest/corporates/announcements/MINDSPACE/MINDSPACE_29122026151821_ClosureofTradingWindow.pdf",
+      "date": "29-Dec-2026 15:18:21",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "details": "General Remittance Order against Kaushtubh Credit and Holdings Pvt Ltd in the matter of Alka India Ltd under Recovery Certificate no.9003 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-kaushtubh-credit-and-holdings-pvt-ltd-in-the-matter-of-alka-india-ltd-under-recovery-certificate-no-9003-of-2026_106418.html",
-      "date": "18 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "Nilkamal Limited",
+      "details": "Nilkamal Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
+      "link": "https://nsearchives.nseindia.in/corporate/NILKAMAL_29122026151744_SE_Letter.pdf",
+      "date": "29-Dec-2026 15:18:10",
+      "source": "NSE",
+      "category": "India • Corporate"
     },
     {
-      "title": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
-      "details": "Judgment dated 18.12.2026 passed by the Hon’ble SEBI Special Court, Mumbai in SEBI Special Case No. 35 of 2015 – SEBI v Prakash Fotran Softech Ltd and Anr.",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/judgment-dated-18-12-2026-passed-by-the-hon-ble-sebi-special-court-mumbai-in-sebi-special-case-no-35-of-2015-sebi-v-prakash-fotran-softech-ltd-and-anr-_106403.html",
-      "date": "18 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "U. Y. Fincorp Limited",
+      "details": "U. Y. Fincorp Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.inUYFINCORP_29122026151735_UYFL_Closure_of_Trading_Window.PDF",
+      "date": "29-Dec-2026 15:17:46",
+      "source": "NSE",
+      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
-      "batch_error": "The read operation timed out",
-      "batch_start_id": 1
+      "id": 1,
+      "event_type": "Government Debt Auction",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Immediate",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Banking",
+        "Financial Services"
+      ],
+      "profit_valuation_channel": "Routine weekly state government borrowing (SDL auction) absorbing banking liquidity at prevailing market yields; no material spread or cost-of-funds shock.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Regular operational sovereign debt issuance with no unexpected policy signal or yield disruption.",
+      "facts": "RBI published the results of the yield/price-based auction of State Development Loans (SDLs) on December 29, 2026.",
+      "assumptions": "Auction results cleared around expected market yield curves without liquidity tightening.",
+      "missing_data": "Specific cut-off yields and total quantum allotted across states."
+    },
+    {
+      "id": 2,
+      "event_type": "Regulatory Compliance / Consumer Protection",
+      "impact": "Neutral",
+      "impact_score": -2,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Short",
+      "affected_companies": [
+        "HDFCBANK.NS",
+        "ICICIBANK.NS",
+        "SBIN.NS",
+        "AXISBANK.NS",
+        "THOMASCOOK.NS"
+      ],
+      "affected_sectors": [
+        "Banking",
+        "Forex Services"
+      ],
+      "profit_valuation_channel": "Increased fee transparency → potential minor pressure on forex processing margins/charges due to price discovery → negligible effect on total non-interest income.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Procedural compliance requiring disclosure of charges and grievance redressal on websites; immaterial to banking earnings.",
+      "facts": "RBI mandated all Authorised Persons to display charges, documentation requirements, processing timelines, and grievance escalation matrix on their websites by January 15, 2027.",
+      "assumptions": "Banks already adhere to baseline FEDAI transparency norms; minor IT/compliance implementation costs.",
+      "missing_data": "Detailed breakdown of forex fee revenue exposure per lender."
+    },
+    {
+      "id": 3,
+      "event_type": "Liquidity Management / Money Markets",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Immediate",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Banking"
+      ],
+      "profit_valuation_channel": "Daily money market operational data reflecting routine liquidity management, TREPS, call rates, and standing facilities.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Standard statistical release on daily overnight interbank volumes without unexpected liquidity squeeze.",
+      "facts": "RBI reported standard money market operations and weighted average overnight rates for December 28, 2026.",
+      "assumptions": "Liquidity conditions remain within RBI's targeted policy corridor.",
+      "missing_data": "Net systemic deficit or surplus figure from the partial table snippet."
+    },
+    {
+      "id": 4,
+      "event_type": "Global Central Bank Minutes",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Immediate",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Cross-Asset"
+      ],
+      "profit_valuation_channel": "Historical discount rate meeting minutes of late October; widely priced into global yield curves and equity valuations.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Lags current market by two months; zero surprise factor for Indian equities.",
+      "facts": "Federal Reserve released the minutes of the Board's discount rate meetings held on October 19 and October 28, 2026.",
+      "assumptions": "Market participants have already fully absorbed the Fed's late 2026 rate stance.",
+      "missing_data": "Full text of discussion on future trajectory."
+    },
+    {
+      "id": 5,
+      "event_type": "Banking Regulation / Governance",
+      "impact": "Neutral",
+      "impact_score": -1,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [
+        "EDELWEISS.NS",
+        "JMFL.NS"
+      ],
+      "affected_sectors": [
+        "Financial Services",
+        "Asset Reconstruction"
+      ],
+      "profit_valuation_channel": "Mandated governance rules (compliance & internal audit) → slight rise in operational compliance expenses → strengthened institutional risk profile over the long term.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "ARCs represent a tiny fraction of non-bank financial assets and carry negligible NIFTY 50 index weight.",
+      "facts": "RBI issued Second Amendment Directions, 2026 for Asset Reconstruction Companies requiring enhanced Compliance and Internal Audit functions, effective July 1, 2027.",
+      "assumptions": "Sufficient transition period (until July 2027) prevents immediate compliance friction.",
+      "missing_data": "Specific staffing and audit committee requirements detailed in internal clauses."
+    },
+    {
+      "id": 6,
+      "event_type": "Credit Bureau Regulation / Governance",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "High",
+      "horizon": "Long",
+      "affected_companies": [],
+      "affected_sectors": [
+        "Financial Services"
+      ],
+      "profit_valuation_channel": "Stricter compliance & internal audit mandates → marginal increase in operational compliance spend → enhanced data reliability for retail/wholesale lenders.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Credit bureaus are non-index standalone entities; no macro impact on Nifty 50 constituents.",
+      "facts": "RBI issued Amendment Directions, 2026 for Credit Information Companies (CICs) covering Compliance and Internal Audit functions, effective July 1, 2027.",
+      "assumptions": "Implementation overhead will not alter licensing economics or bureau data turnaround times.",
+      "missing_data": "Exact operational changes mandated for existing CIC audit heads."
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -662,88 +794,166 @@
     "session_date": "2026-12-30",
     "overall_bias": "Neutral",
     "confidence": "Medium",
-    "nifty_view": "NIFTY यदि 25150-25160 के हालिया 20-सत्र के निचले स्तर को बनाए रखता है, तो 25250-25355 के पिवट/रेजिस्टेंस स्तरों तक सीमित रिकवरी संभव है; 25150 से नीचे फिसलने पर इंडेक्स 25083-24985 के सपोर्ट जोन की ओर जा सकता है।",
-    "expected_open_zone": "unavailable",
+    "nifty_view": "यदि NIFTY क्लासिक पिवट 25259.45 के ऊपर टिकता है, तो 25377 - 25384 (ATR अपर बैंड) तक पुलबैक संभव है; अन्यथा 20 DMA (25684.59) के नीचे और 50 DMA (24851.40) के ऊपर 25089 - 25030 के सपोर्ट ज़ोन में कंसोलिडेशन जारी रहने की संभावना है।",
+    "expected_open_zone": "25170 - 25230",
     "opening_gap_view": "unavailable",
-    "expected_close_zone": "25005 - 25360",
+    "expected_close_zone": "25030 - 25384",
     "support_levels": [
-      25157.65,
-      25083.42,
-      24984.88
+      25141.8,
+      25089.95,
+      24972.3,
+      24851.4
     ],
     "resistance_levels": [
-      25256.18,
-      25354.72,
-      25527.48
+      25259.45,
+      25377.1,
+      25546.6,
+      25684.59
     ],
-    "chart_reading": "Nifty 50 दैनिक चार्ट पर 25181.95 पर बंद हुआ है, जो 20-दिवसीय SMA (25683.31) से नीचे लेकिन 50-दिवसीय SMA (24850.89) से ऊपर है। RSI 14 का स्तर 44.18 पर कमजोरी के साथ कंसोलिडेशन दर्शा रहा है। ATR14 293.30 अंक है, जो 25005.97 से 25357.93 की इंडिकेटिव रेंज सुझाता है।",
-    "expiry_and_options_impact": "ऑप्शन चेन, OI, PCR या एक्सपायरी कैलेंडर डेटा इनपुट में उपलब्ध नहीं है, इसलिए ऑप्शंस प्रभाव का आकलन अनुपलब्ध है।",
+    "chart_reading": "NIFTY 25207.60 पर बंद हुआ है। सूचकांक 20 SMA (25684.59) के नीचे ट्रेड कर रहा है जबकि 50 SMA (24851.40) के ऊपर बना हुआ है, जो मध्यम अवधि में साइडवेज़-टू-वीक रुझान दर्शाता है। RSI 14 का स्तर 44.71 है जो न्यूट्रल-बेयरिश ज़ोन में है। ATR14 294.44 अंक है, जिससे संकेतित क्लोजिंग रेंज 25030.94 से 25384.26 बनती है। हालिया 20-दिन का निचला स्तर 25141.80 तात्कालिक बेस का काम करेगा।",
+    "expiry_and_options_impact": "इनपुट में डेरिवेटिव्स/ऑप्शन चेन (PCR, Max Pain, Open Interest) और एक्सपायरी कैलेंडर अनुपलब्ध है; अतः कोई अतिरिक्त विकल्प डेटा आधारित गणना नहीं की गई है।",
     "key_drivers": [
-      "वैश्विक बाजारों में मिला-जुला/शांत रुख (US इंडेक्स फ्लैट से मामूली बढ़त, एशियाई बाजार स्थिर)।",
-      "NIFTY का हालिया 20-सत्र के निम्न स्तर 25157.65 के करीब ट्रेड करना और 20 DMA से नीचे रहना।",
-      "घरेलू स्तर पर बड़ी कॉर्पोरेट फाइलिंग या फ्रेश ट्रिगर का अभाव।"
+      "वैश्विक सूचकांकों में सीमित उतार-चढ़ाव (Dow Jones 0.0%, S&P 500 +0.06%, NASDAQ +0.07%, Nikkei +0.10%)",
+      "आरबीआई द्वारा ऑथराइज्ड पर्सन्स के लिए क्रॉस-बॉर्डर ट्रांजैक्शन चार्जेस की अनिवार्य ट्रांसपेरेंसी गाइडलाइंस (15 जनवरी 2027 तक लागू)",
+      "आरबीआई द्वारा एनबीएफसी, एआरसी और सीआईसी के लिए गवर्नेंस एवं कंप्लायंस संशोधन निर्देश (दीर्घकालिक प्रभाव)",
+      "दैनिक स्टेट डेवलपमेंट लोन (SDL) नीलामी और मुद्रा बाजार की नियमित लिक्विडिटी ऑपरेशंस"
     ],
-    "stocks_in_focus": [],
+    "stocks_in_focus": [
+      {
+        "name": "HDFC Bank Ltd",
+        "symbol": "HDFCBANK",
+        "event": "आरबीआई सर्कुलर: क्रॉस-बॉर्डर ट्रांजैक्शन हेतु चार्जेस, डॉक्युमेंटेशन और ग्रीवेंस मैट्रिक्स की वेबसाइट पर अनिवार्य डिस्क्लोज़र",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "विदेशी मुद्रा/रेमिटेंस प्रोसेसिंग फीस में बढ़ी पारदर्शिता से मार्जिन पर नगण्य प्रभाव पड़ेगा, कुल आय पर असर सीमित रहेगा।",
+        "what_to_verify_at_open": "ओपनिंग टिक पर फॉरेक्स और बैंकिंग स्पेस में कोई अतिरिक्त वॉल्यूम या प्राइस रिएक्शन।"
+      },
+      {
+        "name": "State Bank of India",
+        "symbol": "SBIN",
+        "event": "आरबीआई सर्कुलर: ऑथराइज्ड डीलर्स हेतु क्रॉस-बॉर्डर ट्रांजैक्शन डिस्क्लोज़र नियम",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "मानक प्रक्रियात्मक अनुपालन निर्देश है; बैंक की कोर अर्निंग्स पर प्रभाव नगण्य है।",
+        "what_to_verify_at_open": "शुरुआती सत्र में पीएसयू बैंक इंडेक्स का मोमेंटम।"
+      },
+      {
+        "name": "Thomas Cook (India) Ltd",
+        "symbol": "THOMASCOOK",
+        "event": "आरबीआई सर्कुलर: ऑथराइज्ड पर्सन्स को 15 जनवरी 2027 तक रेमिटेंस फीस और टाइमलाइन सार्वजनिक करने का आदेश",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "रिटेल फॉरेक्स ऑपरेशंस में पारदर्शिता से प्रतिस्पर्धात्मक प्राइसिंग दबाव संभव, हालांकि कार्यान्वयन अवधि पर्याप्त है।",
+        "what_to_verify_at_open": "स्टॉक में फॉरेक्स सेवा संबंधी खबरों पर कोई अप्रत्याशित वॉल्यूम गतिविधि।"
+      },
+      {
+        "name": "Edelweiss Financial Services Ltd",
+        "symbol": "EDELWEISS",
+        "event": "आरबीआई सर्कुलर: एआरसी के लिए कंप्लायंस और इंटरनल ऑडिट फंक्शन पर सेकंड अमेंडमेंट डायरेक्शंस 2026",
+        "classification": "policy/macro",
+        "possible_impact": "Neutral",
+        "why": "नियम 1 जुलाई 2027 से लागू होंगे; संचालन लागत में मामूली वृद्धि होगी लेकिन तात्कालिक रेवेन्यू पर कोई सीधा असर नहीं।",
+        "what_to_verify_at_open": "शेयर मूल्य पर गवर्नेंस सुधार के प्रभाव का सामान्य आकलन।"
+      }
+    ],
     "sector_view": [
       {
         "sector": "Banking & Financial Services",
         "bias": "Neutral",
-        "rationale": "RBI द्वारा पूर्व में जारी किए गए गवर्नेंस संशोधन (NBFCs, ARCs, CICs) लंबी अवधि के अनुपालन संबंधी निर्देश हैं, जिनका तत्काल इंट्राडे सत्र पर न्यूनतम प्रभाव अपेक्षित है।"
+        "comment": "आरबीआई के हालिया निर्देश मुख्य रूप से गवर्नेंस, इंटरनल ऑडिट और क्रॉस-बॉर्डर चार्जेस डिस्क्लोज़र तक सीमित हैं। आय पर कोई तत्काल नकारात्मक या सकारात्मक असर नहीं है।"
+      },
+      {
+        "sector": "Broad Market",
+        "bias": "Neutral",
+        "comment": "वैश्विक संकेत शांत हैं और घरेलू स्तर पर कोई बड़ा कॉरपोरेट ऑर्डर या अर्निंग्स इवेंट इनपुट में मौजूद नहीं है।"
       }
     ],
     "risks_and_counterpoints": [
-      "इंडेक्स अपने 20-दिन के लो (25157.65) के बेहद करीब है; यदि यह स्तर टूटता है तो सेलिंग प्रेशर बढ़ सकता है।",
-      "20-दिन के SMA (25683.31) से लगातार नीचे रहना शॉर्ट-टर्म बियरिशनेस को दर्शाता है।"
+      "NIFTY अपने 20-डे SMA (25684.59) से नीचे बना हुआ है; 25141.80 के हालिया स्विंग लो टूटने पर 25000-24851 (50 SMA) के स्तर तक गिरावट का जोखिम है।",
+      "वैश्विक बाजारों में लगभग फ्लैट मोमेंटम होने के कारण घरेलू बाजार को कोई मजबूत दिशात्मक ट्रिगर उपलब्ध नहीं है।"
     ],
     "data_gaps": [
-      "Gift Nifty लाइव कोट्स उपलब्ध नहीं हैं, इसलिए ओपनिंग गैप का अनुमान उपलब्ध नहीं है।",
-      "FII/DII कैश फ्लो डेटा इनपुट में नहीं है।",
-      "क्रूड ऑयल और USD/INR डेटा उपलब्ध नहीं है।",
-      "ऑप्शन चेन (PCR, Max Pain) और एक्सपायरी कैलेंडर इनपुट में उपलब्ध नहीं है।"
+      "गिफ्ट निफ्टी (Gift Nifty) का लाइव भाव उपलब्ध नहीं है, अतः ओपनिंग गैप का सटीक आकलन अनुपलब्ध है।",
+      "FII और DII का कैश/डेरिवेटिव डेटा इनपुट में उपलब्ध नहीं है।",
+      "क्रूड ऑयल की कीमतें और USD/INR विनिमय दर इनपुट में अनुपलब्ध हैं।",
+      "ऑप्शन चेन (PCR, Max Pain, स्ट्राइक-वार ओपन इंटरेस्ट) डेटा अनुपलब्ध है।",
+      "कोई नया कन्फर्म्ड कंपनी ऑर्डर, L1 बिड या तिमाही वित्तीय परिणाम इनपुट में नहीं मिले।"
     ],
     "events_considered": [
       {
-        "title": "Money Market Operations as on December 28, 2026",
+        "headline": "Result of Yield/Price Based Auction of State Government Securities",
+        "classification": "policy/macro",
+        "event_date": "2026-12-29",
+        "publication_date": "2026-12-29",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
+      },
+      {
+        "headline": "Customer Service by Authorised Persons – Cross-border Transactions",
+        "classification": "policy/macro",
+        "event_date": "2026-12-29",
+        "publication_date": "2026-12-29",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
+      },
+      {
+        "headline": "Money Market Operations as on December 28, 2026",
         "classification": "policy/macro",
         "event_date": "2026-12-28",
-        "announcement_date": "2026-12-29 09:00:00",
-        "collection_time": "2026-12-29T14:39:24.477519+05:30"
+        "publication_date": "2026-12-29",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
       },
       {
-        "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
-        "classification": "policy/macro",
-        "event_date": "2026-12-22",
-        "announcement_date": "2026-12-22 15:35:00",
-        "collection_time": "2026-12-29T14:39:24.477519+05:30"
-      },
-      {
-        "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
-        "classification": "policy/macro",
-        "event_date": "2026-12-22",
-        "announcement_date": "2026-12-22 15:35:00",
-        "collection_time": "2026-12-29T14:39:24.477519+05:30"
-      },
-      {
-        "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+        "headline": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 (US Fed)",
         "classification": "policy/macro",
         "event_date": "2026-10-28",
-        "announcement_date": "2026-11-24 19:00:00 GMT",
+        "publication_date": "2026-11-24",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
+      },
+      {
+        "headline": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+        "classification": "policy/macro",
+        "event_date": "2026-12-22",
+        "publication_date": "2026-12-22",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
+      },
+      {
+        "headline": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+        "classification": "policy/macro",
+        "event_date": "2026-12-22",
+        "publication_date": "2026-12-22",
+        "collection_time": "2026-12-29T15:25:34.424445+05:30"
+      },
+      {
+        "headline": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+        "classification": "policy/macro",
+        "event_date": "2026-12-22",
+        "publication_date": "2026-12-22",
+        "collection_time": "2026-12-29T14:39:24.477519+05:30"
+      },
+      {
+        "headline": "Reserve Bank of India (Rural Co-operative Banks - Governance) Second Amendment Directions, 2026",
+        "classification": "policy/macro",
+        "event_date": "2026-12-22",
+        "publication_date": "2026-12-22",
         "collection_time": "2026-12-29T14:39:24.477519+05:30"
       }
     ],
     "next_2_sessions": [
       {
-        "session": "Day +1 (2026-12-30)",
-        "scenario": "कंसोलिडेशन या रेंज-बाउंड ट्रेडिंग; 25150 के सपोर्ट और 25350 के रेजिस्टेंस के बीच मूवमेंट।"
+        "session_date": "2026-12-31",
+        "scenario": "कंसोलिडेशन या रेंज-बाउंड सत्र",
+        "expected_bias": "Neutral",
+        "key_watchouts": "पिवट 25259 के ऊपर क्लोजिंग मिलने पर 25377 का टेस्ट; 25140 टूटने पर 25000 का सपोर्ट टेस्ट।"
       },
       {
-        "session": "Day +2 (2026-12-31)",
-        "scenario": "missing"
+        "session_date": "2027-01-01",
+        "scenario": "नए कैलेंडर वर्ष की शुरुआत पर संभावित वॉल्यूम व लिक्विडिटी रीबैलेंसिंग",
+        "expected_bias": "Neutral",
+        "key_watchouts": "ज्ञात कॉरपोरेट या मैक्रो इवेंट डेटा इनपुट में missing है।"
       }
     ],
-    "disclaimer": "यह विश्लेषण केवल सूचनात्मक और विश्लेषणात्मक उद्देश्यों के लिए है। यह किसी भी प्रकार की वित्तीय या निवेश सलाह नहीं है। बाज़ार में निवेश जोखिमों के अधीन है।",
+    "disclaimer": "यह विश्लेषण केवल सूचनात्मक और शैक्षणिक उद्देश्यों के लिए प्रदान किए गए डेटा पर आधारित है। इसे निवेश या ट्रेडिंग सलाह के रूप में न लें। वित्तीय निर्णय लेने से पहले सेबी पंजीकृत सलाहकार से परामर्श लें।",
     "status": "complete",
-    "generated_at_ist": "2026-12-29T14:39:24.477519+05:30",
+    "generated_at_ist": "2026-12-29T15:25:34.424445+05:30",
     "events_used": 35,
     "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
     "nifty_daily_chart": {
@@ -751,24 +961,24 @@
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
       "last_candle_date": "2026-12-29 00:00:00",
       "bars": 185,
-      "last_close": 25181.95,
-      "sma20": 25683.31,
-      "sma50": 24850.89,
-      "rsi14": 44.18,
-      "atr14_points": 293.3,
-      "five_session_change_pct": -1.49,
+      "last_close": 25207.6,
+      "sma20": 25684.59,
+      "sma50": 24851.4,
+      "rsi14": 44.71,
+      "atr14_points": 294.44,
+      "five_session_change_pct": -1.39,
       "recent_20_session_high": 26142.05,
-      "recent_20_session_low": 25157.65,
+      "recent_20_session_low": 25141.8,
       "classic_pivot_levels": {
-        "pivot": 25256.18,
-        "support_1": 25083.42,
-        "support_2": 24984.88,
-        "resistance_1": 25354.72,
-        "resistance_2": 25527.48
+        "pivot": 25259.45,
+        "support_1": 25089.95,
+        "support_2": 24972.3,
+        "resistance_1": 25377.1,
+        "resistance_2": 25546.6
       },
       "indicative_atr_close_range": [
-        25005.97,
-        25357.93
+        25030.94,
+        25384.26
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

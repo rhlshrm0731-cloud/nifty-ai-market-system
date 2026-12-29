@@ -2,88 +2,166 @@
   "session_date": "2026-12-30",
   "overall_bias": "Neutral",
   "confidence": "Medium",
-  "nifty_view": "NIFTY यदि 25150-25160 के हालिया 20-सत्र के निचले स्तर को बनाए रखता है, तो 25250-25355 के पिवट/रेजिस्टेंस स्तरों तक सीमित रिकवरी संभव है; 25150 से नीचे फिसलने पर इंडेक्स 25083-24985 के सपोर्ट जोन की ओर जा सकता है।",
-  "expected_open_zone": "unavailable",
+  "nifty_view": "यदि NIFTY क्लासिक पिवट 25259.45 के ऊपर टिकता है, तो 25377 - 25384 (ATR अपर बैंड) तक पुलबैक संभव है; अन्यथा 20 DMA (25684.59) के नीचे और 50 DMA (24851.40) के ऊपर 25089 - 25030 के सपोर्ट ज़ोन में कंसोलिडेशन जारी रहने की संभावना है।",
+  "expected_open_zone": "25170 - 25230",
   "opening_gap_view": "unavailable",
-  "expected_close_zone": "25005 - 25360",
+  "expected_close_zone": "25030 - 25384",
   "support_levels": [
-    25157.65,
-    25083.42,
-    24984.88
+    25141.8,
+    25089.95,
+    24972.3,
+    24851.4
   ],
   "resistance_levels": [
-    25256.18,
-    25354.72,
-    25527.48
+    25259.45,
+    25377.1,
+    25546.6,
+    25684.59
   ],
-  "chart_reading": "Nifty 50 दैनिक चार्ट पर 25181.95 पर बंद हुआ है, जो 20-दिवसीय SMA (25683.31) से नीचे लेकिन 50-दिवसीय SMA (24850.89) से ऊपर है। RSI 14 का स्तर 44.18 पर कमजोरी के साथ कंसोलिडेशन दर्शा रहा है। ATR14 293.30 अंक है, जो 25005.97 से 25357.93 की इंडिकेटिव रेंज सुझाता है।",
-  "expiry_and_options_impact": "ऑप्शन चेन, OI, PCR या एक्सपायरी कैलेंडर डेटा इनपुट में उपलब्ध नहीं है, इसलिए ऑप्शंस प्रभाव का आकलन अनुपलब्ध है।",
+  "chart_reading": "NIFTY 25207.60 पर बंद हुआ है। सूचकांक 20 SMA (25684.59) के नीचे ट्रेड कर रहा है जबकि 50 SMA (24851.40) के ऊपर बना हुआ है, जो मध्यम अवधि में साइडवेज़-टू-वीक रुझान दर्शाता है। RSI 14 का स्तर 44.71 है जो न्यूट्रल-बेयरिश ज़ोन में है। ATR14 294.44 अंक है, जिससे संकेतित क्लोजिंग रेंज 25030.94 से 25384.26 बनती है। हालिया 20-दिन का निचला स्तर 25141.80 तात्कालिक बेस का काम करेगा।",
+  "expiry_and_options_impact": "इनपुट में डेरिवेटिव्स/ऑप्शन चेन (PCR, Max Pain, Open Interest) और एक्सपायरी कैलेंडर अनुपलब्ध है; अतः कोई अतिरिक्त विकल्प डेटा आधारित गणना नहीं की गई है।",
   "key_drivers": [
-    "वैश्विक बाजारों में मिला-जुला/शांत रुख (US इंडेक्स फ्लैट से मामूली बढ़त, एशियाई बाजार स्थिर)।",
-    "NIFTY का हालिया 20-सत्र के निम्न स्तर 25157.65 के करीब ट्रेड करना और 20 DMA से नीचे रहना।",
-    "घरेलू स्तर पर बड़ी कॉर्पोरेट फाइलिंग या फ्रेश ट्रिगर का अभाव।"
+    "वैश्विक सूचकांकों में सीमित उतार-चढ़ाव (Dow Jones 0.0%, S&P 500 +0.06%, NASDAQ +0.07%, Nikkei +0.10%)",
+    "आरबीआई द्वारा ऑथराइज्ड पर्सन्स के लिए क्रॉस-बॉर्डर ट्रांजैक्शन चार्जेस की अनिवार्य ट्रांसपेरेंसी गाइडलाइंस (15 जनवरी 2027 तक लागू)",
+    "आरबीआई द्वारा एनबीएफसी, एआरसी और सीआईसी के लिए गवर्नेंस एवं कंप्लायंस संशोधन निर्देश (दीर्घकालिक प्रभाव)",
+    "दैनिक स्टेट डेवलपमेंट लोन (SDL) नीलामी और मुद्रा बाजार की नियमित लिक्विडिटी ऑपरेशंस"
   ],
-  "stocks_in_focus": [],
+  "stocks_in_focus": [
+    {
+      "name": "HDFC Bank Ltd",
+      "symbol": "HDFCBANK",
+      "event": "आरबीआई सर्कुलर: क्रॉस-बॉर्डर ट्रांजैक्शन हेतु चार्जेस, डॉक्युमेंटेशन और ग्रीवेंस मैट्रिक्स की वेबसाइट पर अनिवार्य डिस्क्लोज़र",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "विदेशी मुद्रा/रेमिटेंस प्रोसेसिंग फीस में बढ़ी पारदर्शिता से मार्जिन पर नगण्य प्रभाव पड़ेगा, कुल आय पर असर सीमित रहेगा।",
+      "what_to_verify_at_open": "ओपनिंग टिक पर फॉरेक्स और बैंकिंग स्पेस में कोई अतिरिक्त वॉल्यूम या प्राइस रिएक्शन।"
+    },
+    {
+      "name": "State Bank of India",
+      "symbol": "SBIN",
+      "event": "आरबीआई सर्कुलर: ऑथराइज्ड डीलर्स हेतु क्रॉस-बॉर्डर ट्रांजैक्शन डिस्क्लोज़र नियम",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "मानक प्रक्रियात्मक अनुपालन निर्देश है; बैंक की कोर अर्निंग्स पर प्रभाव नगण्य है।",
+      "what_to_verify_at_open": "शुरुआती सत्र में पीएसयू बैंक इंडेक्स का मोमेंटम।"
+    },
+    {
+      "name": "Thomas Cook (India) Ltd",
+      "symbol": "THOMASCOOK",
+      "event": "आरबीआई सर्कुलर: ऑथराइज्ड पर्सन्स को 15 जनवरी 2027 तक रेमिटेंस फीस और टाइमलाइन सार्वजनिक करने का आदेश",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "रिटेल फॉरेक्स ऑपरेशंस में पारदर्शिता से प्रतिस्पर्धात्मक प्राइसिंग दबाव संभव, हालांकि कार्यान्वयन अवधि पर्याप्त है।",
+      "what_to_verify_at_open": "स्टॉक में फॉरेक्स सेवा संबंधी खबरों पर कोई अप्रत्याशित वॉल्यूम गतिविधि।"
+    },
+    {
+      "name": "Edelweiss Financial Services Ltd",
+      "symbol": "EDELWEISS",
+      "event": "आरबीआई सर्कुलर: एआरसी के लिए कंप्लायंस और इंटरनल ऑडिट फंक्शन पर सेकंड अमेंडमेंट डायरेक्शंस 2026",
+      "classification": "policy/macro",
+      "possible_impact": "Neutral",
+      "why": "नियम 1 जुलाई 2027 से लागू होंगे; संचालन लागत में मामूली वृद्धि होगी लेकिन तात्कालिक रेवेन्यू पर कोई सीधा असर नहीं।",
+      "what_to_verify_at_open": "शेयर मूल्य पर गवर्नेंस सुधार के प्रभाव का सामान्य आकलन।"
+    }
+  ],
   "sector_view": [
     {
       "sector": "Banking & Financial Services",
       "bias": "Neutral",
-      "rationale": "RBI द्वारा पूर्व में जारी किए गए गवर्नेंस संशोधन (NBFCs, ARCs, CICs) लंबी अवधि के अनुपालन संबंधी निर्देश हैं, जिनका तत्काल इंट्राडे सत्र पर न्यूनतम प्रभाव अपेक्षित है।"
+      "comment": "आरबीआई के हालिया निर्देश मुख्य रूप से गवर्नेंस, इंटरनल ऑडिट और क्रॉस-बॉर्डर चार्जेस डिस्क्लोज़र तक सीमित हैं। आय पर कोई तत्काल नकारात्मक या सकारात्मक असर नहीं है।"
+    },
+    {
+      "sector": "Broad Market",
+      "bias": "Neutral",
+      "comment": "वैश्विक संकेत शांत हैं और घरेलू स्तर पर कोई बड़ा कॉरपोरेट ऑर्डर या अर्निंग्स इवेंट इनपुट में मौजूद नहीं है।"
     }
   ],
   "risks_and_counterpoints": [
-    "इंडेक्स अपने 20-दिन के लो (25157.65) के बेहद करीब है; यदि यह स्तर टूटता है तो सेलिंग प्रेशर बढ़ सकता है।",
-    "20-दिन के SMA (25683.31) से लगातार नीचे रहना शॉर्ट-टर्म बियरिशनेस को दर्शाता है।"
+    "NIFTY अपने 20-डे SMA (25684.59) से नीचे बना हुआ है; 25141.80 के हालिया स्विंग लो टूटने पर 25000-24851 (50 SMA) के स्तर तक गिरावट का जोखिम है।",
+    "वैश्विक बाजारों में लगभग फ्लैट मोमेंटम होने के कारण घरेलू बाजार को कोई मजबूत दिशात्मक ट्रिगर उपलब्ध नहीं है।"
   ],
   "data_gaps": [
-    "Gift Nifty लाइव कोट्स उपलब्ध नहीं हैं, इसलिए ओपनिंग गैप का अनुमान उपलब्ध नहीं है।",
-    "FII/DII कैश फ्लो डेटा इनपुट में नहीं है।",
-    "क्रूड ऑयल और USD/INR डेटा उपलब्ध नहीं है।",
-    "ऑप्शन चेन (PCR, Max Pain) और एक्सपायरी कैलेंडर इनपुट में उपलब्ध नहीं है।"
+    "गिफ्ट निफ्टी (Gift Nifty) का लाइव भाव उपलब्ध नहीं है, अतः ओपनिंग गैप का सटीक आकलन अनुपलब्ध है।",
+    "FII और DII का कैश/डेरिवेटिव डेटा इनपुट में उपलब्ध नहीं है।",
+    "क्रूड ऑयल की कीमतें और USD/INR विनिमय दर इनपुट में अनुपलब्ध हैं।",
+    "ऑप्शन चेन (PCR, Max Pain, स्ट्राइक-वार ओपन इंटरेस्ट) डेटा अनुपलब्ध है।",
+    "कोई नया कन्फर्म्ड कंपनी ऑर्डर, L1 बिड या तिमाही वित्तीय परिणाम इनपुट में नहीं मिले।"
   ],
   "events_considered": [
     {
-      "title": "Money Market Operations as on December 28, 2026",
+      "headline": "Result of Yield/Price Based Auction of State Government Securities",
+      "classification": "policy/macro",
+      "event_date": "2026-12-29",
+      "publication_date": "2026-12-29",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
+    },
+    {
+      "headline": "Customer Service by Authorised Persons – Cross-border Transactions",
+      "classification": "policy/macro",
+      "event_date": "2026-12-29",
+      "publication_date": "2026-12-29",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
+    },
+    {
+      "headline": "Money Market Operations as on December 28, 2026",
       "classification": "policy/macro",
       "event_date": "2026-12-28",
-      "announcement_date": "2026-12-29 09:00:00",
-      "collection_time": "2026-12-29T14:39:24.477519+05:30"
+      "publication_date": "2026-12-29",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
     },
     {
-      "title": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
-      "classification": "policy/macro",
-      "event_date": "2026-12-22",
-      "announcement_date": "2026-12-22 15:35:00",
-      "collection_time": "2026-12-29T14:39:24.477519+05:30"
-    },
-    {
-      "title": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
-      "classification": "policy/macro",
-      "event_date": "2026-12-22",
-      "announcement_date": "2026-12-22 15:35:00",
-      "collection_time": "2026-12-29T14:39:24.477519+05:30"
-    },
-    {
-      "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
+      "headline": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026 (US Fed)",
       "classification": "policy/macro",
       "event_date": "2026-10-28",
-      "announcement_date": "2026-11-24 19:00:00 GMT",
+      "publication_date": "2026-11-24",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
+    },
+    {
+      "headline": "Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026",
+      "classification": "policy/macro",
+      "event_date": "2026-12-22",
+      "publication_date": "2026-12-22",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
+    },
+    {
+      "headline": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+      "classification": "policy/macro",
+      "event_date": "2026-12-22",
+      "publication_date": "2026-12-22",
+      "collection_time": "2026-12-29T15:25:34.424445+05:30"
+    },
+    {
+      "headline": "Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026",
+      "classification": "policy/macro",
+      "event_date": "2026-12-22",
+      "publication_date": "2026-12-22",
+      "collection_time": "2026-12-29T14:39:24.477519+05:30"
+    },
+    {
+      "headline": "Reserve Bank of India (Rural Co-operative Banks - Governance) Second Amendment Directions, 2026",
+      "classification": "policy/macro",
+      "event_date": "2026-12-22",
+      "publication_date": "2026-12-22",
       "collection_time": "2026-12-29T14:39:24.477519+05:30"
     }
   ],
   "next_2_sessions": [
     {
-      "session": "Day +1 (2026-12-30)",
-      "scenario": "कंसोलिडेशन या रेंज-बाउंड ट्रेडिंग; 25150 के सपोर्ट और 25350 के रेजिस्टेंस के बीच मूवमेंट।"
+      "session_date": "2026-12-31",
+      "scenario": "कंसोलिडेशन या रेंज-बाउंड सत्र",
+      "expected_bias": "Neutral",
+      "key_watchouts": "पिवट 25259 के ऊपर क्लोजिंग मिलने पर 25377 का टेस्ट; 25140 टूटने पर 25000 का सपोर्ट टेस्ट।"
     },
     {
-      "session": "Day +2 (2026-12-31)",
-      "scenario": "missing"
+      "session_date": "2027-01-01",
+      "scenario": "नए कैलेंडर वर्ष की शुरुआत पर संभावित वॉल्यूम व लिक्विडिटी रीबैलेंसिंग",
+      "expected_bias": "Neutral",
+      "key_watchouts": "ज्ञात कॉरपोरेट या मैक्रो इवेंट डेटा इनपुट में missing है।"
     }
   ],
-  "disclaimer": "यह विश्लेषण केवल सूचनात्मक और विश्लेषणात्मक उद्देश्यों के लिए है। यह किसी भी प्रकार की वित्तीय या निवेश सलाह नहीं है। बाज़ार में निवेश जोखिमों के अधीन है।",
+  "disclaimer": "यह विश्लेषण केवल सूचनात्मक और शैक्षणिक उद्देश्यों के लिए प्रदान किए गए डेटा पर आधारित है। इसे निवेश या ट्रेडिंग सलाह के रूप में न लें। वित्तीय निर्णय लेने से पहले सेबी पंजीकृत सलाहकार से परामर्श लें।",
   "status": "complete",
-  "generated_at_ist": "2026-12-29T14:39:24.477519+05:30",
+  "generated_at_ist": "2026-12-29T15:25:34.424445+05:30",
   "events_used": 35,
   "basis": "timestamped news/exchange events; conditional, not a guaranteed forecast",
   "nifty_daily_chart": {
@@ -91,24 +169,24 @@
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
     "last_candle_date": "2026-12-29 00:00:00",
     "bars": 185,
-    "last_close": 25181.95,
-    "sma20": 25683.31,
-    "sma50": 24850.89,
-    "rsi14": 44.18,
-    "atr14_points": 293.3,
-    "five_session_change_pct": -1.49,
+    "last_close": 25207.6,
+    "sma20": 25684.59,
+    "sma50": 24851.4,
+    "rsi14": 44.71,
+    "atr14_points": 294.44,
+    "five_session_change_pct": -1.39,
     "recent_20_session_high": 26142.05,
-    "recent_20_session_low": 25157.65,
+    "recent_20_session_low": 25141.8,
     "classic_pivot_levels": {
-      "pivot": 25256.18,
-      "support_1": 25083.42,
-      "support_2": 24984.88,
-      "resistance_1": 25354.72,
-      "resistance_2": 25527.48
+      "pivot": 25259.45,
+      "support_1": 25089.95,
+      "support_2": 24972.3,
+      "resistance_1": 25377.1,
+      "resistance_2": 25546.6
     },
     "indicative_atr_close_range": [
-      25005.97,
-      25357.93
+      25030.94,
+      25384.26
     ],
     "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
   }
