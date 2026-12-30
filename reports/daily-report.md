@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 30-12-2026 01:05 PM IST
+- रिपोर्ट तैयार: 30-12-2026 01:06 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 32 | Declines: 14 | Unchanged: 4
+- Advances: 17 | Declines: 29 | Unchanged: 4
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,158.35 (+0.03%)
+- Nifty 50: 25,146.45 (-0.01%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
 - Nikkei 225: 61,009.98 (-0.05%)
-- Hang Seng: 22,729.42 (-0.03%)
+- Hang Seng: 22,719.52 (-0.07%)
 - FTSE 100: 10,945.93 (-0.05%)
 - DAX: 26,513.59 (-0.08%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- Max Healthcare: +0.60%
-- Nestle India: +0.23%
-- Grasim: +0.20%
+- Max Healthcare: +0.57%
+- Nestle India: +0.19%
 - IndiGo: +0.17%
-- Eternal: +0.15%
+- Eternal: +0.13%
+- Grasim: +0.11%
 
 ## Top Losers
-- Coal India: -0.24%
-- Jio Financial: -0.13%
-- Cipla: -0.12%
-- Tata Consumer: -0.12%
-- NTPC: -0.11%
+- Coal India: -0.29%
+- Power Grid: -0.19%
+- Tata Consumer: -0.19%
+- Cipla: -0.16%
+- NTPC: -0.16%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -39,33 +39,27 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 479 | Market snapshots retained: 55
-- News analysis mode: complete (rule-based fallback count: 0)
-- AI provider status: complete — Analysis is directional; unavailable financial inputs are not fabricated.
-- Neutral | Capital Alteration and Fund Raising | NIFTY: Neutral (0)
-  - Fund raising and capital alteration affect share capital structure; potential dilution or capital adequacy changes depend on the deployment of raised funds, which has a neutral immediate fundamental impact.
-  - Companies: Utkarsh Small Finance Bank Limited
-  - Missing data: Specific quantum of funds raised and issue price.
-- Neutral | Trading Window Closure | NIFTY: Neutral (0)
-  - Regulatory compliance regarding insider trading restrictions; no direct causal impact on revenue, costs, or valuation.
-  - Companies: CMR Green Technologies Limited
-  - Missing data: None
-- Neutral | Postal Ballot Notice | NIFTY: Neutral (0)
-  - Newspaper publication of postal ballot is a procedural corporate governance requirement, having no direct bearing on earnings or cash flows.
-  - Companies: DIC India Limited
-  - Missing data: Specific agenda items of the postal ballot.
-- Negative | Litigation / Legal Proceedings | NIFTY: Neutral (0)
-  - Litigation and NCLT matters create legal uncertainty and potential contingent liabilities, which could impact investor sentiment and cash flows if adverse rulings occur.
-  - Companies: MIC Electronics Limited
-  - Missing data: Financial quantum involved in the litigation.
-- Neutral | Share Transfer and Dematerialisation | NIFTY: Neutral (0)
-  - Administrative notice for physical share re-lodgement and dematerialisation; operational and financial metrics remain unaffected.
-  - Companies: Shivalik Bimetal Controls Limited
-  - Missing data: Number of physical shares pending demat.
-- Neutral | Analyst / Investor Meet | NIFTY: Neutral (0)
-  - Scheduled interactions with institutional investors do not immediately alter fundamentals, though disclosures during meets may guide future expectations.
-  - Companies: Deep Industries Limited
-  - Missing data: Transcripts or presentations from the meet.
+- Historical news retained: 485 | Market snapshots retained: 56
+- News analysis mode: rule_based_fallback (rule-based fallback count: 6)
+- AI provider status: partial — Analysis is directional; unavailable financial inputs are not fabricated.
+- Negative | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Negative | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
