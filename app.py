@@ -1031,9 +1031,9 @@ with st.expander("👤 My Account / मेरा अकाउंट", expanded=F
         st.caption("Registered Email")
         st.write(st.session_state.auth_email)
         st.caption("Account Type")
-        st.write("Administrator" if st.session_state.auth_role == "admin" else "Approved User")
+        st.write("Administrator" if st.session_state.auth_role == "admin" else "Free User")
         st.caption("Access Status")
-        st.success("Active • Access approved")
+        st.success("Active • Email verified")
     with b_account:
         if st.button("🔒 Logout", type="primary", use_container_width=True, key="nmg_main_logout"):
             access_token = str(st.session_state.get("auth_access_token", ""))
