@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 30-12-2026 02:26 PM IST
+- रिपोर्ट तैयार: 30-12-2026 02:32 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 16 | Declines: 32 | Unchanged: 2
+- Advances: 30 | Declines: 14 | Unchanged: 6
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,097.70 (-0.04%)
+- Nifty 50: 25,115.00 (+0.02%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
 - Nikkei 225: 61,009.98 (-0.05%)
 - Hang Seng: 22,723.81 (+0.04%)
-- FTSE 100: 10,973.52 (-0.06%)
-- DAX: 26,574.92 (-0.05%)
+- FTSE 100: 10,970.88 (-0.01%)
+- DAX: 26,570.53 (+0.01%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- IndiGo: +0.47%
-- Sun Pharma: +0.33%
-- Bajaj Finance: +0.21%
-- Dr Reddy's: +0.20%
-- Titan: +0.13%
+- Tech Mahindra: +0.46%
+- Asian Paints: +0.34%
+- Wipro: +0.19%
+- Coal India: +0.16%
+- Bajaj Finserv: +0.12%
 
 ## Top Losers
-- Jio Financial: -0.30%
-- Bajaj Auto: -0.29%
-- Mahindra & Mahindra: -0.26%
-- Reliance Industries: -0.25%
-- Tata Motors: -0.21%
+- Hindalco: -0.08%
+- Hindustan Unilever: -0.08%
+- Maruti Suzuki: -0.08%
+- Dr Reddy's: -0.07%
+- Axis Bank: -0.06%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -38,14 +38,23 @@
 - बाजार बंद होने पर नया कारोबार डेटा नहीं बनता; अंतिम उपलब्ध candle दिखाई जाती है.
 
 ## Official Macro & Corporate News
-- News checked: 80 | New unique news: 3
-- Historical news retained: 532 | Market snapshots retained: 65
-- News analysis mode: rule_based_fallback (rule-based fallback count: 3)
+- News checked: 80 | New unique news: 6
+- Historical news retained: 538 | Market snapshots retained: 66
+- News analysis mode: rule_based_fallback (rule-based fallback count: 6)
 - AI provider status: local_rules_only — Gemini disabled by project owner; deterministic local news screening is active.
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Corporate / earnings | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE

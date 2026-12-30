@@ -1,13 +1,13 @@
 {
-  "generated_at_ist": "2026-12-30T14:26:19.204968+05:30",
+  "generated_at_ist": "2026-12-30T14:32:14.303846+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
   "news_count": 80,
-  "new_news_count": 3,
-  "historical_news_count": 532,
-  "market_snapshots_count": 65,
-  "rule_based_fallback_count": 3,
+  "new_news_count": 6,
+  "historical_news_count": 538,
+  "market_snapshots_count": 66,
+  "rule_based_fallback_count": 6,
   "feed_errors": [],
   "news": [
     {
@@ -451,6 +451,86 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Kaveri Seed Company Limited",
+      "details": "Kaveri Seed Company Limited has informed the Exchange about General Updates related to the disclosures received by the company under Regulation 29(1) & 29(2) of the SEBI (SAST) Regulations, 2011 from the seller and acquirers. |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/KSCL_30122026142815_Reg29_1__2_.pdf",
+      "date": "30-Dec-2026 14:30:50",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "COSMO FIRST LIMITED",
+      "details": "COSMO FIRST LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_790_WebXMLFile_20261230_143047768.xml",
+      "date": "30-Dec-2026 14:30:48",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Sudarshan Chemical Industries Limited",
+      "details": "Sudarshan Chemical Industries Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/SUDARSCHEM_30122026143026_SEIntimationNewspaperSpclWindow30122026Signed.pdf",
+      "date": "30-Dec-2026 14:30:33",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Indegene Limited",
+      "details": "INDEGENE LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21426_WebXMLFile_20261230_143014593.xml",
+      "date": "30-Dec-2026 14:30:15",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "COSMO FIRST LIMITED",
+      "details": "COSMO FIRST LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/COSMOFILMS_30122026142937_Intimation_Tradingwindow_31122026.pdf",
+      "date": "30-Dec-2026 14:30:10",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Weizmann Limited",
+      "details": "Weizmann Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/WEIZMANNIND_30122026142814_WLTradingWindow.pdf",
+      "date": "30-Dec-2026 14:28:44",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Powerica Limited",
+      "details": "Powerica Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PowericaNSE_30122026142804_TradingWindowClosureSE.pdf",
+      "date": "30-Dec-2026 14:28:27",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Jullundur Motor Agency (Delhi) Limited",
+      "details": "Jullundur Motor Agency (Delhi) Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
+      "link": "https://nsearchives.nseindia.in/corporate/JMA_30122026142527_DisclosureUnderReg30_30122026.pdf",
+      "date": "30-Dec-2026 14:28:02",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "The Anup Engineering Limited",
+      "details": "THE ANUP ENGINEERING LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_17254_WebXMLFile_20261230_142641978.xml",
+      "date": "30-Dec-2026 14:26:42",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Smartlink Holdings Limited",
+      "details": "SMARTLINK HOLDINGS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1977_WebXMLFile_20261230_142609182.xml",
+      "date": "30-Dec-2026 14:26:09",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Infomedia Press Limited",
       "details": "Infomedia Press Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2448_WebXMLFile_20261230_142444237.xml",
@@ -569,91 +649,34 @@
       "date": "30-Dec-2026 14:05:30",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Angel One Limited",
-      "details": "ANGEL ONE LIMITED has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_18748_WebXMLFile_20261230_135945548.xml",
-      "date": "30-Dec-2026 13:59:46",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Angel One Limited",
-      "details": "Angel One Limited has informed the Exchange regarding Allotment of 95950  Shares. |SUBJECT: ESOP/ESOS/ESPS",
-      "link": "https://nsearchives.nseindia.in/corporate/ANGEL8896_30122026135808_Intimation.pdf",
-      "date": "30-Dec-2026 13:58:42",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Waaree Renewable Technologies Limited",
-      "details": "Waaree Renewable Technologies Limited has informed the Exchange regarding Allotment of 66400  Shares. |SUBJECT: ESOP/ESOS/ESPS",
-      "link": "https://nsearchives.nseindia.in/corporate/WAAREERTL_30122026135648_Outcome-s.pdf",
-      "date": "30-Dec-2026 13:56:55",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Waaree Renewable Technologies Limited",
-      "details": "Waaree Renewable Technologies Limited has informed the Exchange regarding Outcome of Board Meeting held on December 30, 2026. |SUBJECT: Outcome of Board Meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/WAAREERTL_30122026135531_Outcome-s.pdf",
-      "date": "30-Dec-2026 13:55:39",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Carlsberg India Limited",
-      "details": "Carlsberg India Limited has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_28884_WebXMLFile_20261230_135335619.xml",
-      "date": "30-Dec-2026 13:53:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Rana Sugars Limited",
-      "details": "RANA SUGARS LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_533_WebXMLFile_20261230_135159123.xml",
-      "date": "30-Dec-2026 13:52:00",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Surya Roshni Limited",
-      "details": "SURYA ROSHNI LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1209_WebXMLFile_20261230_135008215.xml",
-      "date": "30-Dec-2026 13:50:09",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Carlsberg India Limited",
-      "details": "Carlsberg India Limited has informed the Exchange regarding Appointment of Registrar to an Issue & Share Transfer Agent of the Company |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/CARLSBERG_30122026134842_20261230_Reg7_AppointmentofRTA_signed.pdf",
-      "date": "30-Dec-2026 13:49:49",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "BIL VYAPAR LIMITED",
-      "details": "BIL VYAPAR LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2436_WebXMLFile_20261230_134939964.xml",
-      "date": "30-Dec-2026 13:49:40",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Surya Roshni Limited",
-      "details": "SURYA ROSHNI LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1209_WebXMLFile_20261230_134932638.xml",
-      "date": "30-Dec-2026 13:49:33",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
       "id": 1,
+      "event_type": "Regulatory / policy",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Kaveri Seed Company Limited",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Kaveri Seed Company Limited",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.in/corporate/KSCL_30122026142815_Reg29_1__2_.pdf"
+    },
+    {
+      "id": 2,
       "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
@@ -667,17 +690,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Infomedia Press Limited",
+      "facts": "COSMO FIRST LIMITED",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Infomedia Press Limited",
+      "headline": "COSMO FIRST LIMITED",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2448_WebXMLFile_20261230_142444237.xml"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_790_WebXMLFile_20261230_143047768.xml"
     },
     {
-      "id": 2,
-      "event_type": "Corporate / earnings",
+      "id": 3,
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -690,17 +713,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "InterGlobe Aviation Limited",
+      "facts": "Sudarshan Chemical Industries Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "InterGlobe Aviation Limited",
+      "headline": "Sudarshan Chemical Industries Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/Indigo1_30122026142414_Disclosure_30122026.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/SUDARSCHEM_30122026143026_SEIntimationNewspaperSpclWindow30122026Signed.pdf"
     },
     {
-      "id": 3,
-      "event_type": "Regulatory / policy",
+      "id": 4,
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -719,7 +742,53 @@
       "analysis_source": "rule_based_fallback",
       "headline": "Indegene Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/INDEGENE_30122026142252_tofileintimationoftwclosure.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_21426_WebXMLFile_20261230_143014593.xml"
+    },
+    {
+      "id": 5,
+      "event_type": "Regulatory / policy",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "COSMO FIRST LIMITED",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "COSMO FIRST LIMITED",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.in/corporate/COSMOFILMS_30122026142937_Intimation_Tradingwindow_31122026.pdf"
+    },
+    {
+      "id": 6,
+      "event_type": "Regulatory / policy",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Weizmann Limited",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Weizmann Limited",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.in/corporate/WEIZMANNIND_30122026142814_WLTradingWindow.pdf"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -841,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-30T14:26:19.204968+05:30",
+    "generated_at_ist": "2026-12-30T14:32:14.303846+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",

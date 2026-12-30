@@ -40,5 +40,11 @@
   },
   "forecast-evaluation:20261230-1245": {
     "created_at_ist": "2026-12-30T14:10:01.487886+05:30"
+  },
+  "nifty-15m-forecast:20261230-1430": {
+    "created_at_ist": "2026-12-30T14:32:14.624044+05:30"
+  },
+  "forecast-explained:20261230-1345": {
+    "created_at_ist": "2026-12-30T14:33:00.905434+05:30"
   }
 }
