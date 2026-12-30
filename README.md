@@ -1,6 +1,6 @@
 # NIFTY AI Market System
 
-Private-access Streamlit NIFTY report application with email/password login and Admin-approved accounts.
+Public Streamlit NIFTY report application with email/password login and free access for verified accounts.
 
 ## Documentation
 
