@@ -1,12 +1,12 @@
 {
-  "generated_at_ist": "2026-12-30T05:53:05.742224+05:30",
+  "generated_at_ist": "2026-12-30T11:09:59.307844+05:30",
   "status": "rule_based_fallback",
-  "ai_status": "partial",
-  "message": "Analysis is directional; unavailable financial inputs are not fabricated.",
+  "ai_status": "cooldown",
+  "message": "AI provider cooldown active until 2026-12-31T00:00:00+05:30",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 443,
-  "market_snapshots_count": 49,
+  "historical_news_count": 449,
+  "market_snapshots_count": 50,
   "rule_based_fallback_count": 6,
   "feed_errors": [],
   "news": [
@@ -25,6 +25,22 @@
       "date": "Wed, 9 Dec 2026 19:00:00 GMT",
       "source": "US Federal Reserve",
       "category": "Global • Rates and economy"
+    },
+    {
+      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>     <td><table width=\"85%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">       <tr>         <td width=\"66%\">Tenor</td>         <td width=\"34%\" align=\"right\">14-day</td>       </tr>       <tr>         <td>Notified Amount (in &#8377; crore)</td>         <td align=\"right\">1,50,000</td>       </tr>       <tr>         <td>Total amount of bids received (in &#8377; crore)</td>         <td align=\"right\">84,625</td>       </tr>       <tr>         <td>Amount allotted (in &#8377; crore)</td>         <td align=\"right\">84,625</td>       </tr>       <tr>         <td>Cut off Rate (%)</td>         <td align=\"right\">6.01</td>       </tr>       <tr>         <td>Weighted Average Rate (%)</td>         <td align=\"right\">6.01</td>       </tr>       <tr>         <td>Partial Allotment Percentage of bids received at cut off rate (%)</td>         <td align=\"right\">NA</td>       </tr>     </table>       <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>         Deputy General Manager<br>         (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>     <p class=\"head\">Press Release: 2026-2027/1807</p></td>  </tr></table>",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
+      "date": "Wed, 30 Dec 2026 10:20:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Money Market Operations as on December 29, 2026",
+      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284",
+      "date": "Wed, 30 Dec 2026 09:00:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
     },
     {
       "title": "Agencies announce dollar thresholds for applicability of truth in lending and consumer leasing rules for consumer credit and lease transactions",
@@ -187,28 +203,12 @@
       "category": "India • Banking rules"
     },
     {
-      "title": "Government Sponsored Schemes – Implementation",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>The Reserve Bank of India has, from time to time, issued guidelines/instructions to banks on the implementation of various Government Sponsored Schemes. These instructions are contained in multiple circulars/master circulars issued at different points in time. With a view to improving ease of reference, it has been decided to consolidate these instructions into a single circular, incorporating the latest operational guidelines issued by the Government of India, wherever applicable.</p>    <p>2. Accordingly, the Reserve Bank of India has issued a circular titled &lsquo;<a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13811&Mode=0\" target=\"_blank\" class=\"links\">Government Sponsored Schemes &ndash; Implementation</a>&rsquo;, comprising the following four Schemes:</p>    <ol type=\"i\">      <li>        <p>Deendayal Antyodaya Yojana &ndash; National Rural Livelihoods Mission (DAY-NRLM) &ndash; FY 2026-27</p>      </li>      <li>        <p>Modified Interest Subvention Scheme (MISS) for short-term loans for agriculture and allied activities through Kisan Credit Card (KCC) &ndash; FY 2026-27</p>      </li>      <li>        <p>Differential Rate of Interest (DRI) Scheme</p>      </li>      <li>        <p>PM Vishwakarma Scheme</p>      </li>    </ol>    <p>3. The circular incorporates the revised guidelines for FY 2026-27 in respect of DAY-NRLM and MISS, based on the guidelines received from the respective Ministries. The applicability of the instructions to different categories of regulated entities is specified in the respective Schemes.</p>    <p align=\"right\"><span class=\"head\">(Brij Raj)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>      Chief General Manage",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64275",
-      "date": "Tue, 29 Dec 2026 16:05:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
       "title": "Government Sponsored Schemes - Implementation",
       "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td height=\"384\"><p>RBI/2026-27/352<br>FIDD.CO.GSSD.BC.No.14/09.09.01/2026-27</p>      <p align=\"right\">December 29, 2026</p>      <p>The Chairman / Managing Director / Chief Executive Officer<br>      Commercial Banks (including Small Finance Banks), Regional Rural Banks, Urban Co-operative Banks and Rural Co-operative Banks (State Co-operative Banks and District Central Co-operative Banks), Non-Banking Financial Companies (excluding Housing Finance Companies)</p>      <p>Madam/ Dear Sir,</p>      <p class=\"head\">Government Sponsored Schemes - Implementation</p>      <p>With a view to facilitating the flow of institutional credit to targeted sections of society, the Government of India has been implementing various credit-linked schemes and the Reserve Bank has been issuing instructions to banks on the same.</p>      <p>2. In order to provide Regulated Entities with a single reference point, the guidelines governing the implementation of select Government sponsored schemes are being issued in the form of a consolidated circular. Banks are accordingly advised to ensure effective implementation of the following schemes, as applicable to them, in accordance with the respective guidelines; but subject to provisions of law, rules, regulations and directions issued by the Government or the RBI:</p>      <p>i. Deendayal Antyodaya Yojana &ndash; National Rural Livelihoods Mission (DAY-NRLM): The revised guidelines issued by the Ministry of Rural Development, Government of India for implementation of the Scheme are placed at <a href=\"https://rbidocs.rbi.org.in/rdocs/content/pdfs/GSS29122026_I.pdf\" target=\"_blank\" class=\"links\">Appendix I</a>.</p>      <p>ii. Modified Interest Subvention Scheme (MISS) for Short Ter",
       "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13811&Mode=0",
       "date": "Tue, 29 Dec 2026 16:05:00",
       "source": "RBI Notifications",
       "category": "India • Banking rules"
-    },
-    {
-      "title": "RBI issues Amendment Directions for Reserve Bank of India (Undertaking of Financial Services) Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>Under Section O.3, Chapter IV of the <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13162\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Directions, 2025</a>, Nominated banks are authorized to function as Special Category Clients (SCC) at the India International Bullion Exchange (IIBX).</p>      <p>2. In light of the International Financial Services Centre Authority&rsquo;s (IFSCA) recent directive dated October 26, 2026, reviewing the SCC framework, the Reserve Bank has issued the following Amendment.</p>      <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Fourth Amendment Directions, 2026</a>.</p>      <p align=\"right\"><span class=\"head\">(Brij Raj)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Chief General Manager</p>      <p class=\"head\">Press Release: 2026-2027/1796</p></td></tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274",
-      "date": "Tue, 29 Dec 2026 16:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
     },
     {
       "title": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026",
@@ -451,210 +451,210 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Appointment of  K Sridharan as Non- Executive Independent Director of the company w.e.f. December 29, 2026. |SUBJECT: Appointment",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026014908_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
+      "title": "Swara Baby Products Limited",
+      "details": "Swara Baby Products Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SWARABABY_30122026110828_Tradingwindowclosuresigned.pdf",
+      "date": "30-Dec-2026 11:08:59",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "KRISHNA GVK LUXURY HOTELS LIMITED",
+      "details": "KRISHNA GVK LUXURY HOTELS LIMITED has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_30122026110712_Tradingwindowletter2.pdf",
+      "date": "30-Dec-2026 11:07:35",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Swara Baby Products Limited",
+      "details": "SWARA BABY PRODUCTS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_28885_WebXMLFile_20261230_110541845.xml",
+      "date": "30-Dec-2026 11:05:42",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Kalyani Commercials Limited",
+      "details": "Kalyani Commercials Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14536_WebXMLFile_20261230_110442834.xml",
+      "date": "30-Dec-2026 11:04:43",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Radiant Cash Management Services Limited",
+      "details": "RADIANT CASH MANAGEMENT SERVICES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_20110_WebXMLFile_20261230_110350386.xml",
+      "date": "30-Dec-2026 11:03:51",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Kalyani Commercials Limited",
+      "details": "Kalyani Commercials Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/KALYANI_30122026110306_CTW.pdf",
+      "date": "30-Dec-2026 11:03:23",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty Midcap 150 ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty Midcap 150 ETF as on December 29, 2026 is Rs. 11.2816. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 1D Rate Liquid ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 1D Rate Liquid ETF as on December 29, 2026 is Rs. 117.6928. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Silver ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Silver ETF as on December 29, 2026 is Rs. 14.9473. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE BSE Top 10 Banks ETF",
+      "details": "BANKCASE   : Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha BSE Top 10 Banks ETF as on December 29, 2026 is Rs. 116.472. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 50 ETF",
+      "details": "NIFTYCASE  : Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 50 ETF as on December 29, 2026 is Rs. 10.173. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 100 ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 100 ETF as on December 29, 2026 is Rs. 10.9914. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty Next 100 ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty Next 100 ETF as on December 29, 2026 is Rs. 10.6672. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty Smallcap 100 ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty Smallcap 100 ETF as on December 29, 2026 is Rs. 11.1647. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Nifty 8-13 Yr G-Sec ETF",
+      "details": "Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Nifty 8-13 Yr G-Sec ETF as on December 29, 2026 is Rs. 30.3796. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Zerodha CASE Mutual Fund - Zerodha CASE Gold ETF",
+      "details": "GOLDCASE   : Zerodha CASE Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Zerodha Fund House - Zerodha Gold ETF as on December 29, 2026 is Rs. 19.4967. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Jio BlackRock MF - Prism Hybrid Long-Short Fund - Regular Plan Growth",
+      "details": "PSIFHLSRG  : Jio BlackRock Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Jio BlackRock MF - Prism Hybrid Long-Short Fund - Regular Plan Growth as on December 18, 2026 is Rs. 10.3206. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Jio BlackRock MF - Prism Hybrid Long-Short Fund - Direct Plan Growth",
+      "details": "PSIFHLSDG  : Jio BlackRock Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Jio BlackRock MF - Prism Hybrid Long-Short Fund - Direct Plan Growth as on December 18, 2026 is Rs. 10.3714. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Jio BlackRock Mutual Fund - JioBlackRock Nifty 50 ETF",
+      "details": "NIFTYJBLK  : Jio BlackRock Asset Management Private Limited has informed the Exchange that the Net Asset Value (per unit) of Jio BlackRock Mutual Fund - JioBlackRock Nifty 50 ETF as on December 29, 2026 is Rs. 12.9685. |SUBJECT: Declaration of NAV",
+      "link": "",
+      "date": "30-Dec-2026 11:02:00",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "UltraTech Cement Limited",
+      "details": "Ultratech Cement Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_2210_WebXMLFile_20261230_110056248.xml",
+      "date": "30-Dec-2026 11:00:57",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Antelopus Selan Energy Limited",
+      "details": "Antelopus Selan Energy Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SELAN_30122026105949_Trading_window.pdf",
+      "date": "30-Dec-2026 11:00:36",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "UltraTech Cement Limited",
+      "details": "Ultratech Cement Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_2210_WebXMLFile_20261230_110029469.xml",
+      "date": "30-Dec-2026 11:00:31",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
       "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Resignation of Mr Sudhanshu Tripathi as Chairman of the company w.e.f. December 29, 2026. |SUBJECT: Resignation",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015432_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
+      "details": "NDL Ventures Limited has informed the Exchange about General Updates |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026105923_CLARIFICATION30122026.pdf",
+      "date": "30-Dec-2026 10:59:35",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Appointment of Mr Manju Agarwal as Non- Executive Independent Director of the company w.e.f. December 29, 2026. |SUBJECT: Appointment",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015111_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
+      "title": "UltraTech Cement Limited",
+      "details": "UltraTech Cement Limited has informed the Exchange about order passed by Assistant Commissioner, CGST & Central Excise, Ranchi South Division, Jharkhand |SUBJECT: Action(s) taken or orders passed",
+      "link": "https://nsearchives.nseindia.in/corporate/ULTRACEMCO1_30122026105832_GST_order.pdf",
+      "date": "30-Dec-2026 10:59:02",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Appointment of Mr Dheeraj Gopichand Hinduja as Non- Executive Director of the company w.e.f. December 29, 2026. |SUBJECT: Appointment",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026014744_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
+      "title": "Shreeji Shipping Global Limited",
+      "details": "SHREEJI SHIPPING GLOBAL LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_25314_WebXMLFile_20261230_105722420.xml",
+      "date": "30-Dec-2026 10:57:23",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Resignation of Ms Vandana Jaisingh as Non- Executive Independent Director of the company w.e.f. December 29, 2026. |SUBJECT: Resignation",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015734_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Resignation of Mr Debabrata Sarkar as Non- Executive Independent Director of the company w.e.f. December 29, 2026. |SUBJECT: Resignation",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015623_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Appointment of Mr Kidambi Balaji as Non- Executive Director of the company w.e.f. December 29, 2026. |SUBJECT: Appointment",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015229_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 01:57:56",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "NDL Ventures Limited",
-      "details": "NDL Ventures Limited has informed the Exchange regarding Outcome of Board Meeting held on December 29, 2026. |SUBJECT: Outcome of Board Meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026001140_OUTCOMEOFBOARDMEETINGocr.pdf",
-      "date": "30-Dec-2026 00:11:54",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Advertisement Code for Online Bond Platform Providers (OBPPs)",
-      "details": "Advertisement Code for Online Bond Platform Providers (OBPPs)",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/advertisement-code-for-online-bond-platform-providers-obpps-_106527.html",
-      "date": "29 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "General Remittance Advice against: Amesh Surajlal Jaiswal (PAN: AFZPJ0067Q) [Defaulter], in the matter of Market Manipulation using social media in the scrip of Moksh Ornaments Limited: under Recovery Certificate No. 9301 of 2026",
-      "details": "General Remittance Advice against: Amesh Surajlal Jaiswal (PAN: AFZPJ0067Q) [Defaulter], in the matter of Market Manipulation using social media in the scrip of Moksh Ornaments Limited: under Recovery Certificate No. 9301 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-amesh-surajlal-jaiswal-pan-afzpj0067q-defaulter-in-the-matter-of-market-manipulation-using-social-media-in-the-scrip-of-moksh-ornaments-limited-under-recovery-_106526.html",
-      "date": "28 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "General Remittance Advice against: M.L. Nagda (PAN: AAOPN7420K), A.R.Shingewar (PAN: AABPS3329R) and Madangopal Murllidhar Mundhra (PAN: AKBPM2697N), jointly & severally, [Defaulters], in the matter of Liberty Phosphate Limited: under Recovery Certificate No. 3488 of 2021.",
-      "details": "General Remittance Advice against: M.L. Nagda (PAN: AAOPN7420K), A.R.Shingewar (PAN: AABPS3329R) and Madangopal Murllidhar Mundhra (PAN: AKBPM2697N), jointly & severally, [Defaulters], in the matter of Liberty Phosphate Limited: under Recovery Certificate No. 3488 of 2021.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-m-l-nagda-pan-aaopn7420k-a-r-shingewar-pan-aabps3329r-and-madangopal-murllidhar-mundhra-pan-akbpm2697n-jointly-and-severally-defaulters-in-the-matter-o-_106524.html",
-      "date": "28 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "General Remittance Advice against: Phool Chand Bisay (PAN: AIQPB4211L), Vinayak Homes and Real Estate (PAN: AADCV4004B), Jitendra Bisay (PAN: AFZPB2659A) and Yogendra Bisay (PAN: AFQPB2353A), jointly & severally, [Defaulters], in the matter of Vinayak Homes and Real Estate Limited: under Recovery Certificate No. 3166 of 2020",
-      "details": "General Remittance Advice against: Phool Chand Bisay (PAN: AIQPB4211L), Vinayak Homes and Real Estate (PAN: AADCV4004B), Jitendra Bisay (PAN: AFZPB2659A) and Yogendra Bisay (PAN: AFQPB2353A), jointly & severally, [Defaulters], in the matter of Vinayak Homes and Real Estate Limited: under Recovery Certificate No. 3166 of 2020",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-phool-chand-bisay-pan-aiqpb4211l-vinayak-homes-and-real-estate-pan-aadcv4004b-jitendra-bisay-pan-afzpb2659a-and-yogendra-bisay-pan-afqpb2353a-jointly-_106522.html",
-      "date": "28 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "General Remittance Advice against: Active Rural Development India Limited (PAN: AAJCA8863D), Dilip Kumar Diwakar (PAN: ABGPD2004E), Polanki Umashankar Rao (PAN: ATYPR9064L), Ganesh Kumar Singh (PAN: BMSPS6948C) and Vandana Saha (PAN: DFDPS3198A), jointly & severally, [Defaulters], in the matter of Active Rural Development Limited: under Recovery Ce",
-      "details": "General Remittance Advice against: Active Rural Development India Limited (PAN: AAJCA8863D), Dilip Kumar Diwakar (PAN: ABGPD2004E), Polanki Umashankar Rao (PAN: ATYPR9064L), Ganesh Kumar Singh (PAN: BMSPS6948C) and Vandana Saha (PAN: DFDPS3198A), jointly & severally, [Defaulters], in the matter of Active Rural Development Limited: under Recovery Certificate No. 4759 of 2022.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-active-rural-development-india-limited-pan-aajca8863d-dilip-kumar-diwakar-pan-abgpd2004e-polanki-umashankar-rao-pan-atypr9064l-ganesh-kumar-singh-pan-b-_106518.html",
-      "date": "28 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "details": "Final Order in respect of Mr. Jyotiranjan Panda in the matter of Magnox Infraprojects Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-mr-jyotiranjan-panda-in-the-matter-of-magnox-infraprojects-limited_106490.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under",
-      "details": "General Remittance Advice against: Fingravy Wealth Creation Services Private Limited (PAN: AADCF2427Q), Sumit Kumar (PAN: CSIPK7343G), Hemanchal Singh (PAN: FPBPS3962E), Ravindra Singh (PAN: FOIPS5131B) and Ashutosh Sharma (PAN: CBVPS2287K), jointly & severally, [Defaulters], in the matter of Fingravy Wealth Creation Services Private Limited: under Recovery Certificate No. 9299 of 2026.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-advice-against-fingravy-wealth-creation-services-private-limited-pan-aadcf2427q-sumit-kumar-pan-csipk7343g-hemanchal-singh-pan-fpbps3962e-ravindra-singh-pan-foips5131-_106489.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "details": "Completion of Recovery Certificate No. RC9331 of 2026 in respect of VCK Share & Stock Broking Services Ltd. (PAN: AAACV8988P) in the matter of VCK Share & Stock Broking Services Ltd.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-rc9331-of-2026-in-respect-of-vck-share-and-stock-broking-services-ltd-pan-aaacv8988p-in-the-matter-of-vck-share-and-stock-broking-services-ltd-_106484.html",
-      "date": "24 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "SETTLEMENT ORDER IN RESPECT OF IN THE MATTER OF KOTAK INDIA VENTURE FUND II",
-      "details": "SETTLEMENT ORDER IN RESPECT OF IN THE MATTER OF KOTAK INDIA VENTURE FUND II",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-respect-of-in-the-matter-of-kotak-india-venture-fund-ii_106520.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Settlement order in respect of Summary Settlement Applications in the matter of Altacura AI Absolute Return Fund LLP",
-      "details": "Settlement order in respect of Summary Settlement Applications in the matter of Altacura AI Absolute Return Fund LLP",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-respect-of-summary-settlement-applications-in-the-matter-of-altacura-ai-absolute-return-fund-llp_106516.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "details": "Notice of Attachment of Bank Accounts and Demat Accounts with AP No. 15939 & 15940 of 2026 dated December 23, 2026 against Saket Jalan  (PAN: ABSPJ5836A) [Defaulter] In the matter of Orange Rich Financials and its proprietor Mr. Saket Jalan. under Recovery Certificate No. 9329 of 2026",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-demat-accounts-with-ap-no-15939-and-15940-of-2026-dated-december-23-2026-against-saket-jalan-pan-abspj5836a-defaulter-in-the-matter-of-orange-rich-finan-_106486.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "details": "Exemption Order in the matter of Naga Dhunseri Group Limited",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/exemption-order-in-the-matter-of-naga-dhunseri-group-limited_106458.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Framework for deployment of funds by Clearing Corporations",
-      "details": "Framework for deployment of funds by Clearing Corporations",
-      "link": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "details": "Order in the matter of certain Investment Advisers and Research Analysts",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-the-matter-of-certain-investment-advisers-and-research-analysts_106451.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "details": "Ex-Parte Interim Order in the matter of Infinity Software Solution and others",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/ex-parte-interim-order-in-the-matter-of-infinity-software-solution-and-others_106449.html",
-      "date": "23 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Release Order dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/release-order-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106444.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
-    },
-    {
-      "title": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "details": "Notice of Completion of Recovery Certificate dated 22.12.2026 issued in RC No. 9324 of 2026 against Rushabh Shroff (PAN: ATZPS8741C)",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-completion-of-recovery-certificate-dated-22-12-2026-issued-in-rc-no-9324-of-2026-against-rushabh-shroff-pan-atzps8741c-_106442.html",
-      "date": "22 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
     }
   ],
   "new_analysis": [
     {
       "id": 1,
-      "event_type": "Regulatory / policy",
+      "event_type": "Corporate / earnings",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -667,13 +667,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "facts": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
-      "source": "US Federal Reserve",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm"
+      "headline": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
+      "source": "RBI Press Releases",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285"
     },
     {
       "id": 2,
@@ -690,17 +690,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "NDL Ventures Limited",
+      "facts": "Money Market Operations as on December 29, 2026",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "NDL Ventures Limited",
-      "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026014908_OUTCOMEOFBOARDMEETINGocr.pdf"
+      "headline": "Money Market Operations as on December 29, 2026",
+      "source": "RBI Press Releases",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64284"
     },
     {
       "id": 3,
-      "event_type": "Official update",
+      "event_type": "Regulatory / policy",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -713,17 +713,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "NDL Ventures Limited",
+      "facts": "Swara Baby Products Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "NDL Ventures Limited",
+      "headline": "Swara Baby Products Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015432_OUTCOMEOFBOARDMEETINGocr.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/SWARABABY_30122026110828_Tradingwindowclosuresigned.pdf"
     },
     {
       "id": 4,
-      "event_type": "Official update",
+      "event_type": "Regulatory / policy",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -736,13 +736,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "NDL Ventures Limited",
+      "facts": "KRISHNA GVK LUXURY HOTELS LIMITED",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "NDL Ventures Limited",
+      "headline": "KRISHNA GVK LUXURY HOTELS LIMITED",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015111_OUTCOMEOFBOARDMEETINGocr.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/TAJGVK_30122026110712_Tradingwindowletter2.pdf"
     },
     {
       "id": 5,
@@ -759,13 +759,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "NDL Ventures Limited",
+      "facts": "Swara Baby Products Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "NDL Ventures Limited",
+      "headline": "Swara Baby Products Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026014744_OUTCOMEOFBOARDMEETINGocr.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_28885_WebXMLFile_20261230_110541845.xml"
     },
     {
       "id": 6,
@@ -782,113 +782,113 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "NDL Ventures Limited",
+      "facts": "Kalyani Commercials Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "NDL Ventures Limited",
+      "headline": "Kalyani Commercials Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/HINDUJAVEN_30122026015734_OUTCOMEOFBOARDMEETINGocr.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_14536_WebXMLFile_20261230_110442834.xml"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
     "status": "technical_fallback",
-    "session_date": "2026-12-30",
-    "overall_bias": "Negative",
+    "session_date": "2026-12-31",
+    "overall_bias": "Neutral",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,361–25,420 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,245–25,304 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,250–25,419 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
-    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.224% था; 26.7% सत्र ऊपर बंद हुए।",
+    "expected_close_zone": "25,178–25,374 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.025% था; 46.7% सत्र ऊपर बंद हुए।",
     "historical_analogs": {
       "status": "ok",
       "sample_count": 15,
       "historical_days": [
         {
-          "date": "2026-12-23",
-          "next_session_change_pct": -0.962
+          "date": "2026-06-05",
+          "next_session_change_pct": -1.043
         },
         {
-          "date": "2026-07-09",
-          "next_session_change_pct": 1.019
-        },
-        {
-          "date": "2026-06-04",
-          "next_session_change_pct": -0.213
-        },
-        {
-          "date": "2026-10-27",
-          "next_session_change_pct": -0.224
-        },
-        {
-          "date": "2026-06-09",
-          "next_session_change_pct": -0.117
-        },
-        {
-          "date": "2026-12-18",
-          "next_session_change_pct": -0.645
-        },
-        {
-          "date": "2026-12-17",
-          "next_session_change_pct": 0.266
-        },
-        {
-          "date": "2026-07-13",
-          "next_session_change_pct": -0.657
-        },
-        {
-          "date": "2026-06-11",
-          "next_session_change_pct": 1.992
-        },
-        {
-          "date": "2026-08-25",
-          "next_session_change_pct": -0.521
-        },
-        {
-          "date": "2026-07-27",
-          "next_session_change_pct": -0.044
-        },
-        {
-          "date": "2026-09-01",
-          "next_session_change_pct": -0.588
+          "date": "2026-12-22",
+          "next_session_change_pct": 0.239
         },
         {
           "date": "2026-06-10",
           "next_session_change_pct": -0.23
         },
         {
-          "date": "2026-08-28",
-          "next_session_change_pct": -0.394
+          "date": "2026-12-21",
+          "next_session_change_pct": -0.381
         },
         {
-          "date": "2026-05-22",
-          "next_session_change_pct": 1.317
+          "date": "2026-08-27",
+          "next_session_change_pct": 0.352
+        },
+        {
+          "date": "2026-06-30",
+          "next_session_change_pct": 0.587
+        },
+        {
+          "date": "2026-12-24",
+          "next_session_change_pct": 0.436
+        },
+        {
+          "date": "2026-10-14",
+          "next_session_change_pct": 1.656
+        },
+        {
+          "date": "2026-07-22",
+          "next_session_change_pct": -0.528
+        },
+        {
+          "date": "2026-06-03",
+          "next_session_change_pct": 0.047
+        },
+        {
+          "date": "2026-12-16",
+          "next_session_change_pct": -0.025
+        },
+        {
+          "date": "2026-07-23",
+          "next_session_change_pct": -0.428
+        },
+        {
+          "date": "2026-10-28",
+          "next_session_change_pct": 1.048
+        },
+        {
+          "date": "2026-10-22",
+          "next_session_change_pct": -0.386
+        },
+        {
+          "date": "2026-06-29",
+          "next_session_change_pct": -0.336
         }
       ],
-      "next_session_return_median_pct": -0.224,
-      "next_session_return_mean_pct": -0.0,
-      "next_session_return_p25_pct": -0.554,
-      "next_session_return_p75_pct": 0.111,
-      "next_session_up_days": 4,
-      "next_session_down_days": 11,
-      "next_session_up_frequency_pct": 26.7,
-      "next_session_high_excursion_median_pct": 0.188,
-      "next_session_low_excursion_median_pct": -0.572,
+      "next_session_return_median_pct": -0.025,
+      "next_session_return_mean_pct": 0.067,
+      "next_session_return_p25_pct": -0.384,
+      "next_session_return_p75_pct": 0.394,
+      "next_session_up_days": 7,
+      "next_session_down_days": 8,
+      "next_session_up_frequency_pct": 46.7,
+      "next_session_high_excursion_median_pct": 0.373,
+      "next_session_low_excursion_median_pct": -0.616,
       "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "support_levels": [
-      25239.25,
-      25087.85,
-      25163.55
+      25134.78,
+      24994.72,
+      25141.8
     ],
     "resistance_levels": [
-      25466.35,
-      25542.05,
-      26150.55
+      25421.93,
+      25569.01,
+      26142.05
     ],
-    "chart_reading": "Close 25390.65; SMA20 25731.74; SMA50 24799.70; RSI14 48.9; ATR14 295.0.",
+    "chart_reading": "Close 25274.85; SMA20 25687.95; SMA50 24852.74; RSI14 46.2; ATR14 294.4.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-30T05:53:05.742224+05:30",
+    "generated_at_ist": "2026-12-30T11:09:59.307844+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -919,102 +919,102 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-28 00:00:00",
-      "bars": 184,
-      "last_close": 25390.65,
-      "sma20": 25731.74,
-      "sma50": 24799.7,
-      "rsi14": 48.88,
-      "atr14_points": 295.0,
-      "five_session_change_pct": -1.31,
-      "recent_20_session_high": 26150.55,
-      "recent_20_session_low": 25163.55,
+      "last_candle_date": "2026-12-29 00:00:00",
+      "bars": 185,
+      "last_close": 25274.85,
+      "sma20": 25687.95,
+      "sma50": 24852.74,
+      "rsi14": 46.16,
+      "atr14_points": 294.44,
+      "five_session_change_pct": -1.13,
+      "recent_20_session_high": 26142.05,
+      "recent_20_session_low": 25141.8,
       "classic_pivot_levels": {
-        "pivot": 25314.95,
-        "support_1": 25239.25,
-        "support_2": 25087.85,
-        "resistance_1": 25466.35,
-        "resistance_2": 25542.05
+        "pivot": 25281.87,
+        "support_1": 25134.78,
+        "support_2": 24994.72,
+        "resistance_1": 25421.93,
+        "resistance_2": 25569.01
       },
       "historical_analogs": {
         "status": "ok",
         "sample_count": 15,
         "historical_days": [
           {
-            "date": "2026-12-23",
-            "next_session_change_pct": -0.962
+            "date": "2026-06-05",
+            "next_session_change_pct": -1.043
           },
           {
-            "date": "2026-07-09",
-            "next_session_change_pct": 1.019
-          },
-          {
-            "date": "2026-06-04",
-            "next_session_change_pct": -0.213
-          },
-          {
-            "date": "2026-10-27",
-            "next_session_change_pct": -0.224
-          },
-          {
-            "date": "2026-06-09",
-            "next_session_change_pct": -0.117
-          },
-          {
-            "date": "2026-12-18",
-            "next_session_change_pct": -0.645
-          },
-          {
-            "date": "2026-12-17",
-            "next_session_change_pct": 0.266
-          },
-          {
-            "date": "2026-07-13",
-            "next_session_change_pct": -0.657
-          },
-          {
-            "date": "2026-06-11",
-            "next_session_change_pct": 1.992
-          },
-          {
-            "date": "2026-08-25",
-            "next_session_change_pct": -0.521
-          },
-          {
-            "date": "2026-07-27",
-            "next_session_change_pct": -0.044
-          },
-          {
-            "date": "2026-09-01",
-            "next_session_change_pct": -0.588
+            "date": "2026-12-22",
+            "next_session_change_pct": 0.239
           },
           {
             "date": "2026-06-10",
             "next_session_change_pct": -0.23
           },
           {
-            "date": "2026-08-28",
-            "next_session_change_pct": -0.394
+            "date": "2026-12-21",
+            "next_session_change_pct": -0.381
           },
           {
-            "date": "2026-05-22",
-            "next_session_change_pct": 1.317
+            "date": "2026-08-27",
+            "next_session_change_pct": 0.352
+          },
+          {
+            "date": "2026-06-30",
+            "next_session_change_pct": 0.587
+          },
+          {
+            "date": "2026-12-24",
+            "next_session_change_pct": 0.436
+          },
+          {
+            "date": "2026-10-14",
+            "next_session_change_pct": 1.656
+          },
+          {
+            "date": "2026-07-22",
+            "next_session_change_pct": -0.528
+          },
+          {
+            "date": "2026-06-03",
+            "next_session_change_pct": 0.047
+          },
+          {
+            "date": "2026-12-16",
+            "next_session_change_pct": -0.025
+          },
+          {
+            "date": "2026-07-23",
+            "next_session_change_pct": -0.428
+          },
+          {
+            "date": "2026-10-28",
+            "next_session_change_pct": 1.048
+          },
+          {
+            "date": "2026-10-22",
+            "next_session_change_pct": -0.386
+          },
+          {
+            "date": "2026-06-29",
+            "next_session_change_pct": -0.336
           }
         ],
-        "next_session_return_median_pct": -0.224,
-        "next_session_return_mean_pct": -0.0,
-        "next_session_return_p25_pct": -0.554,
-        "next_session_return_p75_pct": 0.111,
-        "next_session_up_days": 4,
-        "next_session_down_days": 11,
-        "next_session_up_frequency_pct": 26.7,
-        "next_session_high_excursion_median_pct": 0.188,
-        "next_session_low_excursion_median_pct": -0.572,
+        "next_session_return_median_pct": -0.025,
+        "next_session_return_mean_pct": 0.067,
+        "next_session_return_p25_pct": -0.384,
+        "next_session_return_p75_pct": 0.394,
+        "next_session_up_days": 7,
+        "next_session_down_days": 8,
+        "next_session_up_frequency_pct": 46.7,
+        "next_session_high_excursion_median_pct": 0.373,
+        "next_session_low_excursion_median_pct": -0.616,
         "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
       },
       "indicative_atr_close_range": [
-        25213.65,
-        25567.65
+        25098.19,
+        25451.51
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }

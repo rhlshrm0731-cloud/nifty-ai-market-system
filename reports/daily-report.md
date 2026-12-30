@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 30-12-2026 05:53 AM IST
+- रिपोर्ट तैयार: 30-12-2026 11:09 AM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 40 | Declines: 9 | Unchanged: 1
+- Advances: 6 | Declines: 44 | Unchanged: 0
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,223.30 (+0.19%)
+- Nifty 50: 25,300.60 (-0.17%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
-- Nikkei 225: 60,630.42 (-0.13%)
-- Hang Seng: 22,496.09 (+0.05%)
+- Nikkei 225: 60,966.64 (-0.13%)
+- Hang Seng: 22,787.22 (+0.15%)
 - FTSE 100: 10,945.93 (-0.05%)
 - DAX: 26,513.59 (-0.08%)
-- KOSPI: 5,157.96 (-1.29%)
+- KOSPI: 5,176.69 (+0.09%)
 
 ## Top Gainers
-- Tech Mahindra: +0.58%
-- Sun Pharma: +0.48%
-- Axis Bank: +0.43%
-- Bajaj Finance: +0.39%
-- Kotak Mahindra Bank: +0.37%
+- HDFC Life: +0.38%
+- Coal India: +0.30%
+- IndiGo: +0.11%
+- UltraTech Cement: +0.09%
+- Sun Pharma: +0.04%
 
 ## Top Losers
-- Tata Motors: -0.20%
-- Bajaj Finserv: -0.13%
-- ITC: -0.13%
-- ICICI Bank: -0.12%
-- Bajaj Auto: -0.11%
+- Bajaj Auto: -0.45%
+- Trent: -0.42%
+- Grasim: -0.40%
+- Bajaj Finance: -0.34%
+- HDFC Bank: -0.30%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -39,19 +39,19 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 443 | Market snapshots retained: 49
+- Historical news retained: 449 | Market snapshots retained: 50
 - News analysis mode: rule_based_fallback (rule-based fallback count: 6)
-- AI provider status: partial — Analysis is directional; unavailable financial inputs are not fabricated.
+- AI provider status: cooldown — AI provider cooldown active until 2026-12-31T00:00:00+05:30
+- Neutral | Corporate / earnings | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
@@ -63,14 +63,14 @@
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
-- Daily close: 25,390.65
-- SMA20 / SMA50: 25,731.74 / 24,799.70
-- RSI14: 48.88 | ATR14: 295.00 points
-- 20-session high / low: 26,150.55 / 25,163.55
-- Classic Pivot S2/S1/P/R1/R2: 25,087.85 / 25,239.25 / 25,314.95 / 25,466.35 / 25,542.05
-- ATR volatility envelope (not directional forecast): 25,213.65–25,567.65
+- Daily close: 25,274.85
+- SMA20 / SMA50: 25,687.95 / 24,852.74
+- RSI14: 46.16 | ATR14: 294.44 points
+- 20-session high / low: 26,142.05 / 25,141.80
+- Classic Pivot S2/S1/P/R1/R2: 24,994.72 / 25,134.78 / 25,281.87 / 25,421.93 / 25,569.01
+- ATR volatility envelope (not directional forecast): 25,098.19–25,451.51
 - Historical analog sample: 15 similar sessions
-- Their next-session median return: -0.224%
-- Next-session up frequency: 26.7%
-- Similar past dates: 2026-12-23 (-0.962%), 2026-07-09 (1.019%), 2026-06-04 (-0.213%), 2026-10-27 (-0.224%), 2026-06-09 (-0.117%), 2026-12-18 (-0.645%), 2026-12-17 (0.266%), 2026-07-13 (-0.657%), 2026-06-11 (1.992%), 2026-08-25 (-0.521%)
+- Their next-session median return: -0.025%
+- Next-session up frequency: 46.7%
+- Similar past dates: 2026-06-05 (-1.043%), 2026-12-22 (0.239%), 2026-06-10 (-0.23%), 2026-12-21 (-0.381%), 2026-08-27 (0.352%), 2026-06-30 (0.587%), 2026-12-24 (0.436%), 2026-10-14 (1.656%), 2026-07-22 (-0.528%), 2026-06-03 (0.047%)
 - Outlook detail: AI report unavailable
