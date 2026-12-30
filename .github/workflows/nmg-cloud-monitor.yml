@@ -6,8 +6,8 @@ on:
     paths-ignore:
       - "reports/**"
   schedule:
-    # 5-minute best-effort polling enables 15-minute forecast evaluation checkpoints.
-    - cron: "*/5 * * * *"
+    # Poll every five minutes during the NSE session (UTC 03:00–10:59, Mon–Fri).
+    - cron: "*/5 3-10 * * 1-5"
   workflow_dispatch:
 
 permissions:
