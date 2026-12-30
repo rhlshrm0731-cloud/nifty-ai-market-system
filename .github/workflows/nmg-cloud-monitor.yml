@@ -40,6 +40,14 @@ jobs:
         run: python cloud_monitor.py
       - name: Install FYERS evaluator dependency
         run: python -m pip install fyers-apiv3 cryptography
+      - name: Collect 1-minute NIFTY option candles into Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
+          NMG_ADMIN_EMAIL: rsgour2323@gmail.com
+          NMG_BACKFILL: "0"
+        run: python nmg_option_history_collector.py
       - name: Build automatic 30-minute NIFTY option-chain scenario
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
