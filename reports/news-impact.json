@@ -1,12 +1,12 @@
 {
-  "generated_at_ist": "2026-12-30T14:14:04.654896+05:30",
+  "generated_at_ist": "2026-12-30T14:22:07.558122+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 521,
-  "market_snapshots_count": 62,
+  "historical_news_count": 527,
+  "market_snapshots_count": 63,
   "rule_based_fallback_count": 6,
   "feed_errors": [],
   "news": [
@@ -451,6 +451,46 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Standard Industries Limited",
+      "details": "STANDARD INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_142114134.xml",
+      "date": "30-Dec-2026 14:21:14",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Standard Industries Limited",
+      "details": "STANDARD INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_142054715.xml",
+      "date": "30-Dec-2026 14:20:55",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Standard Industries Limited",
+      "details": "STANDARD INDUSTRIES LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_141824197.xml",
+      "date": "30-Dec-2026 14:18:25",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Agi Infra Limited",
+      "details": "AGI INFRA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23773_WebXMLFile_20261230_141621090.xml",
+      "date": "30-Dec-2026 14:16:21",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
+      "title": "Pranav Constructions Limited",
+      "details": "Pranav Constructions Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/PCPL_30122026141440_Intimation_regarding_Trading_Window_Closure_Q3.pdf",
+      "date": "30-Dec-2026 14:15:07",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Waaree Renewable Technologies Limited",
       "details": "Waaree Renewable Technologies Limited has informed the Exchange regarding Allotment of Securities |SUBJECT: Alteration Of Capital and Fund Raising-XBRL",
       "link": "https://nsearchives.nseindia.in/corporate/xbrl/ALTERATION_OF_CAPITAL_AND_FUND_RAISING_25069_WebXMLFile_20261230_140916975.xml",
@@ -609,52 +649,12 @@
       "date": "30-Dec-2026 13:48:16",
       "source": "NSE",
       "category": "India • Corporate"
-    },
-    {
-      "title": "Rana Sugars Limited",
-      "details": "RANA SUGARS LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_533_WebXMLFile_20261230_134807583.xml",
-      "date": "30-Dec-2026 13:48:09",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sahaj Solar Limited",
-      "details": "Sahaj Solar Limited has informed the Exchange about Granting of Bureau of Indian Standards (BIS) licence for Storage Battery |SUBJECT: Granting/withdrawal/surrender/cancellation/suspension of key licenses/ regulatory approvals",
-      "link": "https://nsearchives.nseindia.in/corporate/SahajSolar_30122026134723_101226SSLBISCertificate.pdf",
-      "date": "30-Dec-2026 13:48:05",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sambhv Steel Tubes Limited",
-      "details": "Sambhv Steel Tubes Limited has informed the Exchange about Schedule of Analysts or Institutional Investors Meet |SUBJECT: Analyst/Investor Meet Para A-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/SAIIM_24650_WebXMLFile_20261230_134724432.xml",
-      "date": "30-Dec-2026 13:47:26",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Paras Defence and Space Technologies Limited",
-      "details": "Intimation under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015   Signing of Memorandum of Understanding (MoU) with Technology Business Incubator Society (TBIS). |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/PARAS_30122026134016_Reg30IntimationParasDefenceandTBIS.pdf",
-      "date": "30-Dec-2026 13:41:24",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sambhv Steel Tubes Limited",
-      "details": "Sambhv Steel Tubes Limited has informed the Exchange about Schedule of meet |SUBJECT: Analysts/Institutional Investor Meet/Con. Call Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/SAMBHAV2024_30122026134031_Jan04.pdf",
-      "date": "30-Dec-2026 13:40:45",
-      "source": "NSE",
-      "category": "India • Corporate"
     }
   ],
   "new_analysis": [
     {
       "id": 1,
-      "event_type": "Corporate / earnings",
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -667,17 +667,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Rana Sugars Limited",
+      "facts": "Standard Industries Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Rana Sugars Limited",
+      "headline": "Standard Industries Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_533_WebXMLFile_20261230_135159123.xml"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_142114134.xml"
     },
     {
       "id": 2,
-      "event_type": "Corporate / earnings",
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -690,13 +690,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Surya Roshni Limited",
+      "facts": "Standard Industries Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Surya Roshni Limited",
+      "headline": "Standard Industries Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1209_WebXMLFile_20261230_135008215.xml"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_142054715.xml"
     },
     {
       "id": 3,
@@ -713,13 +713,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Carlsberg India Limited",
+      "facts": "Standard Industries Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Carlsberg India Limited",
+      "headline": "Standard Industries Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/CARLSBERG_30122026134842_20261230_Reg7_AppointmentofRTA_signed.pdf"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2171_WebXMLFile_20261230_141824197.xml"
     },
     {
       "id": 4,
@@ -736,17 +736,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "BIL VYAPAR LIMITED",
+      "facts": "Agi Infra Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "BIL VYAPAR LIMITED",
+      "headline": "Agi Infra Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2436_WebXMLFile_20261230_134939964.xml"
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23773_WebXMLFile_20261230_141621090.xml"
     },
     {
       "id": 5,
-      "event_type": "Corporate / earnings",
+      "event_type": "Regulatory / policy",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -759,17 +759,17 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Surya Roshni Limited",
+      "facts": "Pranav Constructions Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Surya Roshni Limited",
+      "headline": "Pranav Constructions Limited",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1209_WebXMLFile_20261230_134932638.xml"
+      "link": "https://nsearchives.nseindia.in/corporate/PCPL_30122026141440_Intimation_regarding_Trading_Window_Closure_Q3.pdf"
     },
     {
       "id": 6,
-      "event_type": "Corporate / earnings",
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -782,13 +782,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Surya Roshni Limited",
+      "facts": "Dantan Manav Kalyankendra",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Surya Roshni Limited",
+      "headline": "Dantan Manav Kalyankendra",
       "source": "NSE",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1209_WebXMLFile_20261230_134903726.xml"
+      "link": "https://nsearchives.nseindia.in500004227_30122026134953_AnnualImpactReport20242025.pdf"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-30T14:14:04.654896+05:30",
+    "generated_at_ist": "2026-12-30T14:22:07.558122+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
