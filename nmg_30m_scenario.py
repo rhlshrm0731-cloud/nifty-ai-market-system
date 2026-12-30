@@ -326,7 +326,11 @@ def main():
                 "predicted_direction": predicted_dir, "direction_hit": bool(hit),
                 "range_hit": bool(low <= actual_spot <= high),
                 "absolute_error_points": round(abs(actual_spot - float(forecast["predicted_spot"])), 2),
-                "evaluation_note": ("अनुमान की दिशा/sideways सीमा सही रही।" if hit else "अनुमान की दिशा वास्तविक चाल से अलग रही।"),
+                "actual_call_oi": actual.get("call_oi"), "actual_put_oi": actual.get("put_oi"),
+                "actual_call_oi_change": round(float(actual.get("call_oi") or 0) - float(forecast.get("call_oi") or 0)),
+                "actual_put_oi_change": round(float(actual.get("put_oi") or 0) - float(forecast.get("put_oi") or 0)),
+                "actual_pcr": round(float(actual.get("put_oi") or 0) / float(actual.get("call_oi") or 1), 3) if float(actual.get("call_oi") or 0) > 0 else None,
+                "evaluation_note": ("अनुमान की दिशा सही रही: 30 मिनट बाद NIFTY अनुमानित दिशा में चला।" if hit else "अनुमान गलत रहा: 30 मिनट बाद NIFTY अनुमानित दिशा के उलट चला।"),
             }
             evaluations.append(evaluation)
             evaluated_ids.add(fid)
@@ -373,10 +377,16 @@ def main():
             ce_weight = (50 + strength) if direction == "UP" else (50 - strength) if direction == "DOWN" else None
             confidence = min(78, 45 + abs(score) * 7) if direction != "SIDEWAYS" else None
             simple_reason = (
-                "NIFTY का 30-मिनट momentum ऊपर है और Option Chain में Put/Call OI ने तेजी की पुष्टि की।" if direction == "UP" else
-                "NIFTY का 30-मिनट momentum नीचे है और Option Chain में Call/Put OI ने कमजोरी की पुष्टि की।" if direction == "DOWN" else
-                "Spot और Option Chain एक ही दिशा में साफ पुष्टि नहीं दे रहे; इसलिए अनुमान सीमित/Sideways है।"
+                "NIFTY momentum ऊपर था और कम-से-कम एक option-chain संकेत ने तेजी की तरफ समर्थन दिया।" if direction == "UP" else
+                "NIFTY momentum नीचे था और कम-से-कम एक option-chain संकेत ने कमजोरी की तरफ समर्थन दिया।" if direction == "DOWN" else
+                "Spot और Option Chain में एक जैसी दिशा की कम-से-कम दो स्वतंत्र पुष्टियाँ नहीं मिलीं; इसलिए Sideways/अनिश्चित रखा गया।"
             )
+            evidence_lines = []
+            evidence_lines.append(f"Spot: {spot_change:+.3f}% (लगभग {spot - float(prior['spot']):+.2f} अंक)" if spot_change is not None else "Spot बदलाव: उपलब्ध नहीं")
+            evidence_lines.append(f"Put OI: {put_change:+,.0f} ({put_change_pct:+.3f}%)" if put_change_pct is not None else f"Put OI बदलाव: {put_change:+,.0f} (प्रतिशत उपलब्ध नहीं)")
+            evidence_lines.append(f"Call OI: {call_change:+,.0f} ({call_change_pct:+.3f}%)" if call_change_pct is not None else f"Call OI बदलाव: {call_change:+,.0f} (प्रतिशत उपलब्ध नहीं)")
+            evidence_lines.append(f"CE median premium: {ce_premium_pct:+.2f}%" if ce_premium_pct is not None else "CE premium तुलना: उपलब्ध नहीं")
+            evidence_lines.append(f"PE median premium: {pe_premium_pct:+.2f}%" if pe_premium_pct is not None else "PE premium तुलना: उपलब्ध नहीं")
             new_forecast = {
                 "forecast_id": slot_key, "forecast_time_ist": now.isoformat(),
                 "target_time_ist": (now.replace(second=0, microsecond=0) + __import__("datetime").timedelta(minutes=30)).isoformat(),
@@ -384,7 +394,7 @@ def main():
                 "predicted_low": round(min(spot, predicted) - band, 2),
                 "predicted_high": round(max(spot, predicted) + band, 2),
                 "sideways_band_points": round(max(12.0, band * 0.45), 2),
-                "predicted_direction": direction, "ce_bias_pct": ce_weight,
+                "predicted_direction": direction, "score": score, "ce_bias_pct": ce_weight,
                 "pe_bias_pct": (100 - ce_weight) if ce_weight is not None else None,
                 "confidence_pct": confidence,
                 "spot_change_30m_pct": round(spot_change, 4) if spot_change is not None else None,
@@ -398,7 +408,7 @@ def main():
                 **strike_summary,
                 "ce_premium_median_change_pct": round(ce_premium_pct, 3) if ce_premium_pct is not None else None,
                 "pe_premium_median_change_pct": round(pe_premium_pct, 3) if pe_premium_pct is not None else None,
-                "evidence": evidence, "simple_reason": simple_reason + (" Evidence: " + "; ".join(evidence) if evidence else " निर्णायक पुष्टि नहीं मिली।"),
+                "evidence": evidence, "evidence_detail": evidence_lines, "simple_reason": simple_reason + (" संकेत: " + "; ".join(evidence) if evidence else " निर्णायक पुष्टि नहीं मिली।"),
                 "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
             }
             forecasts.append(new_forecast)
@@ -429,33 +439,50 @@ def main():
         direction_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(
             new_forecast.get("predicted_direction"), "अनिश्चित"
         )
+        ce_weight_text = (f"{new_forecast['ce_bias_pct']}%" if new_forecast.get("ce_bias_pct") is not None else "लागू नहीं (Sideways)")
+        pe_weight_text = (f"{new_forecast['pe_bias_pct']}%" if new_forecast.get("pe_bias_pct") is not None else "लागू नहीं (Sideways)")
+        pcr_text = f"{new_forecast['pcr']:.3f}" if new_forecast.get("pcr") is not None else "उपलब्ध नहीं"
         send_once(
             "forecast:" + str(new_forecast["forecast_id"]),
-            "⏱️ NMG 30-मिनट NIFTY रिपोर्ट\n"
-            f"समय: {new_forecast.get('forecast_time_ist')}\n"
-            f"NIFTY: {float(new_forecast.get('entry_spot') or 0):,.2f}\n"
-            f"दिशा: {direction_hi} | CE weight: {new_forecast.get('ce_bias_pct', 'N/A')}% | "
-            f"PE weight: {new_forecast.get('pe_bias_pct', 'N/A')}%\n"
-            f"Indicative range: {float(new_forecast.get('predicted_low') or 0):,.2f}–"
+            "📊 NMG 30-मिनट NIFTY रिपोर्ट\n"
+            f"समय: {new_forecast.get('forecast_time_ist')} | अगली जाँच: {new_forecast.get('target_time_ist')}\n"
+            f"NIFTY अभी: {float(new_forecast.get('entry_spot') or 0):,.2f}\n"
+            f"रुझान: {direction_hi} | मॉडल स्कोर: {new_forecast.get('score', 'N/A')}\n"
+            f"CE/PE झुकाव: CE {ce_weight_text} | PE {pe_weight_text}\n"
+            f"संभावित रेंज: {float(new_forecast.get('predicted_low') or 0):,.2f}–"
             f"{float(new_forecast.get('predicted_high') or 0):,.2f}\n"
-            f"PCR: {new_forecast.get('pcr', 'N/A')} | Call OI: {new_forecast.get('call_oi', 'N/A')} | "
-            f"Put OI: {new_forecast.get('put_oi', 'N/A')}\n"
-            f"कारण: {new_forecast.get('simple_reason', '')}\n"
-            "यह experimental research model है; CE/PE weight जीतने की probability नहीं।"
+            f"PCR: {pcr_text} | Call OI: {new_forecast.get('call_oi', 'N/A')} | Put OI: {new_forecast.get('put_oi', 'N/A')}\n"
+            f"पिछली तुलना: Spot {new_forecast.get('spot_change_30m_pct', 'N/A')}% | "
+            f"Call OI {new_forecast.get('call_oi_change_pct', 'N/A')}% | Put OI {new_forecast.get('put_oi_change_pct', 'N/A')}%\n"
+            f"Premium median: CE {new_forecast.get('ce_premium_median_change_pct', 'N/A')}% | "
+            f"PE {new_forecast.get('pe_premium_median_change_pct', 'N/A')}%\n"
+            f"क्यों यह रुझान: {new_forecast.get('simple_reason', '')}\n"
+            "डेटा के संकेत:\n- " + "\n- ".join(new_forecast.get("evidence_detail", [])) + "\n"
+            "नोट: यह शोध-आधारित अनुमान है, गारंटी या buy/sell call नहीं। CE/PE झुकाव जीतने की probability नहीं है।"
         )
 
     if latest_eval:
         eval_id = str(latest_eval.get("forecast_id") or "unknown")
         if latest_eval.get("status") == "scored":
             result_text = "सही" if latest_eval.get("direction_hit") else "गलत"
+            pred_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(latest_eval.get("predicted_direction"), "अनिश्चित")
+            actual_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(latest_eval.get("actual_direction"), "अनिश्चित")
+            range_text = "रेंज के अंदर" if latest_eval.get("range_hit") else "रेंज के बाहर"
+            call_delta = latest_eval.get("actual_call_oi_change")
+            put_delta = latest_eval.get("actual_put_oi_change")
+            oi_explain = (f"अगली जाँच तक Call OI {float(call_delta):+,.0f} और Put OI {float(put_delta):+,.0f} बदला।" if call_delta is not None and put_delta is not None else "अगली जाँच के OI बदलाव उपलब्ध नहीं; कारण की पुष्टि सीमित है।")
+            verdict_reason = (f"सही क्यों: अनुमान {pred_hi} था और वास्तविक चाल भी {actual_hi} रही।" if latest_eval.get("direction_hit") else f"गलत क्यों: अनुमान {pred_hi} था, लेकिन वास्तविक चाल {actual_hi} रही।")
             send_once(
                 "forecast-evaluation:" + eval_id,
-                "📌 NMG 30-मिनट forecast का परिणाम\n"
-                f"अनुमान: {latest_eval.get('predicted_direction')} | वास्तविक: {latest_eval.get('actual_direction')}\n"
-                f"NIFTY बदलाव: {float(latest_eval.get('actual_change_points') or 0):+.2f} अंक\n"
-                f"Direction check: {result_text} | Range check: "
-                f"{'PASS' if latest_eval.get('range_hit') else 'MISS'}\n"
-                "यह परिणाम केवल इस एक forecast का है; इसे model की कुल accuracy न समझें।"
+                "🧾 NMG 30-मिनट अनुमान की जाँच\n"
+                f"नतीजा: {result_text}\n"
+                f"अनुमान: {pred_hi} | वास्तविक: {actual_hi}\n"
+                f"शुरुआती NIFTY: {float(latest_eval.get('entry_spot') or 0):,.2f} | "
+                f"30 मिनट बाद: {float(latest_eval.get('actual_spot') or 0):,.2f}\n"
+                f"वास्तविक बदलाव: {float(latest_eval.get('actual_change_points') or 0):+.2f} अंक\n"
+                f"रेंज जाँच: {range_text}\n"
+                f"क्यों: {verdict_reason}\n{oi_explain}\n"
+                "ध्यान दें: OI बदलाव सहायक संदर्भ है, अकेले कारण/दिशा का प्रमाण नहीं। यह एक forecast का नतीजा है, कुल accuracy नहीं।"
             )
         else:
             send_once(
