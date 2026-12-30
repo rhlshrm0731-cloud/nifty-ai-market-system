@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-30T00:27:15.652491+05:30",
+  "generated_at_ist": "2026-12-30T05:53:05.742224+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {
@@ -24,49 +24,49 @@
       "name": "Dow Jones",
       "symbol": "^DJI",
       "status": "ok",
-      "latest": 50382.6,
-      "change_pct": 0.07,
-      "open": 50348.1,
-      "high": 50388.57,
-      "low": 50344.41,
-      "volume": 4731876,
-      "candle_date": "2026-12-30 00:15:00+05:30"
+      "latest": 50454.41,
+      "change_pct": -0.04,
+      "open": 50472.13,
+      "high": 50486.17,
+      "low": 50450.59,
+      "volume": 26787318,
+      "candle_date": "2026-12-30 02:15:00+05:30"
     },
     {
       "name": "NASDAQ",
       "symbol": "^IXIC",
       "status": "ok",
-      "latest": 24928.68,
-      "change_pct": 0.1,
-      "open": 24905.23,
-      "high": 24931.18,
-      "low": 24905.23,
-      "volume": 101045000,
-      "candle_date": "2026-12-30 00:15:00+05:30"
+      "latest": 24935.95,
+      "change_pct": 0.01,
+      "open": 24933.09,
+      "high": 24941.07,
+      "low": 24914.12,
+      "volume": 370583000,
+      "candle_date": "2026-12-30 02:15:00+05:30"
     },
     {
       "name": "S&P 500",
       "symbol": "^GSPC",
       "status": "ok",
-      "latest": 7383.99,
-      "change_pct": 0.09,
-      "open": 7377.49,
-      "high": 7384.93,
-      "low": 7377.36,
-      "volume": 32525349,
-      "candle_date": "2026-12-30 00:15:00+05:30"
+      "latest": 7393.38,
+      "change_pct": 0.01,
+      "open": 7392.63,
+      "high": 7396.12,
+      "low": 7390.28,
+      "volume": 218060000,
+      "candle_date": "2026-12-30 02:15:00+05:30"
     },
     {
       "name": "Nikkei 225",
       "symbol": "^N225",
       "status": "ok",
-      "latest": 60707.72,
-      "change_pct": 0.1,
-      "open": 60644.6,
-      "high": 60726.13,
-      "low": 60638.82,
+      "latest": 60630.42,
+      "change_pct": -0.13,
+      "open": 60564.52,
+      "high": 60738.83,
+      "low": 60548.62,
       "volume": 0,
-      "candle_date": "2026-12-29 11:45:00+05:30"
+      "candle_date": "2026-12-30 05:30:00+05:30"
     },
     {
       "name": "Hang Seng",
@@ -108,13 +108,13 @@
       "name": "KOSPI",
       "symbol": "^KS11",
       "status": "ok",
-      "latest": 5225.25,
-      "change_pct": -0.0,
-      "open": 5226.52,
-      "high": 5232.7,
-      "low": 5223.33,
-      "volume": 5629,
-      "candle_date": "2026-12-29 11:15:00+05:30"
+      "latest": 5157.96,
+      "change_pct": -1.29,
+      "open": 5160.62,
+      "high": 5165.55,
+      "low": 5156.16,
+      "volume": 2610,
+      "candle_date": "2026-12-30 05:30:00+05:30"
     }
   ],
   "nifty50_companies": [
