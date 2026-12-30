@@ -1,6 +1,6 @@
 {
   "model": "gemini-3.5-flash-lite",
   "status": "service_unavailable",
-  "retry_after_ist": "2026-12-30T14:25:49.346548+05:30",
-  "last_error": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  "retry_after_ist": "2026-12-30T14:24:28.374410+05:30",
+  "last_error": "AI provider HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
 }
