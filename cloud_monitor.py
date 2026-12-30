@@ -186,8 +186,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                         retry_after = (current.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if quota_exhausted else (current + timedelta(minutes=15))
                         cooldown_file.write_text(json.dumps({
                             "model": GEMINI_MODEL,
-                            "model": GEMINI_MODEL,
-                "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
+                            "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
                             "retry_after_ist": retry_after.isoformat(),
                             "last_error": str(last_error)[:500]
                         }, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -295,7 +294,7 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
                "generationConfig":{"maxOutputTokens":6500,"responseMimeType":"application/json",
                                    "thinkingConfig":{"thinkingLevel":"low"}}}
     req = urllib.request.Request(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
     try:
@@ -316,6 +315,7 @@ Events: """ + json.dumps(recent_events[-35:], ensure_ascii=False)
             quota_exhausted = exc.code == 429
             retry_after = (current.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if quota_exhausted else (current + timedelta(minutes=15))
             cooldown_file.write_text(json.dumps({
+                "model": GEMINI_MODEL,
                 "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
                 "retry_after_ist": retry_after.isoformat(),
                 "last_error": detail
