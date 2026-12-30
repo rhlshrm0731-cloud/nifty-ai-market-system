@@ -626,8 +626,15 @@ new_news = [
     x for x in news_items
     if str(x.get("link") or x.get("title", "")).strip().lower() not in known_news
 ][:6]
-ai_news = analyze_news_with_gemini(new_news, indices)
-analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict) and "batch_error" not in x}
+# NMG LOCAL ANALYSIS MODE: no Gemini or external LLM calls.
+# News is screened transparently with deterministic keyword rules; technical outlook
+# is computed from market candles, moving averages, RSI, ATR, pivots and historical analogs.
+ai_news = {
+    "status": "local_rules_only",
+    "message": "Gemini disabled by project owner; deterministic local news screening is active.",
+    "results": [rule_based_news_result(item, i) for i, item in enumerate(new_news, start=1)]
+}
+analysis_by_id = {x.get("id"): x for x in ai_news.get("results", []) if isinstance(x, dict)}
 combined_results = []
 for i, item in enumerate(new_news, start=1):
     analysis = analysis_by_id.get(i)
@@ -708,25 +715,11 @@ outlook_context = {
         "FII/DII cash flow and expiry calendar are included only if present in dated news/events."
     ]
 }
-outlook = build_next_session_outlook(
-    os.environ.get("GEMINI_API_KEY", "").strip(),
-    old_news[-35:],
-    outlook_context,
-    now.isoformat()
-)
-# Never leave the next-session panel blank: fall back to reproducible chart metrics
-# when Gemini/news is unavailable or has no recent events.
-technical_outlook = build_technical_fallback(daily_chart_context, now.isoformat())
-if outlook.get("status") != "complete" and technical_outlook.get("status") == "technical_fallback":
-    technical_outlook["ai_status"] = outlook.get("status", "unavailable")
-    technical_outlook["ai_message"] = outlook.get("message", outlook.get("reason", "AI outlook unavailable"))
-    outlook = technical_outlook
-elif outlook.get("status") == "complete":
-    for key in ("session_date", "support_levels", "resistance_levels", "chart_reading",
-                "expected_open_zone", "expected_close_zone", "opening_gap_view"):
-        if not outlook.get(key) and technical_outlook.get(key):
-            outlook[key] = technical_outlook[key]
-    outlook.setdefault("basis", "News/event analysis with technical chart context")
+# Gemini/LLM is intentionally not used. Build the next-session view locally
+# from reproducible technical indicators and historical analogs.
+outlook = build_technical_fallback(daily_chart_context, now.isoformat())
+outlook["analysis_engine"] = "NMG local quantitative rules (no external AI API)"
+outlook["news_context_mode"] = "official-feed headlines screened by transparent keyword rules; not AI-validated"
 outlook["nifty_daily_chart"] = daily_chart_context
 (OUT / "next-session-outlook.json").write_text(
     json.dumps(outlook, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -774,7 +767,7 @@ else:
     outlook_lines.append(f"- Outlook detail: {outlook.get('message', outlook.get('reason', 'AI report unavailable'))}")
 with (OUT / "daily-report.md").open("a", encoding="utf-8") as handle:
     handle.write("\n".join(outlook_lines) + "\n")
-print("NMG next-session chart/news outlook:", outlook.get("status"), "daily chart:", daily_chart_context.get("status"))
+print("NMG next-session local quantitative outlook:", outlook.get("status"), "daily chart:", daily_chart_context.get("status"))
 
 # One-time delivery check confirms that repository Telegram secrets and chat ID work.
 if os.environ.get("TELEGRAM_BOT_TOKEN", "").strip() and os.environ.get("TELEGRAM_CHAT_ID", "").strip():
