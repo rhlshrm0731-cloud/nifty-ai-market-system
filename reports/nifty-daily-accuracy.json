@@ -1,0 +1,14 @@
+{
+  "market_date": "2026-12-30",
+  "generated_at_ist": "2026-12-30T19:39:07.038811+05:30",
+  "forecast_count": 4,
+  "evaluated_count": 4,
+  "direction_scored_count": 4,
+  "direction_correct_count": 1,
+  "direction_accuracy_pct": 25.0,
+  "range_scored_count": 4,
+  "range_hits": 3,
+  "range_accuracy_pct": 75.0,
+  "pending_count": 0,
+  "method_note": "Experimental 15-minute technical baseline; historical sample, not a guarantee or trading recommendation."
+}

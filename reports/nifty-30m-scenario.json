@@ -1,7 +1,7 @@
 {
   "status": "evaluated",
   "market_date": "2026-12-30",
-  "generated_at_ist": "2026-12-30T15:13:39.680129+05:30",
+  "generated_at_ist": "2026-12-30T19:39:06.734175+05:30",
   "latest_spot": 25054.1,
   "snapshots_today": 18,
   "forecast": {
@@ -66,5 +66,6 @@
   "pending_forecasts": 0,
   "evaluated_forecasts": 4,
   "message": "",
-  "data_source": "FYERS"
+  "data_source": "FYERS",
+  "session_status": "market_closed"
 }
