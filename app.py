@@ -15,9 +15,11 @@ import yfinance as yf
 from streamlit_autorefresh import st_autorefresh
 from option_chain import render as render_option_chain
 
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
 def gemini_generate(payload, api_key, retries=3):
     """Retry transient Gemini capacity/server errors with exponential backoff."""
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     body = json.dumps(payload).encode("utf-8")
     for attempt in range(retries + 1):
         req = urllib.request.Request(
