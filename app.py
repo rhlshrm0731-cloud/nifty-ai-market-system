@@ -791,9 +791,12 @@ if _nmg_choice == "📅 Daily NIFTY":
         st.info("NIFTY का latest snapshot अभी उपलब्ध नहीं है।")
     _daily = _nmg_read_json("reports/next-session-outlook.json")
     _chart = _daily.get("nifty_daily_chart", {})
-    st.markdown("### 📅 अगले कारोबारी दिन का NIFTY राशिफल")
+    _daily_session_date = str(_daily.get("session_date", ""))
+    _daily_is_today = _daily_session_date == datetime.now(IST).date().isoformat()
+    _daily_heading = "आज के कारोबारी सत्र का NIFTY Outlook" if _daily_is_today else "अगले कारोबारी दिन का NIFTY Outlook"
+    st.markdown("### 📅 " + _daily_heading)
     st.caption("बनने का समय: " + str(_daily.get("generated_at_ist", "रिपोर्ट की प्रतीक्षा")) +
-               " • लक्ष्य तारीख: " + str(_daily.get("session_date", "अगला कारोबारी दिन")))
+               " • लक्ष्य तारीख: " + str(_daily_session_date or "अगला कारोबारी दिन"))
     if _daily.get("status") in ("complete", "technical_fallback"):
         _bias = str(_daily.get("overall_bias", "Neutral")).lower()
         if "bull" in _bias or "तेजी" in _bias:
