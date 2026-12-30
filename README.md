@@ -8,8 +8,8 @@ Public Streamlit NIFTY report application with email/password login and free acc
 
 ## Public access
 
-- Supabase email/password sign-up is enabled. Users must verify their email and then wait for explicit Admin approval before accessing reports.
-- The Admin approves verified accounts from the in-app Admin panel. Approval is stored in Supabase app metadata; the service-role key remains server-side.
+- Supabase email/password sign-up is enabled. Users must verify their email before signing in.
+- Public mode: every email-verified account receives free access to the Daily NIFTY and 30-minute reports. The Admin account alone can manage the shared FYERS connection and view private forecast diagnostics; the service-role key remains server-side.
 - Users see only Daily NIFTY and 30-minute reports. Forecast evaluation history, accuracy, and system diagnostics are Admin-only.
 - The Android app opens the in-app authenticated NMG experience; it no longer exposes the old unauthenticated cached dashboard.
 
