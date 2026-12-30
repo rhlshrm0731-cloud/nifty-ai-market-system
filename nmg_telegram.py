@@ -1,4 +1,4 @@
-"""Persistent NMG alert feed plus optional Telegram push delivery."""
+"""Persistent NMG alert feed plus reliable Telegram push delivery."""
 import json
 import os
 import urllib.parse
@@ -18,6 +18,11 @@ def _load_state():
         return data if isinstance(data, dict) else {}
     except (OSError, ValueError):
         return {}
+
+
+def _save_state(state):
+    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _send_telegram(message):
@@ -42,7 +47,17 @@ def _send_telegram(message):
             result = json.loads(response.read().decode("utf-8"))
         if not result.get("ok"):
             raise RuntimeError(str(result)[:500])
-        print("NMG Telegram alert delivered.")
+        chat = result.get("result", {}).get("chat", {})
+        returned_id = str(chat.get("id", ""))
+        masked_id = ("*" * max(0, len(returned_id) - 4) + returned_id[-4:]) if returned_id else "unknown"
+        print(
+            "NMG Telegram API accepted message; chat_type:",
+            chat.get("type", "unknown"),
+            "chat_title:",
+            chat.get("title") or chat.get("username") or "private chat",
+            "chat_id_masked:",
+            masked_id,
+        )
         return "sent"
     except Exception as exc:
         print("NMG Telegram delivery failed:", str(exc)[:300])
@@ -50,23 +65,31 @@ def _send_telegram(message):
 
 
 def send_once(alert_key, message):
-    """Save one deduplicated app alert and send it to Telegram when configured."""
+    """Save one app alert and retry Telegram until the API accepts it."""
     state = _load_state()
-    if alert_key in state:
-        return "already_saved"
-    now = datetime.now(IST).isoformat()
-    item = {
-        "id": str(alert_key),
-        "created_at_ist": now,
-        "message": str(message)[:4000],
-        "category": str(alert_key).split(":", 1)[0],
-    }
-    FEED_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with FEED_PATH.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(item, ensure_ascii=False) + "\n")
-    state[alert_key] = {"created_at_ist": now}
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("NMG app notification saved:", alert_key)
-    _send_telegram(message)
-    return "saved"
+    existing = state.get(alert_key)
+    if isinstance(existing, dict) and existing.get("telegram_status") == "sent":
+        return "already_sent"
+
+    if existing is None:
+        now = datetime.now(IST).isoformat()
+        item = {
+            "id": str(alert_key),
+            "created_at_ist": now,
+            "message": str(message)[:4000],
+            "category": str(alert_key).split(":", 1)[0],
+        }
+        FEED_PATH.parent.mkdir(parents=True, exist_ok=True)
+        with FEED_PATH.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(item, ensure_ascii=False) + "\n")
+        state[alert_key] = {"created_at_ist": now, "telegram_status": "pending"}
+        _save_state(state)
+        print("NMG app notification saved:", alert_key)
+    else:
+        print("NMG Telegram retry for previously saved alert:", alert_key)
+
+    status = _send_telegram(message)
+    state[alert_key]["telegram_status"] = status
+    state[alert_key]["telegram_last_attempt_ist"] = datetime.now(IST).isoformat()
+    _save_state(state)
+    return "sent" if status == "sent" else status
