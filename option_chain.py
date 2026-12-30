@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 
 IST=ZoneInfo("Asia/Kolkata")
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 ALIASES={"strike":["strike","strike price"],"option_type":["option_type","option type","type","ce/pe"],"ltp":["ltp","last price"],"bid_price":["bid_price","bid price","bid"],"bid_qty":["bid_qty","bid qty","buy qty"],"ask_price":["ask_price","ask price","ask"],"ask_qty":["ask_qty","ask qty","sell qty"],"volume":["volume"],"oi":["oi","open interest"],"change_oi":["change_oi","change in oi","change oi"],"iv":["iv"],"expiry":["expiry","expiry date"]}
 def normalise(df):
     cols={str(c).strip().lower():c for c in df.columns}; ren={}
@@ -76,7 +77,7 @@ def compare_30m_snapshots(old, current):
         "premium_changes":premium_df,"common_contracts":len(set(before).intersection(after)),
         "signal":signal,"reason":reason}
 def ai(prompt,key):
-    url="https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    url=f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     body=json.dumps({"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"temperature":0.2,"maxOutputTokens":1300}}).encode()
     req=urllib.request.Request(url,data=body,headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
     with urllib.request.urlopen(req,timeout=45) as r: return json.loads(r.read().decode())["candidates"][0]["content"]["parts"][0]["text"]
