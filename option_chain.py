@@ -189,6 +189,35 @@ def fetch_live_fyers_chain(access_token, app_id, strike_count=20):
         if col in frame: frame[col]=pd.to_numeric(frame[col],errors="coerce")
     return data,frame
 
+@st.cache_data(ttl=60, show_spinner=False)
+def load_persisted_option_snapshots():
+    """Read scheduled FYERS snapshots so 30m comparison survives app/browser restarts."""
+    url = "https://raw.githubusercontent.com/rhlshrm0731-cloud/nifty-ai-market-system/main/reports/history/nifty-option-snapshots.jsonl"
+    try:
+        with urllib.request.urlopen(url, timeout=12) as response:
+            raw = response.read().decode("utf-8", errors="replace")
+        rows = []
+        for line in raw.splitlines():
+            try:
+                item = json.loads(line)
+                stamp = datetime.fromisoformat(str(item.get("timestamp_ist", "")).replace("Z", "+00:00"))
+                if stamp.tzinfo is None:
+                    stamp = stamp.replace(tzinfo=IST)
+                contracts = item.get("contracts") or {}
+                if stamp.date() == datetime.now(IST).date() and contracts:
+                    rows.append({
+                        "time": stamp.astimezone(IST),
+                        "spot": item.get("spot"),
+                        "call_oi": item.get("call_oi"),
+                        "put_oi": item.get("put_oi"),
+                        "contracts": contracts,
+                    })
+            except Exception:
+                continue
+        return sorted(rows, key=lambda x: x["time"])
+    except Exception:
+        return []
+
 def render_live_chain(access_token,app_id):
     st.subheader("📡 Live NIFTY Option Chain • FYERS")
     try:
@@ -257,8 +286,16 @@ def render_live_chain(access_token,app_id):
     st.session_state.nmg_signal_history=[x for x in st.session_state.nmg_signal_history if (now-x["time"]).total_seconds()<=3900][-75:]
     history=st.session_state.nmg_signal_history
     old=next((x for x in history if (now-x["time"]).total_seconds()>=1740),None)
+    history_source = "इस ऐप session के live snapshots"
+    if old is None:
+        persisted = load_persisted_option_snapshots()
+        # Use a scheduled snapshot close to 30 minutes ago; reject stale/current-day mismatches.
+        candidates = [x for x in persisted if 1740 <= (now-x["time"]).total_seconds() <= 2700]
+        if candidates:
+            old = min(candidates, key=lambda x: abs((now-x["time"]).total_seconds()-1800))
+            history_source = "GitHub पर सुरक्षित scheduled FYERS snapshots"
     st.subheader("🕒 पिछला 30 मिनट • असली डेटा की तुलना")
-    st.caption("FYERS snapshots • लगभग हर 60 सेकंड • 30 मिनट पूरे होने पर तुलना खुलेगी")
+    st.caption("FYERS live snapshot + scheduled history • लगभग हर 5 मिनट • app बंद होने पर भी saved history उपयोग होगी")
     if old is None:
         st.warning("30 मिनट की रिपोर्ट तैयार हो रही है। ऐप खुला रखें; कम-से-कम 30 मिनट पुराने और अभी के तुलनीय snapshots चाहिए।")
         st.info("इस दौरान spot और live option chain दिखते रहेंगे। पुराना डेटा उपलब्ध न होने पर सिस्टम कोई प्रतिशत या कारण नहीं गढ़ेगा।")
@@ -269,7 +306,7 @@ def render_live_chain(access_token,app_id):
         put_pct,call_pct=report["put_oi_change_pct"],report["call_oi_change_pct"]
         ce_med,pe_med=report["ce_premium_median_pct"],report["pe_premium_median_pct"]
         premium_df=report["premium_changes"]
-        st.caption(f"तुलना अवधि: {old['time']:%H:%M:%S} से {now:%H:%M:%S} IST • {report['common_contracts']} समान contracts")
+        st.caption(f"तुलना अवधि: {old['time']:%H:%M:%S} से {now:%H:%M:%S} IST • {report['common_contracts']} समान contracts • स्रोत: {history_source}")
         c1,c2,c3,c4=st.columns(4)
         c1.metric("NIFTY बदलाव",f"{spot_move:+.2f}%" if spot_move is not None else "N/A")
         c2.metric("Put OI बदलाव",f"{put_add:+,.0f}" if put_add is not None else "N/A",f"{put_pct:+.2f}%" if put_pct is not None else None)
