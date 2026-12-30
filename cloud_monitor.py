@@ -274,7 +274,7 @@ def build_next_session_outlook(api_key, recent_events, market_context, generated
     try:
         cooldown = json.loads(cooldown_file.read_text(encoding="utf-8"))
         retry_after = datetime.fromisoformat(cooldown.get("retry_after_ist", ""))
-        if current < retry_after:
+        if cooldown.get("model") == GEMINI_MODEL and current < retry_after:
             return {"status": "cooldown", "message": "AI provider cooldown active until " + retry_after.isoformat(), "events_used": 0}
     except (OSError, ValueError, TypeError):
         pass
