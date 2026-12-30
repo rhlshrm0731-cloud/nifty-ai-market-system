@@ -1,5 +1,7 @@
 name: NMG 24x7 Cloud Market Monitor
 
+# Retry the AI/news provider after its temporary 503 cooldown.
+
 on:
   push:
     branches: [main]
