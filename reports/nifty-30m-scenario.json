@@ -1,9 +1,9 @@
 {
-  "status": "forecast_pending",
+  "status": "evaluated",
   "market_date": "2026-12-30",
-  "generated_at_ist": "2026-12-30T14:33:00.094100+05:30",
-  "latest_spot": 25128.65,
-  "snapshots_today": 17,
+  "generated_at_ist": "2026-12-30T15:13:39.680129+05:30",
+  "latest_spot": 25054.1,
+  "snapshots_today": 18,
   "forecast": {
     "forecast_id": "20261230-1345",
     "forecast_time_ist": "2026-12-30T14:10:00.247866+05:30",
@@ -43,23 +43,28 @@
     "data_note": "FYERS returned option-chain strikes और NIFTY spot पर आधारित experimental model; CE/PE weight probability या trade signal नहीं है।"
   },
   "latest_evaluation": {
-    "forecast_id": "20261230-1245",
-    "forecast_time_ist": "2026-12-30T13:08:26.376883+05:30",
-    "evaluated_at_ist": "2026-12-30T14:10:00.247866+05:30",
-    "actual_time_ist": "2026-12-30T14:10:00.247866+05:30",
+    "forecast_id": "20261230-1345",
+    "forecast_time_ist": "2026-12-30T14:10:00.247866+05:30",
+    "evaluated_at_ist": "2026-12-30T15:13:39.680129+05:30",
+    "actual_time_ist": "2026-12-30T15:13:39.680129+05:30",
     "status": "scored",
-    "entry_spot": 25127.75,
-    "actual_spot": 25095.75,
-    "actual_change_points": -32.0,
+    "entry_spot": 25095.75,
+    "actual_spot": 25054.1,
+    "actual_change_points": -41.65,
     "actual_direction": "DOWN",
     "predicted_direction": "DOWN",
     "direction_hit": true,
     "range_hit": true,
-    "absolute_error_points": 4.25,
-    "evaluation_note": "अनुमान की दिशा/sideways सीमा सही रही।"
+    "absolute_error_points": 34.55,
+    "actual_call_oi": 201451835.0,
+    "actual_put_oi": 104573690.0,
+    "actual_call_oi_change": -3854825,
+    "actual_put_oi_change": -732550,
+    "actual_pcr": 0.519,
+    "evaluation_note": "अनुमान की दिशा सही रही: 30 मिनट बाद NIFTY अनुमानित दिशा में चला।"
   },
-  "pending_forecasts": 1,
-  "evaluated_forecasts": 3,
+  "pending_forecasts": 0,
+  "evaluated_forecasts": 4,
   "message": "",
   "data_source": "FYERS"
 }
