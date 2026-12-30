@@ -5,32 +5,32 @@
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 23 | Declines: 22 | Unchanged: 5
+- Advances: 43 | Declines: 5 | Unchanged: 2
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,257.55 (+0.00%)
+- Nifty 50: 25,280.80 (+0.10%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
 - Nikkei 225: 61,032.16 (-0.01%)
-- Hang Seng: 22,745.36 (-0.07%)
+- Hang Seng: 22,744.58 (-0.07%)
 - FTSE 100: 10,945.93 (-0.05%)
 - DAX: 26,513.59 (-0.08%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- Tech Mahindra: +0.28%
-- Maruti Suzuki: +0.13%
-- Coal India: +0.12%
-- Eicher Motors: +0.11%
-- Bajaj Auto: +0.10%
+- Tech Mahindra: +0.33%
+- Bajaj Auto: +0.24%
+- Eicher Motors: +0.23%
+- Shriram Finance: +0.22%
+- Maruti Suzuki: +0.19%
 
 ## Top Losers
-- Mahindra & Mahindra: -0.12%
-- Trent: -0.11%
-- UltraTech Cement: -0.11%
-- Sun Pharma: -0.09%
-- Tata Consumer: -0.08%
+- Cipla: -0.05%
+- SBI: -0.05%
+- UltraTech Cement: -0.05%
+- Asian Paints: -0.02%
+- Mahindra & Mahindra: -0.01%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
