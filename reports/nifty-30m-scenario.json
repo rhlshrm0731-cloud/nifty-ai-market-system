@@ -1,9 +1,9 @@
 {
   "status": "forecast_pending",
   "market_date": "2026-12-30",
-  "generated_at_ist": "2026-12-30T11:36:23.602112+05:30",
-  "latest_spot": 25252.25,
-  "snapshots_today": 2,
+  "generated_at_ist": "2026-12-30T12:03:26.617587+05:30",
+  "latest_spot": 25264.55,
+  "snapshots_today": 3,
   "forecast": {
     "forecast_id": "20261230-1115",
     "forecast_time_ist": "2026-12-30T11:36:23.602112+05:30",
