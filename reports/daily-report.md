@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 30-12-2026 12:46 PM IST
+- रिपोर्ट तैयार: 30-12-2026 12:47 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 36 | Declines: 9 | Unchanged: 5
+- Advances: 31 | Declines: 16 | Unchanged: 3
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,157.45 (+0.03%)
+- Nifty 50: 25,152.55 (+0.01%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
 - Nikkei 225: 61,009.98 (-0.05%)
-- Hang Seng: 22,728.49 (+0.02%)
+- Hang Seng: 22,730.66 (+0.03%)
 - FTSE 100: 10,945.93 (-0.05%)
 - DAX: 26,513.59 (-0.08%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- Asian Paints: +0.14%
-- SBI: +0.14%
-- Adani Enterprises: +0.13%
-- TCS: +0.12%
 - UltraTech Cement: +0.12%
+- SBI: +0.11%
+- Adani Enterprises: +0.10%
+- TCS: +0.10%
+- Tech Mahindra: +0.10%
 
 ## Top Losers
-- Power Grid: -0.06%
-- Apollo Hospitals: -0.04%
-- Bajaj Finance: -0.03%
-- Cipla: -0.03%
-- ICICI Bank: -0.03%
+- JSW Steel: -0.18%
+- Power Grid: -0.15%
+- Bajaj Finance: -0.10%
+- Dr Reddy's: -0.07%
+- Cipla: -0.06%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
