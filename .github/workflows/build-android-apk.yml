@@ -45,3 +45,5 @@ jobs:
           files: NMG.apk
           overwrite_files: true
           make_latest: true
+
+# Rebuild NMG APK after the latest cloud-monitor updates.
