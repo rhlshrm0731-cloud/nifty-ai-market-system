@@ -13,6 +13,7 @@ from nifty_forecast import run_cycle as run_nifty_forecast_cycle
 from nmg_telegram import send_once
 
 IST = "Asia/Kolkata"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 OUT = Path("reports")
 OUT.mkdir(exist_ok=True)
 HISTORY = OUT / "history"
@@ -140,7 +141,7 @@ def analyze_news_with_gemini(items, market_context):
     try:
         cooldown = json.loads(cooldown_file.read_text(encoding="utf-8"))
         retry_after = datetime.fromisoformat(cooldown.get("retry_after_ist", ""))
-        if current < retry_after:
+        if cooldown.get("model") == GEMINI_MODEL and current < retry_after:
             return {"status": "cooldown", "message": "AI provider cooldown active until " + retry_after.isoformat(), "results": []}
     except (OSError, ValueError, TypeError):
         pass
@@ -157,7 +158,7 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                    "generationConfig":{"maxOutputTokens":6500,"responseMimeType":"application/json",
                                        "thinkingConfig":{"thinkingLevel":"low"}}}
         req = urllib.request.Request(
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
             data=json.dumps(payload).encode("utf-8"),
             headers={"Content-Type":"application/json","x-goog-api-key":api_key}, method="POST")
         last_error = None
@@ -184,7 +185,9 @@ Cross-market context (timestamps देखें): """ + json.dumps(market_conte
                     if quota_exhausted or exc.code == 503:
                         retry_after = (current.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1)) if quota_exhausted else (current + timedelta(minutes=15))
                         cooldown_file.write_text(json.dumps({
-                            "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
+                            "model": GEMINI_MODEL,
+                            "model": GEMINI_MODEL,
+                "status": "quota_exhausted" if quota_exhausted else "service_unavailable",
                             "retry_after_ist": retry_after.isoformat(),
                             "last_error": str(last_error)[:500]
                         }, ensure_ascii=False, indent=2), encoding="utf-8")
