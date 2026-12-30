@@ -5,6 +5,7 @@ on:
     paths:
       - "nmg_option_history_collector.py"
       - ".github/workflows/nmg-option-history-collector.yml"
+      - "reports/nifty-30m-scenario.json"
   schedule:
     # Poll every 5 minutes during the NSE session; each FYERS history request stores 1-minute candles.
     - cron: '2-59/5 3-10 * * 1-5'
@@ -37,5 +38,5 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           FYERS_APP_ID: ${{ secrets.FYERS_APP_ID }}
           NMG_ADMIN_EMAIL: rsgour2323@gmail.com
-          NMG_BACKFILL: ${{ (github.event_name == 'push' || inputs.backfill) && '1' || '0' }}
+          NMG_BACKFILL: ${{ inputs.backfill && '1' || '0' }}
         run: python nmg_option_history_collector.py
