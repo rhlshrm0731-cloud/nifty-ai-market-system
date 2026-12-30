@@ -461,6 +461,41 @@ def main():
             "नोट: यह शोध-आधारित अनुमान है, गारंटी या buy/sell call नहीं। CE/PE झुकाव जीतने की probability नहीं है।"
         )
 
+    elif pending and latest_forecast:
+        # A forecast created before a code update may still be pending. Re-send
+        # that existing forecast once in the clearer format; do not wait for a
+        # new half-hour slot and do not create a duplicate forecast.
+        direction_hi = {"UP": "तेजी", "DOWN": "गिरावट", "SIDEWAYS": "साइडवेज"}.get(
+            latest_forecast.get("predicted_direction"), "अनिश्चित"
+        )
+        ce_value = latest_forecast.get("ce_bias_pct")
+        pe_value = latest_forecast.get("pe_bias_pct")
+        ce_weight_text = f"{ce_value}%" if ce_value is not None else "लागू नहीं (Sideways/अनिश्चित)"
+        pe_weight_text = f"{pe_value}%" if pe_value is not None else "लागू नहीं (Sideways/अनिश्चित)"
+        pcr_value = latest_forecast.get("pcr")
+        pcr_text = f"{float(pcr_value):.3f}" if pcr_value is not None else "उपलब्ध नहीं"
+        evidence_lines = [
+            f"Spot का पिछला बदलाव: {latest_forecast.get('spot_change_30m_pct', 'उपलब्ध नहीं')}%",
+            f"Call OI बदलाव: {latest_forecast.get('call_oi_change', 'उपलब्ध नहीं')} ({latest_forecast.get('call_oi_change_pct', 'N/A')}%)",
+            f"Put OI बदलाव: {latest_forecast.get('put_oi_change', 'उपलब्ध नहीं')} ({latest_forecast.get('put_oi_change_pct', 'N/A')}%)",
+            f"CE premium median बदलाव: {latest_forecast.get('ce_premium_median_change_pct', 'N/A')}%",
+            f"PE premium median बदलाव: {latest_forecast.get('pe_premium_median_change_pct', 'N/A')}%",
+        ]
+        send_once(
+            "forecast-explained:" + str(latest_forecast.get("forecast_id")),
+            "📊 NMG 30-मिनट NIFTY रिपोर्ट (अपडेटेड फॉर्मेट)\\n"
+            f"समय: {latest_forecast.get('forecast_time_ist')} | अगली जाँच: {latest_forecast.get('target_time_ist')}\\n"
+            f"NIFTY शुरुआत: {float(latest_forecast.get('entry_spot') or 0):,.2f}\\n"
+            f"अनुमानित दिशा: {direction_hi} | मॉडल स्कोर: {latest_forecast.get('score', 'पुराने अनुमान में उपलब्ध नहीं')}\\n"
+            f"CE झुकाव: {ce_weight_text} | PE झुकाव: {pe_weight_text}\\n"
+            f"संभावित रेंज: {float(latest_forecast.get('predicted_low') or 0):,.2f}–{float(latest_forecast.get('predicted_high') or 0):,.2f}\\n"
+            f"PCR: {pcr_text} | Call OI: {latest_forecast.get('call_oi', 'N/A')} | Put OI: {latest_forecast.get('put_oi', 'N/A')}\\n"
+            f"कारण: {latest_forecast.get('simple_reason', 'यह पुराना pending forecast है; मूल विस्तृत कारण उपलब्ध नहीं।')}\\n"
+            "डेटा के संकेत:\\n- " + "\\n- ".join(evidence_lines) + "\\n"
+            "स्थिति: 30-मिनट परिणाम की जाँच बाकी है।\\n"
+            "नोट: यह शोध-आधारित अनुमान है, गारंटी या buy/sell call नहीं।"
+        )
+
     if latest_eval:
         eval_id = str(latest_eval.get("forecast_id") or "unknown")
         if latest_eval.get("status") == "scored":
