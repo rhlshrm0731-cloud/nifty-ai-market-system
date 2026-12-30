@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 30-12-2026 01:20 PM IST
+- रिपोर्ट तैयार: 30-12-2026 02:09 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 22 | Declines: 26 | Unchanged: 2
+- Advances: 36 | Declines: 10 | Unchanged: 4
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,108.75 (-0.03%)
+- Nifty 50: 25,102.85 (+0.07%)
 - Dow Jones: 50,454.41 (-0.04%)
 - NASDAQ: 24,935.95 (+0.01%)
 - S&P 500: 7,393.38 (+0.01%)
 - Nikkei 225: 61,009.98 (-0.05%)
-- Hang Seng: 22,710.07 (-0.05%)
-- FTSE 100: 10,945.93 (-0.05%)
-- DAX: 26,513.59 (-0.08%)
+- Hang Seng: 22,715.94 (+0.01%)
+- FTSE 100: 10,979.54 (-0.03%)
+- DAX: 26,591.54 (-0.02%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- Eicher Motors: +0.17%
-- Max Healthcare: +0.15%
-- Power Grid: +0.15%
-- ITC: +0.14%
-- Bajaj Auto: +0.09%
+- Axis Bank: +0.30%
+- Trent: +0.29%
+- SBI: +0.26%
+- Sun Pharma: +0.20%
+- Hindalco: +0.19%
 
 ## Top Losers
-- Tata Steel: -0.88%
-- IndiGo: -0.22%
-- Reliance Industries: -0.21%
-- JSW Steel: -0.19%
-- UltraTech Cement: -0.15%
+- Asian Paints: -0.16%
+- Nestle India: -0.15%
+- HCL Technologies: -0.11%
+- Dr Reddy's: -0.09%
+- Reliance Industries: -0.05%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।
@@ -39,19 +39,13 @@
 
 ## Official Macro & Corporate News
 - News checked: 80 | New unique news: 6
-- Historical news retained: 503 | Market snapshots retained: 59
+- Historical news retained: 509 | Market snapshots retained: 60
 - News analysis mode: rule_based_fallback (rule-based fallback count: 6)
-- AI provider status: cooldown — AI provider cooldown active until 2026-12-30T13:21:21.845395+05:30
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
-  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
-  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- AI provider status: partial — Analysis is directional; unavailable financial inputs are not fabricated.
 - Neutral | Corporate / earnings | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+- Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
 - Neutral | Regulatory / policy | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
@@ -60,10 +54,12 @@
 - Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
   - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
   - Missing data: No AI validation, company mapping, financial figures or causal verification.
-
-### Feed availability
-- RBI Press Releases: HTTP Error 418: Unknown Code
-- RBI Notifications: HTTP Error 418: Unknown Code
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
+- Neutral | Official update | NIFTY: Neutral (0) — RULE-BASED FALLBACK, LOW CONFIDENCE
+  - Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.
+  - Missing data: No AI validation, company mapping, financial figures or causal verification.
 
 ## NIFTY Next Session Outlook
 - Status: technical_fallback
