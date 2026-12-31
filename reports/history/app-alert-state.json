@@ -61,5 +61,10 @@
     "created_at_ist": "2026-12-30T19:39:07.039500+05:30",
     "telegram_status": "sent",
     "telegram_last_attempt_ist": "2026-12-30T19:39:07.652880+05:30"
+  },
+  "daily-report:2026-12-31": {
+    "created_at_ist": "2026-12-31T15:38:56.293718+05:30",
+    "telegram_status": "sent",
+    "telegram_last_attempt_ist": "2026-12-31T15:38:57.403522+05:30"
   }
 }

@@ -1,12 +1,12 @@
 {
-  "generated_at_ist": "2026-12-31T14:07:34.009865+05:30",
+  "generated_at_ist": "2026-12-31T15:38:32.787547+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 556,
-  "market_snapshots_count": 69,
+  "historical_news_count": 562,
+  "market_snapshots_count": 70,
   "rule_based_fallback_count": 6,
   "feed_errors": [],
   "news": [
@@ -55,14 +55,6 @@
       "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>  <td><table width=\"85%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">  <tr>    <td width=\"6%\">&nbsp;</td>    <td width=\"43%\" align=\"center\" class=\"head\">T-Bill </td>    <td width=\"17%\" align=\"center\" class=\"head\">91-Day</td>    <td width=\"17%\" align=\"center\" class=\"head\">182-Day</td>    <td width=\"17%\" align=\"center\" class=\"head\">364-Day</td>  </tr>  <tr>    <td align=\"center\" valign=\"top\">I.</td>    <td valign=\"top\">Total Face Value Notified</td>    <td align=\"right\" valign=\"top\">&#8377;8,000 Crore</td>    <td align=\"right\" valign=\"top\">&#8377;8,000 Crore</td>    <td align=\"right\" valign=\"top\">&#8377;7,000 Crore</td>  </tr>  <tr>    <td align=\"center\" valign=\"top\">II.</td>    <td valign=\"top\">Cut-off Price (&#8377;) and Implicit Yield at Cut-Off Price</td>    <td align=\"right\" valign=\"top\">98.5051<br>      (YTM: 6.0870%) </td>    <td align=\"right\" valign=\"top\">96.8049<br>      (YTM: 6.6192%) </td>    <td align=\"right\" valign=\"top\">93.7292<br>      (YTM: 6.7087%) </td>  </tr>  <tr>    <td align=\"center\" valign=\"top\">III.</td>    <td valign=\"top\">Total Face Value Accepted</td>    <td align=\"right\" valign=\"top\">&#8377;8,000 Crore</td>    <td align=\"right\" valign=\"top\">&#8377;8,000 Crore</td>    <td align=\"right\" valign=\"top\">&#8377;7,000 Crore</td>  </tr></table>      <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Deputy General Manager<br aria-hidden=\"true\">        (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>      <p class=\"head\">Press Release: 2026-2027/1808</p></td></tr></table>",
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64286",
       "date": "Wed, 30 Dec 2026 14:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Result of the 14-day Variable Rate Repo (VRR) auction held on December 30, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>     <td><table width=\"85%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">       <tr>         <td width=\"66%\">Tenor</td>         <td width=\"34%\" align=\"right\">14-day</td>       </tr>       <tr>         <td>Notified Amount (in &#8377; crore)</td>         <td align=\"right\">1,50,000</td>       </tr>       <tr>         <td>Total amount of bids received (in &#8377; crore)</td>         <td align=\"right\">84,625</td>       </tr>       <tr>         <td>Amount allotted (in &#8377; crore)</td>         <td align=\"right\">84,625</td>       </tr>       <tr>         <td>Cut off Rate (%)</td>         <td align=\"right\">6.01</td>       </tr>       <tr>         <td>Weighted Average Rate (%)</td>         <td align=\"right\">6.01</td>       </tr>       <tr>         <td>Partial Allotment Percentage of bids received at cut off rate (%)</td>         <td align=\"right\">NA</td>       </tr>     </table>       <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>         Deputy General Manager<br>         (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>     <p class=\"head\">Press Release: 2026-2027/1807</p></td>  </tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64285",
-      "date": "Wed, 30 Dec 2026 10:20:00",
       "source": "RBI Press Releases",
       "category": "India • Monetary policy"
     },
@@ -179,14 +171,6 @@
       "category": "India • Banking rules"
     },
     {
-      "title": "Customer Service by Authorised Persons – Cross-border Transactions",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>RBI/2026-27/350<br>A.P. (DIR Series) Circular No. 32</p>      <p align=\"right\">December 29, 2026</p>      <p>To</p>      <p>All Authorised Persons</p>      <p>Madam / Sir,</p>      <p align=\"center\" class=\"head\">Customer Service by Authorised Persons &ndash; Cross-border Transactions</p>      <p>Attention of Authorised Persons (APs) is invited to Regulation 19 of <a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13277&Mode=0\" target=\"_blank\" class=\"links\">Foreign Exchange Management (Export and Import of Goods and Services) Regulations, 2026</a> read with <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13140\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Directions, 2025</a>.</p>      <p>2. In order to promote transparency in Cross-border transactions, the Reserve Bank had issued a <a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64111\" target=\"_blank\" class=\"links\">Press Release dated December 3, 2026</a>, stating that it had advised all Authorised Dealer (AD) Category I banks to display on their websites information on charges, documentation requirements, the timelines for processing remittances and an escalation matrix for grievances. This information is also displayed in a consolidated manner on the Foreign Exchange Dealers Association of India website (<a href=\"http://www.fedai.org.in\" target=\"_blank\" class=\"links\">www.fedai.org.in</a>) under the link \"FX Policies &amp; Charges of Banks\".</p>      <p>3. On the same lines as above, it has now been decided that all APs shall ensure similar disclosures on their websites by January 15, 2027. It may also be ensured that this informatio",
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13809&Mode=0",
-      "date": "Tue, 29 Dec 2026 14:40:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
       "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
       "details": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
@@ -209,6 +193,22 @@
       "date": "Tue, 08 Dec 2026 08:30:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
+    },
+    {
+      "title": "Foreign Direct Investment – Digitisation and Retrieval of Old Records",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>Indian Companies receiving Foreign Direct Investment (FDI) are required to report the same on the FIRMS (Foreign Investment Reporting and Management System) Portal of the Reserve Bank of India through FC-GPR (Foreign Currency Gross Provisional Return) form. The FIRMS Portal was implemented and made available for use in 2018 and therefore, data pertaining to the period prior to 2018 was not available in an easily retrievable digitized format.</p>    <p>2. As announced in the <a href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118\" target=\"_blank\" class=\"links\">Statement on Developmental and Regulatory Policies </a> released along with <a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116\" target=\"_blank\" class=\"links\">Monetary Policy Statement on December 04, 2026</a>, the Reserve Bank of India has digitized the physical acknowledgement records of FC-GPR forms filed from June 1, 2000 to August 31, 2018. This initiative is part of Reserve Bank's continuous efforts to improve investor experience and promote ease of doing business. Further, to allow the retrieval of acknowledgements issued against FCGPR filed for such investments from June 1, 2000 to August 31, 2018, a feature 'e-FIA (electronic foreign investment acknowledgement) generation' will be enabled in the FIRMS portal with effect from January 1, 2027.</p>    <p>3. With this feature, any investor, or an investee, can access its past FDI records reported to the Reserve Bank through an AD bank and obtain copy of the FCGPR acknowledgement by sending an online request to the AD bank on the FIRMS Portal.</p>    <p>4. The User Manual for the feature will be placed in the FIRMS Portal for the convenien",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295",
+      "date": "Thu, 31 Dec 2026 14:25:00",
+      "source": "RBI Press Releases",
+      "category": "India • Monetary policy"
+    },
+    {
+      "title": "Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal",
+      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr><td><p>RBI/2026-27/360<br>  A.P. (DIR Series) Circular No.33</p>  <p align=\"right\">December 31, 2026</p>  <p>To</p>  <p>    All Category-I Authorised Dealer Banks</p>  <p>Madam / Sir,</p>  <p align=\"center\" class=\"head\">Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal</p>  <p>Currently, the FC-GPR (Foreign Currency - Gross Provisional Return) records filed by Companies between June 1, 2000 and August 31, 2018 are available in physical form across various Regional Offices (ROs) of RBI or in legacy packages. Any stakeholder desirous of obtaining a copy of the acknowledgement of foreign investment issued during such period is currently required to approach the concerned RO of the RBI to obtain such records. </p>  <p>2. In order to improve investor experience and promote ease of doing business, legacy records held with RBI have since been digitized and uploaded on the FIRMS Portal. A new feature namely &lsquo;e-FIA (electronic- Foreign Investment Acknowledgement) request&rsquo;, has been introduced in the FIRMS Portal. Using this Portal, any investor, or an investee, can place a request with any AD bank for obtaining a copy of the foreign investment acknowledgement pertaining to their past FC-GPR filing. The AD Bank, after due verification of the request, shall generate the acknowledgement through the &lsquo;e-FIA generation&rsquo; module in the FIRMS Portal. AD banks shall ensure to process the e-FIA request within 10 working days from the date of receipt.</p>  <p>3. Additionally, a separate search module namely, &lsquo;Legacy Data&rsquo; has also been enabled for AD Banks in the FIRMS Portal. This will provide AD Banks centralized digital access to all past FC-GPR filings pertaining to the",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13819&Mode=0",
+      "date": "Thu, 31 Dec 2026 14:25:00",
+      "source": "RBI Notifications",
+      "category": "India • Banking rules"
     },
     {
       "title": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)",
@@ -451,202 +451,202 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "ICICI Bank Limited",
-      "details": "ICICI BANK LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1606_WebXMLFile_20261231_140617884.xml",
-      "date": "31-Dec-2026 14:06:18",
+      "title": "LIC Housing Finance Limited",
+      "details": "LIC Housing Finance Limited has informed the Exchange regarding Cessation of Mr K. P. Ramakrishna as General Manager (OS, Estates & Subsidiary Monitoring) of the company w.e.f. December 31, 2026. |SUBJECT: Cessation",
+      "link": "https://nsearchives.nseindia.inLICHSGFIN_31122026153643_Change_in_SMP_KP_Ramakrishna.PDF",
+      "date": "31-Dec-2026 15:36:58",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Hsbc Investdirect Financial Services (I) Limited",
-      "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/HIFSIL_31122026140219_HIFSLPaymentConfirmation_31122026.pdf",
-      "date": "31-Dec-2026 14:03:49",
+      "title": "Rachana Infrastructure Limited",
+      "details": "Rachana Infrastructure Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
+      "link": "https://nsearchives.nseindia.in/corporate/RILINFRA_ROID_106557_KMP_Doc.zip",
+      "date": "31-Dec-2026 15:36:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tech Mahindra Limited",
-      "details": "TECH MAHINDRA LIMITED has informed the Exchange about Board Meeting to be held on 14-Jan-2027 to consider and approve the Quarterly Audited Financial results of the Company for the period ended December 2026 and Other business. |SUBJECT: Board Meeting Intimation",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_2421_WebXMLFile_20261231_140326206.xml",
-      "date": "31-Dec-2026 14:03:27",
+      "title": "Vishal Mega Mart Limited",
+      "details": "Vishal Mega Mart Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_24077_WebXMLFile_20261231_153508026.xml",
+      "date": "31-Dec-2026 15:35:09",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Chembond Material Technologies Limited",
-      "details": "Chembond Material Technologies Limited has informed the Exchange about Copy of Newspaper Publication |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/CHEMBOND_31122026140223_NoticeinNewspapersfortransferofsharestoIEPFon31Dec2026_Signed.pdf",
-      "date": "31-Dec-2026 14:02:36",
+      "title": "Halder Venture Limited",
+      "details": "Halder Venture Limited has informed the Exchange about Change in Company Secretary/Compliance Officer. The Board of Directors of the Company has appointed Ms. Ayushi Sharma as the Company Secretary and Compliance Officer (KMP) w.e.f. December 31, 2026 |SUBJECT: Change in Company Secretary/Compliance Officer",
+      "link": "https://nsearchives.nseindia.in/corporate/HALDER_31122026153445_SE-_Appointment_Intimation_Reg30.pdf",
+      "date": "31-Dec-2026 15:35:06",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tech Mahindra Limited",
-      "details": "Tech Mahindra Limited has informed the Exchange about newspaper advertisements published today i.e., on 31 December, 2026. |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/TECHM_31122026140152_SEIntimation.pdf",
-      "date": "31-Dec-2026 14:02:29",
+      "title": "Windsor Machines Limited",
+      "details": "Windsor Machines Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
+      "link": "https://nsearchives.nseindia.in/corporate/WINDMACHIN_ROID_106556_KMP_Doc.zip",
+      "date": "31-Dec-2026 15:34:10",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "The Investment Trust Of India Limited",
-      "details": "The Investment Trust Of India Limited has informed the Exchange about Copy of Newspaper Publication regarding the special window for the re-lodgement of transfer requests of physical shares. |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/THEINVEST_31122026135948_TITL_-_Covering_special_window_newspaper_publication.pdf",
-      "date": "31-Dec-2026 14:02:01",
+      "title": "Windsor Machines Limited",
+      "details": "WINDSOR MACHINES LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_5134_WebXMLFile_20261231_153406647.xml",
+      "date": "31-Dec-2026 15:34:07",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Matangi Rubber Limited",
-      "details": "Matangi Rubber Limited has informed the Exchange about Transcript |SUBJECT: Analysts/Institutional Investor Meet/Con. Call Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/MATANGI_31122026140105_Transcript_.pdf",
-      "date": "31-Dec-2026 14:01:36",
+      "title": "Aptus Value Housing Finance India Limited",
+      "details": "Aptus Value Housing Finance India Limited has informed the Exchange about General Updates |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/APTUS_31122026152401_Intimation_-_Promoter_Aquisition_sd.pdf",
+      "date": "31-Dec-2026 15:34:00",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Shukra Medtech Limited",
-      "details": "Shukra Medtech Limited has informed the Exchange regarding Proceedings of Extraordinary General Meeting held on December 31, 2026 |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/SHUKRA_31122026140023_EGM_Proceedings.pdf",
-      "date": "31-Dec-2026 14:00:55",
+      "title": "Gokaldas Exports Limited",
+      "details": "GOKALDAS EXPORTS LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2276_WebXMLFile_20261231_153356281.xml",
+      "date": "31-Dec-2026 15:33:57",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "DB (International) Stock Brokers Limited",
-      "details": " Shiv Narayan Daga has submitted to the Exchange a copy of Disclosures under Regulation 10(6)-Report to stock Exchange in respect of any acquisition made in reliance upon exemption provided for in regulation 10 of SEBI (SAST) Regulations, 2011. |SUBJECT: Disclosure under SEBI Takeover Regulations",
-      "link": "https://nsearchives.nseindia.in/corporate/team_bbodade_31122026135616_DBSTOCKBRO10.pdf",
-      "date": "31-Dec-2026 14:00:45",
+      "title": "Vishal Mega Mart Limited",
+      "details": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 |SUBJECT: Action(s) taken or orders passed",
+      "link": "https://nsearchives.nseindia.in/corporate/VMMP2024_31122026153116_Intimation_-_SE.pdf",
+      "date": "31-Dec-2026 15:33:52",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tech Mahindra Limited",
-      "details": "TECH MAHINDRA LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2421_WebXMLFile_20261231_140002608.xml",
-      "date": "31-Dec-2026 14:00:03",
+      "title": "Raghav Productivity Enhancers Limited",
+      "details": "Raghav Productivity Enhancers Limited has informed the Exchange about Grant of Patent |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/RPEL2009_31122026153304_signcoveringPatent_6.pdf",
+      "date": "31-Dec-2026 15:33:46",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "E To E Transportation Infrastructure Limited",
-      "details": "E To E Transportation Infrastructure Limited has informed the Exchange regarding 'E To E Transportation Infrastructure Limited has been declared the lowest bidder (L1) by Central Railway'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/ETOETRANS_31122026135743_SE_Intimation_Lowest_Bidder_L1_CR_-_71_Cr.pdf",
-      "date": "31-Dec-2026 13:59:23",
+      "title": "Omaxe Limited",
+      "details": "Omaxe Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL |SUBJECT: Update-Acquisition (including agreement to acquire)-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_2637_WebXMLFile_20261231_153307761.xml",
+      "date": "31-Dec-2026 15:33:08",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "DB (International) Stock Brokers Limited",
-      "details": " Sheetal Periwal has submitted to the Exchange a copy of Disclosures under Regulation 10(6)-Report to stock Exchange in respect of any acquisition made in reliance upon exemption provided for in regulation 10 of SEBI (SAST) Regulations, 2011. |SUBJECT: Disclosure under SEBI Takeover Regulations",
-      "link": "https://nsearchives.nseindia.in/corporate/team_bbodade_31122026135221_DBSTOCKBRO.pdf",
-      "date": "31-Dec-2026 13:59:15",
+      "title": "Omaxe Limited",
+      "details": "Omaxe Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL |SUBJECT: Update-Acquisition (including agreement to acquire)-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_2637_WebXMLFile_20261231_153300262.xml",
+      "date": "31-Dec-2026 15:33:01",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Seamec Limited",
-      "details": "Seamec Limited has informed the Exchange regarding 'Intimation of Deployment Status of Vessel \"SEAMEC SWORDFISH\"- offhire'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/SEAMECLTD_31122026135747_BSENSESwordfishOffhire31122026.pdf",
-      "date": "31-Dec-2026 13:58:30",
+      "title": "Omaxe Limited",
+      "details": "Omaxe Limited has informed the Exchange regarding Update-Acquisition/Scheme/Sale/Disposal-XBRL |SUBJECT: Update-Acquisition (including agreement to acquire)-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_2637_WebXMLFile_20261231_153253075.xml",
+      "date": "31-Dec-2026 15:32:53",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Tech Mahindra Limited",
-      "details": "Tech Mahindra Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/Apekshakhemka_31122026135808_SignedTMLBMPriorIntimationTWCQ3FY27.pdf",
-      "date": "31-Dec-2026 13:58:18",
+      "title": "Gokaldas Exports Limited",
+      "details": "Gokaldas Exports Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/GOKEX_31122026153202_Closure_of_trading_window.pdf",
+      "date": "31-Dec-2026 15:32:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Clix Capital Services Private Limited",
-      "details": "Trading Window |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/CLIXCAPITAL_31122026135636_TradingWindowClosure_Dec26.pdf",
-      "date": "31-Dec-2026 13:56:44",
+      "title": "Positron Energy Limited",
+      "details": "Positron Energy Limited has informed the Exchange about Schedule of meet |SUBJECT: Analysts/Institutional Investor Meet/Con. Call Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/POSITRON_31122026153040_Intimation_for_Investor_Meet.pdf",
+      "date": "31-Dec-2026 15:32:24",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Hexaware Technologies Limited",
-      "details": "Hexaware Technologies Limited has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_24447_WebXMLFile_20261231_135602442.xml",
-      "date": "31-Dec-2026 13:56:03",
+      "title": "Aditya Ultra Steel Limited",
+      "details": "Aditya Ultra Steel Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_24026_WebXMLFile_20261231_153154024.xml",
+      "date": "31-Dec-2026 15:31:55",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Crompton Greaves Consumer Electricals Limited",
-      "details": "Crompton Greaves Consumer Electricals Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/Crompton123_31122026135443_LODR-GST-Order.pdf",
-      "date": "31-Dec-2026 13:55:27",
+      "title": "Gufic Biosciences Limited",
+      "details": "Gufic Biosciences Limited has informed the Exchange about Copy of Newspaper Advertisement   Postal Ballot Notice and e-voting details |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/GUFIC_31122026152909_finalintimation.pdf",
+      "date": "31-Dec-2026 15:30:51",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Cantabil Retail India Limited",
-      "details": "Cantabil Retail India Limited has informed the Exchange regarding Monthly Business Updates for the month of December 2026 |SUBJECT: Monthly Business Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/CANTABIL_31122026135317_BusinessExpansionDec2026.pdf",
-      "date": "31-Dec-2026 13:54:25",
+      "title": "Dilip Buildcon Limited",
+      "details": "Dilip Buildcon Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/DBL_31122026152934_intimation.pdf",
+      "date": "31-Dec-2026 15:30:06",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Anawil Wire and Engineering Limited",
-      "details": "ANAWIL WIRE AND ENGINEERING LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_26953_WebXMLFile_20261231_135323507.xml",
-      "date": "31-Dec-2026 13:53:24",
+      "title": "Rachana Infrastructure Limited",
+      "details": "Rachana Infrastructure Limited has informed the Exchange regarding Outcome of Board Meeting held on December 31, 2026. |SUBJECT: Outcome of Board Meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/RACHANAINFRA_31122026152849_OUTCOME_OF_BM_AND_RESIGNAITON.pdf",
+      "date": "31-Dec-2026 15:29:06",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sapphire Foods India Limited",
-      "details": "SAPPHIRE FOODS INDIA LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_19858_WebXMLFile_20261231_135315843.xml",
-      "date": "31-Dec-2026 13:53:16",
+      "title": "C K K Retail Mart Limited",
+      "details": "C K K RETAIL MART LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_23499_WebXMLFile_20261231_152828255.xml",
+      "date": "31-Dec-2026 15:28:29",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Crompton Greaves Consumer Electricals Limited",
-      "details": "Crompton Greaves Consumer Electricals Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/Crompton123_31122026135248_LODR-GST-Order.pdf",
-      "date": "31-Dec-2026 13:53:16",
+      "title": "C K K Retail Mart Limited",
+      "details": "C K K Retail Mart Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/CKKRETAIL_31122026152719_CKK_CL_TW.pdf",
+      "date": "31-Dec-2026 15:27:50",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Jyoti Resins & Adhesives Limited",
-      "details": "Jyoti Resins & Adhesives Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/EURO7000_31122026135126_Closure_of_Trading_Window_jyoti.pdf",
-      "date": "31-Dec-2026 13:51:38",
+      "title": "REC Limited",
+      "details": "REC LIMITED has informed the Exchange about Closure of Trading Window |SUBJECT: Trading Window-XBRL",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_2733_WebXMLFile_20261231_152733217.xml",
+      "date": "31-Dec-2026 15:27:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Yes Bank Limited",
-      "details": "Yes Bank Limited has informed the Exchange regarding 'Intimation under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/YESBANK_31122026135111_YBL_SE_Intimation_GST_-_Intimation_for_Penalty__UP-30_Dec_2026_signed.pdf",
-      "date": "31-Dec-2026 13:51:28",
+      "title": "Oil India Limited",
+      "details": "OIL INDIA LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_2906_WebXMLFile_20261231_152726542.xml",
+      "date": "31-Dec-2026 15:27:27",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sapphire Foods India Limited",
-      "details": "Sapphire Foods India Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company |SUBJECT: Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
-      "link": "https://nsearchives.nseindia.in/corporate/SAPPHIRE_31122026135032_UpdateofGSTLitigation31122026.pdf",
-      "date": "31-Dec-2026 13:51:02",
+      "title": "Kisetsu Saison Finance (India) Private Limited",
+      "details": "Chapter XIV - Centralized Database for corporate bonds/debentures |SUBJECT: Chapter XIV - Centralized Database for corporate bonds/debentures",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/KISETSU2018_31122026152457_NSE_XIVB.pdf",
+      "date": "31-Dec-2026 15:26:40",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Dar Credit & Capital Limited",
-      "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/DARCREDIT_31122026135004_Certificate_under_Reg_57_INE04Q907207_Dec_26_.pdf",
-      "date": "31-Dec-2026 13:50:58",
+      "title": "Mayur Uniquoters Ltd",
+      "details": "Mayur Uniquoters Ltd has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
+      "link": "https://nsearchives.nseindia.in/corporate/MAYURUNIQ_31122026152522_INCRSD.pdf",
+      "date": "31-Dec-2026 15:25:53",
       "source": "NSE",
       "category": "India • Corporate"
     }
@@ -654,9 +654,9 @@
   "new_analysis": [
     {
       "id": 1,
-      "event_type": "Official update",
-      "impact": "Neutral",
-      "impact_score": 0,
+      "event_type": "Monetary policy",
+      "impact": "Negative",
+      "impact_score": -15,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -664,16 +664,16 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "nifty_impact": "Negative",
+      "nifty_score": -15,
+      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
+      "facts": "Foreign Direct Investment – Digitisation and Retrieval of Old Records",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
-      "source": "US Federal Reserve",
-      "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm"
+      "headline": "Foreign Direct Investment – Digitisation and Retrieval of Old Records",
+      "source": "RBI Press Releases",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64295"
     },
     {
       "id": 2,
@@ -690,16 +690,85 @@
       "nifty_impact": "Negative",
       "nifty_score": -15,
       "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)",
+      "facts": "Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Cross-border and FX services – Structured Customer Service interface mechanism with the Reserve Bank of India (RBI)",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64294"
+      "headline": "Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal",
+      "source": "RBI Notifications",
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13819&Mode=0"
     },
     {
       "id": 3,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Money Market Operations as on December 30, 2026",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Money Market Operations as on December 30, 2026",
+      "source": "RBI Press Releases",
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64289"
+    },
+    {
+      "id": 4,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "LIC Housing Finance Limited",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "LIC Housing Finance Limited",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.inLICHSGFIN_31122026153643_Change_in_SMP_KP_Ramakrishna.PDF"
+    },
+    {
+      "id": 5,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
+      "strength": "Low",
+      "confidence": "Low",
+      "horizon": "Short",
+      "affected_companies": [],
+      "affected_sectors": [],
+      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
+      "financial_math": {},
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Rachana Infrastructure Limited",
+      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
+      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
+      "analysis_source": "rule_based_fallback",
+      "headline": "Rachana Infrastructure Limited",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.in/corporate/RILINFRA_ROID_106557_KMP_Doc.zip"
+    },
+    {
+      "id": 6,
       "event_type": "Corporate / earnings",
       "impact": "Neutral",
       "impact_score": 0,
@@ -713,182 +782,113 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
+      "facts": "Vishal Mega Mart Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Result of the Overnight Variable Rate Repo (VRR) auction held on December 31, 2026",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64293"
-    },
-    {
-      "id": 4,
-      "event_type": "Corporate / earnings",
-      "impact": "Negative",
-      "impact_score": -15,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Underwriting Auction for sale of Government Securities for &#8377;36,000 crore on January 01, 2027",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": "Underwriting Auction for sale of Government Securities for &#8377;36,000 crore on January 01, 2027",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64292"
-    },
-    {
-      "id": 5,
-      "event_type": "Corporate / earnings",
-      "impact": "Negative",
-      "impact_score": -15,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Neutral",
-      "nifty_score": 0,
-      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Scheduled Banks’ Statement of Position in India as on December 15, 2026",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": "Scheduled Banks’ Statement of Position in India as on December 15, 2026",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64291"
-    },
-    {
-      "id": 6,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -15,
-      "strength": "Low",
-      "confidence": "Low",
-      "horizon": "Short",
-      "affected_companies": [],
-      "affected_sectors": [],
-      "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
-      "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 31, 2026",
-      "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
-      "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
-      "analysis_source": "rule_based_fallback",
-      "headline": "RBI to conduct Overnight Variable Rate Repo (VRR) auction under LAF on December 31, 2026",
-      "source": "RBI Press Releases",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64290"
+      "headline": "Vishal Mega Mart Limited",
+      "source": "NSE",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_24077_WebXMLFile_20261231_153508026.xml"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
     "status": "technical_fallback",
     "session_date": "2027-01-01",
-    "overall_bias": "Positive",
+    "overall_bias": "Negative",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,048–25,109 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,230–25,291 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,049–25,266 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
-    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव +0.338% था; 73.3% सत्र ऊपर बंद हुए।",
+    "expected_close_zone": "25,096–25,240 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.364% था; 20.0% सत्र ऊपर बंद हुए।",
     "historical_analogs": {
       "status": "ok",
       "sample_count": 15,
       "historical_days": [
         {
-          "date": "2026-06-01",
-          "next_session_change_pct": 0.432
+          "date": "2026-12-28",
+          "next_session_change_pct": -0.456
         },
         {
-          "date": "2026-10-23",
-          "next_session_change_pct": 0.678
+          "date": "2026-12-23",
+          "next_session_change_pct": -0.962
         },
         {
-          "date": "2026-10-12",
-          "next_session_change_pct": 1.604
+          "date": "2026-07-09",
+          "next_session_change_pct": 1.019
         },
         {
-          "date": "2026-10-21",
-          "next_session_change_pct": -0.542
+          "date": "2026-06-04",
+          "next_session_change_pct": -0.213
         },
         {
-          "date": "2026-06-23",
-          "next_session_change_pct": 0.829
+          "date": "2026-10-06",
+          "next_session_change_pct": -0.76
         },
         {
-          "date": "2026-05-29",
-          "next_session_change_pct": -0.701
+          "date": "2026-08-25",
+          "next_session_change_pct": -0.521
         },
         {
-          "date": "2026-12-22",
-          "next_session_change_pct": 0.239
+          "date": "2026-07-27",
+          "next_session_change_pct": -0.044
         },
         {
-          "date": "2026-05-12",
-          "next_session_change_pct": 0.141
+          "date": "2026-10-27",
+          "next_session_change_pct": -0.224
         },
         {
-          "date": "2026-04-24",
-          "next_session_change_pct": 0.815
+          "date": "2026-06-09",
+          "next_session_change_pct": -0.117
         },
         {
-          "date": "2026-10-01",
-          "next_session_change_pct": 0.597
+          "date": "2026-05-22",
+          "next_session_change_pct": 1.317
         },
         {
-          "date": "2026-10-08",
-          "next_session_change_pct": 1.298
+          "date": "2026-07-13",
+          "next_session_change_pct": -0.657
         },
         {
-          "date": "2026-12-29",
-          "next_session_change_pct": -0.776
+          "date": "2026-09-21",
+          "next_session_change_pct": -0.364
         },
         {
-          "date": "2026-06-03",
-          "next_session_change_pct": 0.047
+          "date": "2026-09-25",
+          "next_session_change_pct": -1.557
         },
         {
-          "date": "2026-09-28",
-          "next_session_change_pct": -0.281
+          "date": "2026-06-24",
+          "next_session_change_pct": 0.143
         },
         {
-          "date": "2026-07-08",
-          "next_session_change_pct": 0.338
+          "date": "2026-12-18",
+          "next_session_change_pct": -0.645
         }
       ],
-      "next_session_return_median_pct": 0.338,
-      "next_session_return_mean_pct": 0.314,
-      "next_session_return_p25_pct": -0.117,
-      "next_session_return_p75_pct": 0.746,
-      "next_session_up_days": 11,
-      "next_session_down_days": 4,
-      "next_session_up_frequency_pct": 73.3,
-      "next_session_high_excursion_median_pct": 0.87,
-      "next_session_low_excursion_median_pct": -0.6,
+      "next_session_return_median_pct": -0.364,
+      "next_session_return_mean_pct": -0.269,
+      "next_session_return_p25_pct": -0.651,
+      "next_session_return_p75_pct": -0.08,
+      "next_session_up_days": 3,
+      "next_session_down_days": 12,
+      "next_session_up_frequency_pct": 20.0,
+      "next_session_high_excursion_median_pct": 0.181,
+      "next_session_low_excursion_median_pct": -0.572,
       "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "support_levels": [
-      24905.17,
-      24731.68,
+      25111.8,
+      24963.2,
       25027.25
     ],
     "resistance_levels": [
-      25374.22,
-      25669.78,
+      25342.3,
+      25424.2,
       26142.05
     ],
-    "chart_reading": "Close 25078.65; SMA20 25647.22; SMA50 24894.37; RSI14 41.9; ATR14 306.9.",
+    "chart_reading": "Close 25260.40; SMA20 25626.74; SMA50 24936.65; RSI14 46.8; ATR14 301.4.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-31T14:07:34.009865+05:30",
+    "generated_at_ist": "2026-12-31T15:38:32.787547+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -919,102 +919,102 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-30 00:00:00",
-      "bars": 185,
-      "last_close": 25078.65,
-      "sma20": 25647.22,
-      "sma50": 24894.37,
-      "rsi14": 41.9,
-      "atr14_points": 306.91,
-      "five_session_change_pct": -1.52,
+      "last_candle_date": "2026-12-31 00:00:00",
+      "bars": 186,
+      "last_close": 25260.4,
+      "sma20": 25626.74,
+      "sma50": 24936.65,
+      "rsi14": 46.79,
+      "atr14_points": 301.45,
+      "five_session_change_pct": -1.04,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25027.25,
       "classic_pivot_levels": {
-        "pivot": 25200.73,
-        "support_1": 24905.17,
-        "support_2": 24731.68,
-        "resistance_1": 25374.22,
-        "resistance_2": 25669.78
+        "pivot": 25193.7,
+        "support_1": 25111.8,
+        "support_2": 24963.2,
+        "resistance_1": 25342.3,
+        "resistance_2": 25424.2
       },
       "historical_analogs": {
         "status": "ok",
         "sample_count": 15,
         "historical_days": [
           {
-            "date": "2026-06-01",
-            "next_session_change_pct": 0.432
+            "date": "2026-12-28",
+            "next_session_change_pct": -0.456
           },
           {
-            "date": "2026-10-23",
-            "next_session_change_pct": 0.678
+            "date": "2026-12-23",
+            "next_session_change_pct": -0.962
           },
           {
-            "date": "2026-10-12",
-            "next_session_change_pct": 1.604
+            "date": "2026-07-09",
+            "next_session_change_pct": 1.019
           },
           {
-            "date": "2026-10-21",
-            "next_session_change_pct": -0.542
+            "date": "2026-06-04",
+            "next_session_change_pct": -0.213
           },
           {
-            "date": "2026-06-23",
-            "next_session_change_pct": 0.829
+            "date": "2026-10-06",
+            "next_session_change_pct": -0.76
           },
           {
-            "date": "2026-05-29",
-            "next_session_change_pct": -0.701
+            "date": "2026-08-25",
+            "next_session_change_pct": -0.521
           },
           {
-            "date": "2026-12-22",
-            "next_session_change_pct": 0.239
+            "date": "2026-07-27",
+            "next_session_change_pct": -0.044
           },
           {
-            "date": "2026-05-12",
-            "next_session_change_pct": 0.141
+            "date": "2026-10-27",
+            "next_session_change_pct": -0.224
           },
           {
-            "date": "2026-04-24",
-            "next_session_change_pct": 0.815
+            "date": "2026-06-09",
+            "next_session_change_pct": -0.117
           },
           {
-            "date": "2026-10-01",
-            "next_session_change_pct": 0.597
+            "date": "2026-05-22",
+            "next_session_change_pct": 1.317
           },
           {
-            "date": "2026-10-08",
-            "next_session_change_pct": 1.298
+            "date": "2026-07-13",
+            "next_session_change_pct": -0.657
           },
           {
-            "date": "2026-12-29",
-            "next_session_change_pct": -0.776
+            "date": "2026-09-21",
+            "next_session_change_pct": -0.364
           },
           {
-            "date": "2026-06-03",
-            "next_session_change_pct": 0.047
+            "date": "2026-09-25",
+            "next_session_change_pct": -1.557
           },
           {
-            "date": "2026-09-28",
-            "next_session_change_pct": -0.281
+            "date": "2026-06-24",
+            "next_session_change_pct": 0.143
           },
           {
-            "date": "2026-07-08",
-            "next_session_change_pct": 0.338
+            "date": "2026-12-18",
+            "next_session_change_pct": -0.645
           }
         ],
-        "next_session_return_median_pct": 0.338,
-        "next_session_return_mean_pct": 0.314,
-        "next_session_return_p25_pct": -0.117,
-        "next_session_return_p75_pct": 0.746,
-        "next_session_up_days": 11,
-        "next_session_down_days": 4,
-        "next_session_up_frequency_pct": 73.3,
-        "next_session_high_excursion_median_pct": 0.87,
-        "next_session_low_excursion_median_pct": -0.6,
+        "next_session_return_median_pct": -0.364,
+        "next_session_return_mean_pct": -0.269,
+        "next_session_return_p25_pct": -0.651,
+        "next_session_return_p75_pct": -0.08,
+        "next_session_up_days": 3,
+        "next_session_down_days": 12,
+        "next_session_up_frequency_pct": 20.0,
+        "next_session_high_excursion_median_pct": 0.181,
+        "next_session_low_excursion_median_pct": -0.572,
         "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
       },
       "indicative_atr_close_range": [
-        24894.51,
-        25262.79
+        25079.53,
+        25441.27
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
