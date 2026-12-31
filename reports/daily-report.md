@@ -1,36 +1,36 @@
 # NMG Daily Market Report
 
-- रिपोर्ट तैयार: 31-12-2026 02:06 PM IST
+- रिपोर्ट तैयार: 31-12-2026 02:07 PM IST
 - डेटा स्रोत: Yahoo Finance; डेटा delayed या unavailable हो सकता है।
 - यह शैक्षणिक बाजार-सार है, निवेश सलाह या guaranteed signal नहीं।
 
 ## Market Breadth
-- Advances: 24 | Declines: 22 | Unchanged: 4
+- Advances: 22 | Declines: 27 | Unchanged: 1
 
 ## प्रमुख इंडेक्स
-- Nifty 50: 25,156.40 (-0.01%)
+- Nifty 50: 25,149.80 (-0.03%)
 - Dow Jones: 49,962.95 (-0.03%)
 - NASDAQ: 24,727.47 (+0.11%)
 - S&P 500: 7,331.52 (+0.05%)
 - Nikkei 225: 61,009.98 (-0.05%)
 - Hang Seng: 22,713.64 (+0.00%)
-- FTSE 100: 10,969.29 (+0.04%)
+- FTSE 100: 10,967.17 (+0.02%)
 - DAX: 26,585.06 (+0.00%)
 - KOSPI: 5,165.32 (-0.09%)
 
 ## Top Gainers
-- Mahindra & Mahindra: +0.50%
-- Hero MotoCorp: +0.37%
-- Adani Ports: +0.19%
-- Maruti Suzuki: +0.10%
-- Shriram Finance: +0.10%
+- Mahindra & Mahindra: +0.51%
+- Hero MotoCorp: +0.46%
+- Adani Ports: +0.17%
+- UltraTech Cement: +0.11%
+- Larsen & Toubro: +0.10%
 
 ## Top Losers
-- Eternal: -0.21%
-- HDFC Life: -0.15%
-- Tata Consumer: -0.10%
-- Tata Motors: -0.10%
-- Nestle India: -0.08%
+- Eternal: -0.29%
+- Tata Motors: -0.23%
+- HDFC Life: -0.18%
+- Tata Consumer: -0.13%
+- Asian Paints: -0.11%
 
 ## Data Coverage
 - Nifty 50 कंपनियों में 50/50 के बदलाव उपलब्ध।

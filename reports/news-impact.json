@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2026-12-31T14:06:30.071531+05:30",
+  "generated_at_ist": "2026-12-31T14:07:34.009865+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
@@ -451,6 +451,14 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "ICICI Bank Limited",
+      "details": "ICICI BANK LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_1606_WebXMLFile_20261231_140617884.xml",
+      "date": "31-Dec-2026 14:06:18",
+      "source": "NSE",
+      "category": "India • Corporate"
+    },
+    {
       "title": "Hsbc Investdirect Financial Services (I) Limited",
       "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
       "link": "https://nsearchives.nseindia.in/content/debt/WDM/HIFSIL_31122026140219_HIFSLPaymentConfirmation_31122026.pdf",
@@ -639,14 +647,6 @@
       "details": "Confirmation of Redemption/Payment of Interest and Principal |SUBJECT: Confirmation of Redemption/Payment of Interest and Principal",
       "link": "https://nsearchives.nseindia.in/content/debt/WDM/DARCREDIT_31122026135004_Certificate_under_Reg_57_INE04Q907207_Dec_26_.pdf",
       "date": "31-Dec-2026 13:50:58",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Anawil Wire and Engineering Limited",
-      "details": "Anawil Wire and Engineering Limited has informed the Exchange about Bagging/Receiving of orders/contracts |SUBJECT: Bagging/Receiving of orders/contracts",
-      "link": "https://nsearchives.nseindia.in/corporate/ANAWIL_31122026134856_NSE_INTIMATION.pdf",
-      "date": "31-Dec-2026 13:50:42",
       "source": "NSE",
       "category": "India • Corporate"
     }
@@ -910,7 +910,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-31T14:06:30.071531+05:30",
+    "generated_at_ist": "2026-12-31T14:07:34.009865+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",

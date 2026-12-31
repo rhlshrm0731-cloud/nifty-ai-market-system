@@ -1,9 +1,13 @@
 {
-  "status": "fyers_unavailable",
+  "status": "warming_up",
   "market_date": "2026-12-31",
-  "generated_at_ist": "2026-12-31T14:07:07.467118+05:30",
-  "data_source": "FYERS",
-  "snapshots_today": 0,
-  "message": "FYERS से अभी valid Option Chain नहीं मिली; कुछ देर बाद फिर कोशिश होगी।",
-  "provider_detail": "FYERS Option Chain response valid नहीं है: {'code': -360, 'message': \"You've reached the Standard plan limit of 50 requests/minute. Upgrade to FYERS Prime for higher API limits and ₹10 brokerage per executed order. Subscribe through FYERS Web or App → Profile → FYERS Prime, or visit https://fyers.in/web/profile/prime.\", 's': 'error'}"
+  "generated_at_ist": "2026-12-31T14:08:15.982907+05:30",
+  "latest_spot": 25149.3,
+  "snapshots_today": 1,
+  "forecast": null,
+  "latest_evaluation": null,
+  "pending_forecasts": 0,
+  "evaluated_forecasts": 0,
+  "message": "आज का पहला 30-मिनट forecast अगली half-hour boundary पर बनेगा।",
+  "data_source": "FYERS"
 }
