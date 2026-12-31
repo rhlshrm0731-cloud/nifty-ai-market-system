@@ -929,6 +929,23 @@ elif _nmg_choice == "🕒 30 Minutes":
         _p3.metric("शुरुआती NIFTY", _nmg_num(_pred.get("entry_spot")))
         _p4.metric("CE / PE झुकाव", str(_pred.get("ce_bias_pct", 50)) + "% / " + str(_pred.get("pe_bias_pct", 50)) + "%")
         st.write("**यह अनुमान क्यों?** " + str(_pred.get("simple_reason", "संकेतों का मिलाजुला विश्लेषण।")))
+        # Show the actual inputs behind the direction, not only a generic summary.
+        _evidence_detail = _pred.get("evidence_detail") or []
+        _evidence = _pred.get("evidence") or []
+        with st.expander("🔎 संकेतों का पूरा कारण देखें", expanded=True):
+            st.caption("मॉडल ने पिछले उपलब्ध FYERS snapshot से तुलना की है। नीचे वास्तविक बदलाव और दिशा तय करने वाले संकेत हैं।")
+            if _evidence_detail:
+                for _detail in _evidence_detail:
+                    st.write("• " + str(_detail))
+            else:
+                st.info("इस forecast में विस्तृत input breakdown उपलब्ध नहीं है।")
+            if _evidence:
+                st.markdown("**दिशा को समर्थन देने वाले संकेत**")
+                for _item in _evidence:
+                    st.write("✓ " + str(_item))
+            else:
+                st.write("**पुष्टि:** दो स्वतंत्र संकेत नहीं मिले; इसलिए directional call नहीं दिया गया।")
+            st.caption("नियम: एक अकेला संकेत UP/DOWN तय नहीं करता। Spot momentum, Call/Put OI और CE/PE premium में कम-से-कम दो पुष्टियाँ जरूरी हैं।")
         st.markdown("### Option Chain का बदलाव")
         _bias_ce, _bias_pe = _pred.get("ce_bias_pct"), _pred.get("pe_bias_pct")
         if _bias_ce is not None and _bias_pe is not None:
