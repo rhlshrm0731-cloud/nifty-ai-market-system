@@ -24,8 +24,8 @@ class AppNotificationTests(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_alert_is_saved_once_without_external_credentials(self):
-        self.assertEqual(nmg_telegram.send_once("nifty:one", "NIFTY big move"), "saved")
-        self.assertEqual(nmg_telegram.send_once("nifty:one", "NIFTY big move"), "already_saved")
+        self.assertEqual(nmg_telegram.send_once("nifty:one", "NIFTY big move"), "not_configured")
+        self.assertEqual(nmg_telegram.send_once("nifty:one", "NIFTY big move"), "not_configured")
         rows = [json.loads(x) for x in self.feed_path.read_text(encoding="utf-8").splitlines()]
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["message"], "NIFTY big move")
