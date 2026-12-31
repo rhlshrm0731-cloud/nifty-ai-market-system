@@ -55,10 +55,22 @@ def run():
 
     mode = "MANUAL_BACKFILL" if backfill else "INTRADAY_INCREMENTAL"
     print("Starting NMG candle collector", mode, now.isoformat())
-    client = fyersModel.FyersModel(client_id=APP_ID, token=token_from_admin(), is_async=False, log_path="")
-    chain_resp = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":20,"timestamp":"","greeks":"1"})
-    if not isinstance(chain_resp, dict) or chain_resp.get("s") != "ok":
-        raise RuntimeError("Option chain unavailable: " + str(chain_resp)[:300])
+    try:
+        token = token_from_admin()
+        client = fyersModel.FyersModel(client_id=APP_ID, token=token, is_async=False, log_path="")
+        chain_resp = client.optionchain(data={"symbol":"NSE:NIFTY50-INDEX","strikecount":20,"timestamp":"","greeks":"1"})
+        if not isinstance(chain_resp, dict) or chain_resp.get("s") != "ok":
+            detail = str(chain_resp)[:300]
+            if "valid token" in detail.lower() or "'code': -15" in detail or '"code": -15' in detail:
+                print("FYERS shared token expired or invalid. Admin must Connect / Reconnect FYERS in NMG; option-history collection safely skipped.")
+                return
+            raise RuntimeError("Option chain unavailable: " + detail)
+    except Exception as exc:
+        detail = str(exc)[:300]
+        if "valid token" in detail.lower() or "code': -15" in detail.lower() or 'code": -15' in detail.lower():
+            print("FYERS shared token expired or invalid. Admin must Connect / Reconnect FYERS in NMG; option-history collection safely skipped.")
+            return
+        raise
     data = chain_resp.get("data") or {}
     rows = data.get("optionsChain") or []
     spot_row = next((x for x in rows if str(x.get("option_type") or "").upper() in ("", "XX", "INDEX")), None)
