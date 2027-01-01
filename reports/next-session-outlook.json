@@ -1,36 +1,28 @@
 {
   "status": "technical_fallback",
-  "session_date": "2027-01-01",
+  "session_date": "2027-01-04",
   "overall_bias": "Negative",
   "confidence": "Low",
   "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-  "expected_open_zone": "25,280–25,340 (previous close के आसपास indicative zone)",
+  "expected_open_zone": "25,246–25,305 (previous close के आसपास indicative zone)",
   "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-  "expected_close_zone": "25,161–25,314 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
-  "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.332% था; 26.7% सत्र ऊपर बंद हुए।",
+  "expected_close_zone": "25,177–25,331 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+  "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.164% था; 33.3% सत्र ऊपर बंद हुए।",
   "historical_analogs": {
     "status": "ok",
     "sample_count": 15,
     "historical_days": [
       {
-        "date": "2026-12-28",
-        "next_session_change_pct": -0.456
+        "date": "2026-10-27",
+        "next_session_change_pct": -0.224
       },
       {
-        "date": "2026-06-24",
-        "next_session_change_pct": 0.143
+        "date": "2026-05-22",
+        "next_session_change_pct": 1.317
       },
       {
-        "date": "2026-10-06",
-        "next_session_change_pct": -0.76
-      },
-      {
-        "date": "2026-08-25",
-        "next_session_change_pct": -0.521
-      },
-      {
-        "date": "2026-07-17",
-        "next_session_change_pct": -0.394
+        "date": "2026-12-17",
+        "next_session_change_pct": 0.266
       },
       {
         "date": "2026-12-23",
@@ -41,60 +33,68 @@
         "next_session_change_pct": 1.019
       },
       {
-        "date": "2026-10-29",
-        "next_session_change_pct": 0.507
+        "date": "2026-07-15",
+        "next_session_change_pct": -0.024
       },
       {
-        "date": "2026-07-13",
-        "next_session_change_pct": -0.657
+        "date": "2026-09-01",
+        "next_session_change_pct": -0.588
       },
       {
-        "date": "2026-12-07",
-        "next_session_change_pct": 0.055
+        "date": "2026-08-24",
+        "next_session_change_pct": 0.477
       },
       {
-        "date": "2026-10-09",
-        "next_session_change_pct": -0.698
+        "date": "2026-10-22",
+        "next_session_change_pct": -0.386
       },
       {
-        "date": "2026-06-02",
-        "next_session_change_pct": -0.332
+        "date": "2026-07-23",
+        "next_session_change_pct": -0.428
       },
       {
-        "date": "2026-06-04",
-        "next_session_change_pct": -0.213
+        "date": "2026-05-19",
+        "next_session_change_pct": 0.174
       },
       {
-        "date": "2026-05-14",
-        "next_session_change_pct": -0.195
+        "date": "2026-07-20",
+        "next_session_change_pct": -0.21
       },
       {
-        "date": "2026-05-20",
-        "next_session_change_pct": -0.018
+        "date": "2026-08-12",
+        "next_session_change_pct": -0.164
+      },
+      {
+        "date": "2026-08-31",
+        "next_session_change_pct": -0.102
+      },
+      {
+        "date": "2026-08-28",
+        "next_session_change_pct": -0.394
       }
     ],
-    "next_session_return_median_pct": -0.332,
-    "next_session_return_mean_pct": -0.232,
-    "next_session_return_p25_pct": -0.589,
-    "next_session_return_p75_pct": 0.018,
-    "next_session_up_days": 4,
-    "next_session_down_days": 11,
-    "next_session_up_frequency_pct": 26.7,
-    "next_session_high_excursion_median_pct": 0.426,
-    "next_session_low_excursion_median_pct": -0.572,
+    "next_session_return_median_pct": -0.164,
+    "next_session_return_mean_pct": -0.015,
+    "next_session_return_p25_pct": -0.39,
+    "next_session_return_p75_pct": 0.22,
+    "next_session_up_days": 5,
+    "next_session_down_days": 10,
+    "next_session_up_frequency_pct": 33.3,
+    "next_session_high_excursion_median_pct": 0.261,
+    "next_session_low_excursion_median_pct": -0.531,
     "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
   },
   "support_levels": [
-    25133.37,
-    24956.83,
+    25162.88,
+    25050.27,
     25027.25
   ],
   "resistance_levels": [
-    25398.17,
-    25486.43,
+    25364.03,
+    25452.57,
     26142.05
   ],
-  "chart_reading": "Close 25309.90; SMA20 25629.22; SMA50 24937.64; RSI14 48.0; ATR14 303.9.",
+  "chart_reading": "Close 25275.50; SMA20 25610.57; SMA50 24985.38; RSI14 47.2; ATR14 296.6.",
   "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
   "key_drivers": [
     "Daily trend and moving averages",
@@ -116,7 +116,7 @@
   ],
   "events_considered": [],
   "next_2_sessions": [],
-  "generated_at_ist": "2026-12-31T23:21:58.758228+05:30",
+  "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
   "events_used": 0,
   "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
   "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -125,46 +125,38 @@
   "nifty_daily_chart": {
     "status": "ok",
     "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-    "last_candle_date": "2026-12-31 00:00:00",
-    "bars": 186,
-    "last_close": 25309.9,
-    "sma20": 25629.22,
-    "sma50": 24937.64,
-    "rsi14": 47.99,
-    "atr14_points": 303.9,
-    "five_session_change_pct": -0.85,
+    "last_candle_date": "2027-01-01 00:00:00",
+    "bars": 187,
+    "last_close": 25275.5,
+    "sma20": 25610.57,
+    "sma50": 24985.38,
+    "rsi14": 47.2,
+    "atr14_points": 296.56,
+    "five_session_change_pct": -0.02,
     "recent_20_session_high": 26142.05,
     "recent_20_session_low": 25027.25,
     "classic_pivot_levels": {
-      "pivot": 25221.63,
-      "support_1": 25133.37,
-      "support_2": 24956.83,
-      "resistance_1": 25398.17,
-      "resistance_2": 25486.43
+      "pivot": 25251.42,
+      "support_1": 25162.88,
+      "support_2": 25050.27,
+      "resistance_1": 25364.03,
+      "resistance_2": 25452.57
     },
     "historical_analogs": {
       "status": "ok",
       "sample_count": 15,
       "historical_days": [
         {
-          "date": "2026-12-28",
-          "next_session_change_pct": -0.456
+          "date": "2026-10-27",
+          "next_session_change_pct": -0.224
         },
         {
-          "date": "2026-06-24",
-          "next_session_change_pct": 0.143
+          "date": "2026-05-22",
+          "next_session_change_pct": 1.317
         },
         {
-          "date": "2026-10-06",
-          "next_session_change_pct": -0.76
-        },
-        {
-          "date": "2026-08-25",
-          "next_session_change_pct": -0.521
-        },
-        {
-          "date": "2026-07-17",
-          "next_session_change_pct": -0.394
+          "date": "2026-12-17",
+          "next_session_change_pct": 0.266
         },
         {
           "date": "2026-12-23",
@@ -175,52 +167,60 @@
           "next_session_change_pct": 1.019
         },
         {
-          "date": "2026-10-29",
-          "next_session_change_pct": 0.507
+          "date": "2026-07-15",
+          "next_session_change_pct": -0.024
         },
         {
-          "date": "2026-07-13",
-          "next_session_change_pct": -0.657
+          "date": "2026-09-01",
+          "next_session_change_pct": -0.588
         },
         {
-          "date": "2026-12-07",
-          "next_session_change_pct": 0.055
+          "date": "2026-08-24",
+          "next_session_change_pct": 0.477
         },
         {
-          "date": "2026-10-09",
-          "next_session_change_pct": -0.698
+          "date": "2026-10-22",
+          "next_session_change_pct": -0.386
         },
         {
-          "date": "2026-06-02",
-          "next_session_change_pct": -0.332
+          "date": "2026-07-23",
+          "next_session_change_pct": -0.428
         },
         {
-          "date": "2026-06-04",
-          "next_session_change_pct": -0.213
+          "date": "2026-05-19",
+          "next_session_change_pct": 0.174
         },
         {
-          "date": "2026-05-14",
-          "next_session_change_pct": -0.195
+          "date": "2026-07-20",
+          "next_session_change_pct": -0.21
         },
         {
-          "date": "2026-05-20",
-          "next_session_change_pct": -0.018
+          "date": "2026-08-12",
+          "next_session_change_pct": -0.164
+        },
+        {
+          "date": "2026-08-31",
+          "next_session_change_pct": -0.102
+        },
+        {
+          "date": "2026-08-28",
+          "next_session_change_pct": -0.394
         }
       ],
-      "next_session_return_median_pct": -0.332,
-      "next_session_return_mean_pct": -0.232,
-      "next_session_return_p25_pct": -0.589,
-      "next_session_return_p75_pct": 0.018,
-      "next_session_up_days": 4,
-      "next_session_down_days": 11,
-      "next_session_up_frequency_pct": 26.7,
-      "next_session_high_excursion_median_pct": 0.426,
-      "next_session_low_excursion_median_pct": -0.572,
+      "next_session_return_median_pct": -0.164,
+      "next_session_return_mean_pct": -0.015,
+      "next_session_return_p25_pct": -0.39,
+      "next_session_return_p75_pct": 0.22,
+      "next_session_up_days": 5,
+      "next_session_down_days": 10,
+      "next_session_up_frequency_pct": 33.3,
+      "next_session_high_excursion_median_pct": 0.261,
+      "next_session_low_excursion_median_pct": -0.531,
       "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "indicative_atr_close_range": [
-      25127.56,
-      25492.24
+      25097.56,
+      25453.44
     ],
     "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
   }

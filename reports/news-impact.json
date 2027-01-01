@@ -1,15 +1,16 @@
 {
-  "generated_at_ist": "2026-12-31T23:21:58.758228+05:30",
+  "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 568,
-  "market_snapshots_count": 71,
+  "historical_news_count": 574,
+  "market_snapshots_count": 72,
   "rule_based_fallback_count": 6,
   "feed_errors": [
-    "PIB: not well-formed (invalid token): line 8, column 766"
+    "RBI Press Releases: HTTP Error 404: Not Found",
+    "RBI Notifications: HTTP Error 404: Not Found"
   ],
   "news": [
     {
@@ -77,78 +78,6 @@
       "category": "Global • Rates and economy"
     },
     {
-      "title": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>RBI/DOR/2026-27/359<br>DOR.RAUG.AUT.REC.No.302/24.01.056/2026-27</p>      <p align=\"right\">December 29, 2026</p>      <p align=\"center\" class=\"head\">Reserve Bank of India (Rural Co-operative Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>      <p>The Reserve Bank has issued the <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13008\" target=\"_blank\" class=\"links\">Reserve Bank of India (Rural Co-operative Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> <span class=\"head\">(&ldquo;Master Direction&rdquo;)</span> by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>      <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A read with Section 56 of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>      <p class=\"head\">3. Short Title and Commencement</p>      <p>(1) These Directions shall be called the Reserve Bank of India (Rural Co-operative Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026.</p>      <p>(2) These Directions shall be <span class=\"head\">effective immediately.</span></p>      <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>      <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13818&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/358<br>    DOR.RAUG.AUT.REC.No.301/24.01.056/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Urban Co-operative Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>    <p>The Reserve Bank has issued the <a href=\"https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13034\" target=\"_blank\" class=\"links\">Reserve Bank of India (Urban Co-operative Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> (<span class=\"head\">&ldquo;Master Direction&rdquo;</span>) by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>    <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A read with Section 56 of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>    <p class=\"head\">3. Short Title and Commencement</p>    <p>(1)These Directions shall be called the Reserve Bank of India (Urban Co-operative Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026.</p>    <p>(2)These Directions shall be <span class=\"head\">effective immediately</span>.</p>    <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>    <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:-</p>    <p>&l",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13817&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>RBI/DOR/2026-27/357<br>DOR.RAUG.AUT.REC.No.300/24.01.056/2026-27</p>      <p align=\"right\">December 29, 2026</p>      <p align=\"center\" class=\"head\">Reserve Bank of India (Regional Rural Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>      <p>The Reserve Bank has issued the <a href=\"https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13059\" target=\"_blank\" class=\"links\">Reserve Bank of India (Regional Rural Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> <span class=\"head\">(&ldquo;Master Direction&rdquo;)</span> by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>      <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>      <p class=\"head\">3. Short Title and Commencement</p>      <p>(1) These Directions shall be called the Reserve Bank of India (Regional Rural Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026.</p>      <p>(2) These Directions shall be <span class=\"head\">effective immediately.</span></p>      <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>      <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:-</p>      <p>&ldquo;8. The following",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13816&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/356<br>    DOR.RAUG.AUT.REC.No.299/24.01.056/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p class=\"head\" align=\"center\">Reserve Bank of India (Local Area Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>    <p>The Reserve Bank has issued the <a href=\"https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13083\" target=\"_blank\" class=\"links\">Reserve Bank of India (Local Area Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> (<span class=\"head\">&ldquo;Master Direction&rdquo;</span>) by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>    <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>    <p class=\"head\">3. Short Title and Commencement</p>    <p>(1)These Directions shall be called the Reserve Bank of India (Local Area Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026.</p>    <p>(2)These Directions shall be <span class=\"head\">effective immediately</span>.</p>    <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>    <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:-</p>    <p>&ldquo;8. The following instructions shall be appli",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13815&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/355<br>    DOR.RAUG.AUT.REC.No.298/24.01.056/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Payments Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>    <p>The Reserve Bank has issued the <a href=\"https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13101\" target=\"_blank\" class=\"links\">Reserve Bank of India (Payments Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> (<span class=\"head\">&ldquo;Master Direction&rdquo;</span>) by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>    <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>    <p class=\"head\">3. Short Title and Commencement</p>    <p>(1)These Directions shall be called the Reserve Bank of India (Payments Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026. </p>    <p>(2)These Directions shall be <span class=\"head\">effective immediately</span>.</p>    <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>    <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:- </p>    <p>&ldquo;8. The following instructions shall be applicabl",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13814&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/354<br>    DOR.RAUG.AUT.REC.No.297/24.01.056/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p class=\"head\" align=\"center\">Reserve Bank of India (Small Finance Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>    <p>The Reserve Bank has issued the <a href=\"https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13131\" target=\"_blank\" class=\"links\">Reserve Bank of India (Small Finance Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> (<span class=\"head\">&ldquo;Master Direction&rdquo;</span>) by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>    <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>    <p class=\"head\">3. Short Title and Commencement</p>    <p>(1)These Directions shall be called the Reserve Bank of India (Small Finance Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026. </p>    <p>(2)These Directions shall be <span class=\"head\">effective immediately</span>.</p>    <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>    <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:-</p>    <p>&ldquo;8. The following instructions shal",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13813&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Commercial Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/353<br>    DOR.RAUG.AUT.REC.No.296/24.01.056/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Commercial Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026</p>    <p>The Reserve Bank has issued the <a href=\"https://rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13163\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Digital Banking Channels Authorisation) Directions, 2025</a> (<span class=\"head\">&ldquo;Master Direction&rdquo;</span>) by consolidating and updating the existing instructions on use of digital channels for providing banking services. In view of the consolidated technological guidelines issued by Department of Supervision, instant instructions are being updated.</p>    <p><span class=\"head\">2.</span> Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby issues the Amendment Directions hereinafter specified.</p>    <p class=\"head\">3. Short Title and Commencement</p>    <p>(1)These Directions shall be called the Reserve Bank of India (Commercial Banks &ndash; Digital Banking Channels Authorisation) Amendment Directions, 2026. </p>    <p>(2)These Directions shall be <span class=\"head\">effective immediately</span>.</p>    <p><span class=\"head\">4.</span> The Amendment Directions shall modify the Master Direction as under:</p>    <p>(i) <span class=\"head\">Paragraph 8 of the Master Direction</span> shall be substituted by the following, namely:- </p>    <p>&ldquo;8. The following instructions shall be app",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13812&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Government Sponsored Schemes - Implementation",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td height=\"384\"><p>RBI/2026-27/352<br>FIDD.CO.GSSD.BC.No.14/09.09.01/2026-27</p>      <p align=\"right\">December 29, 2026</p>      <p>The Chairman / Managing Director / Chief Executive Officer<br>      Commercial Banks (including Small Finance Banks), Regional Rural Banks, Urban Co-operative Banks and Rural Co-operative Banks (State Co-operative Banks and District Central Co-operative Banks), Non-Banking Financial Companies (excluding Housing Finance Companies)</p>      <p>Madam/ Dear Sir,</p>      <p class=\"head\">Government Sponsored Schemes - Implementation</p>      <p>With a view to facilitating the flow of institutional credit to targeted sections of society, the Government of India has been implementing various credit-linked schemes and the Reserve Bank has been issuing instructions to banks on the same.</p>      <p>2. In order to provide Regulated Entities with a single reference point, the guidelines governing the implementation of select Government sponsored schemes are being issued in the form of a consolidated circular. Banks are accordingly advised to ensure effective implementation of the following schemes, as applicable to them, in accordance with the respective guidelines; but subject to provisions of law, rules, regulations and directions issued by the Government or the RBI:</p>      <p>i. Deendayal Antyodaya Yojana &ndash; National Rural Livelihoods Mission (DAY-NRLM): The revised guidelines issued by the Ministry of Rural Development, Government of India for implementation of the Scheme are placed at <a href=\"https://rbidocs.rbi.org.in/rdocs/content/pdfs/GSS29122026_I.pdf\" target=\"_blank\" class=\"links\">Appendix I</a>.</p>      <p>ii. Modified Interest Subvention Scheme (MISS) for Short Ter",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13811&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:05:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
-      "title": "Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>RBI/DOR/2026-27/351<br>    DOR.RAUG.AUT.REC.No.294/24.01.041/2026-27</p>    <p align=\"right\">December 29, 2026</p>    <p align=\"center\" class=\"head\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) <br>    Fourth Amendment Directions, 2026</p>    <p>Reserve Bank has issued <a href=\"https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13162\" target=\"new\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Directions, 2025</a> (hereinafter referred to as the &lsquo;Directions&rsquo; which allows banks to operate as Special Category Clients (SCC) at the India International Bullion Exchange (IIBX). Pursuant to circular IFSCA-PMTS/10/2023-Precious Metals/2026/7 dated October 27, 2026, issued by International Financial Services Centres Authority (IFSCA) reviewing the SCC framework for trading on IIBX, the extant Directions have been reviewed.</p>    <p>2. Accordingly, in exercise of the powers conferred by Section 35A of the Banking Regulation Act, 1949, the Reserve Bank being satisfied that it is necessary and expedient in the public interest so to do, hereby, issues the Amendment Directions hereinafter specified.</p>    <p>3. These revised instructions shall be called the Reserve Bank of India (Commercial Banks &ndash; Undertaking of Financial Services) Fourth Amendment Directions, 2026.</p>    <p>4. The amended provisions shall come into force with immediate effect. </p>    <p>5. These Amendment Directions shall modify the Directions as under:</p>    <p><span class=\"head\">i) In Chapter IV, paragraph 72</span> stands deleted. </p>    <p><span class=\"head\">ii) In paragraph 74,</span> the words &ldquo;/SCC&rdquo; shall",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13810&Mode=0",
-      "date": "Tue, 29 Dec 2026 16:00:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
-    },
-    {
       "title": "Minutes of the Board's discount rate meetings on October 19 and October 28, 2026",
       "details": "Minutes of the Board&#39;s discount rate meetings on October 19 and October 28, 2026",
       "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261124a.htm",
@@ -171,14 +100,6 @@
       "date": "Tue, 08 Dec 2026 08:30:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
-    },
-    {
-      "title": "Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr><td><p>RBI/2026-27/360<br>  A.P. (DIR Series) Circular No.33</p>  <p align=\"right\">December 31, 2026</p>  <p>To</p>  <p>    All Category-I Authorised Dealer Banks</p>  <p>Madam / Sir,</p>  <p align=\"center\" class=\"head\">Centralized Digital Repository of Legacy FC-GPR filings in FIRMS Portal</p>  <p>Currently, the FC-GPR (Foreign Currency - Gross Provisional Return) records filed by Companies between June 1, 2000 and August 31, 2018 are available in physical form across various Regional Offices (ROs) of RBI or in legacy packages. Any stakeholder desirous of obtaining a copy of the acknowledgement of foreign investment issued during such period is currently required to approach the concerned RO of the RBI to obtain such records. </p>  <p>2. In order to improve investor experience and promote ease of doing business, legacy records held with RBI have since been digitized and uploaded on the FIRMS Portal. A new feature namely &lsquo;e-FIA (electronic- Foreign Investment Acknowledgement) request&rsquo;, has been introduced in the FIRMS Portal. Using this Portal, any investor, or an investee, can place a request with any AD bank for obtaining a copy of the foreign investment acknowledgement pertaining to their past FC-GPR filing. The AD Bank, after due verification of the request, shall generate the acknowledgement through the &lsquo;e-FIA generation&rsquo; module in the FIRMS Portal. AD banks shall ensure to process the e-FIA request within 10 working days from the date of receipt.</p>  <p>3. Additionally, a separate search module namely, &lsquo;Legacy Data&rsquo; has also been enabled for AD Banks in the FIRMS Portal. This will provide AD Banks centralized digital access to all past FC-GPR filings pertaining to the",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13819&Mode=0",
-      "date": "Thu, 31 Dec 2026 14:25:00",
-      "source": "RBI Notifications",
-      "category": "India • Banking rules"
     },
     {
       "title": " Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
@@ -251,86 +172,6 @@
       "date": "Thu, 10 Dec 2026 08:00:00 +0100",
       "source": "ECB",
       "category": "Global • Euro area"
-    },
-    {
-      "title": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series I due on November 25, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>In terms of <a href=\"https://rbidocs.rbi.org.in/rdocs/content/pdfs/SGBN12052021.pdf\" target=\"_blank\" class=\"links\">GOI notification F. No. 4(5)-B(W&amp;M)/2021 dated May 12, 2021</a> (SGB 2021-22 Series I - Issue date May 25, 2021) on Sovereign Gold Bond Scheme, premature redemption of Gold Bond may be permitted after fifth year from the date of issue of such Gold Bond on the date on which interest is payable. Accordingly, the next due date of premature redemption of the above tranche shall be on November 25, 2026.</p>    <p>2. Further, the redemption price of SGB shall be based on simple average of closing price of gold of 999 purity of previous three business days from the date of redemption, as published by the India Bullion and Jewellers Association Ltd (IBJA). Accordingly, the redemption price for premature redemption due on November 25, 2026, shall be <span class=\"head\">&#8377;12,612/- (Rupees Twelve Thousand Six Hundred and Twelve Only)</span> per unit of SGB based on the simple average of closing price of gold for the three business days i.e., November 19, November 20, and November 23, 2026.</p>    <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>      Deputy General Manager<br>      (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>    <p class=\"head\">Press Release: 2026-2027/1552</p></td>  </tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64030",
-      "date": "Mon, 23 Nov 2026 18:10:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Auction of Government of India Dated Securities",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>Government of India (GoI) has announced the sale (re-issue) of <span class=\"head\">four</span> dated securities for a notified amount of <span class=\"head\">&#8377;33,000</span> crore as per the following details:</p>      <table width=\"90%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">        <tr align=\"center\" class=\"head\">          <td width=\"4%\">Sr No</td>          <td width=\"17%\">Security</td>          <td width=\"16%\">Date of Repayment</td>          <td width=\"15%\">Notified Amount<br>            (&#8377; Crore)</td>          <td width=\"18%\">GoI specific Notification</td>          <td width=\"15%\">Auction <br>            Date</td>          <td width=\"15%\">Settlement Date</td>        </tr>        <tr align=\"center\">          <td>1</td>          <td>6.20% GS 2029</td>          <td>Aug 17, 2029</td>          <td align=\"right\">9,000</td>          <td rowspan=\"4\"><a href=\"https://rbidocs.rbi.org.in/rdocs/content/pdfs/GSECN23112026_E.pdf\" target=\"_blank\" class=\"links\">F.No.4(1)-B(W&amp;M)/2026 dated November 23, 2026</a></td>          <td rowspan=\"4\">November 27, 2026<br>            (Friday)</td>          <td rowspan=\"4\">November 30, 2026<br>            (Monday)</td>        </tr>        <tr align=\"center\">          <td>2</td>          <td>6.57% GS 2033</td>          <td>Aug 17, 2033</td>          <td align=\"right\">12,000</td>        </tr>        <tr align=\"center\">          <td>3</td>          <td>7.63% GS 2056</td>          <td>Sep 15, 2056</td>          <td align=\"right\">9,000</td>        </tr>        <tr align=\"center\">          <td>4</td>          <td>7.50% GOI SGrB 2056</td>          <td>Apr 27, 2056</td>          <td align=\"right\">3,000</td>        </tr>        <tr>    ",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64029",
-      "date": "Mon, 23 Nov 2026 17:45:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>     <td><p>The Reserve Bank of India had, on <a href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=63244\" target=\"_blank\" class=\"links\">July 27, 2026</a>, issued the Draft (Securitisation Transactions) Amendment Directions for stakeholder feedback.</p>     <p>2. Feedback received on the draft Directions has been examined and consequent modifications, as deemed appropriate, have been suitably incorporated in the final Directions. A statement on the feedback received on the draft Directions is provided in the <a href=\"https://rbidocs.rbi.org.in/rdocs/content/pdfs/PR155023112026_A.pdf\" target=\"_blank\" class=\"links\">Annex</a>.</p>     <p>3. Accordingly, the Reserve Bank has today issued the final Amendment Directions as given below:</p>     <ol type=\"i\">       <li>         <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks &ndash; Securitisation Transactions) Amendment Directions, 2026</a></p>       </li>       <li>         <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13754&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (Small Finance Banks &ndash; Securitisation Transactions) Amendment Directions, 2026</a></p>       </li>       <li>         <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (Non-Banking Financial Companies &ndash; Securitisation Transactions) Amendment Directions, 2026</a></p>       </li>       <li>         <p><a href=\"https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13756&Mode=0\" target=\"_blank\" class=\"links\">Reserve Bank of India (All India Financial",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64028",
-      "date": "Mon, 23 Nov 2026 17:00:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "State Government Securities - Full Auction Result",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>The result of the auction of State Government Securities held on <span class=\"head\">November 23, 2026</span> is as under:</p>      <table width=\"95%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">        <tr>          <td colspan=\"5\" align=\"right\">(Amount in &#8377; Crore)</td>        </tr>        <tr>          <td width=\"40%\">&nbsp;</td>          <td width=\"15%\" align=\"center\" class=\"head\">ASSAM SGS 2036</td>          <td width=\"15%\" align=\"center\" class=\"head\">BIHAR SGS 2035*</td>          <td width=\"15%\" align=\"center\" class=\"head\">BIHAR SGS 2041</td>          <td width=\"15%\" align=\"center\" class=\"head\">CHHATTISGARH SGS 2038<sup>@</sup></td>        </tr>        <tr>          <td>Notified Amount</td>          <td align=\"right\">1000</td>          <td align=\"right\">1000</td>          <td align=\"right\">2000</td>          <td align=\"right\">900</td>        </tr>        <tr>          <td>Tenor</td>          <td align=\"right\">Re-issue of 7.66% ASSAM SGS 2036 issued on 17-JUN-2026</td>          <td align=\"right\">Re-issue of 8.18% BIHAR SGS 2035 issued on 28-OCT-2026</td>          <td align=\"right\">Re-issue of 7.84% BIHAR SGS 2041 issued on 27-MAY-2026</td>          <td align=\"right\">Re-issue of 7.88% CHHATTISGARH SGS 2038 issued on 16-SEP-2026</td>        </tr>        <tr>          <td>Competitive Bids Received</td>          <td align=\"right\">&nbsp;</td>          <td align=\"right\">&nbsp;</td>          <td align=\"right\">&nbsp;</td>          <td align=\"right\">&nbsp;</td>        </tr>        <tr>          <td>(i) No.</td>          <td align=\"right\">35</td>          <td align=\"right\">34</td>          <td align=\"right\">96</td>          <td align=\"right\">53</td>        </tr>       ",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64027",
-      "date": "Mon, 23 Nov 2026 16:50:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><p>The Reserve Bank had issued the <a href=\"https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0\" target=\"_blank\" class=\"links\">Amendment Directions dated June 24, 2026</a> on &lsquo;<span class=\"head\">Customer Protection in Fraudulent Electronic Banking Transactions</span>&rsquo; which, inter alia, strengthened the existing framework for limiting liability of customers in unauthorised Electronic Banking Transactions (EBTs). While the revised framework primarily addresses customer liability in the event of fraudulent EBTs, a need is felt to strengthen the same from a preventive perspective by providing customers with greater control over the manner and extent to which digital payment channels may be used.</p>    <p>Further, on a review to bring in uniformity in practices adopted by banks and ensure that customers are protected against specific acts of omission or commission on part of the banks, it has been decided to expand the scope of the definition of &lsquo;negligence by a bank&rsquo; specified in the aforementioned Amendment Directions.</p>    <p><span class=\"head\">2.</span> Accordingly, the Reserve Bank has today issued the following draft Amendment Directions for public comments, which propose to amend Directions on Responsible Business Conduct issued by the Department of Regulation, RBI:</p>    <ol type=\"i\">      <li>        <p><a href=\"https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5221\" target=\"_blank\" class=\"links\">Reserve Bank of India (Commercial Banks - Responsible Business Conduct) Fifth Amendment Directions, 2026</a></p>      </li>      <li>        <p><a href=\"https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5222\" target=\"_blank\" class=\"links\">Reserve Bank",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026",
-      "date": "Mon, 23 Nov 2026 16:35:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\"><tr>    <td><p>State Bank of India, HDFC Bank, and ICICI Bank continue to be identified as Domestic Systemically Important Banks (D-SIBs) under the same bucketing structure as in the <a href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61729\" target=\"_blank\" class=\"links\">2025 list of D-SIBs</a>. The additional Common Equity Tier 1 (CET1) requirement for these D-SIBs will be in addition to the capital conservation buffer.</p>      <p>The list of D-SIBs is as follows:</p>      <table width=\"80%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">        <tr class=\"head\">          <td width=\"25%\" align=\"center\">Bucket</td>          <td width=\"35%\" align=\"center\">Banks</td>          <td width=\"40%\" align=\"center\">Additional Common Equity Tier 1 requirement as a percentage of Risk Weighted Assets (RWAs)</td>        </tr>        <tr>          <td align=\"center\">5</td>          <td align=\"center\">-</td>          <td align=\"center\">1%</td>        </tr>        <tr>          <td align=\"center\">4</td>          <td align=\"center\">State Bank of India</td>          <td align=\"center\">0.80%</td>        </tr>        <tr>          <td align=\"center\">3</td>          <td align=\"center\">-</td>          <td align=\"center\">0.60%</td>        </tr>        <tr>          <td align=\"center\">2</td>          <td align=\"center\">HDFC Bank</td>          <td align=\"center\">0.40%</td>        </tr>        <tr>          <td align=\"center\">1</td>          <td align=\"center\">ICICI Bank</td>          <td align=\"center\">0.20%</td>        </tr>      </table><p class=\"head\">Background:</p><p>The Reserve Bank had issued the <a href=\"https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=31680\" target=\"_b",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025",
-      "date": "Mon, 23 Nov 2026 16:30:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Result of Yield/Price Based Auction of State Government Securities",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><table width=\"95%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">      <tr class=\"head\">        <td width=\"6%\" align=\"center\">Sr. No</td>        <td width=\"21%\" align=\"center\">State/UT</td>        <td width=\"15%\" align=\"center\">Amount to be raised<br>          (&#8377; Crore)</td>        <td width=\"12%\" align=\"center\">Amount Accepted<br>          (&#8377; Crore)</td>        <td width=\"14%\" align=\"center\">Cut off Price (&#8377;)/<br>Yield (%)</td>        <td width=\"32%\" align=\"center\">Tenor<br>(Year)</td>      </tr>      <tr>        <td align=\"center\" valign=\"top\">1.</td>        <td valign=\"top\">Assam</td>        <td align=\"right\" valign=\"top\">1000</td>        <td align=\"right\" valign=\"top\">1000</td>        <td align=\"right\" valign=\"top\">98.00/7.9615</td>        <td align=\"right\" valign=\"top\">Re-issue of 7.66% Assam SGS 2036, issued on June 17, 2026</td>      </tr>      <tr>        <td rowspan=\"2\" align=\"center\" valign=\"top\">2.</td>        <td rowspan=\"2\" valign=\"top\">Bihar*</td>        <td align=\"right\" valign=\"top\">1000</td>        <td align=\"right\" valign=\"top\">941.919</td>        <td align=\"right\" valign=\"top\">101.51/7.9390</td>        <td align=\"right\" valign=\"top\">Re-issue of 8.18% Bihar SGS 2035, issued on October 28, 2026</td>      </tr>      <tr>        <td align=\"right\" valign=\"top\">2000</td>        <td align=\"right\" valign=\"top\">2000</td>        <td align=\"right\" valign=\"top\">97.86/8.0932</td>        <td align=\"right\" valign=\"top\">Re-issue of 7.84% Bihar SGS 2041, issued on May 27, 2026</td>      </tr>      <tr>        <td rowspan=\"2\" align=\"center\" valign=\"top\">3.</td>        <td rowspan=\"2\" valign=\"top\">Chhattisgarh<sup>@</sup></td>        <td align=\"right\" val",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64024",
-      "date": "Mon, 23 Nov 2026 15:05:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Money Market Operations as on November 22, 2026",
-      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64023",
-      "date": "Mon, 23 Nov 2026 11:45:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Money Market Operations as on November 21, 2026",
-      "details": "<table class=\"MMO\" cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">    <tbody>        <tr class=\"tablecontent1\">            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\" role=\"presentation\">                    <tbody>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\">  </td>                        </tr>                        <tr class=\"tablecontent2\">                            <td class=\"text1bold\" align=\"right\" colspan=\"4\"> (Amount in ₹ crore, Rate in Per cent)</td>                        </tr>                        <tr class=\"tablecontent2\">                            <td colspan=\"4\"> <hr role=\"presentation\"></td>                        </tr>                    </tbody>                </table>            </td>        </tr>        <tr>            <td align=\"center\">                <table cellspacing=\"1\" cellpadding=\"0\" width=\"100%\" align=\"center\">                    <!--<caption class=\"mmo_header\" style=\"text-align:left;\"> MONEY MARKETS<sup>@</sup> </caption>-->                    <tbody>                        <tr>                            <th align=\"center\" id=\"MM\">Money Markets<sup>@</sup> </th>                            <th align=\"center\" id=\"VolumeOneLeg\"> Volume<br> (One Leg) </th>                            <th align=\"center\" id=\"WeightedAverageRate\"> Weighted<br> Average Rate </th>                            <th align=\"center\" id=\"Range\"> Range</th>                        </tr>                        <tr class=\"tablecontent1\">                            <th style=\" text-align: left;\" id=\"OvernighSegmentI+II+III+IV\" headers=\"MM\"> A. Overnight Segment (I+II+III+IV)</th>                            <td wid",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64022",
-      "date": "Mon, 23 Nov 2026 11:40:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
-    },
-    {
-      "title": "Result of the 2-day Variable Rate Repo (VRR) auction held on November 23, 2026",
-      "details": "<table width=\"100%\" border=\"0\" align=\"center\" class=\"td\">  <tr>    <td><table width=\"80%\" border=\"0\" align=\"center\" cellpadding=\"0\" cellspacing=\"1\" class=\"tablebg\">      <tr>        <td width=\"72%\">Tenor</td>        <td width=\"28%\" align=\"right\">2-day</td>      </tr>      <tr>        <td>Notified Amount (in &#8377; crore)</td>        <td align=\"right\">50,000</td>      </tr>      <tr>        <td>Total amount of bids received (in &#8377; crore)</td>        <td align=\"right\">1,37,612</td>      </tr>      <tr>        <td>Amount allotted (in &#8377; crore)</td>        <td align=\"right\">50,003</td>      </tr>      <tr>        <td>Cut off Rate (%)</td>        <td align=\"right\">5.64</td>      </tr>      <tr>        <td>Weighted Average Rate (%)</td>        <td align=\"right\">5.65</td>      </tr>      <tr>        <td>Partial Allotment Percentage of bids received at cut off rate (%)</td>        <td align=\"right\">89.95</td>      </tr>    </table>      <p align=\"right\"><span class=\"head\">Ajit Prasad</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>        Deputy General Manager<br>        (Communications)&nbsp;&nbsp;&nbsp;&nbsp;</p>    <p class=\"head\">Press Release: 2026-2027/1543</p></td>  </tr></table>",
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64021",
-      "date": "Mon, 23 Nov 2026 11:35:00",
-      "source": "RBI Press Releases",
-      "category": "India • Monetary policy"
     },
     {
       "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
@@ -453,202 +294,362 @@
       "category": "Global • Euro area"
     },
     {
-      "title": "Ideal Technoplast Industries Limited",
-      "details": "Ideal Technoplast Industries Limited has informed the Exchange regarding the Amendment to AOA/MOA of the company. |SUBJECT: Amendment to AOA/MOA",
-      "link": "https://nsearchives.nseindia.in/corporate/IDEAL_31122026232032_Alteration_of_MOA.pdf",
-      "date": "31-Dec-2026 23:21:14",
+      "title": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
+      "details": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-the-matter-of-inspection-of-mr-sumit-kumar-waghmare_106596.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
+      "details": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-jhp-securities-private-limited_106590.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
+      "details": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-mr-hemang-shah_106588.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
+      "details": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-31-12-2026-against-ms-arihant-securities-proprietor-pravin-kumar-jain-pan-adfpj0754l-defaulter-in-the-matter-of-betala-global-securities-limited-under-recovery-certi-_106587.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
+      "details": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7214-of-2026-filed-by-sushant-kadam_106586.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
+      "details": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7213-of-2026-filed-by-tushar-mittal_106584.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7212 of 2026 filed by Ajay Singh",
+      "details": "Appeal No. 7212 of 2026 filed by Ajay Singh",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7212-of-2026-filed-by-ajay-singh_106583.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7209 of 2026 filed by Savita Pathak",
+      "details": "Appeal No. 7209 of 2026 filed by Savita Pathak",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7209-of-2026-filed-by-savita-pathak_106581.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7206 of 2026 filed by Anang Manubhai Shah",
+      "details": "Appeal No. 7206 of 2026 filed by Anang Manubhai Shah",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7206-of-2026-filed-by-anang-manubhai-shah_106580.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7218 of 2026 filed by Heera Lal Khatri",
+      "details": "Appeal No. 7218 of 2026 filed by Heera Lal Khatri",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7218-of-2026-filed-by-heera-lal-khatri_106578.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7217 of 2026 filed by A Palaniappan",
+      "details": "Appeal No. 7217 of 2026 filed by A Palaniappan",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7217-of-2026-filed-by-a-palaniappan_106576.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7216 of 2026 filed by Pawan Kumar Choudhary",
+      "details": "Appeal No. 7216 of 2026 filed by Pawan Kumar Choudhary",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7216-of-2026-filed-by-pawan-kumar-choudhary_106574.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7211 of 2026 filed by Shambhunath Yadav",
+      "details": "Appeal No. 7211 of 2026 filed by Shambhunath Yadav",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7211-of-2026-filed-by-shambhunath-yadav_106572.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7210 of 2026 filed by Shubham Kumar Singh",
+      "details": "Appeal No. 7210 of 2026 filed by Shubham Kumar Singh",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7210-of-2026-filed-by-shubham-kumar-singh_106571.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7208 of 2026 filed by Jameel Akhatar",
+      "details": "Appeal No. 7208 of 2026 filed by Jameel Akhatar",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7208-of-2026-filed-by-jameel-akhatar_106569.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Appeal No. 7207 of 2026 filed by Yogesh Maan",
+      "details": "Appeal No. 7207 of 2026 filed by Yogesh Maan",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7207-of-2026-filed-by-yogesh-maan_106568.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Issue of Capital and Disclosure Requirements) (Second Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Issue of Capital and Disclosure Requirements) (Second Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-issue-of-capital-and-disclosure-requirements-second-amendment-regulations-2026_106564.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) (Fourth Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Listing Obligations and Disclosure Requirements) (Fourth Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-listing-obligations-and-disclosure-requirements-fourth-amendment-regulations-2026_106562.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Alternative Investment Funds) (Fourth Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Alternative Investment Funds) (Fourth Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-alternative-investment-funds-fourth-amendment-regulations-2026_106555.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities Contracts (Regulation) (Stock Exchanges and Clearing Corporations) (Amendment) Regulations, 2026",
+      "details": "Securities Contracts (Regulation) (Stock Exchanges and Clearing Corporations) (Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-contracts-regulation-stock-exchanges-and-clearing-corporations-amendment-regulations-2026_106553.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Custodian) (Second Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Custodian) (Second Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-custodian-second-amendment-regulations-2026_106551.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Depositories and Participants) (Amendment) Regulations, 2026​",
+      "details": "Securities and Exchange Board of India (Depositories and Participants) (Amendment) Regulations, 2026​",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-depositories-and-participants-amendment-regulations-2026-_106550.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "SEBI Order for Compliance -  Completion Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
+      "details": "SEBI Order for Compliance -  Completion Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7981-of-2024-against-shivkhori-mercantile-private-limited-in-the-matter-of-dealing-in-illiquid-stock-options-at-bse-_106549.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "SEBI Order for Compliance -  Release Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
+      "details": "SEBI Order for Compliance -  Release Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-for-recovery-certificate-no-7981-of-2024-against-shivkhori-mercantile-private-limited-in-the-matter-of-dealing-in-illiquid-stock-options-at-bse-_106547.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Order in Respect of Wealth Factor Proprietor Mr. Snehil Sharma              ",
+      "details": "Order in Respect of Wealth Factor Proprietor Mr. Snehil Sharma              ",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-respect-of-wealth-factor-proprietor-mr-snehil-sharma_106538.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Employees' Service) (Third Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Employees' Service) (Third Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-employees-service-third-amendment-regulations-2026_106531.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Notice of Attachment of Demat Accounts with AP No. 15944 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+      "details": "Notice of Attachment of Demat Accounts with AP No. 15944 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-demat-accounts-with-ap-no-15944-issued-under-rc-no-9335-of-2026-drawn-against-shares-bazaar-private-limited-abecs9026n-defaulter-in-the-matter-of-shares-bazaar-pvt-lt-_106593.html",
+      "date": "29 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Notice of Attachment of Bank Accounts and Post-Office Accounts with AP No. 15943 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+      "details": "Notice of Attachment of Bank Accounts and Post-Office Accounts with AP No. 15943 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-post-office-accounts-with-ap-no-15943-issued-under-rc-no-9335-of-2026-drawn-against-shares-bazaar-private-limited-abecs9026n-defaulter-in-the-matter-o-_106591.html",
+      "date": "29 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) Regulations, 2019 [Last amended on December 29, 2026]",
+      "details": "Securities and Exchange Board of India (Foreign Portfolio Investors) Regulations, 2019 [Last amended on December 29, 2026]",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-december-29-2026-_106543.html",
+      "date": "29 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
+      "details": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
+      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-second-amendment-regulations-2026_106533.html",
+      "date": "29 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "JSW Energy Limited",
+      "details": "Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company  or  GEPIL ) and JSW Energy Limited ( Resulting Company  or  Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013 |SUBJECT: Record Date",
+      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160534_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "date": "01-Jan-2027 16:07:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Ideal Technoplast Industries Limited",
-      "details": "Ideal Technoplast Industries Limited has submitted the Exchange a copy Srutinizers report of  Extraordinary General Meeting held on December 30, 2026. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/IDEAL_31122026231109_Scrutinizers_Report_Voting_result_EGM.pdf",
-      "date": "31-Dec-2026 23:11:22",
+      "title": "FSN E-Commerce Ventures Limited",
+      "details": "FSN E Commerce Ventures Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
+      "link": "https://nsearchives.nseindia.in/corporate/NYKAA_ROID_106683_KMP_Doc.zip",
+      "date": "01-Jan-2027 16:07:30",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Nandani Creation Limited",
-      "details": "Nandani Creation Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/JAIPURKURT_31122026230900_TRADING_WINDOW31122026.pdf",
-      "date": "31-Dec-2026 23:09:38",
+      "title": "FSN E-Commerce Ventures Limited",
+      "details": "FSN E COMMERCE VENTURES LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_19825_WebXMLFile_20270101_160726374.xml",
+      "date": "01-Jan-2027 16:07:27",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sarveshwar Foods Limited",
-      "details": "Sarveshwar Foods Limited has informed the Exchange about Intimation regarding Filing of Pre-Filed Draft Red Herring Prospectus ( Pre-DRHP ) by Himalayan Bio Organic Foods Limited ( HBOFL ), a Wholly Owned Subsidiary of our Company |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/SARVESHWAR_31122026230308_Reg_30_disclosure.pdf",
-      "date": "31-Dec-2026 23:03:44",
+      "title": "Patel Retail Limited",
+      "details": "Patel Retail Limited has informed the Exchange about Opening of  Patel's R Mart Store No.55. |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/PATEL_01012027160521_PRL_Opening_of_Store_no55.pdf",
+      "date": "01-Jan-2027 16:06:44",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Mukta Arts Limited",
-      "details": "Mukta Arts Limited has informed the Exchange about General Updates |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/MUKTAARTS_31122026230221_Intimation_of_Investment_Signed.pdf",
-      "date": "31-Dec-2026 23:03:22",
+      "title": "GE Power India Limited",
+      "details": "GE Power India Limited has informed the Exchange that 15-Jan-2027 is fixed as Record date for the purpose of determining the Eligible Shareholders of the Company to whom equity shares of JSW Energy Limited will be allotted in accordance with Clause 6 of Part II of the Scheme, based on the Share Entitlement Ratio. |SUBJECT: Record Date",
+      "link": "https://nsearchives.nseindia.in/corporate/GEPIL_01012027160454_GEPILSE_disclsoureOccurrenceofEDandFixingRecord_signed.pdf",
+      "date": "01-Jan-2027 16:05:43",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Kokuyo Camlin Limited",
-      "details": "Kokuyo Camlin Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
-      "link": "https://nsearchives.nseindia.in/corporate/KOKUYOCMLN_ROID_106650_KMP_Doc.zip",
-      "date": "31-Dec-2026 23:00:11",
+      "title": "JSW Energy Limited",
+      "details": "JSW Energy Limited has informed the Exchange that Record date for the purpose of Intimation of (i) occurrence of the Effective Date &  and (ii) fixation of the Record Date for the all  is 15-Jan-2027. |SUBJECT: Record Date",
+      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160222_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "date": "01-Jan-2027 16:04:53",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Kokuyo Camlin Limited",
-      "details": "KOKUYO CAMLIN LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_1722_WebXMLFile_20261231_230007975.xml",
-      "date": "31-Dec-2026 23:00:09",
+      "title": "TVS Supply Chain Solutions Limited",
+      "details": "TVS Supply Chain Solutions Limited has informed the Exchange about Intimation of the Effective Date of the Scheme of Amalgamation |SUBJECT: Amalgamation/Merger",
+      "link": "https://nsearchives.nseindia.in/corporate/CSCOMPLIANCE_01012027160317_Intimation_-_Effective__date_signed.pdf",
+      "date": "01-Jan-2027 16:04:11",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Newgen Software Technologies Limited",
-      "details": "Newgen Software Technologies Limited has informed the Exchange about Bagging/Receiving of orders/contracts  (Sub-para 4-Para B) |SUBJECT: Bagging/Receiving of orders/contracts  (Sub-para 4-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_15744_WebXMLFile_20261231_225817362.xml",
-      "date": "31-Dec-2026 22:58:18",
+      "title": "TMC Transformers (India) Limited",
+      "details": "TMC Transformers (India) Limited has informed the Exchange about Copy of Newspaper Publication regarding unaudited financial result for the Quarter ended September 2026 |SUBJECT: Copy of Newspaper Publication",
+      "link": "https://nsearchives.nseindia.in/corporate/TMC1234_01012027155903_Newspaper_Publication_Signed.pdf",
+      "date": "01-Jan-2027 15:59:21",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Greenply Industries Limited",
-      "details": "GREENPLY INDUSTRIES LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1274_WebXMLFile_20261231_225644006.xml",
-      "date": "31-Dec-2026 22:56:45",
+      "title": "PSP Projects Limited",
+      "details": "PSP Projects Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
+      "link": "https://nsearchives.nseindia.in/corporate/PSPPROJECT_01012027155415_20270101_Scrutinizer_Report_Postal_Ballot_48.pdf",
+      "date": "01-Jan-2027 15:59:13",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Kokuyo Camlin Limited",
-      "details": "Kokuyo Camlin Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
-      "link": "https://nsearchives.nseindia.in/corporate/KOKUYOCMLN_ROID_106648_KMP_Doc.zip",
-      "date": "31-Dec-2026 22:52:19",
+      "title": "Indian Hume Pipe Company Limited",
+      "details": "Indian Hume Pipe Company Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company |SUBJECT: Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+      "link": "https://nsearchives.nseindia.in/corporate/SHARES_01012027155851_INTIMATIONGSTORDERPUNEREGULATION30-31-12-2026.pdf",
+      "date": "01-Jan-2027 15:59:12",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Kokuyo Camlin Limited",
-      "details": "KOKUYO CAMLIN LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_1722_WebXMLFile_20261231_225216629.xml",
-      "date": "31-Dec-2026 22:52:17",
+      "title": "Swaraj Engines Limited",
+      "details": "Swaraj Engines Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
+      "link": "https://nsearchives.nseindia.in/corporate/SWARAJENG_01012027155716_SELBoardMeetingIntimation12012027.pdf",
+      "date": "01-Jan-2027 15:57:34",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Newgen Software Technologies Limited",
-      "details": "Newgen Software Technologies Limited, has received and accepted a Purchase Order from a customer for providing perpetual software license related to Loan Origination Solution, Loan Management System, Document Management System, Trade Finance, Web Portal and Legal & Recovery. The aggregate value of the aforesaid Purchase Order is &#8377; 36,67,15,200 |SUBJECT: Bagging/Receiving of orders/contracts",
-      "link": "https://nsearchives.nseindia.in/corporate/NEWGEN2_31122026225126_Stock_Exchange_Material_disclosure_NSTL.pdf",
-      "date": "31-Dec-2026 22:51:58",
+      "title": "FSN E-Commerce Ventures Limited",
+      "details": "The disclosure in the form, as prescribed under the SEBI Master Circular dated January 30, 2026 is attached herewith. |SUBJECT: Cessation",
+      "link": "https://nsearchives.nseindia.in/corporate/NYKAA_01012027155601_SEIntimation.pdf",
+      "date": "01-Jan-2027 15:56:36",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Greenply Industries Limited",
-      "details": "Greenply Industries Limited has informed the Exchange about Action(s) taken or orders passed dated 31st December, 2026 was passed by the Assistant Commissioner of Commercial Taxes, Jurisdiction: LGSTO 021- Bengaluru, DGSTO-1, Bengaluru, Karnataka-560052, State/UT : Karnataka |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/GREEN_31122026224834_Intimation_GIL_31122026.pdf",
-      "date": "31-Dec-2026 22:49:51",
+      "title": "JSW Energy Limited",
+      "details": "Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company  or  GEPIL ) and JSW Energy Limited ( Resulting Company  or  Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013 |SUBJECT: General Updates",
+      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027155617_LettertoBSENSEEffectiveDateandRecordDate.pdf",
+      "date": "01-Jan-2027 15:56:35",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Sawaliya Food Products Limited",
-      "details": "Sawaliya Food Products Limited has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_24723_WebXMLFile_20261231_224908936.xml",
-      "date": "31-Dec-2026 22:49:10",
+      "title": "Indian Hume Pipe Company Limited",
+      "details": "THE INDIAN HUME PIPE COMPANY LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
+      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_826_WebXMLFile_20270101_155614785.xml",
+      "date": "01-Jan-2027 15:56:16",
       "source": "NSE",
       "category": "India • Corporate"
     },
     {
-      "title": "Entero Healthcare Solutions Limited",
-      "details": "Entero Healthcare Solutions Limited has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_22516_WebXMLFile_20261231_224329466.xml",
-      "date": "31-Dec-2026 22:43:31",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Yes Bank Limited",
-      "details": "Yes Bank Limited has informed the Exchange about Credit Rating |SUBJECT: Credit Rating",
-      "link": "https://nsearchives.nseindia.in/corporate/YESBANK_31122026224304_YBL_SE_Intimation_CRISIL_Rating_signed.pdf",
-      "date": "31-Dec-2026 22:43:23",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Entero Healthcare Solutions Limited",
-      "details": "Entero Healthcare Solutions Limited has informed the Exchange about Action(s) taken or orders passed |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/ENTERO_31122026223916_IntimationRegulation30gstpenaltysd.pdf",
-      "date": "31-Dec-2026 22:39:51",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Greenply Industries Limited",
-      "details": "GREENPLY INDUSTRIES LIMITED has informed the Exchange about Action(s) taken or orders passed (sub-para 20) |SUBJECT: Actions initiated/taken or orders passed-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1274_WebXMLFile_20261231_223819238.xml",
-      "date": "31-Dec-2026 22:38:21",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Kirloskar Brothers Limited",
-      "details": "Kirloskar Brothers Limited has informed the Exchange regarding 'Intimation under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements), Regulations, 2015 ( SEBI LODR )'. |SUBJECT: Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/KIRLOSBROS_31122026223517_NSE.pdf",
-      "date": "31-Dec-2026 22:36:54",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Greenply Industries Limited",
-      "details": "Greenply Industries Limited has informed the Exchange about Action(s) taken or orders passed in respect of Company's wholly owned subsidiary i.e. Greenply Sandila Private Limited was passed by the Deputy Commissioner, Jurisdiction: Hardoi, Sector-1, Lucknow (A), Lucknow I, Uttar Pradesh, State/UT: Uttar Pradesh, |SUBJECT: Action(s) taken or orders passed",
-      "link": "https://nsearchives.nseindia.in/corporate/GREEN_31122026223445_Intimation_31122026.pdf",
-      "date": "31-Dec-2026 22:35:45",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sawaliya Food Products Limited",
-      "details": "Sawaliya Food Products Limited has submitted the Exchange a copy Srutinizers report of  Annual General Meeting held on December 31, 2026. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/SAWALIYA_31122026222138_Scrutinizers_Report_with_Voting_results_of_the_12th_AGM.pdf",
-      "date": "31-Dec-2026 22:22:10",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Berger Paints (I) Limited",
-      "details": "BERGER PAINTS (I) LIMITED has informed the Exchange regarding Acquisition (including agreement to acquire) |SUBJECT: Acquisition (including agreement to acquire)-XBRL",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_Restructuring_488_WebXMLFile_20261231_222153186.xml",
-      "date": "31-Dec-2026 22:21:54",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Kokuyo Camlin Limited",
-      "details": "Kokuyo Camlin Limited has informed the Exchange about change in Management |SUBJECT: Change in Management",
-      "link": "https://nsearchives.nseindia.in/corporate/RAVIDAMLE_31122026221611_SE_Intimation.pdf",
-      "date": "31-Dec-2026 22:17:18",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "ICICI Life Insurance Limited",
-      "details": "Disclosure Under Regulation 51 |SUBJECT: Disclosure Under Regulation 51",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/ICICIPRULI_31122026221032_SE_Intimation_December_31_2026.pdf",
-      "date": "31-Dec-2026 22:10:47",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Sawaliya Food Products Limited",
-      "details": "Sawaliya Food Products Limited has informed the Exchange regarding Proceedings of Annual General Meeting held on December 31, 2026 |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/SAWALIYA_31122026220745_Proceedings_Of_The_12th_AGM_Sawaliya_Food_Signed_Final.pdf",
-      "date": "31-Dec-2026 22:08:53",
+      "title": "Indian Railway Finance Corporation Limited",
+      "details": "Disclosure under Regulation 7(1) |SUBJECT: Disclosure under Regulation 7(1)",
+      "link": "https://nsearchives.nseindia.in/content/debt/WDM/IRFC_01012027155111_SENI_INTIMATION_DEC_2026.pdf",
+      "date": "01-Jan-2027 15:51:56",
       "source": "NSE",
       "category": "India • Corporate"
     }
@@ -656,9 +657,9 @@
   "new_analysis": [
     {
       "id": 1,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Corporate / earnings",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -666,20 +667,20 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Rural Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13818&Mode=0"
+      "headline": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-the-matter-of-inspection-of-mr-sumit-kumar-waghmare_106596.html"
     },
     {
       "id": 2,
-      "event_type": "Monetary policy",
+      "event_type": "Corporate / earnings",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -689,20 +690,20 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13817&Mode=0"
+      "headline": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-jhp-securities-private-limited_106590.html"
     },
     {
       "id": 3,
-      "event_type": "Monetary policy",
+      "event_type": "Corporate / earnings",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -712,20 +713,20 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Regional Rural Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13816&Mode=0"
+      "headline": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-mr-hemang-shah_106588.html"
     },
     {
       "id": 4,
-      "event_type": "Monetary policy",
+      "event_type": "Official update",
       "impact": "Negative",
       "impact_score": -15,
       "strength": "Low",
@@ -735,22 +736,22 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Local Area Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13815&Mode=0"
+      "headline": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-31-12-2026-against-ms-arihant-securities-proprietor-pravin-kumar-jain-pan-adfpj0754l-defaulter-in-the-matter-of-betala-global-securities-limited-under-recovery-certi-_106587.html"
     },
     {
       "id": 5,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -758,22 +759,22 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Payments Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13814&Mode=0"
+      "headline": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7214-of-2026-filed-by-sushant-kadam_106586.html"
     },
     {
       "id": 6,
-      "event_type": "Monetary policy",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -781,52 +782,44 @@
       "affected_sectors": [],
       "profit_valuation_channel": "Rule-based headline keyword screen only; company-level revenue, margin and EPS impact not verified.",
       "financial_math": {},
-      "nifty_impact": "Negative",
-      "nifty_score": -15,
-      "nifty_reason": "Macro keyword screen only; verify the underlying official release and market reaction.",
-      "facts": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
+      "nifty_impact": "Neutral",
+      "nifty_score": 0,
+      "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
+      "facts": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Reserve Bank of India (Small Finance Banks – Digital Banking Channels Authorisation) Amendment Directions, 2026",
-      "source": "RBI Notifications",
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13813&Mode=0"
+      "headline": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
+      "source": "SEBI",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7213-of-2026-filed-by-tushar-mittal_106584.html"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
   "next_session_outlook": {
     "status": "technical_fallback",
-    "session_date": "2027-01-01",
+    "session_date": "2027-01-04",
     "overall_bias": "Negative",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,280–25,340 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,246–25,305 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,161–25,314 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
-    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.332% था; 26.7% सत्र ऊपर बंद हुए।",
+    "expected_close_zone": "25,177–25,331 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.164% था; 33.3% सत्र ऊपर बंद हुए।",
     "historical_analogs": {
       "status": "ok",
       "sample_count": 15,
       "historical_days": [
         {
-          "date": "2026-12-28",
-          "next_session_change_pct": -0.456
+          "date": "2026-10-27",
+          "next_session_change_pct": -0.224
         },
         {
-          "date": "2026-06-24",
-          "next_session_change_pct": 0.143
+          "date": "2026-05-22",
+          "next_session_change_pct": 1.317
         },
         {
-          "date": "2026-10-06",
-          "next_session_change_pct": -0.76
-        },
-        {
-          "date": "2026-08-25",
-          "next_session_change_pct": -0.521
-        },
-        {
-          "date": "2026-07-17",
-          "next_session_change_pct": -0.394
+          "date": "2026-12-17",
+          "next_session_change_pct": 0.266
         },
         {
           "date": "2026-12-23",
@@ -837,60 +830,68 @@
           "next_session_change_pct": 1.019
         },
         {
-          "date": "2026-10-29",
-          "next_session_change_pct": 0.507
+          "date": "2026-07-15",
+          "next_session_change_pct": -0.024
         },
         {
-          "date": "2026-07-13",
-          "next_session_change_pct": -0.657
+          "date": "2026-09-01",
+          "next_session_change_pct": -0.588
         },
         {
-          "date": "2026-12-07",
-          "next_session_change_pct": 0.055
+          "date": "2026-08-24",
+          "next_session_change_pct": 0.477
         },
         {
-          "date": "2026-10-09",
-          "next_session_change_pct": -0.698
+          "date": "2026-10-22",
+          "next_session_change_pct": -0.386
         },
         {
-          "date": "2026-06-02",
-          "next_session_change_pct": -0.332
+          "date": "2026-07-23",
+          "next_session_change_pct": -0.428
         },
         {
-          "date": "2026-06-04",
-          "next_session_change_pct": -0.213
+          "date": "2026-05-19",
+          "next_session_change_pct": 0.174
         },
         {
-          "date": "2026-05-14",
-          "next_session_change_pct": -0.195
+          "date": "2026-07-20",
+          "next_session_change_pct": -0.21
         },
         {
-          "date": "2026-05-20",
-          "next_session_change_pct": -0.018
+          "date": "2026-08-12",
+          "next_session_change_pct": -0.164
+        },
+        {
+          "date": "2026-08-31",
+          "next_session_change_pct": -0.102
+        },
+        {
+          "date": "2026-08-28",
+          "next_session_change_pct": -0.394
         }
       ],
-      "next_session_return_median_pct": -0.332,
-      "next_session_return_mean_pct": -0.232,
-      "next_session_return_p25_pct": -0.589,
-      "next_session_return_p75_pct": 0.018,
-      "next_session_up_days": 4,
-      "next_session_down_days": 11,
-      "next_session_up_frequency_pct": 26.7,
-      "next_session_high_excursion_median_pct": 0.426,
-      "next_session_low_excursion_median_pct": -0.572,
+      "next_session_return_median_pct": -0.164,
+      "next_session_return_mean_pct": -0.015,
+      "next_session_return_p25_pct": -0.39,
+      "next_session_return_p75_pct": 0.22,
+      "next_session_up_days": 5,
+      "next_session_down_days": 10,
+      "next_session_up_frequency_pct": 33.3,
+      "next_session_high_excursion_median_pct": 0.261,
+      "next_session_low_excursion_median_pct": -0.531,
       "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "support_levels": [
-      25133.37,
-      24956.83,
+      25162.88,
+      25050.27,
       25027.25
     ],
     "resistance_levels": [
-      25398.17,
-      25486.43,
+      25364.03,
+      25452.57,
       26142.05
     ],
-    "chart_reading": "Close 25309.90; SMA20 25629.22; SMA50 24937.64; RSI14 48.0; ATR14 303.9.",
+    "chart_reading": "Close 25275.50; SMA20 25610.57; SMA50 24985.38; RSI14 47.2; ATR14 296.6.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -912,7 +913,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2026-12-31T23:21:58.758228+05:30",
+    "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -921,46 +922,38 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2026-12-31 00:00:00",
-      "bars": 186,
-      "last_close": 25309.9,
-      "sma20": 25629.22,
-      "sma50": 24937.64,
-      "rsi14": 47.99,
-      "atr14_points": 303.9,
-      "five_session_change_pct": -0.85,
+      "last_candle_date": "2027-01-01 00:00:00",
+      "bars": 187,
+      "last_close": 25275.5,
+      "sma20": 25610.57,
+      "sma50": 24985.38,
+      "rsi14": 47.2,
+      "atr14_points": 296.56,
+      "five_session_change_pct": -0.02,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25027.25,
       "classic_pivot_levels": {
-        "pivot": 25221.63,
-        "support_1": 25133.37,
-        "support_2": 24956.83,
-        "resistance_1": 25398.17,
-        "resistance_2": 25486.43
+        "pivot": 25251.42,
+        "support_1": 25162.88,
+        "support_2": 25050.27,
+        "resistance_1": 25364.03,
+        "resistance_2": 25452.57
       },
       "historical_analogs": {
         "status": "ok",
         "sample_count": 15,
         "historical_days": [
           {
-            "date": "2026-12-28",
-            "next_session_change_pct": -0.456
+            "date": "2026-10-27",
+            "next_session_change_pct": -0.224
           },
           {
-            "date": "2026-06-24",
-            "next_session_change_pct": 0.143
+            "date": "2026-05-22",
+            "next_session_change_pct": 1.317
           },
           {
-            "date": "2026-10-06",
-            "next_session_change_pct": -0.76
-          },
-          {
-            "date": "2026-08-25",
-            "next_session_change_pct": -0.521
-          },
-          {
-            "date": "2026-07-17",
-            "next_session_change_pct": -0.394
+            "date": "2026-12-17",
+            "next_session_change_pct": 0.266
           },
           {
             "date": "2026-12-23",
@@ -971,52 +964,60 @@
             "next_session_change_pct": 1.019
           },
           {
-            "date": "2026-10-29",
-            "next_session_change_pct": 0.507
+            "date": "2026-07-15",
+            "next_session_change_pct": -0.024
           },
           {
-            "date": "2026-07-13",
-            "next_session_change_pct": -0.657
+            "date": "2026-09-01",
+            "next_session_change_pct": -0.588
           },
           {
-            "date": "2026-12-07",
-            "next_session_change_pct": 0.055
+            "date": "2026-08-24",
+            "next_session_change_pct": 0.477
           },
           {
-            "date": "2026-10-09",
-            "next_session_change_pct": -0.698
+            "date": "2026-10-22",
+            "next_session_change_pct": -0.386
           },
           {
-            "date": "2026-06-02",
-            "next_session_change_pct": -0.332
+            "date": "2026-07-23",
+            "next_session_change_pct": -0.428
           },
           {
-            "date": "2026-06-04",
-            "next_session_change_pct": -0.213
+            "date": "2026-05-19",
+            "next_session_change_pct": 0.174
           },
           {
-            "date": "2026-05-14",
-            "next_session_change_pct": -0.195
+            "date": "2026-07-20",
+            "next_session_change_pct": -0.21
           },
           {
-            "date": "2026-05-20",
-            "next_session_change_pct": -0.018
+            "date": "2026-08-12",
+            "next_session_change_pct": -0.164
+          },
+          {
+            "date": "2026-08-31",
+            "next_session_change_pct": -0.102
+          },
+          {
+            "date": "2026-08-28",
+            "next_session_change_pct": -0.394
           }
         ],
-        "next_session_return_median_pct": -0.332,
-        "next_session_return_mean_pct": -0.232,
-        "next_session_return_p25_pct": -0.589,
-        "next_session_return_p75_pct": 0.018,
-        "next_session_up_days": 4,
-        "next_session_down_days": 11,
-        "next_session_up_frequency_pct": 26.7,
-        "next_session_high_excursion_median_pct": 0.426,
-        "next_session_low_excursion_median_pct": -0.572,
+        "next_session_return_median_pct": -0.164,
+        "next_session_return_mean_pct": -0.015,
+        "next_session_return_p25_pct": -0.39,
+        "next_session_return_p75_pct": 0.22,
+        "next_session_up_days": 5,
+        "next_session_down_days": 10,
+        "next_session_up_frequency_pct": 33.3,
+        "next_session_high_excursion_median_pct": 0.261,
+        "next_session_low_excursion_median_pct": -0.531,
         "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
       },
       "indicative_atr_close_range": [
-        25127.56,
-        25492.24
+        25097.56,
+        25453.44
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
