@@ -1,5 +1,5 @@
 {
-  "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
+  "generated_at_ist": "2027-01-02T00:01:49.983158+05:30",
   "data_source": "Yahoo Finance (indicative; delayed/unavailable data possible)",
   "schedule": "GitHub Actions polls every 5 minutes on a best-effort basis; provider candles may update less frequently",
   "market_breadth": {

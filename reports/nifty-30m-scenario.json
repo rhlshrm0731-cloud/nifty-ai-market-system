@@ -1,7 +1,7 @@
 {
   "status": "market_closed",
-  "market_date": "2027-01-01",
-  "generated_at_ist": "2027-01-01T16:09:23.285217+05:30",
+  "market_date": "2027-01-02",
+  "generated_at_ist": "2027-01-02T00:02:23.914857+05:30",
   "message": "आज 30-मिनट forecast नहीं बन पाया; अगले NSE सत्र में FYERS snapshots फिर से जमा होंगे।",
   "data_source": "FYERS",
   "forecast": null,

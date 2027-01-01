@@ -1,16 +1,16 @@
 {
-  "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
+  "generated_at_ist": "2027-01-02T00:01:49.983158+05:30",
   "status": "rule_based_fallback",
   "ai_status": "local_rules_only",
   "message": "Gemini disabled by project owner; deterministic local news screening is active.",
   "news_count": 80,
   "new_news_count": 6,
-  "historical_news_count": 574,
-  "market_snapshots_count": 72,
+  "historical_news_count": 580,
+  "market_snapshots_count": 73,
   "rule_based_fallback_count": 6,
   "feed_errors": [
-    "RBI Press Releases: HTTP Error 404: Not Found",
-    "RBI Notifications: HTTP Error 404: Not Found"
+    "RBI Press Releases: not well-formed (invalid token): line 1, column 54",
+    "RBI Notifications: not well-formed (invalid token): line 1, column 54"
   ],
   "news": [
     {
@@ -294,6 +294,14 @@
       "category": "Global • Euro area"
     },
     {
+      "title": "Appeal No. 7215 of 2026 filed by Dhiraj Pal",
+      "details": "Appeal No. 7215 of 2026 filed by Dhiraj Pal",
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7215-of-2026-filed-by-dhiraj-pal_106600.html",
+      "date": "31 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
       "title": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
       "details": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
       "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-the-matter-of-inspection-of-mr-sumit-kumar-waghmare_106596.html",
@@ -470,6 +478,22 @@
       "category": "India • Market regulation"
     },
     {
+      "title": "SEBI order for compliance - Release Order dated December 30, 2026 issued under RC No. 7754 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "details": "SEBI order for compliance - Release Order dated December 30, 2026 issued under RC No. 7754 of 2024 drawn against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-dated-december-30-2026-issued-under-rc-no-7754-of-2024-drawn-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106607.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
+      "title": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7754 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "details": "SEBI Order for Compliance – Completion Order for Recovery Certificate No.7754 of 2024 against Mr. Sandeep Tiwari in the matter of Unregistered Investment Advisory Services.",
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7754-of-2024-against-mr-sandeep-tiwari-in-the-matter-of-unregistered-investment-advisory-services-_106601.html",
+      "date": "30 Dec, 2026 +0530",
+      "source": "SEBI",
+      "category": "India • Market regulation"
+    },
+    {
       "title": "SEBI Order for Compliance -  Completion Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
       "details": "SEBI Order for Compliance -  Completion Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
       "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-completion-order-for-recovery-certificate-no-7981-of-2024-against-shivkhori-mercantile-private-limited-in-the-matter-of-dealing-in-illiquid-stock-options-at-bse-_106549.html",
@@ -478,186 +502,162 @@
       "category": "India • Market regulation"
     },
     {
-      "title": "SEBI Order for Compliance -  Release Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
-      "details": "SEBI Order for Compliance -  Release Order for Recovery Certificate No. 7981 of 2024 against SHIVKHORI MERCANTILE PRIVATE LIMITED in the matter of Dealing in Illiquid Stock Options at BSE.",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/sebi-order-for-compliance-release-order-for-recovery-certificate-no-7981-of-2024-against-shivkhori-mercantile-private-limited-in-the-matter-of-dealing-in-illiquid-stock-options-at-bse-_106547.html",
-      "date": "30 Dec, 2026 +0530",
+      "title": "Conviction by the Special Court in the prosecution cases",
+      "details": "Conviction by the Special Court in the prosecution cases",
+      "link": "https://www.sebi.gov.in/media-and-notifications/press-releases/jan-2027/conviction-by-the-special-court-in-the-prosecution-cases_106615.html",
+      "date": "01 Jan, 2027 +0530",
       "source": "SEBI",
       "category": "India • Market regulation"
     },
     {
-      "title": "Order in Respect of Wealth Factor Proprietor Mr. Snehil Sharma              ",
-      "details": "Order in Respect of Wealth Factor Proprietor Mr. Snehil Sharma              ",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/order-in-respect-of-wealth-factor-proprietor-mr-snehil-sharma_106538.html",
-      "date": "30 Dec, 2026 +0530",
+      "title": "Removal of Additional Disclosure Framework",
+      "details": "Removal of Additional Disclosure Framework",
+      "link": "https://www.sebi.gov.in/legal/circulars/jan-2027/removal-of-additional-disclosure-framework_106609.html",
+      "date": "01 Jan, 2027 +0530",
       "source": "SEBI",
       "category": "India • Market regulation"
     },
     {
-      "title": "Securities and Exchange Board of India (Employees' Service) (Third Amendment) Regulations, 2026",
-      "details": "Securities and Exchange Board of India (Employees' Service) (Third Amendment) Regulations, 2026",
-      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-employees-service-third-amendment-regulations-2026_106531.html",
-      "date": "30 Dec, 2026 +0530",
+      "title": "Settlement Order in the matter of delay in intimation change by FPI QSF",
+      "details": "Settlement Order in the matter of delay in intimation change by FPI QSF",
+      "link": "https://www.sebi.gov.in/enforcement/orders/jan-2027/settlement-order-in-the-matter-of-delay-in-intimation-change-by-fpi-qsf_106605.html",
+      "date": "01 Jan, 2027 +0530",
       "source": "SEBI",
       "category": "India • Market regulation"
     },
     {
-      "title": "Notice of Attachment of Demat Accounts with AP No. 15944 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
-      "details": "Notice of Attachment of Demat Accounts with AP No. 15944 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-demat-accounts-with-ap-no-15944-issued-under-rc-no-9335-of-2026-drawn-against-shares-bazaar-private-limited-abecs9026n-defaulter-in-the-matter-of-shares-bazaar-pvt-lt-_106593.html",
-      "date": "29 Dec, 2026 +0530",
+      "title": "Adjudication Order in the matter of Thematic Inspection of Finvasia Securities Private Limited                                 ",
+      "details": "Adjudication Order in the matter of Thematic Inspection of Finvasia Securities Private Limited                                 ",
+      "link": "https://www.sebi.gov.in/enforcement/orders/jan-2027/adjudication-order-in-the-matter-of-thematic-inspection-of-finvasia-securities-private-limited_106603.html",
+      "date": "01 Jan, 2027 +0530",
       "source": "SEBI",
       "category": "India • Market regulation"
     },
     {
-      "title": "Notice of Attachment of Bank Accounts and Post-Office Accounts with AP No. 15943 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
-      "details": "Notice of Attachment of Bank Accounts and Post-Office Accounts with AP No. 15943 issued under RC No. 9335 of 2026 drawn against-- Shares Bazaar Private Limited (ABECS9026N) [Defaulter] in the matter of- Shares Bazaar Pvt. Ltd.- Research Analyst",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-bank-accounts-and-post-office-accounts-with-ap-no-15943-issued-under-rc-no-9335-of-2026-drawn-against-shares-bazaar-private-limited-abecs9026n-defaulter-in-the-matter-o-_106591.html",
-      "date": "29 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "भारत की राष्ट्रपति नव वर्ष के अवसर पर राइरंगपुर, ओड़िशा में विभिन्न कार्यक्रमों में शामिल हुईं",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358387",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) Regulations, 2019 [Last amended on December 29, 2026]",
-      "details": "Securities and Exchange Board of India (Foreign Portfolio Investors) Regulations, 2019 [Last amended on December 29, 2026]",
-      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-regulations-2019-last-amended-on-december-29-2026-_106543.html",
-      "date": "29 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "केंद्रीय खेल मंत्री डॉ. मनसुख मंडाविया और मेघालय के मुख्यमंत्री कोनराड के. संगमा ने आगामी राष्ट्रीय खेलों की तैयारियों की समीक्षा की",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358376",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
-      "details": "Securities and Exchange Board of India (Foreign Portfolio Investors) (Second Amendment) Regulations, 2026",
-      "link": "https://www.sebi.gov.in/legal/regulations/dec-2026/securities-and-exchange-board-of-india-foreign-portfolio-investors-second-amendment-regulations-2026_106533.html",
-      "date": "29 Dec, 2026 +0530",
-      "source": "SEBI",
-      "category": "India • Market regulation"
+      "title": "आईईपीएफए ने लाभांश भुगतान के लंबित मामलों का निपटारा किया; दो महीने में 188 करोड़ रुपये का वितरण",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358344",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "JSW Energy Limited",
-      "details": "Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company  or  GEPIL ) and JSW Energy Limited ( Resulting Company  or  Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013 |SUBJECT: Record Date",
-      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160534_LettertoBSENSEEffectiveDateandRecordDate.pdf",
-      "date": "01-Jan-2027 16:07:34",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "पिछले पांच वित्तीय वर्षों के दौरान एनएसएफडीसी के माध्यम से केरल में 428 अनुसूचित जाति के युवा कौशल विकास प्रशिक्षण कार्यक्रमों में नामांकित हुए",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358334",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "FSN E-Commerce Ventures Limited",
-      "details": "FSN E Commerce Ventures Limited has informed the Exchange about Resignation of Director/KMP/SMP |SUBJECT: Resignation of Director/KMP/SMP",
-      "link": "https://nsearchives.nseindia.in/corporate/NYKAA_ROID_106683_KMP_Doc.zip",
-      "date": "01-Jan-2027 16:07:30",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "प्रधानमंत्री श्री नरेन्द्र मोदी ने बांग्लादेश के प्रधानमंत्री तारिक रहमान को नव वर्ष की शुभकामनाओं के लिए धन्यवाद दिया और द्विपक्षीय संबंधों को मजबूत करने की प्रतिबद्धता दोहराई",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358323",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "FSN E-Commerce Ventures Limited",
-      "details": "FSN E COMMERCE VENTURES LIMITED has informed the Exchange about Change in Directors/KMP/SMP/Auditor/RTA |SUBJECT: Change in Directors/KMP/SMP/Auditor/RTA",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/CIM_19825_WebXMLFile_20270101_160726374.xml",
-      "date": "01-Jan-2027 16:07:27",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "ज़िम्मेदार ड्राइविंग को पुरस्कृत करने और सड़क सुरक्षा को मज़बूत करने के लिए थर्ड-पार्टी मोटर बीमा में प्रस्तावित संशोधन",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358341",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "Patel Retail Limited",
-      "details": "Patel Retail Limited has informed the Exchange about Opening of  Patel's R Mart Store No.55. |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/PATEL_01012027160521_PRL_Opening_of_Store_no55.pdf",
-      "date": "01-Jan-2027 16:06:44",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "केन्द्रीय मंत्री डॉ. वीरेंद्र कुमार ने पंजाब के लुधियाना में आयोजित ‘सफाई मित्र सुरक्षा एवं सम्मान कार्यक्रम’ में सफाई मित्रों की सुरक्षा, गरिमा और सशक्तिकरण पर जोर दिया",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358338",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "GE Power India Limited",
-      "details": "GE Power India Limited has informed the Exchange that 15-Jan-2027 is fixed as Record date for the purpose of determining the Eligible Shareholders of the Company to whom equity shares of JSW Energy Limited will be allotted in accordance with Clause 6 of Part II of the Scheme, based on the Share Entitlement Ratio. |SUBJECT: Record Date",
-      "link": "https://nsearchives.nseindia.in/corporate/GEPIL_01012027160454_GEPILSE_disclsoureOccurrenceofEDandFixingRecord_signed.pdf",
-      "date": "01-Jan-2027 16:05:43",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "कुनो राष्ट्रीय उद्यान में नव वर्ष के पहले दिन पांच चीता शावकों का जन्म; भारत में चीतों की संख्या बढ़कर 68 हुई",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358309",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "JSW Energy Limited",
-      "details": "JSW Energy Limited has informed the Exchange that Record date for the purpose of Intimation of (i) occurrence of the Effective Date &  and (ii) fixation of the Record Date for the all  is 15-Jan-2027. |SUBJECT: Record Date",
-      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027160222_LettertoBSENSEEffectiveDateandRecordDate.pdf",
-      "date": "01-Jan-2027 16:04:53",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "अध्यक्ष न्यायमूर्ति सतीश चंद्र शर्मा (सेवानिवृत्त) ने लोकसभा अध्यक्षों तथा राज्यों और केंद्रशासित प्रदेशों की विधानसभाओं के अध्यक्षों को सहयोगी सदस्यों के नामांकन के लिए पत्र लिखा",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358315",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "TVS Supply Chain Solutions Limited",
-      "details": "TVS Supply Chain Solutions Limited has informed the Exchange about Intimation of the Effective Date of the Scheme of Amalgamation |SUBJECT: Amalgamation/Merger",
-      "link": "https://nsearchives.nseindia.in/corporate/CSCOMPLIANCE_01012027160317_Intimation_-_Effective__date_signed.pdf",
-      "date": "01-Jan-2027 16:04:11",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "दिसंबर 2026 में कोयला प्रेषण में 16.46 प्रतिशत की उल्लेखनीय वृद्धि दर्ज, 104.95 मिलियन टन तक पहुंचा",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358306",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "TMC Transformers (India) Limited",
-      "details": "TMC Transformers (India) Limited has informed the Exchange about Copy of Newspaper Publication regarding unaudited financial result for the Quarter ended September 2026 |SUBJECT: Copy of Newspaper Publication",
-      "link": "https://nsearchives.nseindia.in/corporate/TMC1234_01012027155903_Newspaper_Publication_Signed.pdf",
-      "date": "01-Jan-2027 15:59:21",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "उपराष्ट्रपति श्री सी.पी.राधाकृष्णन 2 जनवरी, 2027 को मध्य प्रदेश जाएंगे",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358275",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "PSP Projects Limited",
-      "details": "PSP Projects Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results. |SUBJECT: Shareholders meeting",
-      "link": "https://nsearchives.nseindia.in/corporate/PSPPROJECT_01012027155415_20270101_Scrutinizer_Report_Postal_Ballot_48.pdf",
-      "date": "01-Jan-2027 15:59:13",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "प्रधानमंत्री ने अभिनेता अनुपम खेर की माता जी को हार्दिक शुभकामनाएँ दीं और उनका आशीर्वाद प्राप्त होने पर आभार व्यक्त किया",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358284",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "Indian Hume Pipe Company Limited",
-      "details": "Indian Hume Pipe Company Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company |SUBJECT: Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
-      "link": "https://nsearchives.nseindia.in/corporate/SHARES_01012027155851_INTIMATIONGSTORDERPUNEREGULATION30-31-12-2026.pdf",
-      "date": "01-Jan-2027 15:59:12",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "प्रधानमंत्री ने वर्ष 2027 में सुख और कल्याण की कामना व्यक्त करने वाला संस्कृत सुभाषित साझा किया",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358276",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "Swaraj Engines Limited",
-      "details": "Swaraj Engines Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015 |SUBJECT: Trading Window",
-      "link": "https://nsearchives.nseindia.in/corporate/SWARAJENG_01012027155716_SELBoardMeetingIntimation12012027.pdf",
-      "date": "01-Jan-2027 15:57:34",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "केंद्रीय मंत्री अश्विनी वैष्णव ने डिजिटल इकोसिस्टम में भरोसा बहाल करने की आवश्यकता पर बल दिया",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358292",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     },
     {
-      "title": "FSN E-Commerce Ventures Limited",
-      "details": "The disclosure in the form, as prescribed under the SEBI Master Circular dated January 30, 2026 is attached herewith. |SUBJECT: Cessation",
-      "link": "https://nsearchives.nseindia.in/corporate/NYKAA_01012027155601_SEIntimation.pdf",
-      "date": "01-Jan-2027 15:56:36",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "JSW Energy Limited",
-      "details": "Intimation of (i) occurrence of the Effective Date, and (ii) fixation of the Record Date for the allotment of shares, pursuant to the Scheme of Arrangement between GE Power India Limited ( Demerged Company  or  GEPIL ) and JSW Energy Limited ( Resulting Company  or  Company ) and their respective shareholders under Sections 230 to 232 and other applicable provisions of the Companies Act, 2013 |SUBJECT: General Updates",
-      "link": "https://nsearchives.nseindia.in/corporate/KRUTIKAJSWEL_01012027155617_LettertoBSENSEEffectiveDateandRecordDate.pdf",
-      "date": "01-Jan-2027 15:56:35",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indian Hume Pipe Company Limited",
-      "details": "THE INDIAN HUME PIPE COMPANY LIMITED has informed the Exchange about Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B) |SUBJECT: Pendency of any litigation(s) or dispute(s)-(Sub-para 8-Para B)",
-      "link": "https://nsearchives.nseindia.in/corporate/xbrl/REG30_PARA_B_826_WebXMLFile_20270101_155614785.xml",
-      "date": "01-Jan-2027 15:56:16",
-      "source": "NSE",
-      "category": "India • Corporate"
-    },
-    {
-      "title": "Indian Railway Finance Corporation Limited",
-      "details": "Disclosure under Regulation 7(1) |SUBJECT: Disclosure under Regulation 7(1)",
-      "link": "https://nsearchives.nseindia.in/content/debt/WDM/IRFC_01012027155111_SENI_INTIMATION_DEC_2026.pdf",
-      "date": "01-Jan-2027 15:51:56",
-      "source": "NSE",
-      "category": "India • Corporate"
+      "title": "केंद्रीय मंत्री अश्विनी वैष्णव ने बच्चों के डिजिटल अनुभव को आकार देने में विशेषज्ञ मार्गदर्शन की आवश्यकता पर बल दिया",
+      "details": "",
+      "link": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358279",
+      "date": "",
+      "source": "PIB",
+      "category": "India • Government policy"
     }
   ],
   "new_analysis": [
     {
       "id": 1,
-      "event_type": "Corporate / earnings",
+      "event_type": "Official update",
       "impact": "Neutral",
       "impact_score": 0,
       "strength": "Low",
@@ -670,19 +670,19 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
+      "facts": "Appeal No. 7215 of 2026 filed by Dhiraj Pal",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Final order in the matter of inspection of Mr. Sumit Kumar Waghmare",
+      "headline": "Appeal No. 7215 of 2026 filed by Dhiraj Pal",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-the-matter-of-inspection-of-mr-sumit-kumar-waghmare_106596.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7215-of-2026-filed-by-dhiraj-pal_106600.html"
     },
     {
       "id": 2,
-      "event_type": "Corporate / earnings",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -693,19 +693,19 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
+      "facts": "Appeal No. 7212 of 2026 filed by Ajay Singh",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Adjudication Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of JHP Securities Private Limited",
+      "headline": "Appeal No. 7212 of 2026 filed by Ajay Singh",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/adjudication-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-jhp-securities-private-limited_106590.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7212-of-2026-filed-by-ajay-singh_106583.html"
     },
     {
       "id": 3,
-      "event_type": "Corporate / earnings",
-      "impact": "Negative",
-      "impact_score": -15,
+      "event_type": "Official update",
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -716,19 +716,19 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
+      "facts": "Appeal No. 7209 of 2026 filed by Savita Pathak",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Settlement Order in the matter of investigation into front running by Mr. Navnit Gadoya, Ms. Surbhi Aggarwal and Mr. Sudhanshu Aggarwal in respect of Mr. Hemang Shah",
+      "headline": "Appeal No. 7209 of 2026 filed by Savita Pathak",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-investigation-into-front-running-by-mr-navnit-gadoya-ms-surbhi-aggarwal-and-mr-sudhanshu-aggarwal-in-respect-of-mr-hemang-shah_106588.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7209-of-2026-filed-by-savita-pathak_106581.html"
     },
     {
       "id": 4,
       "event_type": "Official update",
-      "impact": "Negative",
-      "impact_score": -15,
+      "impact": "Neutral",
+      "impact_score": 0,
       "strength": "Low",
       "confidence": "Low",
       "horizon": "Short",
@@ -739,13 +739,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
+      "facts": "Appeal No. 7206 of 2026 filed by Anang Manubhai Shah",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "General Remittance dated 31.12.2026 against Ms. Arihant Securities (Proprietor Pravin Kumar Jain) (PAN: ADFPJ0754L) [\"Defaulter\"] in the matter of Betala Global Securities Limited under Recovery Certificate No. 9309 of 2026",
+      "headline": "Appeal No. 7206 of 2026 filed by Anang Manubhai Shah",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-dated-31-12-2026-against-ms-arihant-securities-proprietor-pravin-kumar-jain-pan-adfpj0754l-defaulter-in-the-matter-of-betala-global-securities-limited-under-recovery-certi-_106587.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7206-of-2026-filed-by-anang-manubhai-shah_106580.html"
     },
     {
       "id": 5,
@@ -762,13 +762,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
+      "facts": "Appeal No. 7218 of 2026 filed by Heera Lal Khatri",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Appeal No. 7214 of 2026 filed by Sushant Kadam",
+      "headline": "Appeal No. 7218 of 2026 filed by Heera Lal Khatri",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7214-of-2026-filed-by-sushant-kadam_106586.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7218-of-2026-filed-by-heera-lal-khatri_106578.html"
     },
     {
       "id": 6,
@@ -785,13 +785,13 @@
       "nifty_impact": "Neutral",
       "nifty_score": 0,
       "nifty_reason": "Broad-index effect is not inferred from a single-company headline.",
-      "facts": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
+      "facts": "Appeal No. 7217 of 2026 filed by A Palaniappan",
       "assumptions": "Keyword-based fallback because AI service/quota is unavailable.",
       "missing_data": "No AI validation, company mapping, financial figures or causal verification.",
       "analysis_source": "rule_based_fallback",
-      "headline": "Appeal No. 7213 of 2026 filed by Tushar Mittal",
+      "headline": "Appeal No. 7217 of 2026 filed by A Palaniappan",
       "source": "SEBI",
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7213-of-2026-filed-by-tushar-mittal_106584.html"
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7217-of-2026-filed-by-a-palaniappan_106576.html"
     }
   ],
   "history_file": "reports/history/news-events.jsonl",
@@ -801,25 +801,33 @@
     "overall_bias": "Negative",
     "confidence": "Low",
     "nifty_view": "केवल latest completed daily candle, SMA20/50, RSI14 और ATR14 पर आधारित तकनीकी scenario; news/options/Gift Nifty की पुष्टि शामिल नहीं। Trend: Neutral.",
-    "expected_open_zone": "25,246–25,305 (previous close के आसपास indicative zone)",
+    "expected_open_zone": "25,280–25,340 (previous close के आसपास indicative zone)",
     "opening_gap_view": "Gift Nifty/overnight input उपलब्ध नहीं; gap का अनुमान नहीं लगाया गया।",
-    "expected_close_zone": "25,177–25,331 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
-    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.164% था; 33.3% सत्र ऊपर बंद हुए।",
+    "expected_close_zone": "25,161–25,314 (मिलते-जुलते पुराने दिनों का 25–75% outcome band)",
+    "historical_pattern_reading": "ऐसे 15 पुराने मिलते-जुलते दिन मिले। उनके अगले सत्र का median बदलाव -0.332% था; 26.7% सत्र ऊपर बंद हुए।",
     "historical_analogs": {
       "status": "ok",
       "sample_count": 15,
       "historical_days": [
         {
-          "date": "2026-10-27",
-          "next_session_change_pct": -0.224
+          "date": "2026-12-28",
+          "next_session_change_pct": -0.456
         },
         {
-          "date": "2026-05-22",
-          "next_session_change_pct": 1.317
+          "date": "2026-06-24",
+          "next_session_change_pct": 0.143
         },
         {
-          "date": "2026-12-17",
-          "next_session_change_pct": 0.266
+          "date": "2026-10-06",
+          "next_session_change_pct": -0.76
+        },
+        {
+          "date": "2026-08-25",
+          "next_session_change_pct": -0.521
+        },
+        {
+          "date": "2026-07-17",
+          "next_session_change_pct": -0.394
         },
         {
           "date": "2026-12-23",
@@ -830,68 +838,60 @@
           "next_session_change_pct": 1.019
         },
         {
-          "date": "2026-07-15",
-          "next_session_change_pct": -0.024
+          "date": "2026-10-29",
+          "next_session_change_pct": 0.507
         },
         {
-          "date": "2026-09-01",
-          "next_session_change_pct": -0.588
+          "date": "2026-07-13",
+          "next_session_change_pct": -0.657
         },
         {
-          "date": "2026-08-24",
-          "next_session_change_pct": 0.477
+          "date": "2026-12-07",
+          "next_session_change_pct": 0.055
         },
         {
-          "date": "2026-10-22",
-          "next_session_change_pct": -0.386
+          "date": "2026-10-09",
+          "next_session_change_pct": -0.698
         },
         {
-          "date": "2026-07-23",
-          "next_session_change_pct": -0.428
+          "date": "2026-06-02",
+          "next_session_change_pct": -0.332
         },
         {
-          "date": "2026-05-19",
-          "next_session_change_pct": 0.174
+          "date": "2026-06-04",
+          "next_session_change_pct": -0.213
         },
         {
-          "date": "2026-07-20",
-          "next_session_change_pct": -0.21
+          "date": "2026-05-14",
+          "next_session_change_pct": -0.195
         },
         {
-          "date": "2026-08-12",
-          "next_session_change_pct": -0.164
-        },
-        {
-          "date": "2026-08-31",
-          "next_session_change_pct": -0.102
-        },
-        {
-          "date": "2026-08-28",
-          "next_session_change_pct": -0.394
+          "date": "2026-05-20",
+          "next_session_change_pct": -0.018
         }
       ],
-      "next_session_return_median_pct": -0.164,
-      "next_session_return_mean_pct": -0.015,
-      "next_session_return_p25_pct": -0.39,
-      "next_session_return_p75_pct": 0.22,
-      "next_session_up_days": 5,
-      "next_session_down_days": 10,
-      "next_session_up_frequency_pct": 33.3,
-      "next_session_high_excursion_median_pct": 0.261,
-      "next_session_low_excursion_median_pct": -0.531,
+      "next_session_return_median_pct": -0.332,
+      "next_session_return_mean_pct": -0.232,
+      "next_session_return_p25_pct": -0.589,
+      "next_session_return_p75_pct": 0.018,
+      "next_session_up_days": 4,
+      "next_session_down_days": 11,
+      "next_session_up_frequency_pct": 26.7,
+      "next_session_high_excursion_median_pct": 0.426,
+      "next_session_low_excursion_median_pct": -0.572,
       "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
     },
     "support_levels": [
-      25162.88,
-      25050.27,
+      25133.37,
+      24956.83,
       25027.25
     ],
     "resistance_levels": [
-      25364.03,
-      25452.57,
+      25398.17,
+      25486.43,
       26142.05
     ],
-    "chart_reading": "Close 25275.50; SMA20 25610.57; SMA50 24985.38; RSI14 47.2; ATR14 296.6.",
+    "chart_reading": "Close 25309.90; SMA20 25629.22; SMA50 24937.64; RSI14 48.0; ATR14 303.9.",
     "expiry_and_options_impact": "Option-chain/OI और verified expiry calendar इस report में उपलब्ध नहीं; PCR/Max Pain नहीं बताया गया।",
     "key_drivers": [
       "Daily trend and moving averages",
@@ -913,7 +913,7 @@
     ],
     "events_considered": [],
     "next_2_sessions": [],
-    "generated_at_ist": "2027-01-01T16:08:56.612955+05:30",
+    "generated_at_ist": "2027-01-02T00:01:49.983158+05:30",
     "events_used": 0,
     "basis": "Technical-only fallback from latest completed Yahoo Finance daily candle; not a guaranteed forecast.",
     "disclaimer": "यह अनुमान/शैक्षणिक scenario है, guaranteed signal या निवेश सलाह नहीं।",
@@ -922,38 +922,46 @@
     "nifty_daily_chart": {
       "status": "ok",
       "source": "Yahoo Finance ^NSEI daily candles; delayed data possible",
-      "last_candle_date": "2027-01-01 00:00:00",
-      "bars": 187,
-      "last_close": 25275.5,
-      "sma20": 25610.57,
-      "sma50": 24985.38,
-      "rsi14": 47.2,
-      "atr14_points": 296.56,
-      "five_session_change_pct": -0.02,
+      "last_candle_date": "2026-12-31 00:00:00",
+      "bars": 186,
+      "last_close": 25309.9,
+      "sma20": 25629.22,
+      "sma50": 24937.64,
+      "rsi14": 47.99,
+      "atr14_points": 303.9,
+      "five_session_change_pct": -0.85,
       "recent_20_session_high": 26142.05,
       "recent_20_session_low": 25027.25,
       "classic_pivot_levels": {
-        "pivot": 25251.42,
-        "support_1": 25162.88,
-        "support_2": 25050.27,
-        "resistance_1": 25364.03,
-        "resistance_2": 25452.57
+        "pivot": 25221.63,
+        "support_1": 25133.37,
+        "support_2": 24956.83,
+        "resistance_1": 25398.17,
+        "resistance_2": 25486.43
       },
       "historical_analogs": {
         "status": "ok",
         "sample_count": 15,
         "historical_days": [
           {
-            "date": "2026-10-27",
-            "next_session_change_pct": -0.224
+            "date": "2026-12-28",
+            "next_session_change_pct": -0.456
           },
           {
-            "date": "2026-05-22",
-            "next_session_change_pct": 1.317
+            "date": "2026-06-24",
+            "next_session_change_pct": 0.143
           },
           {
-            "date": "2026-12-17",
-            "next_session_change_pct": 0.266
+            "date": "2026-10-06",
+            "next_session_change_pct": -0.76
+          },
+          {
+            "date": "2026-08-25",
+            "next_session_change_pct": -0.521
+          },
+          {
+            "date": "2026-07-17",
+            "next_session_change_pct": -0.394
           },
           {
             "date": "2026-12-23",
@@ -964,60 +972,52 @@
             "next_session_change_pct": 1.019
           },
           {
-            "date": "2026-07-15",
-            "next_session_change_pct": -0.024
+            "date": "2026-10-29",
+            "next_session_change_pct": 0.507
           },
           {
-            "date": "2026-09-01",
-            "next_session_change_pct": -0.588
+            "date": "2026-07-13",
+            "next_session_change_pct": -0.657
           },
           {
-            "date": "2026-08-24",
-            "next_session_change_pct": 0.477
+            "date": "2026-12-07",
+            "next_session_change_pct": 0.055
           },
           {
-            "date": "2026-10-22",
-            "next_session_change_pct": -0.386
+            "date": "2026-10-09",
+            "next_session_change_pct": -0.698
           },
           {
-            "date": "2026-07-23",
-            "next_session_change_pct": -0.428
+            "date": "2026-06-02",
+            "next_session_change_pct": -0.332
           },
           {
-            "date": "2026-05-19",
-            "next_session_change_pct": 0.174
+            "date": "2026-06-04",
+            "next_session_change_pct": -0.213
           },
           {
-            "date": "2026-07-20",
-            "next_session_change_pct": -0.21
+            "date": "2026-05-14",
+            "next_session_change_pct": -0.195
           },
           {
-            "date": "2026-08-12",
-            "next_session_change_pct": -0.164
-          },
-          {
-            "date": "2026-08-31",
-            "next_session_change_pct": -0.102
-          },
-          {
-            "date": "2026-08-28",
-            "next_session_change_pct": -0.394
+            "date": "2026-05-20",
+            "next_session_change_pct": -0.018
           }
         ],
-        "next_session_return_median_pct": -0.164,
-        "next_session_return_mean_pct": -0.015,
-        "next_session_return_p25_pct": -0.39,
-        "next_session_return_p75_pct": 0.22,
-        "next_session_up_days": 5,
-        "next_session_down_days": 10,
-        "next_session_up_frequency_pct": 33.3,
-        "next_session_high_excursion_median_pct": 0.261,
-        "next_session_low_excursion_median_pct": -0.531,
+        "next_session_return_median_pct": -0.332,
+        "next_session_return_mean_pct": -0.232,
+        "next_session_return_p25_pct": -0.589,
+        "next_session_return_p75_pct": 0.018,
+        "next_session_up_days": 4,
+        "next_session_down_days": 11,
+        "next_session_up_frequency_pct": 26.7,
+        "next_session_high_excursion_median_pct": 0.426,
+        "next_session_low_excursion_median_pct": -0.572,
         "method": "15 nearest historical sessions by standardized daily return, range, candle body, 5-session trend and RSI; each outcome is the following session."
       },
       "indicative_atr_close_range": [
-        25097.56,
-        25453.44
+        25127.56,
+        25492.24
       ],
       "method_note": "ATR range is a volatility envelope, not a directional or guaranteed close forecast."
     }
